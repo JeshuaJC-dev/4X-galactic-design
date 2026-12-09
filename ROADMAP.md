@@ -129,7 +129,8 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 - [ ] **Separar en módulos ES** y quizá usar un bundler ligero (esbuild) en lugar de `build.py`. (S)
 - [x] **Pruebas automáticas**: simular 200 turnos con Playwright y comprobar que no hay errores ni bloqueos. (S) — Ver `tests/`.
-- [ ] **Equilibrado**: script que juega muchas partidas IA contra IA y mide qué especie gana más. (M)
+- [x] **Equilibrado**: script que juega muchas partidas IA contra IA y mide qué especie gana más. (M) — `tests/equilibrio.js`. Con 1.200 partidas en galaxia media (6 imperios), las victorias por especie pasaron de 7,5–31,5 % a 12,8–18,4 % (lo justo sería 16,7 %), y los huecos iniciales quedaron igualados. Cambios: mundos natales mejor repartidos y lejos del centro, al menos 4 planetas buenos en la zona de cada uno, y ajustes de tolerancia y rasgos de las especies.
+- [ ] **Ritmo de la victoria científica**: en partidas IA contra IA, más del 90 % termina con una Puerta Estelar hacia el turno 175. Valorar encarecerla o hacer que la IA reaccione cuando otro imperio la construye. (S)
 - [ ] **Rendimiento** en galaxias grandes: dibujar solo lo visible, cachear el fondo. (S)
 - [ ] **Publicación en GitHub Pages** para que cualquiera juegue desde una dirección fija. (S)
 - [ ] **Versión instalable (PWA)** para jugar sin conexión desde el móvil. (S)

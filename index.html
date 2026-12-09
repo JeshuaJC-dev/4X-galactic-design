@@ -280,12 +280,12 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 const $=s=>document.querySelector(s);
 const KEY='imperios-vacio-v2',OPTKEY='imperios-vacio-opciones',MAXL=6;let W=1400,H=1000;
 const RACES=[
- {n:'Humanos',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:55,b:{tax:1.1},d:'Adaptables y comerciantes. Toleran climas muy variados.'},
- {n:'Kessari',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:42,b:{atk:1.3,sci:.85},d:'Reptiles de mundos desérticos, con una cultura guerrera.'},
+ {n:'Humanos',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:53,b:{tax:1.05},d:'Adaptables y comerciantes. Toleran climas muy variados.'},
+ {n:'Kessari',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:48,b:{atk:1.3,mine:1.1},d:'Reptiles de mundos desérticos, con una cultura guerrera.'},
  {n:'Vey',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,b:{grow:1.4,tax:.8},d:'Insectoides de mundos fríos que se multiplican sin descanso.'},
- {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:45,b:{tax:1.25,mine:1.2,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
- {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:40,b:{sci:1.4,grow:.8},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
- {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:40,b:{spd:1.25,scan:1.3,mine:1.1},d:'Nómadas de mundos volcánicos, exploradores incansables.'}];
+ {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:45,b:{tax:1.1,mine:1.1,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
+ {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:48,b:{sci:1.4},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
+ {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:48,b:{spd:1.25,scan:1.3,mine:1.2,grow:1.15},d:'Nómadas de mundos volcánicos, exploradores incansables.'}];
 ['la','la','la','el','la','los'].forEach((a,i)=>RACES[i].art=a);
 const vb=(o,s,p,rev)=>RC(o).art==='los'&&(rev||o===0||(G.dip&&G.dip[o]&&G.dip[o].met))?p:s,ag=o=>({la:'a',el:'o',los:'os'})[RC(o).art];
 const empA=o=>RC(o).art+' '+RC(o).emp,EmpA=o=>{const s=empA(o);return s[0].toUpperCase()+s.slice(1)};
@@ -361,6 +361,22 @@ function shapeGen(shape,nc){const cx=W/2,cy=H/2,rx=W/2-50,ry=H/2-50,TAU=Math.PI*
   return()=>{const c=cs[RNG()*cs.length|0],g=()=>(RNG()+RNG()+RNG()-1.5)*.26;return[cx+(c[0]+g())*rx,cy+(c[1]+g())*ry]}}
  return()=>{const r=Math.sqrt(RNG()),a=RNG()*TAU;return[cx+Math.cos(a)*r*rx,cy+Math.sin(a)*r*ry]}}
 
+// Mundos natales: se prueban varios repartos lejos del centro y se elige el que más separa a los imperios;
+// después se sortea qué hueco toca a cada uno y se garantiza un mínimo de planetas buenos en su zona.
+function placeHomes(planets,rs){const c0={x:W/2,y:H/2},nr=p=>Math.hypot((p.x-c0.x)/(W/2-50),(p.y-c0.y)/(H/2-50));
+ let cand=planets.filter(p=>nr(p)>=.45);if(cand.length<rs.length*4)cand=planets;
+ let homes=null,best=-1;
+ for(let k=0;k<24;k++){const hs=[cand[RNG()*cand.length|0]];
+  while(hs.length<rs.length){let b=null,bd=-1;for(const p of cand){if(hs.includes(p))continue;const d=Math.min(...hs.map(h=>dst(h,p)));if(d>bd){bd=d;b=p}}hs.push(b)}
+  const md=Math.min(...hs.flatMap((a,i)=>hs.slice(i+1).map(b=>dst(a,b))));if(md>best){best=md;homes=hs}}
+ for(let i=homes.length-1;i>0;i--){const j=RNG()*(i+1)|0;[homes[i],homes[j]]=[homes[j],homes[i]]}
+ const R=2.3*Math.sqrt(W*H/planets.length);
+ homes.forEach((h,i)=>{const r=RACES[rs[i]],good=p=>Math.abs(p.temp-r.temp)<=r.tol*.4;
+  const zone=planets.filter(p=>!homes.includes(p)&&dst(p,h)<=R&&homes.every(o=>o===h||dst(p,o)>dst(p,h))).sort((a,b)=>dst(a,h)-dst(b,h));
+  let n=zone.filter(good).length;for(const p of zone){if(n>=FAIRGOOD)break;if(good(p))continue;p.temp=Math.round(Math.max(0,Math.min(100,r.temp+(RNG()*2-1)*r.tol*.35)));n++}});
+ return homes}
+const FAIRGOOD=4;
+
 function names(n){const sy=['ka','ri','zon','te','vel','mar','os','ul','den','sa','tor','qui','lun','ax','be','ne','fi','ra','go','ish','dra','me','co','pha','yr'];const out=new Set();while(out.size<n){let s='';const k=2+(RNG()<.4);for(let i=0;i<k;i++)s+=sy[RNG()*sy.length|0];s=s[0].toUpperCase()+s.slice(1);if(RNG()<.16)s+=' '+['II','IV','Prime','Menor','VII'][RNG()*5|0];out.add(s)}return[...out]}
 
 function newGame(race,opt){
@@ -372,9 +388,7 @@ function newGame(race,opt){
  const planets=pts.map((q,i)=>({id:i,name:nm[i],x:Math.round(q.x),y:Math.round(q.y),temp:Math.round(rnd(0,100)),size:Math.round(rnd(4,9)),owner:-1,pop:0,mines:0,fac:0,labs:0,def:0,yard:false,tax:10,ore:Math.round(rnd(0,80)),fuel:Math.round(rnd(0,60)),dOre:Math.round(rnd(300,1800)),dFuel:Math.round(rnd(200,1200)),built:false}));
  const others=RACES.map((_,i)=>i).filter(i=>i!==race);for(let i=others.length-1;i>0;i--){const j=RNG()*(i+1)|0;[others[i],others[j]]=[others[j],others[i]]}
  const rs=[race,...others.slice(0,opt.rivals)];
- // mundos natales: el primero en la periferia y los demás lo más lejos posible de los ya elegidos
- const c0={x:W/2,y:H/2},outer=planets.slice().sort((a,b)=>dst(b,c0)-dst(a,c0)).slice(0,Math.ceil(planets.length/2)),homes=[outer[RNG()*outer.length|0]];
- while(homes.length<rs.length){let b=null,bd=-1;for(const p of planets){if(homes.includes(p))continue;const d=Math.min(...homes.map(h=>dst(h,p)));if(d>bd){bd=d;b=p}}homes.push(b)}
+ const homes=placeHomes(planets,rs);
  RNG=Math.random;
  G={turn:1,W,H,opt,planets,ships:[],f:rs.map((r,i)=>({id:i,race:r,cr:i?DIFF[opt.diff].cr:400,alive:true,tech:{prop:0,arm:0,def:0,ind:0,bio:0},res:i?null:'ind',rp:0})),known:{},visited:{},events:[],log:[],nid:1,over:null};
  homes.forEach((b,i)=>{
