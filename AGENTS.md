@@ -26,6 +26,7 @@ Todo vive en el objeto global `G` (se guarda entero en `localStorage` con la cla
 - `G.opt`: opciones de partida `{size:'s'|'m'|'l',shape,rivals,diff,seed}`. `G.W`, `G.H`: tamaño del mapa (las variables globales `W` y `H` se copian de aquí al cargar).
 - `G.dip[1..n]`: relación del jugador con cada IA `{met,state:'paz'|'war',op,trade,since,truce,fear,ask}`.
 - `G.opt.vic` (formas de ganar activas) y `G.opt.limit` (turno final de la victoria por puntos). `G.vic.dip`: turnos seguidos cumpliendo la victoria diplomática. `G.f[i].gate`: Puerta Estelar en construcción `{p,left}`. `G.end`: `{k,o,t}` con el tipo de final, el ganador y el turno. Las reglas de victoria están en `meta.js` (`VIC`, `score`, `checkVictory`).
+- `G.hist`: historial por turno `{t:[turnos], d:[por imperio {sc,pl,pop,fl,sci}]}` (`null` cuando el imperio ya no existe); lo rellena `record()` al final de cada turno. `G.moments[]`: momentos clave `{t,m,c}` para la pantalla final; añádelos con `moment(texto,'g'|'r')`.
 - `G.known`, `G.visited`, `G.events[]` (cola de sucesos), `G.missions[]`, `G.stats`, `G.log[]`.
 
 Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mira `initMeta()`), o cambia la clave de guardado.
@@ -45,3 +46,13 @@ Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mi
 ## Cómo probar
 
 Tras `python3 build.py`, abre `index.html`. Para una prueba rápida, juega 50–100 turnos pulsando Intro y resolviendo los sucesos; no debe salir ningún error en la consola del navegador.
+
+Pruebas automáticas con Playwright (usan Edge o, con `CANAL=chrome`, Chrome ya instalados):
+
+```
+cd tests && npm install
+node jugar.js 200 '{"size":"l","rivals":5}'   # partida automática; falla si hay errores en la consola
+node victorias.js                                # comprueba cada forma de ganar y de perder
+```
+
+Los textos con un imperio como sujeto deben concordar: usa `empA(o)` (con artículo), `vb(o,'singular','plural')` y `ag(o)` para el género (los Clanes Tharn son plural y el Gremio Solano, masculino).

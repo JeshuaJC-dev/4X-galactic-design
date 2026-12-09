@@ -8,6 +8,7 @@ const RACES=[
  {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:40,b:{sci:1.4,grow:.8},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
  {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:40,b:{spd:1.25,scan:1.3,mine:1.1},d:'Nómadas de mundos volcánicos, exploradores incansables.'}];
 ['la','la','la','el','la','los'].forEach((a,i)=>RACES[i].art=a);
+const vb=(o,s,p,rev)=>RC(o).art==='los'&&(rev||o===0||(G.dip&&G.dip[o]&&G.dip[o].met))?p:s,ag=o=>({la:'a',el:'o',los:'os'})[RC(o).art];
 const empA=o=>RC(o).art+' '+RC(o).emp,EmpA=o=>{const s=empA(o);return s[0].toUpperCase()+s.slice(1)};
 const BL={tax:'ingresos',atk:'ataque',sci:'ciencia',grow:'crecimiento',mine:'minería',spd:'velocidad',scan:'sensores'};
 const traits=r=>Object.entries(r.b).map(([k,v])=>`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`).join(' · ');
@@ -102,11 +103,13 @@ function newGame(race,opt){
   addShip(i,'exp',b);const c=addShip(i,'col',b);take(c,b,'pop',60);take(c,b,'ore',40)});
  const h=homes[0];G.visited[h.id]=1;cam={x:h.x,y:h.y,z:.9};sel={k:'p',id:h.id};view='sel';
  initMeta();
- log(`Nace ${empA(0)}. Tu mundo natal es ${h.name}. Explora, investiga y coloniza para crecer.`,'g');
+ moment(`${vb(0,'Nace','Nacen')} ${empA(0)} en ${h.name}.`,'g');
+ log(`${vb(0,'Nace','Nacen')} ${empA(0)}. Tu mundo natal es ${h.name}. Explora, investiga y coloniza para crecer.`,'g');
  updVis();save();
 }
 function addShip(o,type,p){const t=T[type],m=st(type,o).hp;const s={id:G.nid++,owner:o,type,x:p.x,y:p.y,at:p.id,dest:null,hp:m,mhp:m,fuel:0,cargo:{pop:0,ore:0},name:t.n+' '+(G.nid-1)};refuel(s,p);G.ships.push(s);return s}
 function refuel(s,p){const k=Math.min(T[s.type].tank-s.fuel,p.fuel);if(k>0){s.fuel+=k;p.fuel-=k}}
+function moment(m,c){if(!G.moments)G.moments=[];G.moments.push({t:G.turn,m,c:c||''});if(G.moments.length>150)G.moments.splice(1,1)}
 function log(m,c,p){G.log.unshift({t:G.turn,m,c:c||'',p:p==null?null:p});if(G.log.length>90)G.log.length=90}
 const room=s=>T[s.type].cargo-s.cargo.pop-s.cargo.ore;
 function take(s,p,k,n){n=Math.floor(Math.max(0,Math.min(n,room(s),k==='pop'?p.pop-5:p.ore)));if(n<=0)return 0;s.cargo[k]+=n;p[k]-=n;return n}
@@ -125,7 +128,7 @@ function updVis(){const src=sensors(0);inR=new Set();visS=new Set();
  const see=(x,y)=>src.some(([a,b,r])=>(a-x)**2+(b-y)**2<=r*r);
  for(const p of G.planets)if(see(p.x,p.y)){inR.add(p.id);seen(p)}
  for(const s of G.ships)if(s.owner===0||see(s.x,s.y))visS.add(s.id);
- if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))){d.met=true;d.since=G.turn;G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g')}}}
+ if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))){d.met=true;d.since=G.turn;G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g');moment(`Primer contacto con ${empA(i)}.`)}}}
 
 function econ(p){const f=G.f[p.owner],m=mineRate(p);
  const mo=Math.min(p.dOre,m*.6),mf=Math.min(p.dFuel,m*.4);
@@ -166,7 +169,7 @@ function battle(p){
   const att=[...new Set(rem.filter(s=>T[s.type].atk>0&&hostile(s.owner,p.owner)).map(s=>s.owner))];
   if(att.length){const w=att.sort((a,b)=>atkOf(b)-atkOf(a))[0],old=p.owner;
    Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,tax:10});
-   if(w===0)G.stats.conq++;
+   if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r');
    if(w===0||old===0||inR.has(p.id))log(`${emp(w)} conquista ${p.name}, que era de ${emp(old)}.`,w===0?'g':old===0?'r':'',p.id)}}
 }
 
@@ -175,7 +178,7 @@ function ai(o){
  if(!f.res||TL(o,f.res)>=MAXL){const bias={arm:-.6,ind:-.3,def:-.2,prop:0,bio:.2};f.res=Object.keys(TECH).filter(k=>TL(o,k)<MAXL).sort((a,b)=>TL(o,a)+bias[a]-TL(o,b)-bias[b])[0]||null}
  for(const p of mine)p.tax=p.pop>maxPop(p)*.85?14:8;
  const cols=myS.filter(s=>s.type==='col'),free=G.planets.filter(p=>p.owner<0);
- const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=5*MAXL,gp=wantGate?mine.find(p=>p.yard):null;
+ const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=5*MAXL,gp=wantGate?mine.filter(p=>p.yard).sort((a,b)=>b.ore-a.ore)[0]:null;
  if(gp&&f.cr>=GATE.cr&&gp.ore>=GATE.ore)startGate(o,gp);
  for(const y of mine.filter(p=>p.yard&&!wantGate)){
   if(cols.length<Math.min(3,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
@@ -183,7 +186,7 @@ function ai(o){
  if(f.cr>700){const c=mine.find(p=>!p.yard&&p.pop>80&&p.ore>=150);if(c)buildYard(c)}
  const w=k=>k==='labs'?2:1;
  const reserve=wantGate?GATE.cr:G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
- for(const p of mine){let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
+ for(const p of mine){if(p===gp&&p.ore<GATE.ore)continue;let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
   if(p.def<Math.min(capDef(p),G.turn/2)&&f.cr>80)buildStr(p,'def',2)}
  const taken=new Set(cols.filter(c=>c.dest!=null).map(c=>c.dest));
  const pick=s=>{const t=nearest(s,G.planets.filter(q=>q.owner<0&&!taken.has(q.id)),q=>(400-maxPop(q,o))*.6);if(t){s.dest=t.id;taken.add(t.id)}};
@@ -211,19 +214,20 @@ function endTurn(){
    const before=Object.keys(T).filter(k=>unl(f.id,k));
    f.rp-=tcost(f.tech[f.res]);f.tech[f.res]++;
    if(f.id===0){log(`Investigación completada: ${TECH[f.res].n} nivel ${f.tech[f.res]}.`,'g');for(const k of Object.keys(T))if(unl(0,k)&&!before.includes(k))log(`Nuevo diseño de nave disponible: ${T[k].n}.`,'g')}
-   if(f.tech[f.res]>=MAXL){if(f.id===0)log(`Rama de ${TECH[f.res].n} completada: elige otra investigación.`);f.res=null}}}
+   if(f.tech[f.res]>=MAXL){if(f.id===0)moment(`Completas la rama de ${TECH[f.res].n}.`,'g');if(f.id===0)log(`Rama de ${TECH[f.res].n} completada: elige otra investigación.`);f.res=null}}}
  for(const s of G.ships){if(s.at==null)continue;const p=P(s.at);if(p.owner!==s.owner)continue;refuel(s,p);s.hp=Math.min(s.mhp,s.hp+s.mhp*(p.yard?.25:.1))}
  const was=G.f.map(f=>f.alive);
  for(const f of G.f)f.alive=G.planets.some(p=>p.owner===f.id)||G.ships.some(s=>s.owner===f.id);
- G.f.forEach((f,i)=>{if(i&&was[i]&&!f.alive)log(emp(i)+' ha sido eliminada de la galaxia.','g')});
+ G.f.forEach((f,i)=>{if(i&&was[i]&&!f.alive){log(`${EmpA(i)} ${vb(i,'ha','han',1)} sido eliminad${ag(i)} de la galaxia.`,'g');moment(`${NameOf(i)} ${vb(i,'desaparece','desaparecen')} de la galaxia.`)}});
+ {const np=G.planets.filter(p=>p.owner===0).length,mx=G.stats.maxPl||1;if(np>mx){for(const m of [2,5,10,20,30,50,75])if(mx<m&&np>=m)moment(m===2?'Fundas tu primera colonia.':`Tu imperio alcanza ${m} planetas.`,'g');G.stats.maxPl=np}}
  G.turn++;
  empireEvent();checkMissions();
  log(`Turno ${G.turn}: +${fmt(inc)} créditos y +${fmt(rpOf(0))} de investigación.`);
- checkVictory();
+ checkVictory();record();
  updVis();save();pruneSel();render();toasts(mark?G.log.slice(0,G.log.indexOf(mark)):G.log.slice());
  if(G.over)showEnd();else showEvent();
 }
-function showEnd(){const w=G.over==='win',k=endKind();$('#endt').textContent=w?(VIC[k]?VIC[k].v:'Victoria'):'Derrota';$('#endp').textContent=endText();$('#endc').hidden=false}
+function showEnd(){const w=G.over==='win',k=endKind();$('#endt').textContent=w?(VIC[k]?VIC[k].v:'Victoria'):'Derrota';$('#endt').className=w?'good':'bad';$('#endp').textContent=endText();stFin=true;$('#ends').innerHTML=statsHTML();$('#endc').hidden=false;drawStat()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
 function loadGame(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.planets&&d.ships&&d.f&&d.f[0].tech)return d}catch(e){}return null}
 

@@ -32,7 +32,7 @@ Lo que hace que una partida tenga principio, nudo y final.
   - Diplomática (añadida): paz, comercio y opinión amistosa con todos los supervivientes durante 20 turnos.
   - Las IAs también pueden ganar por dominio, ciencia (construyen su propia Puerta Estelar) o puntos.
 - [x] **Puntuación** visible en todo momento (planetas, población, ciencia, flota, objetivos). (S)
-- [ ] **Pantalla final con gráficas**: evolución de planetas, población, flota y ciencia de cada imperio turno a turno, y un resumen de momentos clave. Guardar un historial ligero por turno en `G.hist`. (M)
+- [x] **Pantalla final con gráficas**: evolución de planetas, población, flota y ciencia de cada imperio turno a turno, y un resumen de momentos clave. Guardar un historial ligero por turno en `G.hist`. (M) — También se pueden consultar durante la partida desde el panel de victoria.
 - [ ] **Varias ranuras de guardado** y exportar o importar la partida como texto. (S)
 - [ ] **Modo hierro** (un solo guardado, sin deshacer). (S)
 
@@ -108,7 +108,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [ ] **Vista de lista de planetas** ordenable por población, producción o habitabilidad. (S)
 - [ ] **Historial deshacer** del último movimiento dentro del turno. (S)
 - [ ] **Línea de tiempo de sucesos** filtrable en el registro. (S)
-- [ ] **Accesibilidad**: tamaño de texto ajustable, modo de alto contraste, colores para daltónicos en las facciones. (S)
+- [ ] **Accesibilidad**: tamaño de texto ajustable, modo de alto contraste, colores para daltónicos en las facciones. (S) — Las gráficas ya distinguen cada imperio con un trazo propio y etiquetas, pero los colores de facción siguen siendo difíciles de separar para daltónicos (cian/verde y rosa/cian).
 - [ ] **Idiomas**: separar textos en un archivo para traducir al inglés. (M)
 
 ## 9. Audio, imagen y sensaciones
@@ -128,7 +128,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 ## 11. Técnico
 
 - [ ] **Separar en módulos ES** y quizá usar un bundler ligero (esbuild) en lugar de `build.py`. (S)
-- [ ] **Pruebas automáticas**: simular 200 turnos con Playwright y comprobar que no hay errores ni bloqueos. (S)
+- [x] **Pruebas automáticas**: simular 200 turnos con Playwright y comprobar que no hay errores ni bloqueos. (S) — Ver `tests/`.
 - [ ] **Equilibrado**: script que juega muchas partidas IA contra IA y mide qué especie gana más. (M)
 - [ ] **Rendimiento** en galaxias grandes: dibujar solo lo visible, cachear el fondo. (S)
 - [ ] **Publicación en GitHub Pages** para que cualquiera juegue desde una dirección fija. (S)

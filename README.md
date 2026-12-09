@@ -22,6 +22,8 @@ python3 build.py
 
 No edites `index.html` a mano: se sobrescribe al compilar.
 
+En `tests/` hay pruebas automáticas con Playwright que juegan partidas completas y comprueban cada forma de ganar (ver `AGENTS.md`).
+
 ## Documentación
 
 - `ROADMAP.md`: ideas y prioridades para completar el juego.

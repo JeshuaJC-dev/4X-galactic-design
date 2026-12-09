@@ -1,0 +1,12 @@
+{
+  "name": "imperios-del-vacio-pruebas",
+  "private": true,
+  "description": "Pruebas automáticas con Playwright (usa Edge o Chrome ya instalados)",
+  "scripts": {
+    "jugar": "node jugar.js 200",
+    "victorias": "node victorias.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

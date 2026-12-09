@@ -159,6 +159,25 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .vt[aria-pressed=true]{border-color:var(--ac);background:#18223c}.vt[aria-pressed=true]::before{background:var(--ac);border-color:var(--ac);box-shadow:inset 0 0 0 3px #18223c}
 .vt:disabled{opacity:.8;cursor:default}
 .vics .og{grid-column:1/-1}
+/* estadísticas */
+.endp{font-size:16px;max-width:720px}
+#endt.good{color:var(--ok)}#endt.bad{color:var(--bad)}
+.sumk{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:18px}
+.stt{overflow-x:auto}.stt table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.stt th{color:var(--dim);font-weight:600;font-size:12px;text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.stt th:first-child{text-align:left}
+.stt td{text-align:right;padding:6px 8px;border-bottom:1px solid #1a2442}.stt td:first-child{text-align:left}
+.stt tr.me td{background:#121a31}.stn{display:flex;align-items:center;gap:8px}.stn small{display:block;color:var(--dim);font-size:11.5px}
+.sttab{margin-bottom:8px}.sttab button{flex:0 1 auto;font-size:13px;min-height:34px}
+.stlg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--dim);margin:0 0 4px}.stlg span{display:flex;align-items:center;gap:6px}
+.stch{position:relative;min-height:230px}.stch svg{display:block;touch-action:pan-y}
+.stch text{fill:var(--dim);font:12px 'IBM Plex Sans',sans-serif}.stch text.el{fill:var(--ink);font-weight:600}
+.stch .gl{stroke:#1c2747;stroke-width:1}.stch .bl{stroke:#3a4a75;stroke-width:1}.stch .xh line{stroke:#8d97b0;stroke-width:1;stroke-dasharray:3 3}
+.sttip{position:absolute;pointer-events:none;padding:8px 10px;font-size:12.5px;border-radius:9px;min-width:150px;z-index:2}
+.sttip div{display:flex;align-items:center;gap:6px}.sttip div span{flex:1}.sttip b{font-variant-numeric:tabular-nums}
+.moms{list-style:none;padding:0;margin:0;max-height:260px;overflow-y:auto;border-left:2px solid var(--line)}
+.moms li{padding:5px 0 5px 14px;position:relative;font-size:13.5px;color:var(--dim)}.moms li small{color:#5f6b88;margin-right:8px;font-variant-numeric:tabular-nums}
+.moms li::before{content:'';position:absolute;left:-5px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.moms li.g{color:var(--ink)}.moms li.g::before{background:var(--ok)}.moms li.r{color:var(--ink)}.moms li.r::before{background:var(--bad)}
 .bar.scb{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 3.2em}
 .dipc{background:#0f1529;border-radius:8px;padding:6px 9px}.dipc b{display:block;font-size:13px}.dipc small{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
@@ -254,7 +273,8 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <button class="pri" data-close>Al mando</button>
 </div></div>
 <div class="ov" id="evc" hidden><div class="card"><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
-<div class="ov" id="endc" hidden><div class="card"><h2 id="endt"></h2><p id="endp"></p><div class="btns"><button class="pri" id="bnew2">Nueva partida</button><button data-close>Ver el mapa</button></div></div></div>
+<div class="ov" id="endc" hidden><div class="card wide"><p class="kick" style="margin-bottom:4px">Fin de la partida</p><h2 id="endt"></h2><p id="endp" class="endp"></p><div class="btns"><button class="pri" id="bnew2">Nueva partida</button><button data-close>Ver el mapa</button><button id="bmenu2">Menú principal</button></div><div id="ends"></div></div></div>
+<div class="ov" id="statc" hidden><div class="card wide"><h2>Gráficas de la partida</h2><div id="statb"></div><div class="btns" style="margin-top:16px"><button class="pri" data-close>Volver al mapa</button></div></div></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -267,6 +287,7 @@ const RACES=[
  {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:40,b:{sci:1.4,grow:.8},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
  {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:40,b:{spd:1.25,scan:1.3,mine:1.1},d:'Nómadas de mundos volcánicos, exploradores incansables.'}];
 ['la','la','la','el','la','los'].forEach((a,i)=>RACES[i].art=a);
+const vb=(o,s,p,rev)=>RC(o).art==='los'&&(rev||o===0||(G.dip&&G.dip[o]&&G.dip[o].met))?p:s,ag=o=>({la:'a',el:'o',los:'os'})[RC(o).art];
 const empA=o=>RC(o).art+' '+RC(o).emp,EmpA=o=>{const s=empA(o);return s[0].toUpperCase()+s.slice(1)};
 const BL={tax:'ingresos',atk:'ataque',sci:'ciencia',grow:'crecimiento',mine:'minería',spd:'velocidad',scan:'sensores'};
 const traits=r=>Object.entries(r.b).map(([k,v])=>`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`).join(' · ');
@@ -361,11 +382,13 @@ function newGame(race,opt){
   addShip(i,'exp',b);const c=addShip(i,'col',b);take(c,b,'pop',60);take(c,b,'ore',40)});
  const h=homes[0];G.visited[h.id]=1;cam={x:h.x,y:h.y,z:.9};sel={k:'p',id:h.id};view='sel';
  initMeta();
- log(`Nace ${empA(0)}. Tu mundo natal es ${h.name}. Explora, investiga y coloniza para crecer.`,'g');
+ moment(`${vb(0,'Nace','Nacen')} ${empA(0)} en ${h.name}.`,'g');
+ log(`${vb(0,'Nace','Nacen')} ${empA(0)}. Tu mundo natal es ${h.name}. Explora, investiga y coloniza para crecer.`,'g');
  updVis();save();
 }
 function addShip(o,type,p){const t=T[type],m=st(type,o).hp;const s={id:G.nid++,owner:o,type,x:p.x,y:p.y,at:p.id,dest:null,hp:m,mhp:m,fuel:0,cargo:{pop:0,ore:0},name:t.n+' '+(G.nid-1)};refuel(s,p);G.ships.push(s);return s}
 function refuel(s,p){const k=Math.min(T[s.type].tank-s.fuel,p.fuel);if(k>0){s.fuel+=k;p.fuel-=k}}
+function moment(m,c){if(!G.moments)G.moments=[];G.moments.push({t:G.turn,m,c:c||''});if(G.moments.length>150)G.moments.splice(1,1)}
 function log(m,c,p){G.log.unshift({t:G.turn,m,c:c||'',p:p==null?null:p});if(G.log.length>90)G.log.length=90}
 const room=s=>T[s.type].cargo-s.cargo.pop-s.cargo.ore;
 function take(s,p,k,n){n=Math.floor(Math.max(0,Math.min(n,room(s),k==='pop'?p.pop-5:p.ore)));if(n<=0)return 0;s.cargo[k]+=n;p[k]-=n;return n}
@@ -384,7 +407,7 @@ function updVis(){const src=sensors(0);inR=new Set();visS=new Set();
  const see=(x,y)=>src.some(([a,b,r])=>(a-x)**2+(b-y)**2<=r*r);
  for(const p of G.planets)if(see(p.x,p.y)){inR.add(p.id);seen(p)}
  for(const s of G.ships)if(s.owner===0||see(s.x,s.y))visS.add(s.id);
- if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))){d.met=true;d.since=G.turn;G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g')}}}
+ if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))){d.met=true;d.since=G.turn;G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g');moment(`Primer contacto con ${empA(i)}.`)}}}
 
 function econ(p){const f=G.f[p.owner],m=mineRate(p);
  const mo=Math.min(p.dOre,m*.6),mf=Math.min(p.dFuel,m*.4);
@@ -425,7 +448,7 @@ function battle(p){
   const att=[...new Set(rem.filter(s=>T[s.type].atk>0&&hostile(s.owner,p.owner)).map(s=>s.owner))];
   if(att.length){const w=att.sort((a,b)=>atkOf(b)-atkOf(a))[0],old=p.owner;
    Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,tax:10});
-   if(w===0)G.stats.conq++;
+   if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r');
    if(w===0||old===0||inR.has(p.id))log(`${emp(w)} conquista ${p.name}, que era de ${emp(old)}.`,w===0?'g':old===0?'r':'',p.id)}}
 }
 
@@ -434,7 +457,7 @@ function ai(o){
  if(!f.res||TL(o,f.res)>=MAXL){const bias={arm:-.6,ind:-.3,def:-.2,prop:0,bio:.2};f.res=Object.keys(TECH).filter(k=>TL(o,k)<MAXL).sort((a,b)=>TL(o,a)+bias[a]-TL(o,b)-bias[b])[0]||null}
  for(const p of mine)p.tax=p.pop>maxPop(p)*.85?14:8;
  const cols=myS.filter(s=>s.type==='col'),free=G.planets.filter(p=>p.owner<0);
- const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=5*MAXL,gp=wantGate?mine.find(p=>p.yard):null;
+ const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=5*MAXL,gp=wantGate?mine.filter(p=>p.yard).sort((a,b)=>b.ore-a.ore)[0]:null;
  if(gp&&f.cr>=GATE.cr&&gp.ore>=GATE.ore)startGate(o,gp);
  for(const y of mine.filter(p=>p.yard&&!wantGate)){
   if(cols.length<Math.min(3,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
@@ -442,7 +465,7 @@ function ai(o){
  if(f.cr>700){const c=mine.find(p=>!p.yard&&p.pop>80&&p.ore>=150);if(c)buildYard(c)}
  const w=k=>k==='labs'?2:1;
  const reserve=wantGate?GATE.cr:G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
- for(const p of mine){let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
+ for(const p of mine){if(p===gp&&p.ore<GATE.ore)continue;let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
   if(p.def<Math.min(capDef(p),G.turn/2)&&f.cr>80)buildStr(p,'def',2)}
  const taken=new Set(cols.filter(c=>c.dest!=null).map(c=>c.dest));
  const pick=s=>{const t=nearest(s,G.planets.filter(q=>q.owner<0&&!taken.has(q.id)),q=>(400-maxPop(q,o))*.6);if(t){s.dest=t.id;taken.add(t.id)}};
@@ -470,19 +493,20 @@ function endTurn(){
    const before=Object.keys(T).filter(k=>unl(f.id,k));
    f.rp-=tcost(f.tech[f.res]);f.tech[f.res]++;
    if(f.id===0){log(`Investigación completada: ${TECH[f.res].n} nivel ${f.tech[f.res]}.`,'g');for(const k of Object.keys(T))if(unl(0,k)&&!before.includes(k))log(`Nuevo diseño de nave disponible: ${T[k].n}.`,'g')}
-   if(f.tech[f.res]>=MAXL){if(f.id===0)log(`Rama de ${TECH[f.res].n} completada: elige otra investigación.`);f.res=null}}}
+   if(f.tech[f.res]>=MAXL){if(f.id===0)moment(`Completas la rama de ${TECH[f.res].n}.`,'g');if(f.id===0)log(`Rama de ${TECH[f.res].n} completada: elige otra investigación.`);f.res=null}}}
  for(const s of G.ships){if(s.at==null)continue;const p=P(s.at);if(p.owner!==s.owner)continue;refuel(s,p);s.hp=Math.min(s.mhp,s.hp+s.mhp*(p.yard?.25:.1))}
  const was=G.f.map(f=>f.alive);
  for(const f of G.f)f.alive=G.planets.some(p=>p.owner===f.id)||G.ships.some(s=>s.owner===f.id);
- G.f.forEach((f,i)=>{if(i&&was[i]&&!f.alive)log(emp(i)+' ha sido eliminada de la galaxia.','g')});
+ G.f.forEach((f,i)=>{if(i&&was[i]&&!f.alive){log(`${EmpA(i)} ${vb(i,'ha','han',1)} sido eliminad${ag(i)} de la galaxia.`,'g');moment(`${NameOf(i)} ${vb(i,'desaparece','desaparecen')} de la galaxia.`)}});
+ {const np=G.planets.filter(p=>p.owner===0).length,mx=G.stats.maxPl||1;if(np>mx){for(const m of [2,5,10,20,30,50,75])if(mx<m&&np>=m)moment(m===2?'Fundas tu primera colonia.':`Tu imperio alcanza ${m} planetas.`,'g');G.stats.maxPl=np}}
  G.turn++;
  empireEvent();checkMissions();
  log(`Turno ${G.turn}: +${fmt(inc)} créditos y +${fmt(rpOf(0))} de investigación.`);
- checkVictory();
+ checkVictory();record();
  updVis();save();pruneSel();render();toasts(mark?G.log.slice(0,G.log.indexOf(mark)):G.log.slice());
  if(G.over)showEnd();else showEvent();
 }
-function showEnd(){const w=G.over==='win',k=endKind();$('#endt').textContent=w?(VIC[k]?VIC[k].v:'Victoria'):'Derrota';$('#endp').textContent=endText();$('#endc').hidden=false}
+function showEnd(){const w=G.over==='win',k=endKind();$('#endt').textContent=w?(VIC[k]?VIC[k].v:'Victoria'):'Derrota';$('#endt').className=w?'good':'bad';$('#endp').textContent=endText();stFin=true;$('#ends').innerHTML=statsHTML();$('#endc').hidden=false;drawStat()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
 function loadGame(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.planets&&d.ships&&d.f&&d.f[0].tech)return d}catch(e){}return null}
 
@@ -510,7 +534,12 @@ function initMeta(){
  if(!G.opt.vic){G.opt.vic=Object.assign({},DEFVIC);G.opt.limit=Math.max(200,Math.ceil((G.turn+50)/50)*50)}
  if(!G.vic)G.vic={dip:0};
  if(!G.stats)G.stats={kills:0,conq:0,ev:0,mis:0};
- if(!G.missions){G.missions=[];fillMissions()}}
+ if(!G.missions){G.missions=[];fillMissions()}
+ if(!G.moments)G.moments=[];if(G.stats.maxPl==null)G.stats.maxPl=Math.max(1,G.planets.filter(p=>p.owner===0).length);
+ if(!G.hist||G.hist.d.length!==G.f.length){G.hist={t:[],d:G.f.map(()=>({sc:[],pl:[],pop:[],fl:[],sci:[]}))};record()}}
+function record(){const h=G.hist;if(h.t[h.t.length-1]===G.turn)return;h.t.push(G.turn);
+ G.f.forEach((f,o)=>{const d=h.d[o];if(!f.alive){for(const k in d)d[k].push(null);return}const ps=G.planets.filter(p=>p.owner===o);
+  d.sc.push(score(o).tot);d.pl.push(ps.length);d.pop.push(Math.round(ps.reduce((a,p)=>a+p.pop,0)));d.fl.push(Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+st(s.type,o).atk+s.mhp*.1,0)));d.sci.push(techSum(o))})}
 function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.alive||!d.met)continue;const pe=PERS[RC(i).pers];
  const border=G.planets.some(p=>p.owner===0&&G.planets.some(q=>q.owner===i&&dst(p,q)<220));
  d.op+=(pe.base-d.op)*.05+(d.trade&&d.state==='paz'?1.5:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
@@ -522,8 +551,8 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
   if(!d.trade&&d.op>0&&Math.random()<pe.trade){G.events.push({k:'tradeoffer',o:i});continue}
   if(d.op>0&&Math.random()<pe.sci)G.events.push({k:'scioffer',o:i});
  }else if(G.turn-d.since>=15&&r<.75&&Math.random()<.15)G.events.push({k:'peaceoffer',o:i})}}
-function declare(i){const d=G.dip[i];d.state='war';d.trade=false;d.since=G.turn;G.events.push({k:'war',o:i});log(`${emp(i)} te ha declarado la guerra.`,'r')}
-function makePeace(i){const d=G.dip[i];d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-20);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.`,'g')}
+function declare(i){const d=G.dip[i];d.state='war';d.trade=false;d.since=G.turn;G.events.push({k:'war',o:i});log(`${emp(i)} te ha declarado la guerra.`,'r');moment(`${EmpA(i)} te declara la guerra.`,'r')}
+function makePeace(i){const d=G.dip[i];d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-20);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
 const peaceOk=i=>{const d=G.dip[i];return G.turn-d.since>=8&&(d.op>-30||ratio(i)<.8)};
 const tradeOk=i=>G.dip[i].op>=15;
 const tribOk=i=>ratio(i)<=.66;
@@ -655,16 +684,17 @@ const dipCond=i=>{const d=G.dip[i];return{met:d.met,paz:d.state==='paz',trade:d.
 const dipOk=()=>{const r=rivals().filter(i=>G.f[i].alive);return r.length>0&&r.every(i=>Object.values(dipCond(i)).every(Boolean))};
 function startGate(o,p){const f=G.f[o];if(f.gate||techSum(o)<5*MAXL||!p.yard||p.owner!==o||f.cr<GATE.cr||p.ore<GATE.ore)return false;
  f.cr-=GATE.cr;p.ore-=GATE.ore;f.gate={p:p.id,left:GATE.t};
+ moment(o===0?`Comienzas la Puerta Estelar en ${p.name}.`:`${NameOf(o)} ${vb(o,'comienza','comienzan')} una Puerta Estelar en ${p.name}.`,o===0?'g':'r');
  if(o===0){log(`Comienza la construcción de la Puerta Estelar en ${p.name}. Se abrirá en ${GATE.t} turnos.`,'g',p.id);
   for(const i of rivals()){const d=G.dip[i];if(!G.f[i].alive||!d.met)continue;d.op-=15;if(d.state==='paz'&&G.turn>d.truce&&PERS[RC(i).pers].base<0&&ratio(i)>.9)declare(i)}}
- else{seen(p);G.events.push({t:'Una Puerta Estelar rival',d:`Tus astrónomos detectan una estructura colosal en órbita de ${p.name}: ${nameOf(o)} está construyendo una Puerta Estelar. Si la termina, ganará la partida.`,r:`Tienes ${GATE.t} turnos para conquistar ${p.name} y detener el proyecto.`});log(`${NameOf(o)} construye una Puerta Estelar en ${p.name}.`,'r',p.id)}
+ else{seen(p);G.events.push({t:'Una Puerta Estelar rival',d:`Tus astrónomos detectan una estructura colosal en órbita de ${p.name}: ${nameOf(o)} ${vb(o,'está','están')} construyendo una Puerta Estelar. Si la termina, ${vb(o,'ganará','ganarán')} la partida.`,r:`Tienes ${GATE.t} turnos para conquistar ${p.name} y detener el proyecto.`});log(`${NameOf(o)} ${vb(o,'construye','construyen')} una Puerta Estelar en ${p.name}.`,'r',p.id)}
  return true}
-function endGame(win,k,o){G.over=win?'win':'lose';G.end={k,o,t:G.turn};log(win?`${VIC[k]?VIC[k].v:'Victoria'}: ${empA(0)} triunfa.`:k==='fall'?'Tu imperio ha caído.':`Derrota: ${nameOf(o)} gana la partida.`,win?'g':'r')}
+function endGame(win,k,o){G.over=win?'win':'lose';G.end={k,o,t:G.turn};moment(win?(VIC[k]?VIC[k].v:'Victoria')+'.':k==='fall'?'Tu imperio cae.':`Derrota: ${nameOf(o)} ${vb(o,'gana','ganan')} la partida.`,win?'g':'r');log(win?`${VIC[k]?VIC[k].v:'Victoria'}: ${empA(0)} ${vb(0,'triunfa','triunfan')}.`:k==='fall'?'Tu imperio ha caído.':`Derrota: ${nameOf(o)} ${vb(o,'gana','ganan')} la partida.`,win?'g':'r')}
 function checkVictory(){const V=G.opt.vic;
  if(!G.f[0].alive)return endGame(false,'fall',-1);
  if(G.f.slice(1).every(f=>!f.alive))return endGame(true,'conq',0);
  for(const f of G.f){if(!f.gate)continue;const p=P(f.gate.p);
-  if(!f.alive||p.owner!==f.id){log(f.id===0?`Has perdido ${p.name}: la Puerta Estelar queda abandonada.`:`La Puerta Estelar de ${nameOf(f.id)} en ${p.name} ha sido destruida.`,f.id===0?'r':'g',p.id);f.gate=null;continue}
+  if(!f.alive||p.owner!==f.id){moment(f.id===0?`Pierdes la Puerta Estelar de ${p.name}.`:`Cae la Puerta Estelar de ${nameOf(f.id)}.`,f.id===0?'r':'g');log(f.id===0?`Has perdido ${p.name}: la Puerta Estelar queda abandonada.`:`La Puerta Estelar de ${nameOf(f.id)} en ${p.name} ha sido destruida.`,f.id===0?'r':'g',p.id);f.gate=null;continue}
   if(--f.gate.left<=0)return endGame(f.id===0,'sci',f.id)}
  if(V.dom){const need=domNeed();for(const f of G.f)if(f.alive&&G.planets.filter(p=>p.owner===f.id).length>=need)return endGame(f.id===0,'dom',f.id)}
  if(V.eco&&G.f[0].cr>=ecoGoal())return endGame(true,'eco',0);
@@ -672,14 +702,15 @@ function checkVictory(){const V=G.opt.vic;
  if(V.score&&G.turn>G.opt.limit){const r=ranking();return endGame(r[0].o===0,'score',r[0].o)}}
 const endKind=()=>(G.end||{}).k||(G.over==='win'?'conq':'fall');
 function endText(){const w=G.over==='win',e=G.end||{},o=e.o,t=e.t||G.turn,me=empA(0),Me=EmpA(0);
+ const nameOf=x=>empA(x),NameOf=x=>EmpA(x);
  switch(endKind()){
-  case 'conq':return `${Me} ha eliminado a ${G.f.length>2?'todos sus rivales':'su único rival'} en ${t} turnos. La galaxia entera responde ahora ante ti.`;
-  case 'dom':return w?`${Me} controla ${G.planets.filter(p=>p.owner===0).length} de los ${G.planets.length} planetas en el turno ${t}. Ningún imperio puede desafiar ya tu hegemonía.`:`${NameOf(o)} controla el 60 % de la galaxia en el turno ${t}. Tu imperio sobrevive, pero ya no decide su destino.`;
-  case 'sci':return w?`La Puerta Estelar se abre en el turno ${t}. ${Me} da el salto a otras galaxias y deja atrás a sus rivales.`:`${NameOf(o)} ha abierto su Puerta Estelar en el turno ${t} y ha dado el salto a otras galaxias. Tu imperio queda atrás.`;
+  case 'conq':return `${Me} ${vb(0,'ha','han')} eliminado a ${G.f.length>2?'todos sus rivales':'su único rival'} en ${t} turnos. La galaxia entera responde ahora ante ti.`;
+  case 'dom':return w?`${Me} ${vb(0,'controla','controlan')} ${G.planets.filter(p=>p.owner===0).length} de los ${G.planets.length} planetas en el turno ${t}. Ningún imperio puede desafiar ya tu hegemonía.`:`${NameOf(o)} ${vb(o,'controla','controlan',1)} el 60 % de la galaxia en el turno ${t}. Tu imperio sobrevive, pero ya no decide su destino.`;
+  case 'sci':return w?`La Puerta Estelar se abre en el turno ${t}. ${Me} ${vb(0,'da','dan')} el salto a otras galaxias y ${vb(0,'deja','dejan')} atrás a sus rivales.`:`${NameOf(o)} ${vb(o,'ha','han',1)} abierto su Puerta Estelar en el turno ${t} y ${vb(o,'ha','han',1)} dado el salto a otras galaxias. Tu imperio queda atrás.`;
   case 'dip':return `Tras ${DIPT} turnos de paz, comercio y amistad, los imperios de la galaxia reconocen a ${me} como guía de una nueva federación.`;
-  case 'eco':return `${Me} reúne ${fmt(G.f[0].cr)} créditos en el turno ${t}. Su riqueza compra la lealtad de la galaxia entera.`;
-  case 'score':{const r=ranking(),mine=(r.find(x=>x.o===0)||{s:0}).s;return w?`Al llegar el turno ${G.opt.limit}, ${me} tiene la mejor puntuación de la galaxia: ${fmt(mine)} puntos.`:`Al llegar el turno ${G.opt.limit}, ${nameOf(o)} te supera en puntuación: ${fmt(r[0].s)} puntos contra tus ${fmt(mine)}.`}
-  default:return `${Me} ha caído en el turno ${t}. Sus últimos mundos están en manos enemigas.`}}
+  case 'eco':return `${Me} ${vb(0,'reúne','reúnen')} ${fmt(G.f[0].cr)} créditos en el turno ${t}. Su riqueza compra la lealtad de la galaxia entera.`;
+  case 'score':{const r=ranking(),mine=(r.find(x=>x.o===0)||{s:0}).s;return w?`Al llegar el turno ${G.opt.limit}, ${me} ${vb(0,'tiene','tienen')} la mejor puntuación de la galaxia: ${fmt(mine)} puntos.`:`Al llegar el turno ${G.opt.limit}, ${nameOf(o)} te ${vb(o,'supera','superan',1)} en puntuación: ${fmt(r[0].s)} puntos contra tus ${fmt(mine)}.`}
+  default:return `${Me} ${vb(0,'ha','han')} caído en el turno ${t}. Sus últimos mundos están en manos enemigas.`}}
 
 /* ---------- UI helpers ---------- */
 const ICON={cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>'};
@@ -801,6 +832,7 @@ function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)
  const meter=(v,g)=>`<div class="meter"><i style="width:${Math.min(100,v/g*100)}%"></i></div>`;
  const bestBy=fn=>riv.map(i=>({i,v:fn(i)})).sort((a,b)=>b.v-a.v)[0];
  let h=`<h2>Victoria</h2><p class="sub" style="margin-bottom:6px">${V.score?`Turno ${G.turn} de ${G.opt.limit} · quedan ${Math.max(0,G.opt.limit-G.turn+1)}`:`Turno ${G.turn} · sin límite de turnos`}</p>
+ <div class="acts" style="margin:8px 0 2px"><button data-a="stats">Gráficas de la partida</button></div>
  <h3>Puntuación de la galaxia</h3>${r.map(x=>`<div class="bar scb"><span>${dot(x.o===0||G.dip[x.o].met?x.o:-1)}${x.o===0?'<b>Tú</b>':G.dip[x.o].met?RC(x.o).emp:'Imperio desconocido'}</span><span class="track"><i style="width:${x.s/max*100}%;background:${x.o===0||G.dip[x.o].met?col(x.o):'#56607a'}"></i></span><b>${fmt(x.s)}</b></div>`).join('')}
  <div class="kv" style="margin-top:10px;grid-template-columns:repeat(5,minmax(0,1fr))">${[['Planetas',me.pl],['Población',me.pop],['Ciencia',me.sci],['Flota',me.fl],['Objetivos',me.mis]].map(([n,v])=>`<div><small>${n}</small><b>${fmt(v)}</b></div>`).join('')}</div>
  <p class="note">10 por planeta, 1 por cada 10k habitantes, 15 por nivel de ciencia, la fuerza de tu flota y 5 por objetivo cumplido.</p>
@@ -878,6 +910,7 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'ship':if(p&&p.owner===0){const sh=buildShip(p,d.id);if(sh)log(`${sh.name} sale del astillero de ${p.name}.`,'g',p.id)}break;
   case 'yard':if(p&&p.owner===0&&buildYard(p))log('Nuevo astillero en '+p.name+'.','g',p.id);break;
   case 'res':G.f[0].res=d.k;break;
+  case 'stats':openStats();return;
   case 'gate':if(p&&p.owner===0&&startGate(0,p))fillMissions();break;
   case 'ctxmove':closeCtx();if(mv.length)orderMove(mv,+d.id);break;
   case 'cancel':for(const x of mv){x.dest=null;x.cap=null}break;
@@ -891,7 +924,7 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'dtrade':{const i=+d.id;if(tradeOk(i)){G.dip[i].trade=true;G.dip[i].op+=5;G.stats.trades=(G.stats.trades||0)+1;log(`Acuerdo comercial con ${emp(i)}: +15 cr por turno.`,'g')}else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza el acuerdo comercial.`,'r')}break}
   case 'dcancel':{const i=+d.id;G.dip[i].trade=false;G.dip[i].op-=10;log(`Cancelas el comercio con ${emp(i)}.`);break}
   case 'dtrib':{const i=+d.id,dd=G.dip[i];dd.ask=G.turn+5;if(tribOk(i)){const n=100+G.turn*2,pay=Math.min(n,Math.floor(G.f[i].cr));G.f[i].cr-=pay;G.f[0].cr+=pay;dd.op-=20;log(`${emp(i)} paga un tributo de ${pay} créditos.`,'g')}else{dd.op-=15;log(`${emp(i)} se niega a pagar tributo.`,'r')}break}
-  case 'dwar':{const i=+d.id;if(confirmWar!==i){confirmWar=i;render();return}confirmWar=0;const dd=G.dip[i];dd.state='war';dd.trade=false;dd.since=G.turn;dd.op-=30;for(let j=1;j<G.f.length;j++)if(j!==i&&G.dip[j].met)G.dip[j].op-=5;log(`Declaras la guerra a ${emp(i)}.`,'r');fillMissions();break}
+  case 'dwar':{const i=+d.id;if(confirmWar!==i){confirmWar=i;render();return}confirmWar=0;const dd=G.dip[i];dd.state='war';dd.trade=false;dd.since=G.turn;dd.op-=30;for(let j=1;j<G.f.length;j++)if(j!==i&&G.dip[j].met)G.dip[j].op-=5;log(`Declaras la guerra a ${emp(i)}.`,'r');moment(`Declaras la guerra a ${empA(i)}.`,'r');fillMissions();break}
   case 'dpeace':{const i=+d.id;if(peaceOk(i))makePeace(i);else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza la paz.`,'r')}break}
   default:return}
  if(!String(d.a).startsWith('dwar'))confirmWar=0;checkMissions();
@@ -1004,6 +1037,51 @@ mini.addEventListener('pointerdown',e=>{if(!G)return;mdrag=true;mini.setPointerC
 mini.addEventListener('pointermove',e=>{if(mdrag)mjump(e)});
 mini.addEventListener('pointerup',()=>mdrag=false);mini.addEventListener('pointercancel',()=>mdrag=false);
 
+/* ---------- estadísticas y gráficas ---------- */
+const STM=[['sc','Puntuación'],['pl','Planetas'],['pop','Población (k)'],['fl','Poder militar'],['sci','Niveles de ciencia']];
+const DASH=['','7 4','2 4','10 4 2 4','4 3','1 3'];
+let stK='sc',stFin=false;
+const stIds=()=>G.f.filter(f=>stFin||f.id===0||G.dip[f.id].met).map(f=>f.id);
+const stName=o=>o===0?'Tú':RC(o).n;
+const lastV=(o,k)=>{const a=G.hist.d[o][k];for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return a[i];return 0};
+const deadT=o=>{const a=G.hist.d[o].sc;if(a[a.length-1]!=null)return null;for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return G.hist.t[i+1]||G.turn;return G.hist.t[0]};
+const swatch=o=>`<svg width="26" height="10" aria-hidden="true" style="flex:none"><line x1="1" y1="5" x2="25" y2="5" stroke="${col(o)}" stroke-width="${o===0?3:2}" stroke-dasharray="${DASH[o]}" stroke-linecap="round"/></svg>`;
+function statsHTML(){const ids=stIds().sort((a,b)=>lastV(b,'sc')-lastV(a,'sc')),S=G.stats;
+ const sum=[['Turnos',G.turn-1],['Naves enemigas destruidas',S.kills||0],['Planetas conquistados',S.conq||0],['Sucesos resueltos',S.ev||0],['Objetivos cumplidos',S.mis||0],['Paces firmadas',S.peace||0]];
+ return `<div class="kv sumk">${sum.map(([n,v])=>`<div><small>${n}</small><b>${fmt(v)}</b></div>`).join('')}</div>
+ <h3>Clasificación${stFin?' final':''}</h3><div class="stt"><table><thead><tr><th>Imperio</th>${STM.map(([,n])=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${ids.map(o=>{const dt=deadT(o);return `<tr${o===0?' class="me"':''}><td><span class="stn">${swatch(o)}<span>${o===0?'<b>'+emp(0)+'</b>':emp(o)}${dt?`<small>eliminado en el turno ${dt}</small>`:''}</span></span></td>${STM.map(([k])=>`<td>${fmt(lastV(o,k))}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+ ${stFin?'':'<p class="note">Solo aparecen los imperios con los que has contactado.</p>'}
+ <h3>Evolución turno a turno</h3><div class="seg sttab" role="tablist">${STM.map(([k,n])=>`<button role="tab" data-st="${k}" aria-pressed="${stK===k}">${n}</button>`).join('')}</div>
+ <div class="stlg">${ids.map(o=>`<span>${swatch(o)}${stName(o)}</span>`).join('')}</div>
+ <div class="stch" aria-label="Gráfica de la partida"></div>
+ <h3>Momentos clave</h3><ol class="moms">${(G.moments||[]).slice().reverse().map(m=>`<li class="${m.c}"><small>T${m.t}</small>${m.m}</li>`).join('')||'<li>Aún no ha pasado nada destacable.</li>'}</ol>`}
+function niceMax(v){const raw=v/4,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw);return{step:st,max:Math.ceil(v/st)*st}}
+function drawStat(){const box=document.querySelector('.ov:not([hidden]) .stch');if(!box||!G.hist)return;
+ const w=Math.max(280,box.clientWidth),hh=w<520?230:290,m={l:46,r:w<520?64:84,t:14,b:28},iw=w-m.l-m.r,ih=hh-m.t-m.b,Hs=G.hist,n=Hs.t.length,ids=stIds().sort((a,b)=>(a===0)-(b===0));
+ let mx=1;for(const o of ids)for(const v of Hs.d[o][stK])if(v!=null&&v>mx)mx=v;const nm=niceMax(mx);
+ const X=i=>m.l+(n<2?iw/2:i/(n-1)*iw),Y=v=>m.t+ih-v/nm.max*ih;
+ let g='';for(let v=0;v<=nm.max+1e-9;v+=nm.step){const y=Y(v);g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y}" y2="${y}" class="${v?'gl':'bl'}"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${fmt(v)}</text>`}
+ const xs=Math.max(1,Math.ceil((n-1)/(w<520?4:7)));for(let i=0;i<n;i+=xs)g+=`<text x="${X(i)}" y="${hh-8}" text-anchor="middle">T${Hs.t[i]}</text>`;
+ let ln='';const ends=[];
+ for(const o of ids){const a=Hs.d[o][stK];let d='',pen=false,li=-1;a.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true;li=i});
+  if(!d)continue;ln+=`<path d="${d}" fill="none" stroke="${col(o)}" stroke-width="${o===0?2.75:2}" stroke-dasharray="${DASH[o]}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  ends.push({o,x:X(li),y:Y(a[li]),dead:li<n-1})}
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+ const ov=ends.length?ends[ends.length-1].y-(m.t+ih):0;if(ov>0)for(const e of ends)e.y-=ov;
+ const lb=ends.map(e=>`<circle cx="${e.x}" cy="${Y(lastV(e.o,stK))}" r="${e.dead?3:3.5}" fill="${e.dead?'#0c1222':col(e.o)}" stroke="${e.dead?col(e.o):'#0c1222'}" stroke-width="2"/>${e.dead?'':`<text x="${m.l+iw+8}" y="${e.y+4}" class="el">${stName(e.o)}</text>`}`).join('');
+ box.innerHTML=`<svg width="${w}" height="${hh}" role="img" aria-label="${STM.find(x=>x[0]===stK)[1]} de cada imperio por turno">${g}${ln}${lb}<g class="xh" visibility="hidden"><line y1="${m.t}" y2="${m.t+ih}"/></g><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg><div class="sttip glass" hidden></div>`;
+ const svg=box.querySelector('svg'),xh=svg.querySelector('.xh'),tip=box.querySelector('.sttip');
+ const hide=()=>{xh.setAttribute('visibility','hidden');tip.hidden=true};
+ svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),px=e.clientX-r.left;if(px<m.l-6||px>m.l+iw+6||n<1)return hide();
+  const i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/iw*(n-1)))),x=X(i),vals=ids.map(o=>({o,v:Hs.d[o][stK][i]})).filter(q=>q.v!=null).sort((a,b)=>b.v-a.v);
+  xh.setAttribute('visibility','visible');xh.innerHTML=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t+ih}"/>`+vals.map(q=>`<circle cx="${x}" cy="${Y(q.v)}" r="4" fill="${col(q.o)}" stroke="#0c1222" stroke-width="2"/>`).join('');
+  tip.innerHTML=`<b>Turno ${Hs.t[i]}</b>`+vals.map(q=>`<div>${swatch(q.o)}<span>${stName(q.o)}</span><b>${fmt(q.v)}</b></div>`).join('');tip.hidden=false;
+  const tw=tip.offsetWidth;tip.style.left=(x+14+tw>w?x-14-tw:x+14)+'px';tip.style.top=m.t+'px'});
+ svg.addEventListener('pointerleave',hide)}
+function openStats(){stFin=!!G.over;$('#statb').innerHTML=statsHTML();$('#statc').hidden=false;drawStat()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;stK=b.dataset.st;b.parentNode.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawStat()});
+addEventListener('resize',()=>{if(G)drawStat()});
+
 /* ---------- inicio y nueva partida ---------- */
 let opt=(()=>{try{return Object.assign({},DEFOPT,JSON.parse(localStorage.getItem(OPTKEY))||{})}catch(e){return Object.assign({},DEFOPT)}})();opt.seed='';
 const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[k,v.n,v.pl+' planetas'])],
@@ -1049,7 +1127,7 @@ function openHelp(){const V=G?G.opt.vic:opt.vic;$('#helpi').textContent=(G?`${G.
 $('#tcont').onclick=()=>{$('#titlec').hidden=true;render();if(G.over)showEnd();else showEvent()};
 $('#tnew').onclick=openSetup;$('#thelp').onclick=openHelp;$('#tcred').onclick=()=>{$('#cred').hidden=false};
 $('#endb').onclick=()=>{if(G)endTurn()};
-$('#bhelp').onclick=openHelp;$('#bmenu').onclick=showTitle;$('#bnew2').onclick=openSetup;
+$('#bhelp').onclick=openHelp;$('#bmenu').onclick=showTitle;$('#bnew2').onclick=openSetup;$('#bmenu2').onclick=showTitle;
 $('#mtog').onclick=()=>{outl=!outl;render()};
 const ANOMART=`<svg class="evart" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="eg" cx=".35" cy=".35"><stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#26304e"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="none" stroke="var(--ac)" stroke-dasharray="3 6" opacity=".6"/><circle cx="60" cy="60" r="32" fill="url(#eg)"/><ellipse cx="60" cy="60" rx="50" ry="12" fill="none" stroke="var(--ac)" stroke-width="2" transform="rotate(-18 60 60)"/><circle cx="102" cy="44" r="4" fill="var(--ac)"/></svg>`;
 const evCtx=e=>({e,o:e.o,p:e.p!=null?P(e.p):null,s:e.s!=null?G.ships.find(x=>x.id===e.s)||null:null});

@@ -21,7 +21,12 @@ function initMeta(){
  if(!G.opt.vic){G.opt.vic=Object.assign({},DEFVIC);G.opt.limit=Math.max(200,Math.ceil((G.turn+50)/50)*50)}
  if(!G.vic)G.vic={dip:0};
  if(!G.stats)G.stats={kills:0,conq:0,ev:0,mis:0};
- if(!G.missions){G.missions=[];fillMissions()}}
+ if(!G.missions){G.missions=[];fillMissions()}
+ if(!G.moments)G.moments=[];if(G.stats.maxPl==null)G.stats.maxPl=Math.max(1,G.planets.filter(p=>p.owner===0).length);
+ if(!G.hist||G.hist.d.length!==G.f.length){G.hist={t:[],d:G.f.map(()=>({sc:[],pl:[],pop:[],fl:[],sci:[]}))};record()}}
+function record(){const h=G.hist;if(h.t[h.t.length-1]===G.turn)return;h.t.push(G.turn);
+ G.f.forEach((f,o)=>{const d=h.d[o];if(!f.alive){for(const k in d)d[k].push(null);return}const ps=G.planets.filter(p=>p.owner===o);
+  d.sc.push(score(o).tot);d.pl.push(ps.length);d.pop.push(Math.round(ps.reduce((a,p)=>a+p.pop,0)));d.fl.push(Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+st(s.type,o).atk+s.mhp*.1,0)));d.sci.push(techSum(o))})}
 function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.alive||!d.met)continue;const pe=PERS[RC(i).pers];
  const border=G.planets.some(p=>p.owner===0&&G.planets.some(q=>q.owner===i&&dst(p,q)<220));
  d.op+=(pe.base-d.op)*.05+(d.trade&&d.state==='paz'?1.5:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
@@ -33,8 +38,8 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
   if(!d.trade&&d.op>0&&Math.random()<pe.trade){G.events.push({k:'tradeoffer',o:i});continue}
   if(d.op>0&&Math.random()<pe.sci)G.events.push({k:'scioffer',o:i});
  }else if(G.turn-d.since>=15&&r<.75&&Math.random()<.15)G.events.push({k:'peaceoffer',o:i})}}
-function declare(i){const d=G.dip[i];d.state='war';d.trade=false;d.since=G.turn;G.events.push({k:'war',o:i});log(`${emp(i)} te ha declarado la guerra.`,'r')}
-function makePeace(i){const d=G.dip[i];d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-20);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.`,'g')}
+function declare(i){const d=G.dip[i];d.state='war';d.trade=false;d.since=G.turn;G.events.push({k:'war',o:i});log(`${emp(i)} te ha declarado la guerra.`,'r');moment(`${EmpA(i)} te declara la guerra.`,'r')}
+function makePeace(i){const d=G.dip[i];d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-20);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
 const peaceOk=i=>{const d=G.dip[i];return G.turn-d.since>=8&&(d.op>-30||ratio(i)<.8)};
 const tradeOk=i=>G.dip[i].op>=15;
 const tribOk=i=>ratio(i)<=.66;
@@ -166,16 +171,17 @@ const dipCond=i=>{const d=G.dip[i];return{met:d.met,paz:d.state==='paz',trade:d.
 const dipOk=()=>{const r=rivals().filter(i=>G.f[i].alive);return r.length>0&&r.every(i=>Object.values(dipCond(i)).every(Boolean))};
 function startGate(o,p){const f=G.f[o];if(f.gate||techSum(o)<5*MAXL||!p.yard||p.owner!==o||f.cr<GATE.cr||p.ore<GATE.ore)return false;
  f.cr-=GATE.cr;p.ore-=GATE.ore;f.gate={p:p.id,left:GATE.t};
+ moment(o===0?`Comienzas la Puerta Estelar en ${p.name}.`:`${NameOf(o)} ${vb(o,'comienza','comienzan')} una Puerta Estelar en ${p.name}.`,o===0?'g':'r');
  if(o===0){log(`Comienza la construcción de la Puerta Estelar en ${p.name}. Se abrirá en ${GATE.t} turnos.`,'g',p.id);
   for(const i of rivals()){const d=G.dip[i];if(!G.f[i].alive||!d.met)continue;d.op-=15;if(d.state==='paz'&&G.turn>d.truce&&PERS[RC(i).pers].base<0&&ratio(i)>.9)declare(i)}}
- else{seen(p);G.events.push({t:'Una Puerta Estelar rival',d:`Tus astrónomos detectan una estructura colosal en órbita de ${p.name}: ${nameOf(o)} está construyendo una Puerta Estelar. Si la termina, ganará la partida.`,r:`Tienes ${GATE.t} turnos para conquistar ${p.name} y detener el proyecto.`});log(`${NameOf(o)} construye una Puerta Estelar en ${p.name}.`,'r',p.id)}
+ else{seen(p);G.events.push({t:'Una Puerta Estelar rival',d:`Tus astrónomos detectan una estructura colosal en órbita de ${p.name}: ${nameOf(o)} ${vb(o,'está','están')} construyendo una Puerta Estelar. Si la termina, ${vb(o,'ganará','ganarán')} la partida.`,r:`Tienes ${GATE.t} turnos para conquistar ${p.name} y detener el proyecto.`});log(`${NameOf(o)} ${vb(o,'construye','construyen')} una Puerta Estelar en ${p.name}.`,'r',p.id)}
  return true}
-function endGame(win,k,o){G.over=win?'win':'lose';G.end={k,o,t:G.turn};log(win?`${VIC[k]?VIC[k].v:'Victoria'}: ${empA(0)} triunfa.`:k==='fall'?'Tu imperio ha caído.':`Derrota: ${nameOf(o)} gana la partida.`,win?'g':'r')}
+function endGame(win,k,o){G.over=win?'win':'lose';G.end={k,o,t:G.turn};moment(win?(VIC[k]?VIC[k].v:'Victoria')+'.':k==='fall'?'Tu imperio cae.':`Derrota: ${nameOf(o)} ${vb(o,'gana','ganan')} la partida.`,win?'g':'r');log(win?`${VIC[k]?VIC[k].v:'Victoria'}: ${empA(0)} ${vb(0,'triunfa','triunfan')}.`:k==='fall'?'Tu imperio ha caído.':`Derrota: ${nameOf(o)} ${vb(o,'gana','ganan')} la partida.`,win?'g':'r')}
 function checkVictory(){const V=G.opt.vic;
  if(!G.f[0].alive)return endGame(false,'fall',-1);
  if(G.f.slice(1).every(f=>!f.alive))return endGame(true,'conq',0);
  for(const f of G.f){if(!f.gate)continue;const p=P(f.gate.p);
-  if(!f.alive||p.owner!==f.id){log(f.id===0?`Has perdido ${p.name}: la Puerta Estelar queda abandonada.`:`La Puerta Estelar de ${nameOf(f.id)} en ${p.name} ha sido destruida.`,f.id===0?'r':'g',p.id);f.gate=null;continue}
+  if(!f.alive||p.owner!==f.id){moment(f.id===0?`Pierdes la Puerta Estelar de ${p.name}.`:`Cae la Puerta Estelar de ${nameOf(f.id)}.`,f.id===0?'r':'g');log(f.id===0?`Has perdido ${p.name}: la Puerta Estelar queda abandonada.`:`La Puerta Estelar de ${nameOf(f.id)} en ${p.name} ha sido destruida.`,f.id===0?'r':'g',p.id);f.gate=null;continue}
   if(--f.gate.left<=0)return endGame(f.id===0,'sci',f.id)}
  if(V.dom){const need=domNeed();for(const f of G.f)if(f.alive&&G.planets.filter(p=>p.owner===f.id).length>=need)return endGame(f.id===0,'dom',f.id)}
  if(V.eco&&G.f[0].cr>=ecoGoal())return endGame(true,'eco',0);
@@ -183,11 +189,12 @@ function checkVictory(){const V=G.opt.vic;
  if(V.score&&G.turn>G.opt.limit){const r=ranking();return endGame(r[0].o===0,'score',r[0].o)}}
 const endKind=()=>(G.end||{}).k||(G.over==='win'?'conq':'fall');
 function endText(){const w=G.over==='win',e=G.end||{},o=e.o,t=e.t||G.turn,me=empA(0),Me=EmpA(0);
+ const nameOf=x=>empA(x),NameOf=x=>EmpA(x);
  switch(endKind()){
-  case 'conq':return `${Me} ha eliminado a ${G.f.length>2?'todos sus rivales':'su único rival'} en ${t} turnos. La galaxia entera responde ahora ante ti.`;
-  case 'dom':return w?`${Me} controla ${G.planets.filter(p=>p.owner===0).length} de los ${G.planets.length} planetas en el turno ${t}. Ningún imperio puede desafiar ya tu hegemonía.`:`${NameOf(o)} controla el 60 % de la galaxia en el turno ${t}. Tu imperio sobrevive, pero ya no decide su destino.`;
-  case 'sci':return w?`La Puerta Estelar se abre en el turno ${t}. ${Me} da el salto a otras galaxias y deja atrás a sus rivales.`:`${NameOf(o)} ha abierto su Puerta Estelar en el turno ${t} y ha dado el salto a otras galaxias. Tu imperio queda atrás.`;
+  case 'conq':return `${Me} ${vb(0,'ha','han')} eliminado a ${G.f.length>2?'todos sus rivales':'su único rival'} en ${t} turnos. La galaxia entera responde ahora ante ti.`;
+  case 'dom':return w?`${Me} ${vb(0,'controla','controlan')} ${G.planets.filter(p=>p.owner===0).length} de los ${G.planets.length} planetas en el turno ${t}. Ningún imperio puede desafiar ya tu hegemonía.`:`${NameOf(o)} ${vb(o,'controla','controlan',1)} el 60 % de la galaxia en el turno ${t}. Tu imperio sobrevive, pero ya no decide su destino.`;
+  case 'sci':return w?`La Puerta Estelar se abre en el turno ${t}. ${Me} ${vb(0,'da','dan')} el salto a otras galaxias y ${vb(0,'deja','dejan')} atrás a sus rivales.`:`${NameOf(o)} ${vb(o,'ha','han',1)} abierto su Puerta Estelar en el turno ${t} y ${vb(o,'ha','han',1)} dado el salto a otras galaxias. Tu imperio queda atrás.`;
   case 'dip':return `Tras ${DIPT} turnos de paz, comercio y amistad, los imperios de la galaxia reconocen a ${me} como guía de una nueva federación.`;
-  case 'eco':return `${Me} reúne ${fmt(G.f[0].cr)} créditos en el turno ${t}. Su riqueza compra la lealtad de la galaxia entera.`;
-  case 'score':{const r=ranking(),mine=(r.find(x=>x.o===0)||{s:0}).s;return w?`Al llegar el turno ${G.opt.limit}, ${me} tiene la mejor puntuación de la galaxia: ${fmt(mine)} puntos.`:`Al llegar el turno ${G.opt.limit}, ${nameOf(o)} te supera en puntuación: ${fmt(r[0].s)} puntos contra tus ${fmt(mine)}.`}
-  default:return `${Me} ha caído en el turno ${t}. Sus últimos mundos están en manos enemigas.`}}
+  case 'eco':return `${Me} ${vb(0,'reúne','reúnen')} ${fmt(G.f[0].cr)} créditos en el turno ${t}. Su riqueza compra la lealtad de la galaxia entera.`;
+  case 'score':{const r=ranking(),mine=(r.find(x=>x.o===0)||{s:0}).s;return w?`Al llegar el turno ${G.opt.limit}, ${me} ${vb(0,'tiene','tienen')} la mejor puntuación de la galaxia: ${fmt(mine)} puntos.`:`Al llegar el turno ${G.opt.limit}, ${nameOf(o)} te ${vb(o,'supera','superan',1)} en puntuación: ${fmt(r[0].s)} puntos contra tus ${fmt(mine)}.`}
+  default:return `${Me} ${vb(0,'ha','han')} caído en el turno ${t}. Sus últimos mundos están en manos enemigas.`}}
