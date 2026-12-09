@@ -1,0 +1,124 @@
+# Imágenes por crear
+
+Lista práctica, en orden de prioridad, con el nombre exacto de cada archivo, su tamaño y una descripción lista para pegar en tu generador de imágenes. Las especificaciones completas (y las imágenes de fases futuras) están en `ASSETS.md`.
+
+Marca cada casilla cuando tengas la imagen guardada en `assets/`.
+
+## Antes de empezar
+
+**Frase de estilo.** Empieza cada petición con esta frase para que todas las imágenes encajen entre sí:
+
+> Ilustración digital semirrealista de ciencia ficción, estilo propio y original, iluminación desde arriba a la izquierda, colores ricos pero oscuros, sin texto, sin letras, sin marcas de agua.
+
+**Reglas**
+
+- Formato PNG. Donde pone "fondo transparente", sin fondo.
+- Nada de texto dentro de la imagen.
+- No pidas el estilo de ningún juego, película o artista concreto.
+- Guarda cada archivo en `assets/` con el nombre exacto (en minúsculas, sin tildes). Después se convierten a WebP para que pesen menos de 300 KB.
+- Cuando tengas un grupo terminado, avísame y lo integro en el juego.
+
+---
+
+## 1. Recursos (5 imágenes) · prioridad alta
+
+Sustituirán a los iconos de la barra superior y de la vista **Recursos** del mapa.
+
+**Tamaño:** 256 × 256 px, fondo transparente, un solo objeto centrado que ocupe el 80 % del lienzo.
+
+**Importante: se verán muy pequeños.** En el mapa miden unos 14 px y en la barra superior 16 px. Por eso deben tener:
+
+- una silueta simple que se reconozca en negro;
+- un contorno oscuro marcado;
+- el color principal indicado, que es el mismo que usa el juego para ese recurso;
+- pocos detalles finos, sin sombras proyectadas ni fondo.
+
+| ✓ | Archivo | Color principal | Descripción para pegar |
+|---|---|---|---|
+| [ ] | `recurso-mineral.png` | Ámbar dorado (#e8c37a) | Un cristal de mineral hexagonal y facetado, de color ámbar dorado con vetas metálicas, visto ligeramente desde arriba, silueta compacta y clara, contorno oscuro grueso, fondo transparente. |
+| [ ] | `recurso-combustible.png` | Cian celeste (#6fd0ff) | Una gota de combustible líquido brillante de color cian celeste, con un reflejo blanco arriba a la izquierda y un leve resplandor interior, silueta de gota limpia, contorno oscuro grueso, fondo transparente. |
+| [ ] | `recurso-creditos.png` | Dorado cálido | Una moneda futurista gruesa de metal dorado con un anillo interior grabado y un hueco circular en el centro, vista de frente con un ligero giro, contorno oscuro grueso, fondo transparente. |
+| [ ] | `recurso-ciencia.png` | Violeta azulado | Un núcleo luminoso rodeado por tres órbitas elípticas entrelazadas, como un átomo estilizado, en violeta azulado con brillo suave, silueta simple, contorno oscuro grueso, fondo transparente. |
+| [ ] | `recurso-poblacion.png` | Verde suave | Tres siluetas de personas estilizadas de busto, una delante y dos detrás, en verde suave con borde claro, formas redondeadas y sin rasgos faciales, contorno oscuro grueso, fondo transparente. |
+
+---
+
+## 2. Portada (1 imagen)
+
+| ✓ | Archivo | Tamaño | Descripción para pegar |
+|---|---|---|---|
+| [ ] | `portada.png` | 1920 × 1080 | Una flota de naves de casco claro avanzando hacia un gran planeta turquesa con anillos, frente a una nebulosa violeta y azul; el tercio izquierdo de la imagen es espacio oscuro casi vacío para colocar el título encima; composición épica y tranquila. |
+
+---
+
+## 3. Planetas (8 imágenes, una por tipo)
+
+**Tamaño:** 512 × 512 px, fondo transparente, esfera perfecta centrada que ocupe el 90 % del lienzo, vista de frente, luz desde arriba a la izquierda y el lado derecho en sombra. Sin anillos, salvo donde se indica. Más adelante puedes crear variantes (`-2`, `-3`).
+
+| ✓ | Archivo | Descripción para pegar |
+|---|---|---|
+| [ ] | `planeta-helado-1.png` | Planeta cubierto de hielo y nieve, con grietas profundas de color azul brillante y casquetes blancos. |
+| [ ] | `planeta-tundra-1.png` | Planeta de roca fría gris azulada con escarcha, manchas de musgo verde apagado y nubes finas. |
+| [ ] | `planeta-oceanico-1.png` | Planeta casi todo océano azul profundo, con pequeños archipiélagos verdes y remolinos de nubes blancas. |
+| [ ] | `planeta-continental-1.png` | Planeta con continentes verdes y marrones, mares azules y nubes blancas, aspecto acogedor. |
+| [ ] | `planeta-arido-1.png` | Planeta de sabana ocre y cañones rojizos, con pocas nubes y algún lago seco. |
+| [ ] | `planeta-volcanico-1.png` | Planeta de roca negra con ríos de lava naranja incandescente y columnas de humo. |
+| [ ] | `planeta-gaseoso-1.png` | Gigante gaseoso con bandas horizontales de tonos crema, ocre y marrón, y una gran tormenta ovalada. |
+| [ ] | `planeta-yermo.png` | Planeta de roca gris sin atmósfera, lleno de cráteres de distintos tamaños. |
+
+---
+
+## 4. Naves (7 imágenes)
+
+**Tamaño:** 256 × 256 px, fondo transparente, vista cenital (desde arriba), **morro apuntando a la derecha**. Casco gris claro o blanco sin colores fuertes, porque el juego las tiñe con el color de cada imperio. Que se note el tamaño relativo: el explorador pequeño y fino, el acorazado enorme.
+
+| ✓ | Archivo | Descripción para pegar |
+|---|---|---|
+| [ ] | `nave-explorador.png` | Nave diminuta y estilizada en forma de flecha, con alas finas, una antena larga y un único motor. |
+| [ ] | `nave-colonizador.png` | Nave redondeada y abultada, con módulos habitables en forma de cápsula y paneles solares plegados. |
+| [ ] | `nave-carguero.png` | Nave rectangular y robusta, con contenedores de carga a los lados y dos motores grandes detrás. |
+| [ ] | `nave-fragata.png` | Nave de guerra ligera en forma de punta de lanza, con dos alas cortas y un cañón delantero. |
+| [ ] | `nave-crucero.png` | Nave de guerra mediana y alargada, con torretas en el lomo y tres motores. |
+| [ ] | `nave-destructor.png` | Nave de guerra grande y angulosa, con alas en flecha, varias torretas y un casco escalonado. |
+| [ ] | `nave-acorazado.png` | Nave colosal y maciza, con un casco blindado en capas, muchas torretas y una batería de motores. |
+
+---
+
+## 5. Especies (6 imágenes)
+
+**Tamaño:** 768 × 768 px, retrato de busto, fondo oscuro liso. Serán los retratos de cada especie en la elección de especie y en diplomacia.
+
+| ✓ | Archivo | Descripción para pegar |
+|---|---|---|
+| [ ] | `especie-humanos.png` | Persona humana con uniforme de exploración azul oscuro con detalles cian, mirada decidida. |
+| [ ] | `especie-kessari.png` | Reptil humanoide de escamas rojizas y cresta ósea, con armadura ceremonial de guerrero del desierto. |
+| [ ] | `especie-vey.png` | Insectoide de caparazón violeta con antenas y ojos compuestos, en un ambiente frío y escarchado. |
+| [ ] | `especie-solanos.png` | Humanoide de piel dorada cálida con ropa ornamentada de mercader y joyas geométricas. |
+| [ ] | `especie-lumini.png` | Ser cristalino, translúcido y rosado, con luz interior y facetas como de gema, de aspecto sereno. |
+| [ ] | `especie-tharn.png` | Humanoide de piel oscura con grietas que brillan como lava, con ropa nómada de viaje y gafas protectoras. |
+
+---
+
+## 6. Anomalías (11 imágenes)
+
+**Tamaño:** 1024 × 576 px (16:9), escena dramática a pantalla completa. Aparecen en la ventana de cada suceso.
+
+| ✓ | Archivo | Descripción para pegar |
+|---|---|---|
+| [ ] | `evento-ruinas.png` | Ruinas de una civilización extinta en un planeta polvoriento, con una cámara sellada que emite una luz tenue. |
+| [ ] | `evento-pecio.png` | Un viejo buque de guerra a la deriva, sin luces, orbitando un planeta, con el casco casi entero. |
+| [ ] | `evento-veta-colosal.png` | Un cañón gigantesco que deja al descubierto una veta de metal brillante en el núcleo de un planeta. |
+| [ ] | `evento-oceano-deuterio.png` | Un mar subterráneo de combustible azul luminoso bajo una corteza helada agrietada. |
+| [ ] | `evento-biosfera.png` | Vida microbiana bioluminiscente que cubre rocas y charcas de un planeta extraño. |
+| [ ] | `evento-baliza.png` | Una baliza antigua y solitaria en una superficie rocosa, que proyecta un mapa estelar holográfico. |
+| [ ] | `evento-cristales.png` | Un campo de cristales enormes que vibran y emiten ondas de luz. |
+| [ ] | `evento-criatura.png` | Una criatura colosal dormida en órbita de un planeta, con minerales incrustados que brillan en su piel. |
+| [ ] | `evento-colonia-perdida.png` | Un asentamiento humilde construido con restos de una antigua nave colonia, con luces cálidas al anochecer. |
+| [ ] | `evento-mundo-jardin.png` | Un planeta exuberante con máquinas antiguas gigantes que regulan su atmósfera. |
+| [ ] | `evento-socorro.png` | Una nave civil averiada que lanza destellos de emergencia cerca de un planeta. |
+
+---
+
+## Después
+
+Cuando termines estos lotes, siguen (detalles en `ASSETS.md`): variantes de planetas, ilustraciones de nave para el panel (`-arte`), retratos de líderes, construcciones, ramas de ciencia, sucesos internos y de diplomacia, fondos del mapa y las pantallas de victoria y derrota.
