@@ -103,6 +103,13 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 #br{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:380px}
 .al{display:flex;align-items:center;gap:8px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;min-height:36px;backdrop-filter:blur(8px)}
 .al .i{color:var(--warn)}.al.b .i{color:var(--bad)}.al.r .i{color:var(--ac)}
+#endw{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+#autow{display:flex;gap:6px}#autow button{min-height:34px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;backdrop-filter:blur(8px)}
+#autob{flex:1}#autos{min-width:46px;font-variant-numeric:tabular-nums}#autow .i{width:15px;height:15px}
+#endw.run #autob{border-color:var(--ac);color:var(--ac)}
+#autol{display:grid;gap:8px;margin:8px 0 12px}#autov{margin:8px 0 16px}#autoc h3.sub{font-size:13px;margin-top:6px}#autov small{opacity:.7;font-weight:400}
+.al.hot{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+@media(prefers-reduced-motion:no-preference){.al.hot{animation:hot 1.2s ease-in-out 3}@keyframes hot{50%{box-shadow:0 0 0 4px rgba(255,255,255,.12)}}}
 #endb{min-height:62px;min-width:220px;padding:6px 22px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 #endb b{font:700 19px Oxanium,sans-serif}#endb small{font-size:12px;opacity:.75}
 /* floating bits */
@@ -203,7 +210,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  #side{left:6px;right:6px;bottom:94px;top:auto;width:auto;max-height:54%;z-index:4}
  #br{left:8px;right:8px;bottom:8px;max-width:none;flex-direction:row;align-items:stretch;justify-content:flex-end}
  #al{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;flex:1}.al{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:30px;font-size:12.5px;padding:0 9px;display:block;text-align:left}.al .i{margin-right:6px}
- #endb{min-width:0;min-height:52px;padding:4px 16px}
+ #endb{min-width:0;min-height:52px;padding:4px 16px}#endw{gap:4px}#autow{gap:4px}#autow button{min-height:30px;padding:0 7px;font-size:12px}#autob span{display:none}
  #toasts{top:52px;width:calc(100% - 16px)}
 }
 @media(min-width:761px){#al{display:flex;flex-direction:column;align-items:flex-end;gap:6px}}
@@ -219,7 +226,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <div id="bl" class="glass"><canvas id="mini" aria-label="Minimapa"></canvas><button id="mtog">Lista</button><div class="lens" id="lens"></div><div class="lleg" id="lleg" hidden></div></div>
  <div id="side" class="glass" hidden><button id="sx" data-a="close" aria-label="Cerrar panel">×</button><div id="pane"></div></div>
  <div class="zoom"><button data-a="zin" aria-label="Acercar">+</button><button data-a="zout" aria-label="Alejar">−</button><button data-a="home" aria-label="Centrar en tu mundo natal" style="font-size:13px">⌂</button></div>
- <div id="br"><div id="al"></div><button id="endb" class="pri"><b>Fin del turno</b><small id="endt2"></small></button></div>
+ <div id="br"><div id="al"></div><div id="endw"><div id="autow"><button id="autob" aria-pressed="false"></button><button id="autos"></button><button id="autoo" title="Velocidad y cuándo se detiene" aria-label="Opciones del avance automático"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/></svg></button></div><button id="endb" class="pri"><b>Fin del turno</b><small id="endt2"></small></button></div></div>
  <div id="toasts"></div>
  <div id="tip" class="glass" hidden></div>
  <div id="ctx" class="glass" hidden></div>
@@ -252,6 +259,14 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <p class="note bad" id="setwarn">Se perderá la partida en curso.</p>
  <div class="btns" style="margin-top:18px"><button class="pri" id="bfound">Fundar imperio</button><button id="rcancel">Volver</button></div>
 </div></div>
+<div class="ov" id="autoc" hidden><div class="card">
+ <h2>Avance automático</h2>
+ <p>Los turnos pasan solos hasta que ocurre algo importante. Puedes dar órdenes mientras tanto. Pulsa <b>Espacio</b> para pausar o seguir.</p>
+ <h3 class="sub">Velocidad</h3><div class="seg" id="autov"></div>
+ <h3 class="sub">Se detiene cuando aparece…</h3><div id="autol"></div>
+ <p class="note">Los sucesos con decisión, los primeros contactos y las declaraciones de guerra siempre lo detienen.</p>
+ <button class="pri" data-close>Hecho</button>
+</div></div>
 <div class="ov" id="cred" hidden><div class="card">
  <h2>Créditos</h2>
  <p><b>Imperios del Vacío</b> es un juego original de estrategia espacial por turnos para un jugador.</p>
@@ -271,9 +286,10 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <li><b>Objetivos y sucesos.</b> Arriba a la izquierda tienes tres objetivos con recompensa. Las anomalías y los sucesos de tu imperio te obligan a elegir: algunas opciones son seguras y otras arriesgadas.</li>
   <li><b>Victoria.</b> Al empezar eliges las formas de ganar: conquista, dominio, ciencia (con la Puerta Estelar), diplomacia, economía o puntos. El botón de puntuación de la barra superior muestra tu progreso y el de tus rivales, que también pueden ganar.</li>
  <li><b>Diplomacia.</b> Cada imperio tiene un líder con personalidad. Puedes comerciar, regalar, exigir tributo, firmar la paz o declarar la guerra. Con quien estés en paz no habrá combates.</li>
+  <li><b>Avance automático.</b> El botón <b>Auto</b> junto a «Fin del turno» pasa los turnos solo y se detiene cuando ocurre algo importante. Con el botón de ajustes eliges la velocidad y qué lo detiene.</li>
   <li><b>Combate.</b> Se resuelve al coincidir en un planeta. Un planeta sin defensas ni naves propias cae ante naves de guerra. Las flotas viajan juntas a la velocidad de la más lenta.</li>
  </ul>
- <p><kbd>Intro</kbd> fin del turno · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>P</kbd> diplomacia · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> registro · <kbd>V</kbd> victoria · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vistas del mapa</p>
+ <p><kbd>Intro</kbd> fin del turno · <kbd>Espacio</kbd> avance automático · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>P</kbd> diplomacia · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> registro · <kbd>V</kbd> victoria · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vistas del mapa</p>
  <button class="pri" data-close>Al mando</button>
 </div></div>
 <div class="ov" id="evc" hidden><div class="card"><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>

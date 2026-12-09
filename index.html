@@ -103,6 +103,13 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 #br{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:380px}
 .al{display:flex;align-items:center;gap:8px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;min-height:36px;backdrop-filter:blur(8px)}
 .al .i{color:var(--warn)}.al.b .i{color:var(--bad)}.al.r .i{color:var(--ac)}
+#endw{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+#autow{display:flex;gap:6px}#autow button{min-height:34px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;backdrop-filter:blur(8px)}
+#autob{flex:1}#autos{min-width:46px;font-variant-numeric:tabular-nums}#autow .i{width:15px;height:15px}
+#endw.run #autob{border-color:var(--ac);color:var(--ac)}
+#autol{display:grid;gap:8px;margin:8px 0 12px}#autov{margin:8px 0 16px}#autoc h3.sub{font-size:13px;margin-top:6px}#autov small{opacity:.7;font-weight:400}
+.al.hot{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+@media(prefers-reduced-motion:no-preference){.al.hot{animation:hot 1.2s ease-in-out 3}@keyframes hot{50%{box-shadow:0 0 0 4px rgba(255,255,255,.12)}}}
 #endb{min-height:62px;min-width:220px;padding:6px 22px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 #endb b{font:700 19px Oxanium,sans-serif}#endb small{font-size:12px;opacity:.75}
 /* floating bits */
@@ -203,7 +210,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  #side{left:6px;right:6px;bottom:94px;top:auto;width:auto;max-height:54%;z-index:4}
  #br{left:8px;right:8px;bottom:8px;max-width:none;flex-direction:row;align-items:stretch;justify-content:flex-end}
  #al{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;flex:1}.al{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:30px;font-size:12.5px;padding:0 9px;display:block;text-align:left}.al .i{margin-right:6px}
- #endb{min-width:0;min-height:52px;padding:4px 16px}
+ #endb{min-width:0;min-height:52px;padding:4px 16px}#endw{gap:4px}#autow{gap:4px}#autow button{min-height:30px;padding:0 7px;font-size:12px}#autob span{display:none}
  #toasts{top:52px;width:calc(100% - 16px)}
 }
 @media(min-width:761px){#al{display:flex;flex-direction:column;align-items:flex-end;gap:6px}}
@@ -219,7 +226,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <div id="bl" class="glass"><canvas id="mini" aria-label="Minimapa"></canvas><button id="mtog">Lista</button><div class="lens" id="lens"></div><div class="lleg" id="lleg" hidden></div></div>
  <div id="side" class="glass" hidden><button id="sx" data-a="close" aria-label="Cerrar panel">×</button><div id="pane"></div></div>
  <div class="zoom"><button data-a="zin" aria-label="Acercar">+</button><button data-a="zout" aria-label="Alejar">−</button><button data-a="home" aria-label="Centrar en tu mundo natal" style="font-size:13px">⌂</button></div>
- <div id="br"><div id="al"></div><button id="endb" class="pri"><b>Fin del turno</b><small id="endt2"></small></button></div>
+ <div id="br"><div id="al"></div><div id="endw"><div id="autow"><button id="autob" aria-pressed="false"></button><button id="autos"></button><button id="autoo" title="Velocidad y cuándo se detiene" aria-label="Opciones del avance automático"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/></svg></button></div><button id="endb" class="pri"><b>Fin del turno</b><small id="endt2"></small></button></div></div>
  <div id="toasts"></div>
  <div id="tip" class="glass" hidden></div>
  <div id="ctx" class="glass" hidden></div>
@@ -252,6 +259,14 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <p class="note bad" id="setwarn">Se perderá la partida en curso.</p>
  <div class="btns" style="margin-top:18px"><button class="pri" id="bfound">Fundar imperio</button><button id="rcancel">Volver</button></div>
 </div></div>
+<div class="ov" id="autoc" hidden><div class="card">
+ <h2>Avance automático</h2>
+ <p>Los turnos pasan solos hasta que ocurre algo importante. Puedes dar órdenes mientras tanto. Pulsa <b>Espacio</b> para pausar o seguir.</p>
+ <h3 class="sub">Velocidad</h3><div class="seg" id="autov"></div>
+ <h3 class="sub">Se detiene cuando aparece…</h3><div id="autol"></div>
+ <p class="note">Los sucesos con decisión, los primeros contactos y las declaraciones de guerra siempre lo detienen.</p>
+ <button class="pri" data-close>Hecho</button>
+</div></div>
 <div class="ov" id="cred" hidden><div class="card">
  <h2>Créditos</h2>
  <p><b>Imperios del Vacío</b> es un juego original de estrategia espacial por turnos para un jugador.</p>
@@ -271,9 +286,10 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <li><b>Objetivos y sucesos.</b> Arriba a la izquierda tienes tres objetivos con recompensa. Las anomalías y los sucesos de tu imperio te obligan a elegir: algunas opciones son seguras y otras arriesgadas.</li>
   <li><b>Victoria.</b> Al empezar eliges las formas de ganar: conquista, dominio, ciencia (con la Puerta Estelar), diplomacia, economía o puntos. El botón de puntuación de la barra superior muestra tu progreso y el de tus rivales, que también pueden ganar.</li>
  <li><b>Diplomacia.</b> Cada imperio tiene un líder con personalidad. Puedes comerciar, regalar, exigir tributo, firmar la paz o declarar la guerra. Con quien estés en paz no habrá combates.</li>
+  <li><b>Avance automático.</b> El botón <b>Auto</b> junto a «Fin del turno» pasa los turnos solo y se detiene cuando ocurre algo importante. Con el botón de ajustes eliges la velocidad y qué lo detiene.</li>
   <li><b>Combate.</b> Se resuelve al coincidir en un planeta. Un planeta sin defensas ni naves propias cae ante naves de guerra. Las flotas viajan juntas a la velocidad de la más lenta.</li>
  </ul>
- <p><kbd>Intro</kbd> fin del turno · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>P</kbd> diplomacia · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> registro · <kbd>V</kbd> victoria · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vistas del mapa</p>
+ <p><kbd>Intro</kbd> fin del turno · <kbd>Espacio</kbd> avance automático · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>P</kbd> diplomacia · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> registro · <kbd>V</kbd> victoria · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vistas del mapa</p>
  <button class="pri" data-close>Al mando</button>
 </div></div>
 <div class="ov" id="evc" hidden><div class="card"><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
@@ -731,7 +747,7 @@ function endText(){const w=G.over==='win',e=G.end||{},o=e.o,t=e.t||G.turn,me=emp
   default:return `${Me} ${vb(0,'ha','han')} caído en el turno ${t}. Sus últimos mundos están en manos enemigas.`}}
 
 /* ---------- UI helpers ---------- */
-const ICON={cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>'};
+const ICON={play:'<path d="M5 3.2v9.6L12.6 8z"/>',pause:'<path d="M5.5 3.5v9M10.5 3.5v9"/>',tune:'<path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/>',cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>'};
 const ico=k=>`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const SHIP={exp:'M10 0L-6 4-3 0-6-4Z',col:'M9 0C9 5-5 6-8 3L-6 0-8-3C-5-6 9-5 9 0Z',car:'M10 0L7 5H-8V-5H7Z',fra:'M10 0L-7 6-4 0-7-6Z',cru:'M11 0L2 3-2 8H-8L-6 0-8-8H-2L2-3Z',des:'M12 0L4 2 0 7H-9L-6 2-10 0-6-2-9-7H0L4-2Z',aco:'M12-3V3L5 5 2 10H-10L-8 4-12 0-8-4-10-10H2L5-5Z'};
 const shipSvg=(t,c,s=30)=>`<svg width="${s}" height="${s}" viewBox="-13 -13 26 26" aria-hidden="true" style="flex:none"><path d="${SHIP[t]}" fill="${c}" stroke="#04060e" stroke-width="1"/></svg>`;
@@ -757,7 +773,7 @@ let outl=!mobile(),alIdx={};
 function render(){
  document.documentElement.style.setProperty('--ac',col(0));
  renderTop();renderOutl();renderSide();renderAlerts();renderLens();draw();drawMini();
- $('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
+ renderAuto();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
 }
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
  const inc=mp.reduce((a,p)=>a+income(p),0),oreR=mp.reduce((a,p)=>a+Math.min(p.dOre,mineRate(p)*.6),0),fuR=mp.reduce((a,p)=>a+Math.min(p.dFuel,mineRate(p)*.4),0);
@@ -908,8 +924,8 @@ function getAlerts(){const f=G.f[0],a=[];
  if(f.gate)a.push({k:'mygate',t:`Tu Puerta Estelar: ${f.gate.left} t`,c:'r',i:'gate',list:[P(f.gate.p)]});
  const y=myP().filter(p=>p.yard&&!p.built&&f.cr>=T.exp.cr&&p.ore>=T.exp.ore);if(y.length)a.push({k:'yard',t:`${y.length} astillero${y.length>1?'s':''} libre${y.length>1?'s':''}`,i:'flag',list:y});
  return a}
-function renderAlerts(){$('#al').innerHTML=G.over?'':getAlerts().map(x=>`<button class="al ${x.c||''}" data-al="${x.k}">${ico(x.i||'warn')}${x.t}</button>`).join('')}
-function alertAct(k){const a=getAlerts().find(x=>x.k===k);if(!a)return;
+function renderAlerts(){$('#al').innerHTML=G.over?'':getAlerts().map(x=>`<button class="al ${x.c||''}${autoHot===x.k?' hot':''}" data-al="${x.k}">${ico(x.i||'warn')}${x.t}</button>`).join('')}
+function alertAct(k){if(autoHot===k)autoHot=null;const a=getAlerts().find(x=>x.k===k);if(!a)return;
  if(k==='res'){view='sci';render();return}
  const i=alIdx[k]=((alIdx[k]??-1)+1)%a.list.length,o=a.list[i];
  sel=k==='idle'||k==='col'?{k:'s',id:o.id}:{k:'p',id:o.id};view='sel';center(o);render()}
@@ -981,7 +997,7 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
  ctx.fillStyle=rgba(me,.05);for(const [x,y,r] of sensors(0)){const [sx,sy]=w2s(x,y);ctx.beginPath();ctx.arc(sx,sy,r*cam.z,0,7);ctx.fill()}
  ctx.font='600 12px "IBM Plex Sans",sans-serif';ctx.textAlign='center';
  // routes with per-turn ticks
- for(const s of G.ships){if(s.owner!==0||s.dest==null)continue;const d=P(s.dest),on=ids.has(s.id),[a,b]=w2s(s.x,s.y),[c,e]=w2s(d.x,d.y),dd=Math.hypot(d.x-s.x,d.y-s.y),sp=Math.min(st(s.type,0).spd,s.cap||1e9);
+ for(const s of G.ships){if(s.owner!==0||s.dest==null)continue;const d=P(s.dest),on=ids.has(s.id),[a,b]=w2s(...gw(s)),[c,e]=w2s(d.x,d.y),dd=Math.hypot(d.x-s.x,d.y-s.y),sp=Math.min(st(s.type,0).spd,s.cap||1e9);
   ctx.setLineDash([5,5]);ctx.lineWidth=on?2:1.3;ctx.strokeStyle=rgba(me,on?.95:.38);ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,e);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle=rgba(me,on?1:.5);for(let k=1;k*sp<dd;k++){const f=k*sp/dd;ctx.beginPath();ctx.arc(a+(c-a)*f,b+(e-b)*f,on?3:2,0,7);ctx.fill()}
   if(on)label(etaS(s)+' t',c,e-pr(d)-10,'#fff')}
@@ -1003,12 +1019,14 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
   if(isSel||isHov){ctx.strokeStyle=isSel?'#fff':'rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,r+10,0,7);ctx.stroke();ctx.setLineDash([])}
   if(cam.z>.5||o===0||isSel||isHov||lens!=='pol'){ctx.font=(isSel?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(lt,x,y+r+18,lc);if(lens==='res')resRow(x,y+r+33,[['ore',p.dOre],['fuel',p.dFuel]])}}
  // fleets as stacks
- stacks=[];const gm=new Map();
+ stacks=[];lastPos.clear();const gk=glideK(),gm=new Map();
  for(const s of G.ships){if(!visS.has(s.id))continue;const key=(s.at!=null?'p'+s.at:Math.round(s.x)+','+Math.round(s.y))+'|'+s.owner;if(!gm.has(key))gm.set(key,[]);gm.get(key).push(s)}
  const oi={},sc=Math.min(1.15,Math.max(.62,.45+cam.z*.45));ctx.font='700 10px "IBM Plex Sans",sans-serif';
  for(const arr of gm.values()){const s0=arr[0],best=arr.slice().sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];let x,y,a=0;
   if(s0.at!=null){const p=P(s0.at),i=oi[p.id]=(oi[p.id]??-1)+1,[px,py]=w2s(p.x,p.y),rr=pr(p)+11*sc+5,an=-Math.PI/4+i*1.15;x=px+Math.cos(an)*rr;y=py+Math.sin(an)*rr}
   else[x,y]=w2s(s0.x,s0.y);
+  const wx=(x-cw/2)/cam.z+cam.x,wy=(y-ch/2)/cam.z+cam.y;for(const s of arr)lastPos.set(s.id,[wx,wy]);
+  const fr=gk<1&&glide.from.get(s0.id);if(fr){const [fx,fy]=w2s(fr[0],fr[1]);x=fx+(x-fx)*gk;y=fy+(y-fy)*gk}
   const dsh=arr.find(s=>s.dest!=null);if(dsh){const d=P(dsh.dest);a=Math.atan2(d.y-dsh.y,d.x-dsh.x)}
   const on=arr.some(s=>ids.has(s.id));
   ctx.save();ctx.translate(x,y);
@@ -1151,12 +1169,62 @@ function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;let
  <path d="M870 300a420 70 0 0 0 840 0" fill="none" stroke="#bcd7e6" stroke-opacity=".32" stroke-width="16" transform="rotate(-14 1290 300)"/>
  <circle cx="880" cy="150" r="26" fill="#6d7690"/><circle cx="888" cy="158" r="26" fill="#03050c" opacity=".55"/>
  <g class="tfleet">${fl}</g></svg>`}
-function showTitle(){document.querySelectorAll('.ov').forEach(o=>o.hidden=true);titleArt();$('#tcont').hidden=!G;
+function showTitle(){setAuto(false);document.querySelectorAll('.ov').forEach(o=>o.hidden=true);titleArt();$('#tcont').hidden=!G;
  if(G)$('#tcontd').textContent=`${emp(0)} · turno ${G.turn}${G.over?' · partida terminada':''}`;$('#titlec').hidden=false;(G?$('#tcont'):$('#tnew')).focus()}
 function openHelp(){const V=G?G.opt.vic:opt.vic;$('#helpi').textContent=(G?`${G.f.length>2?(G.f.length-1)+' imperios rivales compiten':'Un imperio rival compite'} contigo por ${G.planets.length} planetas.`:'Varios imperios rivales compiten contigo por los planetas de la galaxia.')+` Formas de ganar: ${Object.keys(VIC).filter(k=>V[k]).map(k=>VIC[k].n.toLowerCase()).join(', ')}. Consulta tu progreso en la puntuación de la barra superior.`;$('#help').hidden=false}
 $('#tcont').onclick=()=>{$('#titlec').hidden=true;render();if(G.over)showEnd();else showEvent()};
 $('#tnew').onclick=openSetup;$('#thelp').onclick=openHelp;$('#tcred').onclick=()=>{$('#cred').hidden=false};
-$('#endb').onclick=()=>{if(G)endTurn()};
+$('#endb').onclick=()=>{if(G)nextTurn()};
+
+/* ---------- avance automático ---------- */
+const AUTOKEY='imperios-vacio-auto',ASPD=[[2000,'1×'],[1000,'2×'],[500,'4×']];
+const APAUSE={comb:['Combates en los que participas',1],thr:['Naves enemigas cerca de tus planetas',1],idle:['Naves que se quedan sin órdenes',1],col:['Un planeta listo para colonizar',1],res:['Hay que elegir investigación',1],gate:['Puertas Estelares',1],yard:['Astilleros libres',0]};
+const auto={on:false,spd:0,p:{}};
+try{const d=JSON.parse(localStorage.getItem(AUTOKEY));if(d){auto.spd=d.spd|0;auto.p=d.p||{}}}catch(e){}
+auto.spd=Math.min(ASPD.length-1,Math.max(0,auto.spd));for(const k in APAUSE)if(typeof auto.p[k]!=='boolean')auto.p[k]=!!APAUSE[k][1];
+const saveAuto=()=>{try{localStorage.setItem(AUTOKEY,JSON.stringify({spd:auto.spd,p:auto.p}))}catch(e){}};
+let autoT=null,autoSnap=null,autoHot=null,autoWhy='';
+// avisos activos con los elementos de cada uno, para detectar los nuevos
+const alertSnap=()=>{const m={};for(const a of getAlerts())m[a.k]=new Set((a.list||['*']).map(o=>o&&o.id!=null?o.id:o));return m};
+function renderAuto(){const b=$('#autob');if(!b)return;const off=!G||!!G.over;
+ b.innerHTML=ico(auto.on?'pause':'play')+`<span>${auto.on?'Pausa':'Auto'}</span>`;b.setAttribute('aria-pressed',auto.on);b.setAttribute('aria-label',auto.on?'Pausar el avance automático':'Avance automático');
+ b.title=auto.on?'Pausar el avance automático (Espacio)':(autoWhy?`Detenido: ${autoWhy}. `:'')+'Avanzar turnos solo (Espacio)';
+ const sp=$('#autos');sp.textContent=ASPD[auto.spd][1];sp.title=`Velocidad: un turno cada ${String(ASPD[auto.spd][0]/1000).replace('.',',')} s`;sp.setAttribute('aria-label',sp.title);
+ b.disabled=sp.disabled=off;$('#endw').classList.toggle('run',auto.on)}
+function setAuto(on,why,hot){auto.on=!!on&&!!G&&!G.over;clearTimeout(autoT);autoT=null;
+ if(auto.on){autoWhy='';autoHot=null;autoSnap=alertSnap();schedule()}else{autoWhy=why||'';if(hot)autoHot=hot}
+ if(G)renderAlerts();renderAuto()}
+const schedule=()=>{clearTimeout(autoT);autoT=setTimeout(autoTick,ASPD[auto.spd][0])};
+function autoTick(){if(!auto.on)return;
+ if(!G||G.over||!$('#titlec').hidden||!$('#racec').hidden||!$('#endc').hidden){setAuto(false);return}
+ // con otra ventana abierta, el menú contextual o la pestaña oculta, espera sin avanzar
+ if([...document.querySelectorAll('.ov')].some(o=>!o.hidden)||!$('#ctx').hidden||document.hidden){schedule();return}
+ nextTurn()}
+function nextTurn(){if(!G||G.over)return;const from=new Map(lastPos),mark=G.log[0];
+ endTurn();startGlide(from);if(!auto.on)return;
+ if(G.over){setAuto(false);return}
+ if(!$('#evc').hidden){setAuto(false,'un suceso espera tu decisión');return}
+ const mi=mark?G.log.indexOf(mark):-1,fresh=mi<0?G.log:G.log.slice(0,mi);
+ const fight=auto.p.comb&&fresh.find(l=>/^Batalla en /.test(l.m));
+ if(fight){setAuto(false,fight.m.replace(/\.$/,''));return}
+ const now=alertSnap(),al=getAlerts();
+ for(const k in now){const pk=k==='mygate'?'gate':k;if(!auto.p[pk])continue;const old=autoSnap[k];
+  if(!old||[...now[k]].some(x=>!old.has(x))){setAuto(false,al.find(a=>a.k===k).t,k);return}}
+ autoSnap=now;schedule()}
+$('#autob').onclick=()=>setAuto(!auto.on);
+$('#autos').onclick=()=>{auto.spd=(auto.spd+1)%ASPD.length;saveAuto();renderAuto();if(auto.on)schedule()};
+function renderAutoOpts(){$('#autol').innerHTML=Object.entries(APAUSE).map(([k,[n]])=>`<button class="vt" data-ap="${k}" aria-pressed="${auto.p[k]}"><b>${n}</b></button>`).join('');
+ $('#autov').innerHTML=ASPD.map(([ms,n],i)=>`<button data-as="${i}" aria-pressed="${auto.spd===i}">${n} <small>${String(ms/1000).replace('.',',')} s</small></button>`).join('')}
+$('#autoo').onclick=()=>{renderAutoOpts();$('#autoc').hidden=false};
+$('#autoc').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b){auto.p[b.dataset.ap]=!auto.p[b.dataset.ap];saveAuto();renderAutoOpts();return}
+ const s=e.target.closest('[data-as]');if(s){auto.spd=+s.dataset.as;saveAuto();renderAutoOpts();renderAuto();if(auto.on)schedule()}});
+// las naves se deslizan desde donde estaban hasta su nueva posición
+const lastPos=new Map();let glide=null;
+const glideK=()=>{if(!glide)return 1;const t=Math.min(1,(performance.now()-glide.t0)/glide.dur);return t*t*(3-2*t)};
+function gw(s){const k=glideK(),f=k<1&&glide.from.get(s.id);return f?[f[0]+(s.x-f[0])*k,f[1]+(s.y-f[1])*k]:[s.x,s.y]}
+function startGlide(from){if(!from.size||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ glide={t0:performance.now(),dur:auto.on?Math.min(600,ASPD[auto.spd][0]*.55):450,from};
+ const step=()=>{if(!glide)return;if(performance.now()-glide.t0>=glide.dur)glide=null;draw();if(glide)requestAnimationFrame(step)};requestAnimationFrame(step)}
 $('#bhelp').onclick=openHelp;$('#bmenu').onclick=showTitle;$('#bnew2').onclick=openSetup;$('#bmenu2').onclick=showTitle;
 $('#mtog').onclick=()=>{outl=!outl;render()};
 const ANOMART=`<svg class="evart" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="eg" cx=".35" cy=".35"><stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#26304e"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="none" stroke="var(--ac)" stroke-dasharray="3 6" opacity=".6"/><circle cx="60" cy="60" r="32" fill="url(#eg)"/><ellipse cx="60" cy="60" rx="50" ry="12" fill="none" stroke="var(--ac)" stroke-width="2" transform="rotate(-18 60 60)"/><circle cx="102" cy="44" r="4" fill="var(--ac)"/></svg>`;
@@ -1192,7 +1260,8 @@ document.addEventListener('keydown',e=>{if(!G)return;const open=[...document.que
  if(e.key==='Escape'){if(open.length){open.forEach(o=>{if(o.id!=='evc'&&o.id!=='racec'&&o.id!=='titlec')o.hidden=true})}else{closeCtx();sel=null;view=null;render()}return}
  if(open.length||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
  const k=e.key.toLowerCase(),step=80/cam.z,ae=document.activeElement;
- if(k==='enter'){if(ae===document.body||ae===cv||ae===$('#endb')){e.preventDefault();endTurn()}return}
+ if(k==='enter'){if(ae===document.body||ae===cv||ae===$('#endb')){e.preventDefault();nextTurn()}return}
+ if(k===' '){if(ae===document.body||ae===cv){e.preventDefault();setAuto(!auto.on)}return}
  if(k==='tab'){e.preventDefault();alertAct('idle');return}
  const pan={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]}[k];
  if(pan){e.preventDefault();cam.x+=pan[0]*step;cam.y+=pan[1]*step;closeCtx();draw();drawMini();return}
