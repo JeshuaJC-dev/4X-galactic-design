@@ -381,7 +381,7 @@ function renderSetup(){renderRaces();
  $('#vics').innerHTML=Object.entries(VIC).map(([k,v])=>`<button class="vt" data-vic="${k}" aria-pressed="${!!opt.vic[k]}" ${k==='conq'?'disabled':''}><b>${v.n}</b><small>${k==='eco'?`Acumula ${fmt(({s:8000,m:12000,l:16000})[opt.size])} créditos (según el tamaño de la galaxia).`:v.d}</small></button>`).join('')+
   (opt.vic.score?`<div class="og"><h3>Límite de turnos</h3><div class="seg" role="group" aria-label="Límite de turnos">${[100,200,300].map(n=>`<button data-o="limit" data-v="${n}" aria-pressed="${opt.limit===n}">${n} turnos</button>`).join('')}</div></div>`:'');
  $('#setwarn').hidden=!(G&&!G.over)}
-function openSetup(){$('#seedi').value='';renderSetup();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);$('#racec').hidden=false;$('#bfound').focus()}
+function openSetup(){$('#seedi').value='';renderSetup();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);$('#racec').hidden=false;$('#racec .card').scrollTop=0;$('#bfound').focus({preventScroll:true})}
 $('#races').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)return;pickRace=+b.dataset.r;renderRaces()});
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;opt[k]=k==='rivals'?+b.dataset.v:b.dataset.v;renderSetup()});
 $('#vics').addEventListener('click',e=>{const b=e.target.closest('[data-vic]');if(b){opt.vic[b.dataset.vic]=!opt.vic[b.dataset.vic];renderSetup();return}const l=e.target.closest('[data-o=limit]');if(l){opt.limit=+l.dataset.v;renderSetup()}});
