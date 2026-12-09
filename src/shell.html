@@ -153,6 +153,14 @@ kbd{font:600 12px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px s
 /* nueva partida */
 h3.sec{font:700 17px/1.2 Oxanium,sans-serif;color:var(--ink);margin:22px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
 h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
+.vics{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.vt{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;height:auto;padding:9px 12px 9px 38px;position:relative;font-weight:400}.vt b{display:block;font-size:14.5px}.vt small{display:block;color:var(--dim);font-size:12.5px;line-height:1.35;margin-top:2px}
+.vt::before{content:'';position:absolute;left:12px;top:11px;width:16px;height:16px;border-radius:4px;border:2px solid var(--line)}
+.vt[aria-pressed=true]{border-color:var(--ac);background:#18223c}.vt[aria-pressed=true]::before{background:var(--ac);border-color:var(--ac);box-shadow:inset 0 0 0 3px #18223c}
+.vt:disabled{opacity:.8;cursor:default}
+.vics .og{grid-column:1/-1}
+.bar.scb{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 3.2em}
+.dipc{background:#0f1529;border-radius:8px;padding:6px 9px}.dipc b{display:block;font-size:13px}.dipc small{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
 .og h3{margin:12px 0 6px}
 .seg{display:flex;flex-wrap:wrap;gap:5px}.seg button{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 10px;min-height:40px}
@@ -214,6 +222,9 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <div class="races" id="races"></div>
  <h3 class="sec">Galaxia y rivales</h3>
  <div class="opts" id="opts"></div>
+ <h3 class="sec">Formas de ganar</h3>
+ <div class="vics" id="vics"></div>
+ <h3 class="sec">Galaxia concreta</h3>
  <div class="og"><h3>Semilla</h3><div class="seedr"><input id="seedi" maxlength="16" placeholder="Aleatoria" autocomplete="off" spellcheck="false" aria-label="Semilla de la galaxia"><button id="seedr">Al azar</button></div><p class="note">Con la misma semilla, tamaño, forma y número de rivales se repite la misma galaxia. Déjala vacía para una galaxia nueva.</p></div>
  <p class="note bad" id="setwarn">Se perderá la partida en curso.</p>
  <div class="btns" style="margin-top:18px"><button class="pri" id="bfound">Fundar imperio</button><button id="rcancel">Volver</button></div>
@@ -235,10 +246,11 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <li><b>Economía.</b> Impuestos y fábricas dan créditos; minas, mineral y combustible, que se quedan en cada planeta. Con impuestos por encima del 15 % la población baja.</li>
   <li><b>Ciencia.</b> Población y laboratorios investigan la rama elegida: mejores naves, industria, más planetas habitables y nuevos diseños.</li>
   <li><b>Objetivos y sucesos.</b> Arriba a la izquierda tienes tres objetivos con recompensa. Las anomalías y los sucesos de tu imperio te obligan a elegir: algunas opciones son seguras y otras arriesgadas.</li>
-  <li><b>Diplomacia.</b> Cada imperio tiene un líder con personalidad. Puedes comerciar, regalar, exigir tributo, firmar la paz o declarar la guerra. Con quien estés en paz no habrá combates.</li>
+  <li><b>Victoria.</b> Al empezar eliges las formas de ganar: conquista, dominio, ciencia (con la Puerta Estelar), diplomacia, economía o puntos. El botón de puntuación de la barra superior muestra tu progreso y el de tus rivales, que también pueden ganar.</li>
+ <li><b>Diplomacia.</b> Cada imperio tiene un líder con personalidad. Puedes comerciar, regalar, exigir tributo, firmar la paz o declarar la guerra. Con quien estés en paz no habrá combates.</li>
   <li><b>Combate.</b> Se resuelve al coincidir en un planeta. Un planeta sin defensas ni naves propias cae ante naves de guerra. Las flotas viajan juntas a la velocidad de la más lenta.</li>
  </ul>
- <p><kbd>Intro</kbd> fin del turno · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>P</kbd> diplomacia · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> registro · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vistas del mapa</p>
+ <p><kbd>Intro</kbd> fin del turno · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>P</kbd> diplomacia · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> registro · <kbd>V</kbd> victoria · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vistas del mapa</p>
  <button class="pri" data-close>Al mando</button>
 </div></div>
 <div class="ov" id="evc" hidden><div class="card"><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>

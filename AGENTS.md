@@ -25,6 +25,7 @@ Todo vive en el objeto global `G` (se guarda entero en `localStorage` con la cla
 - `G.f[]`: facciones `{id,race,cr,alive,tech:{prop,arm,def,ind,bio},res,rp}`. La 0 es el jugador.
 - `G.opt`: opciones de partida `{size:'s'|'m'|'l',shape,rivals,diff,seed}`. `G.W`, `G.H`: tamaño del mapa (las variables globales `W` y `H` se copian de aquí al cargar).
 - `G.dip[1..n]`: relación del jugador con cada IA `{met,state:'paz'|'war',op,trade,since,truce,fear,ask}`.
+- `G.opt.vic` (formas de ganar activas) y `G.opt.limit` (turno final de la victoria por puntos). `G.vic.dip`: turnos seguidos cumpliendo la victoria diplomática. `G.f[i].gate`: Puerta Estelar en construcción `{p,left}`. `G.end`: `{k,o,t}` con el tipo de final, el ganador y el turno. Las reglas de victoria están en `meta.js` (`VIC`, `score`, `checkVictory`).
 - `G.known`, `G.visited`, `G.events[]` (cola de sucesos), `G.missions[]`, `G.stats`, `G.log[]`.
 
 Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mira `initMeta()`), o cambia la clave de guardado.

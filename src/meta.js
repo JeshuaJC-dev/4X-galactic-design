@@ -18,6 +18,8 @@ const opTxt=v=>v>=50?'Amistosa':v>=15?'Cordial':v>-15?'Neutral':v>-50?'Fría':'H
 function initMeta(){
  if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;
  if(!G.dip)G.dip=[null,...rivals().map(i=>({met:false,state:'paz',op:PERS[RC(i).pers].base,trade:false,since:0,truce:0,fear:0,ask:0}))];
+ if(!G.opt.vic){G.opt.vic=Object.assign({},DEFVIC);G.opt.limit=Math.max(200,Math.ceil((G.turn+50)/50)*50)}
+ if(!G.vic)G.vic={dip:0};
  if(!G.stats)G.stats={kills:0,conq:0,ev:0,mis:0};
  if(!G.missions){G.missions=[];fillMissions()}}
 function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.alive||!d.met)continue;const pe=PERS[RC(i).pers];
@@ -141,3 +143,51 @@ function fillMissions(){let tries=0;while(G.missions.length<3&&tries++<40){const
 function checkMissions(){if(!G.missions)return;let done=false;
  G.missions=G.missions.filter(m=>{if(MIS[m.k].m()<m.goal)return true;const r=m.r,h=homeP();G.f[0].cr+=r.cr||0;G.f[0].rp+=r.rp||0;if(r.ore&&h)h.ore+=r.ore;G.stats.mis=(G.stats.mis||0)+1;log(`Objetivo cumplido: ${MIS[m.k].t(m.n)} (${rTxt(r)}).`,'g');done=true;return false});
  fillMissions();return done}
+
+/* ---------- victorias y puntuación ---------- */
+const VIC={
+ conq:{n:'Conquista',v:'Victoria por conquista',d:'Elimina a todos los imperios rivales. Siempre activa.'},
+ dom:{n:'Dominio',v:'Victoria por dominio',d:'Controla el 60 % de los planetas de la galaxia. Los rivales también pueden lograrla.'},
+ sci:{n:'Científica',v:'Victoria científica',d:'Completa las cinco ramas de ciencia y termina la Puerta Estelar en uno de tus astilleros. Los rivales también pueden construirla.'},
+ dip:{n:'Diplomática',v:'Victoria diplomática',d:'Mantén la paz, el comercio y una opinión amistosa con todos los imperios supervivientes durante 20 turnos seguidos.'},
+ eco:{n:'Económica',v:'Victoria económica',d:'Acumula una gran reserva de créditos.'},
+ score:{n:'Por puntos',v:'Victoria por puntos',d:'Ten la mejor puntuación al llegar al límite de turnos.'}};
+const GATE={cr:2000,ore:800,t:10},DIPT=20,DOMF=.6;
+const ecoGoal=()=>({s:8000,m:12000,l:16000})[G.opt.size]||12000;
+const domNeed=()=>Math.ceil(G.planets.length*DOMF);
+const techSum=o=>Object.values(G.f[o].tech).reduce((a,b)=>a+b,0);
+const nameOf=o=>o===0||(G.dip[o]&&G.dip[o].met)?empA(o):'un imperio desconocido';
+const NameOf=o=>{const s=nameOf(o);return s[0].toUpperCase()+s.slice(1)};
+function score(o){const f=G.f[o],ps=G.planets.filter(p=>p.owner===o);
+ const r={pl:ps.length*10,pop:Math.round(ps.reduce((a,p)=>a+p.pop,0)/10),sci:techSum(o)*15,fl:Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+st(s.type,o).atk+s.mhp*.1,0)/4),mis:o?0:(G.stats.mis||0)*5};
+ r.tot=r.pl+r.pop+r.sci+r.fl+r.mis;return r}
+const ranking=()=>G.f.filter(f=>f.alive).map(f=>({o:f.id,s:score(f.id).tot})).sort((a,b)=>b.s-a.s);
+const dipCond=i=>{const d=G.dip[i];return{met:d.met,paz:d.state==='paz',trade:d.trade,op:d.op>=50}};
+const dipOk=()=>{const r=rivals().filter(i=>G.f[i].alive);return r.length>0&&r.every(i=>Object.values(dipCond(i)).every(Boolean))};
+function startGate(o,p){const f=G.f[o];if(f.gate||techSum(o)<5*MAXL||!p.yard||p.owner!==o||f.cr<GATE.cr||p.ore<GATE.ore)return false;
+ f.cr-=GATE.cr;p.ore-=GATE.ore;f.gate={p:p.id,left:GATE.t};
+ if(o===0){log(`Comienza la construcción de la Puerta Estelar en ${p.name}. Se abrirá en ${GATE.t} turnos.`,'g',p.id);
+  for(const i of rivals()){const d=G.dip[i];if(!G.f[i].alive||!d.met)continue;d.op-=15;if(d.state==='paz'&&G.turn>d.truce&&PERS[RC(i).pers].base<0&&ratio(i)>.9)declare(i)}}
+ else{seen(p);G.events.push({t:'Una Puerta Estelar rival',d:`Tus astrónomos detectan una estructura colosal en órbita de ${p.name}: ${nameOf(o)} está construyendo una Puerta Estelar. Si la termina, ganará la partida.`,r:`Tienes ${GATE.t} turnos para conquistar ${p.name} y detener el proyecto.`});log(`${NameOf(o)} construye una Puerta Estelar en ${p.name}.`,'r',p.id)}
+ return true}
+function endGame(win,k,o){G.over=win?'win':'lose';G.end={k,o,t:G.turn};log(win?`${VIC[k]?VIC[k].v:'Victoria'}: ${empA(0)} triunfa.`:k==='fall'?'Tu imperio ha caído.':`Derrota: ${nameOf(o)} gana la partida.`,win?'g':'r')}
+function checkVictory(){const V=G.opt.vic;
+ if(!G.f[0].alive)return endGame(false,'fall',-1);
+ if(G.f.slice(1).every(f=>!f.alive))return endGame(true,'conq',0);
+ for(const f of G.f){if(!f.gate)continue;const p=P(f.gate.p);
+  if(!f.alive||p.owner!==f.id){log(f.id===0?`Has perdido ${p.name}: la Puerta Estelar queda abandonada.`:`La Puerta Estelar de ${nameOf(f.id)} en ${p.name} ha sido destruida.`,f.id===0?'r':'g',p.id);f.gate=null;continue}
+  if(--f.gate.left<=0)return endGame(f.id===0,'sci',f.id)}
+ if(V.dom){const need=domNeed();for(const f of G.f)if(f.alive&&G.planets.filter(p=>p.owner===f.id).length>=need)return endGame(f.id===0,'dom',f.id)}
+ if(V.eco&&G.f[0].cr>=ecoGoal())return endGame(true,'eco',0);
+ if(V.dip){const was=G.vic.dip;G.vic.dip=dipOk()?was+1:0;if(was&&!G.vic.dip)log('Se rompe la armonía diplomática: el recuento de la victoria diplomática vuelve a cero.','r');if(G.vic.dip>=DIPT)return endGame(true,'dip',0)}
+ if(V.score&&G.turn>G.opt.limit){const r=ranking();return endGame(r[0].o===0,'score',r[0].o)}}
+const endKind=()=>(G.end||{}).k||(G.over==='win'?'conq':'fall');
+function endText(){const w=G.over==='win',e=G.end||{},o=e.o,t=e.t||G.turn,me=empA(0),Me=EmpA(0);
+ switch(endKind()){
+  case 'conq':return `${Me} ha eliminado a ${G.f.length>2?'todos sus rivales':'su único rival'} en ${t} turnos. La galaxia entera responde ahora ante ti.`;
+  case 'dom':return w?`${Me} controla ${G.planets.filter(p=>p.owner===0).length} de los ${G.planets.length} planetas en el turno ${t}. Ningún imperio puede desafiar ya tu hegemonía.`:`${NameOf(o)} controla el 60 % de la galaxia en el turno ${t}. Tu imperio sobrevive, pero ya no decide su destino.`;
+  case 'sci':return w?`La Puerta Estelar se abre en el turno ${t}. ${Me} da el salto a otras galaxias y deja atrás a sus rivales.`:`${NameOf(o)} ha abierto su Puerta Estelar en el turno ${t} y ha dado el salto a otras galaxias. Tu imperio queda atrás.`;
+  case 'dip':return `Tras ${DIPT} turnos de paz, comercio y amistad, los imperios de la galaxia reconocen a ${me} como guía de una nueva federación.`;
+  case 'eco':return `${Me} reúne ${fmt(G.f[0].cr)} créditos en el turno ${t}. Su riqueza compra la lealtad de la galaxia entera.`;
+  case 'score':{const r=ranking(),mine=(r.find(x=>x.o===0)||{s:0}).s;return w?`Al llegar el turno ${G.opt.limit}, ${me} tiene la mejor puntuación de la galaxia: ${fmt(mine)} puntos.`:`Al llegar el turno ${G.opt.limit}, ${nameOf(o)} te supera en puntuación: ${fmt(r[0].s)} puntos contra tus ${fmt(mine)}.`}
+  default:return `${Me} ha caído en el turno ${t}. Sus últimos mundos están en manos enemigas.`}}

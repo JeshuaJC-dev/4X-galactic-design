@@ -23,13 +23,15 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 - [x] **Pantalla de inicio** con imagen de portada, "Continuar", "Nueva partida", "Cómo jugar" y créditos. (S) — La portada se dibuja con código hasta que exista `assets/portada`.
 - [x] **Opciones de partida**: tamaño de galaxia (pequeña 30, media 54, grande 90 planetas), número de rivales (1–5), dificultad (la IA recibe bonos o penalizaciones), semilla para repetir una galaxia, forma de la galaxia (disco, espiral, anillo, cúmulos). (M)
-- [ ] **Varias formas de ganar**, elegibles al empezar: (M)
+- [x] **Varias formas de ganar**, elegibles al empezar: (M)
   - Conquista: eliminar a todos los rivales (ya existe).
   - Dominio: controlar el 60 % de los planetas.
   - Científica: completar todas las ramas y construir un megaproyecto ("Puerta Estelar") en 10 turnos.
   - Económica: acumular una cantidad de créditos o mantener comercio con todos.
-  - Por puntos: la mejor puntuación en el turno 200.
-- [ ] **Puntuación** visible en todo momento (planetas, población, ciencia, flota, objetivos). (S)
+  - Por puntos: la mejor puntuación en el turno 200 (límite elegible: 100, 200 o 300).
+  - Diplomática (añadida): paz, comercio y opinión amistosa con todos los supervivientes durante 20 turnos.
+  - Las IAs también pueden ganar por dominio, ciencia (construyen su propia Puerta Estelar) o puntos.
+- [x] **Puntuación** visible en todo momento (planetas, población, ciencia, flota, objetivos). (S)
 - [ ] **Pantalla final con gráficas**: evolución de planetas, población, flota y ciencia de cada imperio turno a turno, y un resumen de momentos clave. Guardar un historial ligero por turno en `G.hist`. (M)
 - [ ] **Varias ranuras de guardado** y exportar o importar la partida como texto. (S)
 - [ ] **Modo hierro** (un solo guardado, sin deshacer). (S)
@@ -62,7 +64,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [ ] **Árbol de ciencia con dependencias** en lugar de ramas lineales, con tecnologías que desbloquean edificios, módulos y decisiones. Mostrarlo como un grafo. (L)
 - [ ] **Tecnologías raras** que solo salen de anomalías o ruinas. (S)
 - [ ] **Robo de tecnología** mediante espías. (M)
-- [ ] **Megaproyectos**: Puerta Estelar, Anillo Orbital, Escudo Galáctico. Varios turnos de construcción y un efecto enorme. (M)
+- [ ] **Megaproyectos**: Puerta Estelar, Anillo Orbital, Escudo Galáctico. Varios turnos de construcción y un efecto enorme. (M) — La Puerta Estelar ya existe como victoria científica.
 
 ## 5. Naves y combate
 

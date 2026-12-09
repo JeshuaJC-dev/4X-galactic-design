@@ -7,6 +7,8 @@ const RACES=[
  {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:45,b:{tax:1.25,mine:1.2,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
  {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:40,b:{sci:1.4,grow:.8},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
  {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:40,b:{spd:1.25,scan:1.3,mine:1.1},d:'Nómadas de mundos volcánicos, exploradores incansables.'}];
+['la','la','la','el','la','los'].forEach((a,i)=>RACES[i].art=a);
+const empA=o=>RC(o).art+' '+RC(o).emp,EmpA=o=>{const s=empA(o);return s[0].toUpperCase()+s.slice(1)};
 const BL={tax:'ingresos',atk:'ataque',sci:'ciencia',grow:'crecimiento',mine:'minería',spd:'velocidad',scan:'sensores'};
 const traits=r=>Object.entries(r.b).map(([k,v])=>`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`).join(' · ');
 const TECH={
@@ -67,7 +69,8 @@ const DIFF={facil:{n:'Fácil',d:'Los rivales ingresan e investigan un 25 % menos
  normal:{n:'Normal',d:'Los rivales juegan con tus mismas reglas.',inc:1,sci:1,cr:450},
  dificil:{n:'Difícil',d:'Los rivales ingresan un 25 % más e investigan un 20 % más.',inc:1.25,sci:1.2,cr:600},
  brutal:{n:'Brutal',d:'Los rivales ingresan un 50 % más, investigan un 45 % más y empiezan con más créditos.',inc:1.5,sci:1.45,cr:800}};
-const DEFOPT={size:'m',shape:'disco',rivals:3,diff:'normal',seed:''};
+const DEFVIC={conq:true,dom:true,sci:true,dip:true,eco:true,score:true};
+const DEFOPT={size:'m',shape:'disco',rivals:3,diff:'normal',seed:'',limit:200,vic:DEFVIC};
 const DF=()=>DIFF[G.opt.diff]||DIFF.normal;
 const rivals=()=>G.f.slice(1).map(f=>f.id);
 function shapeGen(shape,nc){const cx=W/2,cy=H/2,rx=W/2-50,ry=H/2-50,TAU=Math.PI*2;
@@ -81,7 +84,7 @@ function shapeGen(shape,nc){const cx=W/2,cy=H/2,rx=W/2-50,ry=H/2-50,TAU=Math.PI*
 function names(n){const sy=['ka','ri','zon','te','vel','mar','os','ul','den','sa','tor','qui','lun','ax','be','ne','fi','ra','go','ish','dra','me','co','pha','yr'];const out=new Set();while(out.size<n){let s='';const k=2+(RNG()<.4);for(let i=0;i<k;i++)s+=sy[RNG()*sy.length|0];s=s[0].toUpperCase()+s.slice(1);if(RNG()<.16)s+=' '+['II','IV','Prime','Menor','VII'][RNG()*5|0];out.add(s)}return[...out]}
 
 function newGame(race,opt){
- opt=Object.assign({},DEFOPT,opt);opt.rivals=Math.max(1,Math.min(RACES.length-1,+opt.rivals||3));if(!opt.seed)opt.seed=newSeed();
+ opt=Object.assign({},DEFOPT,opt);opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;opt.rivals=Math.max(1,Math.min(RACES.length-1,+opt.rivals||3));if(!opt.seed)opt.seed=newSeed();
  const sz=SIZES[opt.size]||SIZES.m;W=sz.w;H=sz.h;RNG=seeded(opt.seed+'|'+opt.size+'|'+opt.shape+'|'+opt.rivals);
  const gen=shapeGen(opt.shape,opt.rivals+1),pts=[];let tries=0,dmin=opt.shape==='cumulos'?64:72;
  while(pts.length<sz.pl&&tries<20000){tries++;if(tries%3000===0)dmin*=.9;let [x,y]=gen();x=Math.max(50,Math.min(W-50,x));y=Math.max(50,Math.min(H-50,y));if(pts.some(p=>Math.hypot(p.x-x,p.y-y)<dmin))continue;pts.push({x,y})}
@@ -99,7 +102,7 @@ function newGame(race,opt){
   addShip(i,'exp',b);const c=addShip(i,'col',b);take(c,b,'pop',60);take(c,b,'ore',40)});
  const h=homes[0];G.visited[h.id]=1;cam={x:h.x,y:h.y,z:.9};sel={k:'p',id:h.id};view='sel';
  initMeta();
- log(`Nace la ${emp(0)}. Tu mundo natal es ${h.name}. Explora, investiga y coloniza para crecer.`,'g');
+ log(`Nace ${empA(0)}. Tu mundo natal es ${h.name}. Explora, investiga y coloniza para crecer.`,'g');
  updVis();save();
 }
 function addShip(o,type,p){const t=T[type],m=st(type,o).hp;const s={id:G.nid++,owner:o,type,x:p.x,y:p.y,at:p.id,dest:null,hp:m,mhp:m,fuel:0,cargo:{pop:0,ore:0},name:t.n+' '+(G.nid-1)};refuel(s,p);G.ships.push(s);return s}
@@ -172,12 +175,14 @@ function ai(o){
  if(!f.res||TL(o,f.res)>=MAXL){const bias={arm:-.6,ind:-.3,def:-.2,prop:0,bio:.2};f.res=Object.keys(TECH).filter(k=>TL(o,k)<MAXL).sort((a,b)=>TL(o,a)+bias[a]-TL(o,b)-bias[b])[0]||null}
  for(const p of mine)p.tax=p.pop>maxPop(p)*.85?14:8;
  const cols=myS.filter(s=>s.type==='col'),free=G.planets.filter(p=>p.owner<0);
- for(const y of mine.filter(p=>p.yard)){
+ const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=5*MAXL,gp=wantGate?mine.find(p=>p.yard):null;
+ if(gp&&f.cr>=GATE.cr&&gp.ore>=GATE.ore)startGate(o,gp);
+ for(const y of mine.filter(p=>p.yard&&!wantGate)){
   if(cols.length<Math.min(3,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
   else if(G.turn>4){const best=['aco','des','cru','fra'].find(k=>unl(o,k)&&y.ore>=T[k].ore)||'fra';if(!buildShip(y,best)&&G.turn%3===0&&f.cr>T.fra.cr*2)buildShip(y,'fra')}}
  if(f.cr>700){const c=mine.find(p=>!p.yard&&p.pop>80&&p.ore>=150);if(c)buildYard(c)}
  const w=k=>k==='labs'?2:1;
- const reserve=G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
+ const reserve=wantGate?GATE.cr:G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
  for(const p of mine){let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
   if(p.def<Math.min(capDef(p),G.turn/2)&&f.cr>80)buildStr(p,'def',2)}
  const taken=new Set(cols.filter(c=>c.dest!=null).map(c=>c.dest));
@@ -214,12 +219,11 @@ function endTurn(){
  G.turn++;
  empireEvent();checkMissions();
  log(`Turno ${G.turn}: +${fmt(inc)} créditos y +${fmt(rpOf(0))} de investigación.`);
- if(!G.f[0].alive){G.over='lose';log('Tu imperio ha caído.','r')}
- else if(G.f.slice(1).every(f=>!f.alive)){G.over='win';log('Victoria: dominas la galaxia.','g')}
+ checkVictory();
  updVis();save();pruneSel();render();toasts(mark?G.log.slice(0,G.log.indexOf(mark)):G.log.slice());
  if(G.over)showEnd();else showEvent();
 }
-function showEnd(){$('#endt').textContent=G.over==='win'?'Victoria':'Derrota';$('#endp').textContent=G.over==='win'?`La ${emp(0)} ha eliminado a ${G.f.length>2?'los '+(G.f.length-1)+' imperios rivales':'su rival'} en ${G.turn} turnos.`:`La ${emp(0)} ha caído en el turno ${G.turn}.`;$('#endc').hidden=false}
+function showEnd(){const w=G.over==='win',k=endKind();$('#endt').textContent=w?(VIC[k]?VIC[k].v:'Victoria'):'Derrota';$('#endp').textContent=endText();$('#endc').hidden=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
 function loadGame(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.planets&&d.ships&&d.f&&d.f[0].tech)return d}catch(e){}return null}
 
