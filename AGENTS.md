@@ -35,4 +35,9 @@ Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mi
 
 ## Ideas pendientes
 
-Ver la hoja de ruta en el historial de la conversación original: imágenes propias (planetas, naves, especies, sucesos), más victorias (científica, económica, por puntos), opciones de partida, tipos de planeta, nebulosas y agujeros de gusano, piratas y una crisis final, diseñador de naves, combate visible, sonido, pantalla final con gráficas, logros.
+- `ROADMAP.md`: hoja de ruta completa con prioridades y esfuerzo estimado. Marca con `[x]` lo que termines.
+- `ASSETS.md`: lista de imágenes a crear, con tamaños, formato y nombres de archivo. Las imágenes van en `assets/`.
+
+## Cómo probar
+
+Tras `python3 build.py`, abre `index.html`. Para una prueba rápida, juega 50–100 turnos pulsando Intro y resolviendo los sucesos; no debe salir ningún error en la consola del navegador.
