@@ -1,0 +1,57 @@
+// Equilibrio: juega muchas partidas IA contra IA sin navegador y mide qué especie y qué posición inicial ganan más.
+// Uso: node tests/equilibrio.js [partidas] [opciones JSON]
+// Ejemplo: node tests/equilibrio.js 300 '{"size":"m","rivals":5,"limit":200}'
+// Todos los imperios los controla la IA, con las mismas reglas: dificultad normal, mismos créditos iniciales,
+// sin objetivos ni anomalías del jugador y todos en guerra contra todos (como las IAs entre sí).
+const fs = require('fs'), path = require('path');
+const src = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
+
+const code = src('logic.js') + '\n' + src('meta.js').replace(/const hostile=[^;]*;/, 'const hostile=(a,b)=>a!==b&&a>=0&&b>=0;') + `
+function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
+save=()=>{};showEnd=()=>{};updVis=()=>{};diplo=()=>{};empireEvent=()=>{};checkMissions=()=>false;arrive=()=>{};log=()=>{};moment=()=>{};
+const simEnd=(k,o)=>{G.over='sim';G.end={k,o,t:G.turn}};
+checkVictory=function(){const V=G.opt.vic,alive=G.f.filter(f=>f.alive);
+ if(alive.length===1)return simEnd('conq',alive[0].id);
+ for(const f of G.f){if(!f.gate)continue;const p=P(f.gate.p);if(!f.alive||p.owner!==f.id){f.gate=null;continue}if(--f.gate.left<=0)return simEnd('sci',f.id)}
+ if(V.dom){const need=domNeed();for(const f of alive)if(G.planets.filter(p=>p.owner===f.id).length>=need)return simEnd('dom',f.id)}
+ if(G.turn>G.opt.limit)return simEnd('score',ranking()[0].o)};
+function startInfo(){const R=2*Math.sqrt(W*H/G.planets.length);
+ return G.f.map(f=>{const h=G.planets.find(p=>p.owner===f.id),near=G.planets.filter(p=>p.owner<0&&dst(p,h)<=R);
+  const others=G.planets.filter(p=>p.owner>=0&&p.owner!==f.id);
+  return{race:f.race,good:near.filter(p=>hab(p,f.id)>=.6).length,ok:near.filter(p=>hab(p,f.id)>=.3).length,cap:Math.round(near.reduce((a,p)=>a+maxPop(p,f.id)*(hab(p,f.id)>0),0)),rival:Math.round(Math.min(...others.map(p=>dst(p,h))))}})}
+function simGame(race,opt){newGame(race,opt);for(const f of G.f){f.cr=450;f.res=null}const start=startInfo();const elim=G.f.map(()=>null);
+ while(!G.over){if(G.f[0].alive)ai(0);endTurn();G.f.forEach((f,i)=>{if(!f.alive&&elim[i]==null)elim[i]=G.turn})}
+ const r=ranking(),place=G.f.map(f=>{const i=r.findIndex(x=>x.o===f.id);return i<0?null:i+1});
+ return{start,end:G.end,elim,place,score:G.f.map(f=>f.alive?score(f.id).tot:0),planets:G.f.map(f=>G.planets.filter(p=>p.owner===f.id).length)}}
+return{simGame,RACES,SHAPES};`;
+const api = new Function('document', 'localStorage', code)({ querySelector: () => null }, { getItem: () => null, setItem() {} });
+
+const N = +(process.argv[2] || 200);
+const base = Object.assign({ size: 'm', rivals: 5, diff: 'normal', limit: 200, vic: { conq: true, dom: true, sci: true, score: true, dip: false, eco: false } }, JSON.parse(process.argv[3] || '{}'));
+const shapes = base.shape ? [base.shape] : Object.keys(api.SHAPES);
+const R = api.RACES.map(r => ({ n: r.n, games: 0, wins: 0, place: 0, alive: 0, planets: 0, good: 0, ok: 0, cap: 0 }));
+const slot = Array.from({ length: base.rivals + 1 }, () => ({ games: 0, wins: 0, place: 0, alive: 0, good: 0, rival: 0 }));
+const kinds = {}, byGood = {};
+const t0 = Date.now();
+for (let g = 0; g < N; g++) {
+  const opt = Object.assign({}, base, { shape: shapes[g % shapes.length], seed: 'EQ' + g + '-' + Math.random().toString(36).slice(2, 7) });
+  const res = api.simGame(g % api.RACES.length, opt);
+  kinds[res.end.k] = (kinds[res.end.k] || 0) + 1; if(process.env.DEBUG)console.log(JSON.stringify(res.end), res.planets.join(','), res.score.join(','));
+  // puesto: los eliminados quedan detrás de los vivos, ordenados por turno de eliminación
+  const order = res.start.map((_, i) => i).sort((a, b) => (res.place[a] ?? 99) - (res.place[b] ?? 99) || (res.elim[b] ?? 0) - (res.elim[a] ?? 0));
+  res.start.forEach((s, i) => {
+    const x = R[s.race], pl = order.indexOf(i) + 1, win = res.end.o === i;
+    x.games++; x.wins += win; x.place += pl; x.alive += res.elim[i] == null; x.planets += res.planets[i]; x.good += s.good; x.ok += s.ok; x.cap += s.cap;
+    const y = slot[i]; y.games++; y.wins += win; y.place += pl; y.alive += res.elim[i] == null; y.good += s.good; y.rival += s.rival;
+    const b = Math.min(s.good, 6); (byGood[b] = byGood[b] || { n: 0, wins: 0, place: 0 }); byGood[b].n++; byGood[b].wins += win; byGood[b].place += pl;
+  });
+}
+const pct = (a, b) => (b ? (100 * a / b).toFixed(1) : '-') + ' %', avg = (a, b) => (b ? (a / b).toFixed(2) : '-');
+console.log(`${N} partidas · galaxia ${base.size} · ${base.rivals + 1} imperios · formas: ${shapes.join(', ')} · ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+console.log('Finales:', Object.entries(kinds).map(([k, v]) => `${k} ${pct(v, N)}`).join(' · '));
+console.log('\nPor especie (esperado ' + pct(1, base.rivals + 1) + ' de victorias si todo está equilibrado)');
+console.table(Object.fromEntries(R.filter(x => x.games).map(x => [x.n, { partidas: x.games, victorias: pct(x.wins, x.games), 'puesto medio': avg(x.place, x.games), sobrevive: pct(x.alive, x.games), 'planetas al final': avg(x.planets, x.games), 'buenos cerca': avg(x.good, x.games), 'habitables cerca': avg(x.ok, x.games) }])));
+console.log('Por hueco inicial (0 = jugador, se coloca primero)');
+console.table(Object.fromEntries(slot.map((y, i) => [i, { victorias: pct(y.wins, y.games), 'puesto medio': avg(y.place, y.games), sobrevive: pct(y.alive, y.games), 'buenos cerca': avg(y.good, y.games), 'rival más cercano': avg(y.rival, y.games) }])));
+console.log('Según planetas buenos cerca del mundo natal (6 = 6 o más)');
+console.table(Object.fromEntries(Object.entries(byGood).map(([k, v]) => [k, { casos: v.n, victorias: pct(v.wins, v.n), 'puesto medio': avg(v.place, v.n) }])));
