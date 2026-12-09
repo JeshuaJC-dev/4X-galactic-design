@@ -136,8 +136,35 @@ kbd{font:600 12px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px s
 .evart{display:block;margin:0 auto 14px;width:120px;height:120px}
 .res{background:var(--pan2);border-radius:8px;padding:10px 12px;font-weight:600}
 #mtog{display:none}
+/* pantalla de inicio */
+.ov.title{background:#03050c;place-items:stretch;padding:0;z-index:9;overflow:hidden}
+#tart{position:absolute;inset:0}#tart svg{width:100%;height:100%;display:block}
+.tshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,12,.94),rgba(3,5,12,.7) 34%,rgba(3,5,12,0) 62%)}
+.tmenu{position:relative;align-self:center;width:100%;max-width:700px;padding:40px clamp(20px,7vw,110px)}
+.kick{font:600 12.5px 'IBM Plex Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:0 0 12px}
+.tt{font:700 clamp(48px,8vw,98px)/.92 Oxanium,sans-serif;margin:0 0 18px;text-shadow:0 4px 40px rgba(79,216,239,.25)}
+.tsub{color:var(--dim);font-size:16px;margin:0 0 28px;max-width:420px}
+.tbtns{display:grid;gap:8px;max-width:330px}
+.tbtns button{min-height:50px;text-align:left;padding:4px 18px;font-size:16px;display:flex;flex-direction:column;justify-content:center;background:rgba(14,21,40,.78);backdrop-filter:blur(6px)}
+.tbtns button.pri{background:var(--ac)}.tbtns small{font-weight:400;font-size:12.5px;opacity:.8}
+.tbtns button[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.tstars{animation:tdrift 90s linear infinite alternate}.tfleet{animation:tfly 14s ease-in-out infinite alternate}
+ @keyframes tdrift{to{transform:translateX(-60px)}}@keyframes tfly{to{transform:translate(-18px,6px)}}}
+/* nueva partida */
+h3.sec{font:700 17px/1.2 Oxanium,sans-serif;color:var(--ink);margin:22px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
+.og h3{margin:12px 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:5px}.seg button{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 10px;min-height:40px}
+.seg button small{font-weight:400;font-size:11.5px;color:var(--dim)}
+.seg button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:#18223c}
+.seedr{display:flex;gap:6px;max-width:360px}
+.seedr input{flex:1;font:600 15px 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--pan2);border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:38px}
+.seedr input::placeholder{text-transform:none;letter-spacing:0;color:var(--dim);font-weight:400}
 @media(max-width:1100px){#outl{width:220px}#bl{width:220px}#side{width:340px}#side:not([hidden])~.zoom{right:360px}#toasts{width:min(380px,calc(100% - 500px))}}
 @media(max-width:760px){
+ .tshade{background:linear-gradient(0deg,rgba(3,5,12,.96),rgba(3,5,12,.75) 55%,rgba(3,5,12,.1))}.tmenu{align-self:end;padding:24px 20px 30px}.tsub{font-size:15px;margin-bottom:20px}.tbtns{max-width:none}
+ .card{padding:18px}.card h2{font-size:26px}
  #top{flex-wrap:wrap;gap:4px 8px}#top h1{font-size:16px}#res{order:3;flex-basis:100%}.tb button{padding:0 9px;min-height:34px}
  #outl{left:8px;right:8px;top:56px;bottom:86px;width:auto;z-index:4}
  #bl{left:8px;top:8px;bottom:auto;width:auto;padding:4px;display:flex;gap:4px}#mini{display:none}.lens{margin:0}#mtog{display:block;min-height:32px;font-size:12.5px}
@@ -153,7 +180,7 @@ kbd{font:600 12px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px s
 <header id="top">
  <h1>Imperios del Vacío</h1>
  <div id="res"></div>
- <div class="tb"><button id="bhelp">Ayuda</button><button id="bnew">Nueva</button></div>
+ <div class="tb"><button id="bhelp">Ayuda</button><button id="bmenu">Menú</button></div>
 </header>
 <div id="wrap">
  <canvas id="map" aria-label="Mapa galáctico"></canvas>
@@ -166,15 +193,41 @@ kbd{font:600 12px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px s
  <div id="tip" class="glass" hidden></div>
  <div id="ctx" class="glass" hidden></div>
 </div>
+<div class="ov title" id="titlec" hidden>
+ <div id="tart" aria-hidden="true"></div><div class="tshade" aria-hidden="true"></div>
+ <div class="tmenu">
+  <p class="kick">Estrategia espacial por turnos</p>
+  <h1 class="tt">Imperios<br>del Vacío</h1>
+  <p class="tsub">Coloniza mundos lejanos, investiga, negocia con imperios extraños y conquista una galaxia que no espera a nadie.</p>
+  <div class="tbtns">
+   <button class="pri" id="tcont">Continuar<small id="tcontd"></small></button>
+   <button id="tnew">Nueva partida</button>
+   <button id="thelp">Cómo jugar</button>
+   <button id="tcred">Créditos</button>
+  </div>
+ </div>
+</div>
 <div class="ov" id="racec" hidden><div class="card wide">
- <h2>Elige tu especie</h2>
- <p>Cada especie prospera en una temperatura distinta y tiene sus propios rasgos. Los tres imperios rivales serán de otras especies.</p>
+ <h2>Nueva partida</h2>
+ <h3 class="sec">Tu especie</h3>
+ <p>Cada especie prospera en una temperatura distinta y tiene sus propios rasgos. Los imperios rivales serán de otras especies.</p>
  <div class="races" id="races"></div>
- <div class="btns"><button class="pri" id="bfound">Fundar imperio</button><button data-close id="rcancel">Cancelar</button></div>
+ <h3 class="sec">Galaxia y rivales</h3>
+ <div class="opts" id="opts"></div>
+ <div class="og"><h3>Semilla</h3><div class="seedr"><input id="seedi" maxlength="16" placeholder="Aleatoria" autocomplete="off" spellcheck="false" aria-label="Semilla de la galaxia"><button id="seedr">Al azar</button></div><p class="note">Con la misma semilla, tamaño, forma y número de rivales se repite la misma galaxia. Déjala vacía para una galaxia nueva.</p></div>
+ <p class="note bad" id="setwarn">Se perderá la partida en curso.</p>
+ <div class="btns" style="margin-top:18px"><button class="pri" id="bfound">Fundar imperio</button><button id="rcancel">Volver</button></div>
+</div></div>
+<div class="ov" id="cred" hidden><div class="card">
+ <h2>Créditos</h2>
+ <p><b>Imperios del Vacío</b> es un juego original de estrategia espacial por turnos para un jugador.</p>
+ <ul><li>Diseño y desarrollo: JeshuaJC-dev.</li><li>Tipografías: Oxanium e IBM Plex Sans, con licencia SIL Open Font.</li><li>Todos los gráficos se dibujan con código. Las ilustraciones llegarán más adelante.</li></ul>
+ <p class="note">Código fuente: github.com/JeshuaJC-dev/4X-galactic-design</p>
+ <button class="pri" data-close>Volver</button>
 </div></div>
 <div class="ov" id="help" hidden><div class="card">
  <h2>Cómo jugar</h2>
- <p>Diriges un imperio joven. Tres rivales compiten por los mismos 54 planetas. Ganas cuando ninguno conserva planetas ni naves.</p>
+ <p>Diriges un imperio joven. <span id="helpi"></span></p>
  <ul>
   <li><b>Órdenes.</b> Selecciona una nave o una flota y toca un planeta para enviarla. Con ratón, el clic derecho envía directamente. Al pasar el ratón verás cuántos turnos tarda.</li>
   <li><b>Avisos.</b> Abajo a la derecha aparece lo que necesita tu atención: naves sin órdenes, astilleros libres, investigación por elegir, amenazas.</li>
@@ -188,7 +241,6 @@ kbd{font:600 12px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px s
  <p><kbd>Intro</kbd> fin del turno · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>P</kbd> diplomacia · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> registro · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vistas del mapa</p>
  <button class="pri" data-close>Al mando</button>
 </div></div>
-<div class="ov" id="newc" hidden><div class="card"><h2>¿Nueva partida?</h2><p>Se generará una galaxia nueva y se perderá la partida en curso.</p><div class="btns"><button class="pri" id="bnewok">Elegir especie</button><button data-close>Seguir jugando</button></div></div></div>
 <div class="ov" id="evc" hidden><div class="card"><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
 <div class="ov" id="endc" hidden><div class="card"><h2 id="endt"></h2><p id="endp"></p><div class="btns"><button class="pri" id="bnew2">Nueva partida</button><button data-close>Ver el mapa</button></div></div></div>
 <script>

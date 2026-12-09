@@ -12,6 +12,8 @@ Lee esto antes de tocar el código.
 | `src/ui.js` | Interfaz: barra superior, lista lateral, panel contextual, avisos, notificaciones, menú contextual, mapa en canvas, minimapa, atajos de teclado. |
 | `build.py` | Concatena todo en `index.html`. Ejecútalo tras cada cambio. |
 
+El número de rivales es variable (1–5): recorre siempre `G.f` o usa `rivals()`, nunca supongas 3.
+
 Los tres scripts comparten un mismo bloque `{ ... }`, así que se ven entre sí. El orden es logic → meta → ui.
 
 ## Estado del juego
@@ -21,7 +23,8 @@ Todo vive en el objeto global `G` (se guarda entero en `localStorage` con la cla
 - `G.planets[]`: `{id,name,x,y,temp,size,owner,pop,mines,fac,labs,def,yard,tax,ore,fuel,dOre,dFuel,built}`. `owner` es -1 si está libre; 0 es el jugador.
 - `G.ships[]`: `{id,owner,type,x,y,at,dest,hp,mhp,fuel,cargo:{pop,ore},name,cap,hold}`.
 - `G.f[]`: facciones `{id,race,cr,alive,tech:{prop,arm,def,ind,bio},res,rp}`. La 0 es el jugador.
-- `G.dip[1..3]`: relación del jugador con cada IA `{met,state:'paz'|'war',op,trade,since,truce,fear,ask}`.
+- `G.opt`: opciones de partida `{size:'s'|'m'|'l',shape,rivals,diff,seed}`. `G.W`, `G.H`: tamaño del mapa (las variables globales `W` y `H` se copian de aquí al cargar).
+- `G.dip[1..n]`: relación del jugador con cada IA `{met,state:'paz'|'war',op,trade,since,truce,fear,ask}`.
 - `G.known`, `G.visited`, `G.events[]` (cola de sucesos), `G.missions[]`, `G.stats`, `G.log[]`.
 
 Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mira `initMeta()`), o cambia la clave de guardado.

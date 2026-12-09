@@ -4,7 +4,8 @@ Juego de estrategia espacial por turnos (4X) para un jugador, que se juega en el
 
 - Eliges una de 6 especies, cada una con su temperatura ideal y sus rasgos.
 - Colonizas planetas según su temperatura, gestionas economía (impuestos, minas, fábricas, laboratorios), investigas 5 ramas de ciencia y construyes 7 tipos de nave.
-- Te enfrentas a 3 imperios de la IA con personalidad y diplomacia (paz, guerra, comercio, tributos).
+- Te enfrentas a entre 1 y 5 imperios de la IA con personalidad y diplomacia (paz, guerra, comercio, tributos).
+- Antes de empezar eliges el tamaño y la forma de la galaxia, el número de rivales, la dificultad y, si quieres, una semilla para repetir la misma galaxia.
 - Sucesos con decisiones, anomalías al explorar y objetivos con recompensa.
 
 ## Cómo jugar en local

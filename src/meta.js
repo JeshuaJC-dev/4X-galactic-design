@@ -16,10 +16,11 @@ const power=o=>G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+st(s.type,o).atk+s
 const ratio=o=>power(o)/Math.max(1,power(0));
 const opTxt=v=>v>=50?'Amistosa':v>=15?'Cordial':v>-15?'Neutral':v>-50?'Fría':'Hostil';
 function initMeta(){
- if(!G.dip)G.dip=[null,...[1,2,3].map(i=>({met:false,state:'paz',op:PERS[RC(i).pers].base,trade:false,since:0,truce:0,fear:0,ask:0}))];
+ if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;
+ if(!G.dip)G.dip=[null,...rivals().map(i=>({met:false,state:'paz',op:PERS[RC(i).pers].base,trade:false,since:0,truce:0,fear:0,ask:0}))];
  if(!G.stats)G.stats={kills:0,conq:0,ev:0,mis:0};
  if(!G.missions){G.missions=[];fillMissions()}}
-function diplo(){for(let i=1;i<4;i++){const d=G.dip[i],f=G.f[i];if(!f.alive||!d.met)continue;const pe=PERS[RC(i).pers];
+function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.alive||!d.met)continue;const pe=PERS[RC(i).pers];
  const border=G.planets.some(p=>p.owner===0&&G.planets.some(q=>q.owner===i&&dst(p,q)<220));
  d.op+=(pe.base-d.op)*.05+(d.trade&&d.state==='paz'?1.5:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
  if(d.trade&&d.state==='paz'){G.f[0].cr+=15;f.cr+=15}
@@ -40,7 +41,7 @@ const tribOk=i=>ratio(i)<=.66;
 const randTech=pre=>{const ks=Object.keys(TECH).filter(k=>TL(0,k)<MAXL);if(!ks.length){G.f[0].rp+=100;return pre+' +100 de investigación.'}const k=ks[Math.random()*ks.length|0];G.f[0].tech[k]++;return `${pre} ${TECH[k].n} sube al nivel ${TL(0,k)}.`};
 const hurt=(s,f)=>{if(s)s.hp=Math.max(1,s.hp-s.mhp*f)};
 const homeP=()=>G.planets.filter(p=>p.owner===0).sort((a,b)=>b.pop-a.pop)[0];
-const metAI=()=>[1,2,3].filter(i=>G.dip[i].met&&G.f[i].alive);
+const metAI=()=>rivals().filter(i=>G.dip[i].met&&G.f[i].alive);
 const armed=c=>c.s&&T[c.s.type].atk>0;
 const EV={
  ruinas:{t:'Ruinas precursoras',d:c=>`Bajo el polvo de ${c.p.name} yacen las ruinas de una civilización extinta. En su centro, una cámara sellada emite un zumbido grave.`,o:[

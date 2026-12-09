@@ -106,6 +106,7 @@ function groupHTML(ss){const o=ss[0].owner,own=o===0,best=ss.slice().sort((a,b)=
 function empHTML(){const mine=myP(),tot=k=>mine.reduce((a,p)=>a+p[k],0),r=RC(0);
  return `<div class="hd">${emblem(G.f[0].race,52)}<div><h2>${r.emp}</h2><p class="sub">${r.n} · clima ideal ${r.temp}° (±${tolr(0)}°)</p></div></div><p class="note" style="margin:0 0 12px">${traits(r)}</p>
  <div class="kv"><div><small>Población</small><b>${fmt(tot('pop'))}k</b></div><div><small>Ingresos</small><b>${fmt(mine.reduce((a,p)=>a+income(p),0))} cr/turno</b></div><div><small>Investigación</small><b>${fmt(rpOf(0))}/turno</b></div><div><small>Naves</small><b>${myS().length}</b></div></div>
+ <p class="note">Galaxia ${(SIZES[G.opt.size]||SIZES.m).n.toLowerCase()} · ${(SHAPES[G.opt.shape]||'Disco').toLowerCase()} · ${G.planets.length} planetas · dificultad ${DF().n.toLowerCase()}${G.opt.seed?` · semilla <b>${G.opt.seed}</b>`:''}</p>
  <h3>Censo galáctico · planetas por imperio</h3>${G.f.map(f=>{const n=G.planets.filter(p=>p.owner===f.id).length;return `<div class="bar"><span>${dot(f.id)}${emp(f.id)}</span><span class="track"><i style="width:${n/G.planets.length*100}%;background:${col(f.id)}"></i></span><b>${n}</b></div>`}).join('')}
  <h3>Tus planetas</h3><div class="list">${mine.map(p=>`<button class="lr" data-sp="${p.id}"><span>${p.name}${p.yard?' · astillero':''}</span><small>${fmt(p.pop)}k · +${income(p).toFixed(0)} cr · +${research(p).toFixed(0)} ciencia</small></button>`).join('')}</div>`}
 function sciHTML(){const f=G.f[0],rp=rpOf(0);
@@ -115,7 +116,7 @@ function sciHTML(){const f=G.f[0],rp=rpOf(0);
  return h+`<h3>Diseños de nave</h3><div class="list">${Object.entries(T).map(([k,t])=>{const s=st(k,0),u=unl(0,k);return `<div class="lr" style="border-bottom:1px solid var(--line)"><span style="display:flex;align-items:center;gap:8px">${shipSvg(k,u?col(0):'#56607a',22)}<b>${t.n}</b></span><small>${u?`vel. ${s.spd} · casco ${s.hp}${t.atk?' · ataque '+s.atk:''}`:'Requiere '+reqTxt(k)}</small></div>`}).join('')}</div>`}
 let confirmWar=0;
 function dipHTML(){let h=`<h2>Diplomacia</h2><p class="sub" style="margin-bottom:12px">Con quien estés en paz no habrá combates. Los rivales luchan entre sí.</p>`;
- for(let i=1;i<4;i++){const d=G.dip[i],r=RC(i),f=G.f[i];
+ for(let i=1;i<G.f.length;i++){const d=G.dip[i],r=RC(i),f=G.f[i];
   if(!d.met){h+=`<div class="tech"><div class="th"><b>Imperio desconocido</b><span>sin contacto</span></div><p class="note">Encuentra sus naves o planetas para establecer contacto.</p></div>`;continue}
   const op=Math.round(d.op),rt=ratio(i),pw=rt>1.3?'<span class="bad">Más fuerte que tú</span>':rt<.77?'<span class="good">Más débil que tú</span>':'Parecido al tuyo',wait=d.ask>G.turn;
   h+=`<div class="tech${d.state==='war'?' warb':''}"><div class="hd" style="margin-bottom:10px">${emblem(f.race,44)}<div><b style="font:700 18px/1.1 Oxanium,sans-serif;color:${r.col}">${r.emp}</b><p class="sub" style="margin:2px 0 0">${r.lead} · ${PERS[r.pers].n.toLowerCase()}</p></div></div>`;
@@ -180,7 +181,7 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'dtrade':{const i=+d.id;if(tradeOk(i)){G.dip[i].trade=true;G.dip[i].op+=5;G.stats.trades=(G.stats.trades||0)+1;log(`Acuerdo comercial con ${emp(i)}: +15 cr por turno.`,'g')}else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza el acuerdo comercial.`,'r')}break}
   case 'dcancel':{const i=+d.id;G.dip[i].trade=false;G.dip[i].op-=10;log(`Cancelas el comercio con ${emp(i)}.`);break}
   case 'dtrib':{const i=+d.id,dd=G.dip[i];dd.ask=G.turn+5;if(tribOk(i)){const n=100+G.turn*2,pay=Math.min(n,Math.floor(G.f[i].cr));G.f[i].cr-=pay;G.f[0].cr+=pay;dd.op-=20;log(`${emp(i)} paga un tributo de ${pay} créditos.`,'g')}else{dd.op-=15;log(`${emp(i)} se niega a pagar tributo.`,'r')}break}
-  case 'dwar':{const i=+d.id;if(confirmWar!==i){confirmWar=i;render();return}confirmWar=0;const dd=G.dip[i];dd.state='war';dd.trade=false;dd.since=G.turn;dd.op-=30;for(let j=1;j<4;j++)if(j!==i&&G.dip[j].met)G.dip[j].op-=5;log(`Declaras la guerra a ${emp(i)}.`,'r');fillMissions();break}
+  case 'dwar':{const i=+d.id;if(confirmWar!==i){confirmWar=i;render();return}confirmWar=0;const dd=G.dip[i];dd.state='war';dd.trade=false;dd.since=G.turn;dd.op-=30;for(let j=1;j<G.f.length;j++)if(j!==i&&G.dip[j].met)G.dip[j].op-=5;log(`Declaras la guerra a ${emp(i)}.`,'r');fillMissions();break}
   case 'dpeace':{const i=+d.id;if(peaceOk(i))makePeace(i);else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza la paz.`,'r')}break}
   default:return}
  if(!String(d.a).startsWith('dwar'))confirmWar=0;checkMissions();
@@ -189,8 +190,9 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
 /* ---------- map ---------- */
 const wrap=$('#wrap'),cv=$('#map'),ctx=cv.getContext('2d');let cw=0,ch=0,dpr=1,stacks=[],hov=null;
 const SP={};for(const k in SHIP)SP[k]=new Path2D(SHIP[k]);
-const stars=Array.from({length:650},()=>({x:rnd(-500,W+500),y:rnd(-500,H+500),r:Math.random()*1.3+.3,a:Math.random()*.55+.2}));
-const neb=[[300,720,400,'90,60,170'],[1000,300,430,'30,110,160'],[760,520,300,'160,50,100'],[1260,860,330,'40,80,180'],[140,140,270,'50,130,140']];
+let stars=[],neb=[];
+function genBg(){const kx=W/1400,ky=H/1000;stars=Array.from({length:Math.round(650*kx*ky)},()=>({x:rnd(-500,W+500),y:rnd(-500,H+500),r:Math.random()*1.3+.3,a:Math.random()*.55+.2}));
+ neb=[[300,720,400,'90,60,170'],[1000,300,430,'30,110,160'],[760,520,300,'160,50,100'],[1260,860,330,'40,80,180'],[140,140,270,'50,130,140']].map(([x,y,r,c])=>[x*kx,y*ky,r*Math.max(kx,ky),c])}
 const w2s=(x,y)=>[(x-cam.x)*cam.z+cw/2,(y-cam.y)*cam.z+ch/2];
 const pr=p=>Math.max(3,p.size*Math.sqrt(cam.z));
 const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
@@ -291,14 +293,48 @@ mini.addEventListener('pointerdown',e=>{if(!G)return;mdrag=true;mini.setPointerC
 mini.addEventListener('pointermove',e=>{if(mdrag)mjump(e)});
 mini.addEventListener('pointerup',()=>mdrag=false);mini.addEventListener('pointercancel',()=>mdrag=false);
 
-/* ---------- wiring ---------- */
+/* ---------- inicio y nueva partida ---------- */
+let opt=(()=>{try{return Object.assign({},DEFOPT,JSON.parse(localStorage.getItem(OPTKEY))||{})}catch(e){return Object.assign({},DEFOPT)}})();opt.seed='';
+const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[k,v.n,v.pl+' planetas'])],
+ ['shape','Forma',Object.entries(SHAPES).map(([k,v])=>[k,v])],
+ ['rivals','Imperios rivales',[1,2,3,4,5].map(n=>[n,String(n)])],
+ ['diff','Dificultad',Object.entries(DIFF).map(([k,v])=>[k,v.n])]];
 function renderRaces(){$('#races').innerHTML=RACES.map((r,i)=>`<button class="rc" data-r="${i}" aria-pressed="${i===pickRace}" style="border-color:${i===pickRace?r.col:'var(--line)'}">${emblem(i)}<b style="color:${r.col}">${r.n}</b><small>${r.emp} · clima ideal ${r.temp}° (±${r.tol}°)</small><small>${r.d}<br><span style="color:var(--ink)">${traits(r)}</span></small></button>`).join('')}
-function chooseRace(){renderRaces();$('#rcancel').hidden=!G;document.querySelectorAll('.ov').forEach(o=>o.hidden=true);$('#racec').hidden=false}
+function renderSetup(){renderRaces();
+ $('#opts').innerHTML=OPTS.map(([k,n,vs])=>`<div class="og"><h3>${n}</h3><div class="seg" role="group" aria-label="${n}">${vs.map(([v,l,sub])=>`<button data-o="${k}" data-v="${v}" aria-pressed="${String(opt[k])===String(v)}">${l}${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>${k==='diff'?`<p class="note">${DIFF[opt.diff].d}</p>`:''}</div>`).join('');
+ $('#setwarn').hidden=!(G&&!G.over)}
+function openSetup(){$('#seedi').value='';renderSetup();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);$('#racec').hidden=false;$('#bfound').focus()}
 $('#races').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)return;pickRace=+b.dataset.r;renderRaces()});
-$('#bfound').onclick=()=>{const first=!G;$('#racec').hidden=true;newGame(pickRace);outl=!mobile();$('#toasts').innerHTML='';render();if(first)$('#help').hidden=false};
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;opt[k]=k==='rivals'?+b.dataset.v:b.dataset.v;renderSetup()});
+$('#seedr').onclick=()=>{$('#seedi').value=newSeed()};
+$('#bfound').onclick=()=>{const first=!G;opt.seed=$('#seedi').value.trim().toUpperCase().slice(0,16);try{localStorage.setItem(OPTKEY,JSON.stringify(Object.assign({},opt,{seed:''})))}catch(e){}
+ newGame(pickRace,opt);opt.seed='';genBg();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);outl=!mobile();$('#toasts').innerHTML='';render();if(first)openHelp()};
+$('#rcancel').onclick=showTitle;
+function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;let st='';
+ for(let i=0;i<300;i++)st+=`<circle cx="${Math.random()*1700|0}" cy="${Math.random()*900|0}" r="${(Math.random()*1.3+.2).toFixed(2)}" opacity="${(Math.random()*.6+.25).toFixed(2)}"/>`;
+ const fl=[['aco',930,560,3.4],['des',1060,470,2.3],['cru',1010,660,2.1],['fra',1150,560,1.6],['fra',1120,720,1.4],['exp',1240,640,1.2]].map(([t,x,y,k])=>`<g transform="translate(${x} ${y}) rotate(196) scale(${k})"><path d="M-9 0H-26" stroke="#9fe9ff" stroke-width="${(3/k).toFixed(2)}" opacity=".5" stroke-linecap="round"/><path d="${SHIP[t]}" fill="#c9d6ec" stroke="#04060e" stroke-width="${(1.2/k).toFixed(2)}"/></g>`).join('');
+ b.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice"><defs>
+ <radialGradient id="tn1"><stop offset="0" stop-color="#5a3cb0" stop-opacity=".55"/><stop offset="1" stop-color="#5a3cb0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="tn2"><stop offset="0" stop-color="#1e7fa0" stop-opacity=".5"/><stop offset="1" stop-color="#1e7fa0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="tn3"><stop offset="0" stop-color="#a0326e" stop-opacity=".35"/><stop offset="1" stop-color="#a0326e" stop-opacity="0"/></radialGradient>
+ <radialGradient id="tpl" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#9fe3d8"/><stop offset=".45" stop-color="#2f7c8c"/><stop offset="1" stop-color="#0b1a33"/></radialGradient>
+ <linearGradient id="tsh" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#03050c" stop-opacity="0"/><stop offset=".85" stop-color="#03050c" stop-opacity=".92"/></linearGradient>
+ <radialGradient id="tat" r=".5"><stop offset=".86" stop-color="#7fe6ff" stop-opacity="0"/><stop offset=".93" stop-color="#7fe6ff" stop-opacity=".35"/><stop offset="1" stop-color="#7fe6ff" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="1150" cy="260" rx="620" ry="380" fill="url(#tn1)"/><ellipse cx="620" cy="760" rx="700" ry="330" fill="url(#tn2)"/><ellipse cx="1450" cy="760" rx="420" ry="300" fill="url(#tn3)"/>
+ <g class="tstars" fill="#e4ecff">${st}</g>
+ <circle cx="1290" cy="300" r="300" fill="url(#tat)"/>
+ <ellipse cx="1290" cy="300" rx="420" ry="70" fill="none" stroke="#bcd7e6" stroke-opacity=".22" stroke-width="16" transform="rotate(-14 1290 300)"/>
+ <circle cx="1290" cy="300" r="250" fill="url(#tpl)"/><circle cx="1290" cy="300" r="250" fill="url(#tsh)"/>
+ <path d="M870 300a420 70 0 0 0 840 0" fill="none" stroke="#bcd7e6" stroke-opacity=".32" stroke-width="16" transform="rotate(-14 1290 300)"/>
+ <circle cx="880" cy="150" r="26" fill="#6d7690"/><circle cx="888" cy="158" r="26" fill="#03050c" opacity=".55"/>
+ <g class="tfleet">${fl}</g></svg>`}
+function showTitle(){document.querySelectorAll('.ov').forEach(o=>o.hidden=true);titleArt();$('#tcont').hidden=!G;
+ if(G)$('#tcontd').textContent=`${emp(0)} · turno ${G.turn}${G.over?' · partida terminada':''}`;$('#titlec').hidden=false;(G?$('#tcont'):$('#tnew')).focus()}
+function openHelp(){$('#helpi').textContent=G?`${G.f.length>2?(G.f.length-1)+' imperios rivales compiten':'Un imperio rival compite'} contigo por ${G.planets.length} planetas. Ganas cuando ningún rival conserva planetas ni naves.`:'Varios imperios rivales compiten contigo por los planetas de la galaxia. Ganas cuando ningún rival conserva planetas ni naves.';$('#help').hidden=false}
+$('#tcont').onclick=()=>{$('#titlec').hidden=true;render();if(G.over)showEnd();else showEvent()};
+$('#tnew').onclick=openSetup;$('#thelp').onclick=openHelp;$('#tcred').onclick=()=>{$('#cred').hidden=false};
 $('#endb').onclick=()=>{if(G)endTurn()};
-$('#bhelp').onclick=()=>{$('#help').hidden=false};$('#bnew').onclick=()=>{$('#newc').hidden=false};
-$('#bnewok').onclick=chooseRace;$('#bnew2').onclick=chooseRace;
+$('#bhelp').onclick=openHelp;$('#bmenu').onclick=showTitle;$('#bnew2').onclick=openSetup;
 $('#mtog').onclick=()=>{outl=!outl;render()};
 const ANOMART=`<svg class="evart" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="eg" cx=".35" cy=".35"><stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#26304e"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="none" stroke="var(--ac)" stroke-dasharray="3 6" opacity=".6"/><circle cx="60" cy="60" r="32" fill="url(#eg)"/><ellipse cx="60" cy="60" rx="50" ry="12" fill="none" stroke="var(--ac)" stroke-width="2" transform="rotate(-18 60 60)"/><circle cx="102" cy="44" r="4" fill="var(--ac)"/></svg>`;
 const evCtx=e=>({e,o:e.o,p:e.p!=null?P(e.p):null,s:e.s!=null?G.ships.find(x=>x.id===e.s)||null:null});
@@ -330,7 +366,7 @@ const pane=$('#pane');
 pane.addEventListener('input',e=>{if(e.target.dataset.a!=='tax'||!sel)return;const p=P(sel.id);p.tax=+e.target.value;$('#taxh').textContent=`Impuestos ${p.tax} %`;$('#taxn').textContent=taxNote(p)});
 pane.addEventListener('change',e=>{if(e.target.dataset.a==='tax'){save();render()}});
 document.addEventListener('keydown',e=>{if(!G)return;const open=[...document.querySelectorAll('.ov')].filter(o=>!o.hidden);
- if(e.key==='Escape'){if(open.length){open.forEach(o=>{if(o.id!=='evc'&&o.id!=='racec')o.hidden=true})}else{closeCtx();sel=null;view=null;render()}return}
+ if(e.key==='Escape'){if(open.length){open.forEach(o=>{if(o.id!=='evc'&&o.id!=='racec'&&o.id!=='titlec')o.hidden=true})}else{closeCtx();sel=null;view=null;render()}return}
  if(open.length||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
  const k=e.key.toLowerCase(),step=80/cam.z,ae=document.activeElement;
  if(k==='enter'){if(ae===document.body||ae===cv||ae===$('#endb')){e.preventDefault();endTurn()}return}
@@ -345,4 +381,5 @@ document.addEventListener('keydown',e=>{if(!G)return;const open=[...document.que
 addEventListener('resize',()=>{if(G){if(!mobile()&&!outl)outl=true;render()}});
 
 G=loadGame();
-if(G){initMeta();for(const s of G.ships){if(s.cap===undefined)s.cap=null}center(home());cam.z=.9;updVis();render();if(G.over)showEnd();else showEvent()}else chooseRace();
+if(G){initMeta();for(const s of G.ships){if(s.cap===undefined)s.cap=null}genBg();center(home());cam.z=.9;updVis();render()}
+showTitle();

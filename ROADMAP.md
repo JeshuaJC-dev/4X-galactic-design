@@ -21,8 +21,8 @@ Marca con `[x]` lo que vayas terminando.
 
 Lo que hace que una partida tenga principio, nudo y final.
 
-- [ ] **Pantalla de inicio** con imagen de portada, "Continuar", "Nueva partida", "Cómo jugar" y créditos. (S)
-- [ ] **Opciones de partida**: tamaño de galaxia (pequeña 30, media 54, grande 90 planetas), número de rivales (1–5), dificultad (la IA recibe bonos o penalizaciones), semilla para repetir una galaxia, forma de la galaxia (disco, espiral, anillo, cúmulos). (M)
+- [x] **Pantalla de inicio** con imagen de portada, "Continuar", "Nueva partida", "Cómo jugar" y créditos. (S) — La portada se dibuja con código hasta que exista `assets/portada`.
+- [x] **Opciones de partida**: tamaño de galaxia (pequeña 30, media 54, grande 90 planetas), número de rivales (1–5), dificultad (la IA recibe bonos o penalizaciones), semilla para repetir una galaxia, forma de la galaxia (disco, espiral, anillo, cúmulos). (M)
 - [ ] **Varias formas de ganar**, elegibles al empezar: (M)
   - Conquista: eliminar a todos los rivales (ya existe).
   - Dominio: controlar el 60 % de los planetas.
