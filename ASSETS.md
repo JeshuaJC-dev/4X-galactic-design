@@ -8,7 +8,7 @@ Lista de imágenes a crear (por ejemplo con una IA de imágenes). Guárdalas en 
 - **Estilo propio.** No pidas el estilo de ningún juego existente.
 - **Formato PNG.** Con fondo transparente donde se indica. Luego se convierten a WebP y se reducen para que el juego cargue rápido (objetivo: menos de 300 KB cada una).
 - **Sin texto dentro de las imágenes.**
-- Las páginas de Claude no pueden cargar imágenes de otras webs: todas tienen que estar dentro del proyecto.
+- El juego no puede cargar imágenes de otras webs: todas tienen que estar dentro del proyecto.
 
 ## Primer lote (unas 30 imágenes, el mayor cambio visual)
 
