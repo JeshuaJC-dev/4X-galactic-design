@@ -52,7 +52,12 @@ function renderSide(){let h='';
  else if(view==='emp')h=empHTML();else if(view==='sci')h=sciHTML();else if(view==='log')h=logHTML();else if(view==='dip')h=dipHTML();else if(view==='vic')h=vicHTML();
  $('#side').hidden=!view;if(!view)return;
  const pane=$('#pane'),k=viewKey(),keep=pane.dataset.k===k?pane.scrollTop:0;pane.innerHTML=h;pane.scrollTop=keep;pane.dataset.k=k}
-function renderLens(){$('#lens').innerHTML=[['pol','Política'],['hab','Clima'],['res','Recursos']].map(([k,n])=>`<button data-lens="${k}" aria-pressed="${lens===k}" title="Vista del mapa: ${n}">${n}</button>`).join('')}
+const RESC={ore:'#e8c37a',fuel:'#6fd0ff'};
+const swc=c=>`<i style="background:${c}"></i>`;
+function renderLens(){$('#lens').innerHTML=[['pol','Política'],['hab','Clima'],['res','Recursos']].map(([k,n])=>`<button data-lens="${k}" aria-pressed="${lens===k}" title="Vista del mapa: ${n}">${n}</button>`).join('');
+ const lg=$('#lleg');lg.hidden=lens==='pol';
+ lg.innerHTML=lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><span style="color:${RESC.fuel}">${ico('fuel')}Combustible</span><small>Lo que queda en la veta de cada planeta</small>`
+  :lens==='hab'?`<span>${swc('#7be08f')}Buena</span><span>${swc('#f4c14e')}Media</span><span>${swc('#ff7b6b')}Mala</span><small>Habitabilidad para tu especie</small>`:''}
 
 function yields(p){const m=mineRate(p);return `<div class="yl"><span title="Créditos por turno">${ico('cr')}+${income(p).toFixed(0)}</span><span title="Investigación por turno">${ico('sci')}+${research(p).toFixed(0)}</span><span title="Mineral por turno">${ico('ore')}+${Math.min(p.dOre,m*.6).toFixed(0)}</span><span title="Combustible por turno">${ico('fuel')}+${Math.min(p.dFuel,m*.4).toFixed(0)}</span></div>`}
 function tempBar(p){const r=RC(0),t=tolr(0),lo=Math.max(0,r.temp-t),hi=Math.min(100,r.temp+t),h=Math.round(hab(p,0)*100);
@@ -226,6 +231,13 @@ const w2s=(x,y)=>[(x-cam.x)*cam.z+cw/2,(y-cam.y)*cam.z+ch/2];
 const pr=p=>Math.max(3,p.size*Math.sqrt(cam.z));
 const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
 const habCol=h=>h>=.6?'#7be08f':h>=.3?'#f4c14e':'#ff7b6b';
+const ICP={};for(const k of ['ore','fuel'])ICP[k]=new Path2D(ICON[k].match(/d="([^"]+)"/)[1]);
+const fk=v=>v>=1000?(v/1000).toFixed(1).replace('.',',')+'k':String(Math.round(v));
+// fila de recursos bajo el nombre del planeta: icono con su color y cantidad
+function resRow(cx,y,items){ctx.font='600 11px "IBM Plex Sans",sans-serif';const ts=items.map(([k,v])=>fk(v)),ws=ts.map(t=>ctx.measureText(t).width),gap=9,iw=13;
+ let x=cx-(ws.reduce((a,w)=>a+w+iw+3,0)+gap*(items.length-1))/2;ctx.textAlign='left';
+ items.forEach(([k],i)=>{ctx.save();ctx.translate(x,y-10);ctx.scale(.8,.8);ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='rgba(4,6,14,.9)';ctx.stroke(ICP[k]);ctx.fillStyle=rgba(RESC[k],.35);ctx.fill(ICP[k]);ctx.lineWidth=1.8;ctx.strokeStyle=RESC[k];ctx.stroke(ICP[k]);ctx.restore();
+  label(ts[i],x+iw+3,y,RESC[k]);x+=iw+3+ws[i]+gap});ctx.textAlign='center'}
 function label(t,x,y,c){ctx.lineWidth=3;ctx.strokeStyle='rgba(4,6,14,.85)';ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y)}
 function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#04060e';ctx.fillRect(0,0,cw,ch);
@@ -253,11 +265,11 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
   let lc=o>=0?col(o):hb>=.6?'#9fe6b0':'rgba(185,195,220,.8)',lt=p.name;
   if(lens==='pol'){if(o>=0){ctx.strokeStyle=col(o);ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke();if(p.yard&&(o===0||(k&&k.yard))){ctx.fillStyle=col(o);ctx.fillRect(x-r-9,y-r-9,5,5)}}}
   else if(lens==='hab'){ctx.strokeStyle=habCol(hb);ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke();lc=habCol(hb);lt+=' · '+Math.round(hb*100)+'%'}
-  else{const w=1+Math.min(7,p.dOre/400);ctx.strokeStyle='#d9b26a';ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r+3+w/2,0,7);ctx.stroke();lc='#e8cf9c';lt+=' · '+(p.dOre/1000).toFixed(1)+'k'}
+  else{for(const [k,v,a0] of [['ore',p.dOre,Math.PI/2],['fuel',p.dFuel,-Math.PI/2]]){const w=1+Math.min(6,v/350);ctx.strokeStyle=RESC[k];ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r+3+w/2,a0+.12,a0+Math.PI-.12);ctx.stroke()}lc='rgba(220,228,245,.85)'}
   const gt=G.f.find(f=>f.gate&&f.gate.p===p.id);if(gt&&(gt.id===0||G.known[p.id])){ctx.strokeStyle='#f4c14e';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.arc(x,y,r+15,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11px "IBM Plex Sans",sans-serif';label('Puerta Estelar · '+gt.gate.left+' t',x,y-r-20,'#f4c14e')}
   const isSel=sel&&sel.k==='p'&&sel.id===p.id,isHov=hov&&hov.k==='p'&&hov.id===p.id;
   if(isSel||isHov){ctx.strokeStyle=isSel?'#fff':'rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,r+10,0,7);ctx.stroke();ctx.setLineDash([])}
-  if(cam.z>.5||o===0||isSel||isHov||lens!=='pol'){ctx.font=(isSel?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(lt,x,y+r+18,lc)}}
+  if(cam.z>.5||o===0||isSel||isHov||lens!=='pol'){ctx.font=(isSel?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(lt,x,y+r+18,lc);if(lens==='res')resRow(x,y+r+33,[['ore',p.dOre],['fuel',p.dFuel]])}}
  // fleets as stacks
  stacks=[];const gm=new Map();
  for(const s of G.ships){if(!visS.has(s.id))continue;const key=(s.at!=null?'p'+s.at:Math.round(s.x)+','+Math.round(s.y))+'|'+s.owner;if(!gm.has(key))gm.set(key,[]);gm.get(key).push(s)}
