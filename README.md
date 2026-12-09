@@ -1,0 +1,22 @@
+# Imperios del Vacío
+
+Juego de estrategia espacial por turnos (4X) para un jugador, que se juega en el navegador. Sin dependencias ni servidor: todo el juego es un único `index.html`.
+
+- Eliges una de 6 especies, cada una con su temperatura ideal y sus rasgos.
+- Colonizas planetas según su temperatura, gestionas economía (impuestos, minas, fábricas, laboratorios), investigas 5 ramas de ciencia y construyes 7 tipos de nave.
+- Te enfrentas a 3 imperios de la IA con personalidad y diplomacia (paz, guerra, comercio, tributos).
+- Sucesos con decisiones, anomalías al explorar y objetivos con recompensa.
+
+## Cómo jugar en local
+
+Abre `index.html` en el navegador. La partida se guarda sola en `localStorage`.
+
+## Cómo modificarlo
+
+El código fuente está en `src/` y se junta en `index.html` con:
+
+```
+python3 build.py
+```
+
+No edites `index.html` a mano: se sobrescribe al compilar.

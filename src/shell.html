@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imperios del Vacío</title>
+<meta name="claude:search" content="Juego de estrategia espacial por turnos para un jugador, en el navegador. Eliges una especie con su clima ideal, colonizas planetas según su temperatura, investigas un árbol de ciencia, construyes flotas y te enfrentas a tres imperios de la IA. Interfaz de 4X con mapa galáctico a pantalla completa, barra de recursos, lista de planetas y naves, avisos, minimapa, vistas del mapa y órdenes con clic derecho.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a commander's console at night: terse, numeric, calm; every number one glance away.
+   IDEA: a strategy HUD laid over a live star chart: resource bar, outliner, context panel, alerts, end-turn.
+   PICTURE: the full-screen galaxy map with fleets as ship silhouettes, routes ticked per turn, lenses and a minimap.
+   COLOUR and TYPE: near-black space, glass panels, species colour as the accent; Oxanium titles, IBM Plex Sans body.
+   LAYOUT: map fills the viewport; HUD floats at its edges; on phones panels become bottom sheets. */
+:root{color-scheme:dark;--bg:#060914;--glass:rgba(11,16,30,.9);--pan2:#141c33;--line:#233056;--ink:#e7ecf6;--dim:#97a3c0;--ac:#4fd8ef;--bad:#ff7b6b;--ok:#7be08f;--warn:#f4c14e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+button{font:600 14px 'IBM Plex Sans',sans-serif;color:var(--ink);background:var(--pan2);border:1px solid var(--line);border-radius:8px;min-height:38px;padding:0 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:#4a5d92}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.38;cursor:not-allowed}
+.pri{background:var(--ac);color:#05080f;border-color:var(--ac)}
+.i{width:16px;height:16px;flex:none;vertical-align:-3px}
+/* top bar */
+#top{display:flex;align-items:center;gap:10px;padding:6px 10px;background:linear-gradient(#0e1530,#090d1c);border-bottom:1px solid var(--line);z-index:5}
+#top h1{font:700 18px/1 Oxanium,sans-serif;margin:0 6px 0 4px;white-space:nowrap}
+#res{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;background:transparent;border:1px solid transparent;font-weight:400;white-space:nowrap;padding:0 9px}
+.chip b{font-variant-numeric:tabular-nums}.chip em{font-style:normal;font-size:12px;color:var(--ok)}.chip em.n{color:var(--bad)}
+.chip .i{color:var(--dim)}.chip.on{border-color:var(--line);background:var(--pan2)}
+.tb{display:flex;gap:6px}
+/* map */
+#wrap{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;background:#04060e}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:default}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+/* outliner */
+#outl{position:absolute;left:10px;top:10px;bottom:212px;width:250px;display:flex;flex-direction:column;overflow:hidden}
+#outl[hidden]{display:none}
+#ol{overflow-y:auto;padding:6px;flex:1}
+.oh{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 4px;color:var(--dim);font-size:12.5px;font-weight:600}
+.ol{display:flex;width:100%;align-items:center;gap:8px;justify-content:space-between;text-align:left;background:none;border:1px solid transparent;font-weight:400;min-height:34px;padding:0 8px}
+.ol:hover{background:var(--pan2)}.ol.on{background:var(--pan2);border-color:var(--ac)}
+.ol .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.ol .mt{color:var(--dim);font-size:12.5px;white-space:nowrap}.ol .mt em{font-style:normal;color:var(--warn)}
+/* side panel */
+#side{position:absolute;right:10px;top:10px;bottom:150px;width:380px;display:flex;flex-direction:column;overflow:hidden}
+#side[hidden]{display:none}
+#sx{position:absolute;right:8px;top:8px;width:36px;min-height:36px;padding:0;background:transparent;border-color:transparent;font-size:18px;color:var(--dim);z-index:1}
+#pane{overflow-y:auto;padding:16px 16px 22px}
+h2{font:700 24px/1.08 Oxanium,sans-serif;margin:0;text-wrap:balance;padding-right:34px}
+h3{font:600 13px/1.3 'IBM Plex Sans',sans-serif;color:var(--dim);margin:18px 0 8px}
+.sub{margin:2px 0 0;color:var(--dim)}
+.hd{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;margin-right:6px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.kv div{background:var(--pan2);border-radius:8px;padding:7px 10px}
+.kv small{display:block;color:var(--dim);font-size:12.5px}
+.kv b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.yl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.yl span{display:flex;align-items:center;gap:5px;background:var(--pan2);border-radius:99px;padding:3px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.meter{height:8px;background:var(--pan2);border-radius:4px;overflow:hidden;margin:4px 0 2px}.meter i{display:block;height:100%;background:var(--ac)}
+.ml{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim)}
+.tbar{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#3b6fd8,#36a2b8 30%,#6db36d 50%,#d9a441 72%,#d8573b);margin:6px 0 2px}
+.tz{position:absolute;top:-3px;bottom:-3px;border:2px solid #fff;border-radius:8px;opacity:.85}
+.tp{position:absolute;top:-6px;width:3px;height:26px;margin-left:-1.5px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #04060e}
+.note{color:var(--dim);font-size:13px;margin:8px 0 0}
+.bad{color:var(--bad)}.good{color:var(--ok)}.warn{color:var(--warn)}
+input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.tile{background:var(--pan2);border-radius:10px;padding:9px 10px}
+.tile b{display:block}.tile small{display:block;color:var(--dim);font-size:12px;line-height:1.35;margin:2px 0 7px}
+.tile .btns{display:flex;gap:5px}.tile .btns button{flex:1;min-height:34px;padding:0}
+.tile .cnt{float:right;font-variant-numeric:tabular-nums;color:var(--dim);font-size:12.5px}
+.scards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.sc{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 8px;text-align:left;padding:8px 9px;height:auto;font-weight:400;align-items:center}
+.sc svg{grid-row:span 2}.sc b{font-size:13.5px}.sc small{color:var(--dim);font-size:12px;line-height:1.3}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.list{display:grid;gap:4px}
+.lr{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;font-weight:400;min-height:36px}
+.lr small{color:var(--dim)}
+.tech{background:var(--pan2);border:1px solid transparent;border-radius:10px;padding:11px 12px;margin-bottom:8px}
+.tech.on{border-color:var(--ac)}
+.th{display:flex;justify-content:space-between;align-items:center;gap:10px}.th span{color:var(--dim);font-size:13px;white-space:nowrap}
+.pips{display:flex;gap:3px;margin:8px 0}.pips i{flex:1;height:5px;border-radius:3px;background:#26314f}.pips i.f{background:var(--ac)}
+.bar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 2em;align-items:center;gap:10px;padding:3px 0;font-size:13.5px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:7px;background:var(--pan2);border-radius:4px;overflow:hidden}.track i{display:block;height:100%}
+.log button{display:block;width:100%;text-align:left;font-weight:400;background:none;border:0;border-bottom:1px solid #1a2442;border-radius:0;min-height:0;padding:7px 2px;color:var(--dim)}
+.log button[data-p]:hover{color:var(--ink)}.log small{color:#5f6b88;margin-right:6px}.log .g{color:var(--ok)}.log .r{color:var(--bad)}
+/* bottom left: minimap + lenses */
+#bl{position:absolute;left:10px;bottom:10px;width:250px;padding:8px}
+#mini{display:block;width:100%;aspect-ratio:1.4;border-radius:8px;background:#050811;cursor:pointer;touch-action:none}
+.lens{display:flex;gap:4px;margin-top:8px}.lens button{flex:1;min-height:32px;padding:0 4px;font-size:12.5px;font-weight:600}
+.lens button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.zoom{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;min-height:40px;padding:0;font-size:18px;background:var(--glass)}
+#side:not([hidden])~.zoom{right:400px}
+/* bottom right: alerts + end turn */
+#br{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:380px}
+.al{display:flex;align-items:center;gap:8px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;min-height:36px;backdrop-filter:blur(8px)}
+.al .i{color:var(--warn)}.al.b .i{color:var(--bad)}.al.r .i{color:var(--ac)}
+#endb{min-height:62px;min-width:220px;padding:6px 22px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+#endb b{font:700 19px Oxanium,sans-serif}#endb small{font-size:12px;opacity:.75}
+/* floating bits */
+#tip{position:absolute;pointer-events:none;padding:8px 10px;font-size:13px;max-width:260px;z-index:6;border-radius:9px}
+#tip[hidden],#ctx[hidden]{display:none}
+#tip b{font-family:Oxanium,sans-serif;font-size:15px}
+#ctx{position:absolute;z-index:7;padding:6px;display:grid;gap:4px;min-width:210px}
+#ctx button{text-align:left;display:flex;justify-content:space-between;gap:10px;font-weight:600}
+#ctx small{color:var(--dim);font-weight:400}
+#toasts{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:grid;gap:6px;width:min(420px,calc(100% - 560px));z-index:6;pointer-events:none}
+.toast{pointer-events:auto;text-align:left;font-weight:400;min-height:0;padding:9px 12px;background:var(--glass);backdrop-filter:blur(8px);border-left:3px solid var(--dim)}
+.toast.g{border-left-color:var(--ok)}.toast.r{border-left-color:var(--bad)}
+@media(prefers-reduced-motion:no-preference){.toast{animation:tin .35s ease-out}@keyframes tin{from{opacity:0;transform:translateY(-8px)}}}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(2,4,10,.78);display:grid;place-items:center;padding:16px;z-index:10}
+.ov[hidden]{display:none}
+.card{background:#0c1222;border:1px solid var(--line);border-radius:14px;max-width:580px;width:100%;padding:24px;max-height:92dvh;overflow:auto;font-size:15px}
+.card.wide{max-width:960px}
+.card h2{font-size:30px;margin-bottom:10px;padding:0}
+.card ul{padding-left:20px;margin:0 0 16px}.card li{margin-bottom:5px}
+.card p{margin:0 0 14px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+kbd{font:600 12px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+.races{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:18px}
+.rc{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;text-align:left;padding:14px;font-weight:400;height:auto;align-items:start;border-width:2px}
+.rc svg{grid-row:span 3}.rc b{font:700 19px/1.1 Oxanium,sans-serif}.rc small{color:var(--dim);font-size:13px;line-height:1.4}
+.rc[aria-pressed=true]{background:#18223c}
+.opt{display:block;width:100%;text-align:left;padding:10px 14px;margin-bottom:8px;height:auto;min-height:52px}.opt b{display:block;font-size:15px}.opt small{display:block;color:var(--dim);font-weight:400;font-size:13px;margin-top:2px}.opt:not(:disabled):hover{border-color:var(--ac)}
+.evp{display:grid;place-items:center;width:132px;height:132px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 70%);box-shadow:0 0 0 2px var(--c,var(--line)) inset}
+.mis{padding:6px 8px 8px;border-radius:8px}.mis span{display:block;font-size:13.5px;line-height:1.3}.mis small{color:var(--dim);font-size:12px}.mis .meter{margin-top:4px;height:5px}
+.opbar{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#c8473a,#5b6480 50%,#4fae6a);margin:4px 0 2px}.opbar i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #04060e}
+.tech.warb{border-color:rgba(255,123,107,.6)}
+.acts button small{font-weight:400;color:inherit;opacity:.75}
+.danger{background:#7a2219;border-color:var(--bad)}
+.evart{display:block;margin:0 auto 14px;width:120px;height:120px}
+.res{background:var(--pan2);border-radius:8px;padding:10px 12px;font-weight:600}
+#mtog{display:none}
+@media(max-width:1100px){#outl{width:220px}#bl{width:220px}#side{width:340px}#side:not([hidden])~.zoom{right:360px}#toasts{width:min(380px,calc(100% - 500px))}}
+@media(max-width:760px){
+ #top{flex-wrap:wrap;gap:4px 8px}#top h1{font-size:16px}#res{order:3;flex-basis:100%}.tb button{padding:0 9px;min-height:34px}
+ #outl{left:8px;right:8px;top:56px;bottom:86px;width:auto;z-index:4}
+ #bl{left:8px;top:8px;bottom:auto;width:auto;padding:4px;display:flex;gap:4px}#mini{display:none}.lens{margin:0}#mtog{display:block;min-height:32px;font-size:12.5px}
+ .zoom{display:none}
+ #side{left:6px;right:6px;bottom:94px;top:auto;width:auto;max-height:54%;z-index:4}
+ #br{left:8px;right:8px;bottom:8px;max-width:none;flex-direction:row;align-items:stretch;justify-content:flex-end}
+ #al{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;flex:1}.al{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:30px;font-size:12.5px;padding:0 9px;display:block;text-align:left}.al .i{margin-right:6px}
+ #endb{min-width:0;min-height:52px;padding:4px 16px}
+ #toasts{top:52px;width:calc(100% - 16px)}
+}
+@media(min-width:761px){#al{display:flex;flex-direction:column;align-items:flex-end;gap:6px}}
+</style></head><body>
+<header id="top">
+ <h1>Imperios del Vacío</h1>
+ <div id="res"></div>
+ <div class="tb"><button id="bhelp">Ayuda</button><button id="bnew">Nueva</button></div>
+</header>
+<div id="wrap">
+ <canvas id="map" aria-label="Mapa galáctico"></canvas>
+ <div id="outl" class="glass"><div id="ol"></div></div>
+ <div id="bl" class="glass"><canvas id="mini" aria-label="Minimapa"></canvas><button id="mtog">Lista</button><div class="lens" id="lens"></div></div>
+ <div id="side" class="glass" hidden><button id="sx" data-a="close" aria-label="Cerrar panel">×</button><div id="pane"></div></div>
+ <div class="zoom"><button data-a="zin" aria-label="Acercar">+</button><button data-a="zout" aria-label="Alejar">−</button><button data-a="home" aria-label="Centrar en tu mundo natal" style="font-size:13px">⌂</button></div>
+ <div id="br"><div id="al"></div><button id="endb" class="pri"><b>Fin del turno</b><small id="endt2"></small></button></div>
+ <div id="toasts"></div>
+ <div id="tip" class="glass" hidden></div>
+ <div id="ctx" class="glass" hidden></div>
+</div>
+<div class="ov" id="racec" hidden><div class="card wide">
+ <h2>Elige tu especie</h2>
+ <p>Cada especie prospera en una temperatura distinta y tiene sus propios rasgos. Los tres imperios rivales serán de otras especies.</p>
+ <div class="races" id="races"></div>
+ <div class="btns"><button class="pri" id="bfound">Fundar imperio</button><button data-close id="rcancel">Cancelar</button></div>
+</div></div>
+<div class="ov" id="help" hidden><div class="card">
+ <h2>Cómo jugar</h2>
+ <p>Diriges un imperio joven. Tres rivales compiten por los mismos 54 planetas. Ganas cuando ninguno conserva planetas ni naves.</p>
+ <ul>
+  <li><b>Órdenes.</b> Selecciona una nave o una flota y toca un planeta para enviarla. Con ratón, el clic derecho envía directamente. Al pasar el ratón verás cuántos turnos tarda.</li>
+  <li><b>Avisos.</b> Abajo a la derecha aparece lo que necesita tu atención: naves sin órdenes, astilleros libres, investigación por elegir, amenazas.</li>
+  <li><b>Temperatura.</b> Cada especie tiene un rango de temperatura. Fuera de él un planeta alberga poca población. Usa la vista Clima del mapa para ver dónde colonizar.</li>
+  <li><b>Economía.</b> Impuestos y fábricas dan créditos; minas, mineral y combustible, que se quedan en cada planeta. Con impuestos por encima del 15 % la población baja.</li>
+  <li><b>Ciencia.</b> Población y laboratorios investigan la rama elegida: mejores naves, industria, más planetas habitables y nuevos diseños.</li>
+  <li><b>Objetivos y sucesos.</b> Arriba a la izquierda tienes tres objetivos con recompensa. Las anomalías y los sucesos de tu imperio te obligan a elegir: algunas opciones son seguras y otras arriesgadas.</li>
+  <li><b>Diplomacia.</b> Cada imperio tiene un líder con personalidad. Puedes comerciar, regalar, exigir tributo, firmar la paz o declarar la guerra. Con quien estés en paz no habrá combates.</li>
+  <li><b>Combate.</b> Se resuelve al coincidir en un planeta. Un planeta sin defensas ni naves propias cae ante naves de guerra. Las flotas viajan juntas a la velocidad de la más lenta.</li>
+ </ul>
+ <p><kbd>Intro</kbd> fin del turno · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>P</kbd> diplomacia · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> registro · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vistas del mapa</p>
+ <button class="pri" data-close>Al mando</button>
+</div></div>
+<div class="ov" id="newc" hidden><div class="card"><h2>¿Nueva partida?</h2><p>Se generará una galaxia nueva y se perderá la partida en curso.</p><div class="btns"><button class="pri" id="bnewok">Elegir especie</button><button data-close>Seguir jugando</button></div></div></div>
+<div class="ov" id="evc" hidden><div class="card"><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
+<div class="ov" id="endc" hidden><div class="card"><h2 id="endt"></h2><p id="endp"></p><div class="btns"><button class="pri" id="bnew2">Nueva partida</button><button data-close>Ver el mapa</button></div></div></div>
+<script>
+{
+/*LOGIC*/
+/*META*/
+/*UI*/
+}
+</script></body></html>
