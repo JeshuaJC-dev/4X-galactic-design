@@ -102,7 +102,6 @@ Lo que hace que una partida tenga principio, nudo y final.
 ## 8. Interfaz y comodidad
 
 - [x] **Avance automático**: los turnos pasan solos (1 turno cada 2 s, 1 s o 0,5 s) y se detienen con sucesos, combates o avisos nuevos, elegibles en sus opciones. Las naves se deslizan entre turnos. Tecla Espacio. (S)
-
 - [ ] **Tutorial guiado** en las primeras partidas (resaltar botones paso a paso). (M)
 - [ ] **Exploración automática** para exploradores. (S)
 - [ ] **Rutas de carguero repetitivas** (llevar mineral de A a B cada vez). (M)
