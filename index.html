@@ -908,10 +908,12 @@ function ai(o){
    else if(p.dOre>1200&&cnt('minero')<2)p.spec='minero';
    else if(p.fac>=12&&cnt('industrial')<2)p.spec='industrial'}}
  const cols=myS.filter(s=>s.type==='col'),free=G.planets.filter(p=>p.owner<0&&!isGas(p));
+ let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
  const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=5*MAXL,gp=wantGate?mine.filter(p=>p.yard).sort((a,b)=>b.ore-a.ore)[0]:null;
  if(gp&&f.cr>=GATE.cr&&gp.ore>=GATE.ore)startGate(o,gp);
  for(const y of mine.filter(p=>p.yard&&!wantGate)){
   if(cols.length<Math.min(3,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
+  else if(G.turn>12&&nWar>=3&&nTro<Math.min(3,1+Math.floor(nWar/5))&&f.cr>T.tro.cr+60){if(buildShip(y,'tro'))nTro++}
   else if(G.turn>4){const best=['aco','des','cru','fra'].find(k=>unl(o,k)&&y.ore>=shipCost(y,k).ore)||'fra';if(!buildShip(y,best)&&G.turn%3===0&&f.cr>shipCost(y,'fra').cr*2)buildShip(y,'fra')}}
  if(f.cr>700){const c=mine.find(p=>!p.yard&&p.pop>80&&p.ore>=150);if(c)buildYard(c)}
  if(!wantGate&&TL(o,'bio')>=TERRA_REQ&&f.cr>850){const tp=mine.find(p=>!p.terra&&needsTerra(p,o)&&(Math.abs(p.temp-RC(o).temp)>=20||(p.feats||[]).includes('toxica'))&&canTerra(p));if(tp)buildTerra(tp)}
@@ -934,24 +936,51 @@ function ai(o){
   if(s.cargo.pop>0){if(p.owner<0)unload(s,p);else pick(s)}
   else if(p.owner===o&&p.pop>50){take(s,p,'pop',Math.min(80,p.pop-35));take(s,p,'ore',30);pick(s)}
   else{const h=nearest(s,mine.filter(q=>q.pop>60));if(h&&h.id!==p.id)sendToward(s,h)}}
- const idle=myS.filter(s=>T[s.type].atk>0&&s.dest==null&&s.at!=null);
+ const war=myS.filter(s=>T[s.type].atk>0),idle=war.filter(s=>s.dest==null&&s.at!=null);
  for(const s of idle){const pl=P(s.at);if(pl.owner===o&&pl.yard&&f.cr>280&&upgradeDiff(s)>=2)upgradeShip(s,pl)}
- const power=idle.reduce((a,s)=>a+shSt(s).atk,0);
+ // almirantes
+ if(f.cr>550&&war.length>=5&&admCount(o)<maxAdm(o)){const c=war.filter(s=>!s.adm).sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];if(c)recruitAdm(c,RC(o).pers==='agresivo'?'ofe':'ten')}
  const gates=G.f.filter(x=>x.alive&&x.gate&&hostile(o,x.id)).sort((a,b)=>a.gate.left-b.gate.left);
  const criShip=G.crisis&&G.crisis.active?G.ships.find(s=>s.type==='cri_q'&&s.at!=null):null;
- if(f.gate){
-  const gp0=P(f.gate.p);
-  for(const s of idle)if(s.at!==gp0.id)sendToward(s,gp0);
- }else if(gates.length&&idle.length>=2){
-  const tg=P(gates[0].gate.p);
-  for(const s of idle)if(s.at!==tg.id)sendToward(s,tg);
- }else if(criShip&&idle.length>=3){
-  const tg=P(criShip.at);
-  for(const s of idle)if(s.at!==tg.id)sendToward(s,tg);
- }else if(idle.length>=4||power>=65){
-  const c={x:idle.reduce((a,s)=>a+s.x,0)/idle.length,y:idle.reduce((a,s)=>a+s.y,0)/idle.length};
-  const tg=nearest(c,G.planets.filter(p=>p.owner>=0&&hostile(o,p.owner)),p=>p.def*8);
-  if(tg)for(const s of idle)if(s.at!==tg.id)sendToward(s,tg)}
+ if(f.gate){const gp0=P(f.gate.p);for(const s of idle)if(s.at!==gp0.id){s.post='agr';sendToward(s,gp0)}return}
+ if(gates.length&&idle.length>=2){const tg=P(gates[0].gate.p);for(const s of idle)if(s.at!==tg.id){s.post='agr';sendToward(s,tg)}else s.post='ase';
+  // con tropas, para poder ocupar el planeta de la Puerta y detenerla
+  const have=G.ships.filter(x=>x.owner===o&&T[x.type].troop&&(x.at===tg.id||x.goal===tg.id||x.dest===tg.id)).length;
+  for(const t of myS.filter(t=>T[t.type].troop&&t.dest==null&&t.at!=null&&t.at!==tg.id).sort((a,b)=>dst(a,tg)-dst(b,tg)).slice(0,Math.max(0,troopsNeed(tg)-have)))sendToward(t,tg);
+  if(f.cr>T.tro.cr+40&&have+myS.filter(t=>T[t.type].troop).length<troopsNeed(tg)){const y=nearest(tg,mine.filter(q=>canBuildHere(q)&&canAfford(q,shipCost(q,'tro'))));if(y)buildShip(y,'tro')}
+  return}
+ if(criShip&&idle.length>=3){const tg=P(criShip.at);for(const s of idle)if(s.at!==tg.id){s.post='agr';sendToward(s,tg)}return}
+ const foeAt=(p,r)=>G.ships.filter(x=>T[x.type].atk>0&&hostile(o,x.owner)&&(r?dst(x,p)<=r:x.at===p.id)).reduce((a,x)=>a+shSt(x).atk,0);
+ const p_def=p=>p.def*2*(1+.15*TL(p.owner,'def'))*pm(p,'def');
+ const defOf=p=>p.def*2*(1+.15*TL(p.owner,'def'))*pm(p,'def')+G.ships.filter(x=>x.at===p.id&&x.owner===p.owner&&T[x.type].atk>0).reduce((a,x)=>a+shSt(x).atk,0);
+ // 0. repostar: naves con poco combustible en un planeta sin reservas van a un gigante gaseoso o a un planeta propio con combustible
+ for(const s of idle){const x=shSt(s),here=P(s.at);if(s.fuel>=x.tank*.4||isGas(here)||(here.owner===o&&here.fuel>=x.tank*.5))continue;
+  const dp=nearest(s,G.planets.filter(q=>q.id!==s.at&&((isGas(q)&&q.fuel+q.dFuel>60)||(q.owner===o&&q.fuel>x.tank))&&dst(s,q)*x.fc*1.05<=s.fuel));if(dp)sendToward(s,dp)}
+ let pool=idle.filter(s=>s.dest==null&&(P(s.at).owner===o||!(P(s.at).owner>=0&&hostile(o,P(s.at).owner))));
+ // 1. defender los planetas propios amenazados
+ // amenaza real: naves enemigas que están en el planeta, van hacia él o están a punto de llegar
+ const incoming=p=>G.ships.filter(x=>T[x.type].atk>0&&hostile(o,x.owner)&&(x.at===p.id||x.dest===p.id||x.goal===p.id||(x.at==null&&dst(x,p)<=80))).reduce((a,x)=>a+shSt(x).atk,0);
+ const thr=mine.map(p=>({p,a:incoming(p)})).filter(x=>x.a>p_def(x.p)).sort((a,b)=>b.p.pop-a.p.pop).slice(0,2);
+ for(const {p,a} of thr){let got=G.ships.filter(x=>x.owner===o&&T[x.type].atk>0&&(x.at===p.id||x.dest===p.id||x.goal===p.id)).reduce((s,x)=>s+shSt(x).atk,0)+p.def*2;
+  for(const s of pool.slice().sort((a,b)=>dst(a,p)-dst(b,p))){if(got>=a*1.1)break;if(s.at===p.id){got+=shSt(s).atk;pool=pool.filter(x=>x!==s);continue}if(dst(s,p)>450)continue;s.post='def';sendToward(s,p);if(s.dest!=null){got+=shSt(s).atk;pool=pool.filter(x=>x!==s)}}}
+ // 2. flotas ya en un planeta enemigo: asedian y piden tropas
+ for(const s of idle.filter(s=>{const q=P(s.at);return q.owner>=0&&hostile(o,q.owner)}))s.post='ase';
+ const tros=myS.filter(s=>T[s.type].troop&&s.dest==null&&s.at!=null);
+ for(const tg of G.planets.filter(q=>q.owner>=0&&hostile(o,q.owner)&&G.ships.some(x=>x.at===q.id&&x.owner===o&&T[x.type].atk>0))){
+  const need=troopsNeed(tg)-G.ships.filter(x=>x.owner===o&&T[x.type].troop&&(x.at===tg.id||x.goal===tg.id||x.dest===tg.id)).length;
+  for(const t of tros.filter(t=>t.at!==tg.id).sort((a,b)=>dst(a,tg)-dst(b,tg)).slice(0,Math.max(0,need)))sendToward(t,tg)}
+ // 3. ataque: reunir la flota en un planeta propio y lanzarla cuando haya ventaja clara
+ if(f.war&&(P(f.war.tg).owner<0||!hostile(o,P(f.war.tg).owner)||P(f.war.rally).owner!==o||G.turn-f.war.t>40))f.war=null;
+ const power=pool.reduce((a,s)=>a+shSt(s).atk,0);
+ if(!f.war&&pool.length>=3){const c={x:pool.reduce((a,s)=>a+s.x,0)/pool.length,y:pool.reduce((a,s)=>a+s.y,0)/pool.length};
+  const cand=G.planets.filter(p=>p.owner>=0&&hostile(o,p.owner)&&defOf(p)*1.3<power+40);
+  const tg=nearest(c,cand,p=>defOf(p)*6-p.pop*.5);
+  if(tg){const rally=nearest(tg,mine.filter(q=>!thr.some(x=>x.p===q)));if(rally)f.war={tg:tg.id,rally:rally.id,t:G.turn}}}
+ if(f.war){const tg=P(f.war.tg),rally=P(f.war.rally),at=pool.filter(s=>s.at===rally.id),gp=at.reduce((a,s)=>a+shSt(s).atk,0);
+  if(at.length>=2&&gp>=defOf(tg)*1.3+10){for(const s of at){s.post='eva';sendToward(s,tg)}
+   const tr=tros.filter(t=>t.at===rally.id).slice(0,troopsNeed(tg));for(const t of tr)sendToward(t,tg);f.war=null}
+  else{for(const s of pool)if(s.at!==rally.id){s.post='agr';sendToward(s,rally)}
+   for(const t of tros)if(t.at!==rally.id&&P(t.at).owner===o)sendToward(t,rally)}}
 }
 
 function endTurn(){
