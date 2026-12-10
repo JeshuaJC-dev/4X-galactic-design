@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Imperios del Vacío</title>
+<meta name="theme-color" content="#05070f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Imperios">
 <meta name="description" content="Juego de estrategia espacial por turnos para un jugador, en el navegador. Eliges una especie con su clima ideal, colonizas planetas según su temperatura, investigas un árbol de ciencia, construyes flotas y te enfrentas a entre uno y cinco imperios de la IA. Interfaz de 4X con mapa galáctico a pantalla completa, barra de recursos, lista de planetas y naves, avisos, minimapa, vistas del mapa y órdenes con clic derecho.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -2551,6 +2552,10 @@ addEventListener('resize',()=>{if(G){if(!mobile()&&!outl)outl=true;render()}});
 
 G=loadGame();
 if(G){initMeta();for(const s of G.ships){if(s.cap===undefined)s.cap=null}genBg();center(home());cam.z=.9;updVis();render()}
+/* ---------- web instalable: solo cuando se sirve por http(s), no al abrir el archivo directamente ---------- */
+if(/^https?:$/.test(location.protocol)){
+ for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','iconos/apple-touch-icon.png'],['icon','iconos/icono-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)}
+ if('serviceWorker' in navigator&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 showTitle();
 
 }

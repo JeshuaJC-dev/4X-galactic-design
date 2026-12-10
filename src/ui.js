@@ -1103,4 +1103,8 @@ addEventListener('resize',()=>{if(G){if(!mobile()&&!outl)outl=true;render()}});
 
 G=loadGame();
 if(G){initMeta();for(const s of G.ships){if(s.cap===undefined)s.cap=null}genBg();center(home());cam.z=.9;updVis();render()}
+/* ---------- web instalable: solo cuando se sirve por http(s), no al abrir el archivo directamente ---------- */
+if(/^https?:$/.test(location.protocol)){
+ for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','iconos/apple-touch-icon.png'],['icon','iconos/icono-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)}
+ if('serviceWorker' in navigator&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 showTitle();
