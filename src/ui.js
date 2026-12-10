@@ -98,8 +98,8 @@ function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>
  `<button class="chip" data-v="emp" title="Combustible en tus planetas y extracción por turno">${ico('fuel')}<b>${fmt(sum('fuel'))}</b><em>+${fmt(fuR)}</em></button>`+
  `<button class="chip" data-v="emp" title="Planetas y naves">${ico('pl')}<b>${mp.length}</b>${ico('ship')}<b>${myS().length}</b></button>`+
  `<button class="chip${view==='doc'?' on':''}" data-v="doc" title="Cohesión, Doctrinas y Sendas de Ascensión (tecla T)">${ico('doc')}<b>${fmt(f.coh||0)}</b>${canAscend(0)||canUnlockDoc(0)?'<em title="Disponible">●</em>':''}</button>`+
- `<button class="chip${view==='dip'?' on':''}" data-v="dip" title="Relaciones con otros imperios y Consejo Galáctico">${ico('flag')}<b>Diplomacia</b>${(()=>{const w=G.dip.filter(d=>d&&d.state==='war').length,cv=G.council&&G.council.vote&&G.council.vote.votes[0]==null;return w?`<em class="n">${w} guerra${w>1?'s':''}</em>`:cv?'<em>voto</em>':''})()}</button>`+
- `<button class="chip${view==='log'?' on':''}" data-v="log" title="Diario de situaciones y registro">${ico('turn')}<b>Registro</b></button>`;
+ `<button class="chip${view==='dip'?' on':''}" data-v="dip" title="Relaciones con otros imperios y Consejo Galáctico" aria-label="Diplomacia">${ico('flag')}<b class="lbl">Diplomacia</b>${(()=>{const w=G.dip.filter(d=>d&&d.state==='war').length,cv=G.council&&G.council.vote&&G.council.vote.votes[0]==null;return w?`<em class="n">${w} guerra${w>1?'s':''}</em>`:cv?'<em>voto</em>':''})()}</button>`+
+ `<button class="chip${view==='log'?' on':''}" data-v="log" title="Diario de situaciones y registro" aria-label="Registro">${ico('turn')}<b class="lbl">Registro</b></button>`;
 }
 function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
  const ps=myP().sort((a,b)=>b.pop-a.pop),ss=myS(),ids=selIds();
@@ -190,7 +190,7 @@ function planetHTML(p){
   <div class="kv" style="margin-top:12px"><div><small>Población máx. para ti</small><b>${maxPop(p,0)}k</b></div><div><small>Veta de mineral</small><b>${fmt(p.dOre)}</b></div><div><small>Veta de combustible</small><b>${fmt(p.dFuel)}</b></div>${k&&k.o>=0?`<div><small>Población</small><b>${k.pop}k</b></div><div><small>Defensas</small><b>${k.def}</b></div>`:''}</div>
   <p class="note">${inR.has(p.id)?'Bajo la vigilancia de tus sensores.':'Datos del turno '+k.t+'.'}${!G.visited[p.id]&&k.o<0?' Sin visitar: puede esconder rasgos o anomalías.':''}${k.o<0?' Lleva un colonizador con colonos para fundar una colonia.':''}</p>`}${orbitHTML(p)}`}
  const g=growth(p)*100,mp=maxPop(p),st_=stab(p),stLbl=st_>=75?'Próspero (+10 % prod.)':st_>=40?'Estable':st_>=25?'Inestable (−20 % prod.)':'¡Disturbios! (−20 % prod.)',stCls=st_>=75?'good':st_<40?'bad':'';
- let h=`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sendHTML(p)}${yields(p)}${featBadges(p)}
+ let h=`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard&&p.spec!=='astillero'?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sendHTML(p)}${yields(p)}${featBadges(p)}
  <div class="ml"><span>Población ${fmt(p.pop)}k de ${mp}k</span><span>${g>0?'+':''}${g.toFixed(1)} % por turno</span></div><div class="meter"><i style="width:${Math.min(100,p.pop/mp*100)}%"></i></div>
  <div class="ml" style="margin-top:8px"><span>Estabilidad <b>${st_} %</b></span><span class="${stCls}">${stLbl}</span></div><div class="meter"><i style="width:${st_}%;background:${st_>=75?'var(--ok)':st_<40?'var(--bad)':'var(--warn)'}"></i></div>
  ${tempBar(p)}
@@ -418,7 +418,7 @@ function getAlerts(){const f=G.f[0],a=[];
  const y=myP().filter(p=>canBuildHere(p)&&!(p.queue&&p.queue.length)&&canAfford(p,shipCost(p,'exp')));if(y.length)a.push({k:'yard',t:`${y.length} astillero${y.length>1?'s':''} libre${y.length>1?'s':''}`,i:'flag',list:y});
  return a}
 function renderAlerts(){$('#al').innerHTML=G.over?'':getAlerts().map(x=>`<button class="al ${x.c||''}${autoHot===x.k?' hot':''}" data-al="${x.k}">${ico(x.i||'warn')}${x.t}</button>`).join('');
- const br=$('#br'),sd=$('#side');if(br&&sd)sd.style.bottom=mobile()?'':(br.offsetHeight+18)+'px'}
+ const br=$('#br'),sd=$('#side');if(br&&sd)sd.style.bottom=(br.offsetHeight+(mobile()?10:18))+'px'}
 function alertAct(k){if(autoHot===k)autoHot=null;const a=getAlerts().find(x=>x.k===k);if(!a)return;
  if(k==='bat'){openBattle(a.list[0].id);return}
  if(k==='res'){view='sci';render();return}
@@ -429,7 +429,8 @@ function alertAct(k){if(autoHot===k)autoHot=null;const a=getAlerts().find(x=>x.k
 let toastT=[];
 function toasts(list){const box=$('#toasts');toastT.forEach(clearTimeout);toastT=[];box.innerHTML='';
  const rank=l=>l.c==='r'?0:l.c==='g'?1:2;
- list.filter(l=>l.c||l.p!=null).sort((a,b)=>rank(a)-rank(b)).slice(0,4).forEach((l,i)=>{const b=document.createElement('button');b.className='toast '+l.c;b.textContent=l.m+(l.b!=null?' · ver informe':'');if(l.b!=null)b.dataset.bat=l.b;else if(l.p!=null)b.dataset.p=l.p;box.appendChild(b);toastT.push(setTimeout(()=>b.remove(),6500+i*600))})}
+ const seen=new Map();for(const l of list.filter(l=>l.c||l.p!=null)){const k=l.m+'|'+l.c;if(seen.has(k))seen.get(k).n++;else seen.set(k,{l,n:1})}
+ [...seen.values()].sort((a,b)=>rank(a.l)-rank(b.l)).slice(0,4).forEach(({l,n},i)=>{const b=document.createElement('button');b.className='toast '+l.c;b.textContent=l.m+(n>1?` (×${n})`:'')+(l.b!=null?' · ver informe':'');if(l.b!=null)b.dataset.bat=l.b;else if(l.p!=null)b.dataset.p=l.p;box.appendChild(b);toastT.push(setTimeout(()=>b.remove(),6500+i*600))})}
 function openCtx(x,y,pid){const ss=movers(),p=P(pid),tr=trip(ss,p),c=$('#ctx');
  c.innerHTML=`<button data-a="ctxmove" data-id="${pid}">Mover ${ss.length>1?'flota':'nave'} aquí <small class="${tr.ok?'':'bad'}">${tr.n} turno${tr.n>1?'s':''}${tr.ok?'':' · falta combustible'}</small></button><button data-sp="${pid}">Ver ${p.name}</button>`;
  c.hidden=false;const w=c.offsetWidth,h=c.offsetHeight;c.style.left=Math.max(6,Math.min(cw-w-6,x+10))+'px';c.style.top=Math.max(6,Math.min(ch-h-6,y+10))+'px'}
@@ -589,7 +590,7 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
   ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke();ctx.setLineDash([]);
   for(const [px,py,pl] of [[x1,y1,pa],[x2,y2,pb]])if(G.known[pl.id]){ctx.strokeStyle='#b68cff';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(px,py,pr(pl)+8,0,7);ctx.stroke()}
   ctx.restore()}
- ctx.fillStyle=rgba(me,.05);for(const [x,y,r] of sensors(0)){const [sx,sy]=w2s(x,y);ctx.beginPath();ctx.arc(sx,sy,r*cam.z,0,7);ctx.fill()}
+ ctx.fillStyle=rgba(me,.05);ctx.beginPath();for(const [x,y,r] of sensors(0)){const [sx,sy]=w2s(x,y);ctx.moveTo(sx+r*cam.z,sy);ctx.arc(sx,sy,r*cam.z,0,7)}ctx.fill('nonzero');
  ctx.font='600 12px "IBM Plex Sans",sans-serif';ctx.textAlign='center';
  // routes with per-turn ticks (supports multi-hop hyperlanes)
  for(const s of G.ships){if(s.owner!==0||s.dest==null)continue;const d=P(s.dest),on=ids.has(s.id),[a,b]=w2s(...gw(s)),[c,e]=w2s(d.x,d.y),dd=Math.hypot(d.x-s.x,d.y-s.y),sp=Math.min(shSt(s).spd,s.cap||1e9);
@@ -714,7 +715,7 @@ const mini=$('#mini'),mctx=mini.getContext('2d');
 function drawMini(){if(!G||mini.offsetParent===null)return;const w=mini.clientWidth,h=mini.clientHeight;if(!w)return;
  if(mini.width!==Math.round(w*dpr)){mini.width=Math.round(w*dpr);mini.height=Math.round(h*dpr)}
  mctx.setTransform(dpr,0,0,dpr,0,0);const k=w/W;mctx.fillStyle='#050811';mctx.fillRect(0,0,w,h);
- mctx.fillStyle=rgba(col(0),.08);for(const [x,y,r] of sensors(0)){mctx.beginPath();mctx.arc(x*k,y*k,r*k,0,7);mctx.fill()}
+ mctx.fillStyle=rgba(col(0),.08);mctx.beginPath();for(const [x,y,r] of sensors(0)){mctx.moveTo(x*k+r*k,y*k);mctx.arc(x*k,y*k,r*k,0,7)}mctx.fill('nonzero');
  for(const p of G.planets){const kn=G.known[p.id],o=p.owner===0?0:kn?kn.o:-2;mctx.fillStyle=o>=0?col(o):kn?'#8d97b0':'#3a4460';mctx.beginPath();mctx.arc(p.x*k,p.y*k,o>=0?2.8:1.7,0,7);mctx.fill()}
  const vw=cw/cam.z*k,vh=ch/cam.z*k;mctx.strokeStyle='rgba(255,255,255,.75)';mctx.lineWidth=1;mctx.strokeRect(cam.x*k-vw/2,cam.y*k-vh/2,vw,vh)}
 let mdrag=false;const mjump=e=>{const r=mini.getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*W;cam.y=(e.clientY-r.top)/r.height*H;closeCtx();draw();drawMini()};
