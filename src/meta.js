@@ -101,9 +101,8 @@ function stepThreats(){
    if(cur.owner>=0&&hostile(PIR,cur.owner)){
     const steal=Math.min(25,Math.floor(G.f[cur.owner].cr));
     if(steal>0){G.f[cur.owner].cr-=steal;if(cur.owner===0)log(`Corsarios piratas saquean ${steal} créditos en ${cur.name}.`,'r',cur.id)}
-    if(baseShip&&baseShip.at!=null&&s.fuel>=dst(s,P(baseShip.at))*shSt(s).fc){s.dest=baseShip.at;continue}}
-   if(baseShip&&s.at===baseShip.at)s.fuel=T.pir.tank;
-   const tgs=G.planets.filter(p=>p.owner>=0&&hostile(PIR,p.owner)&&dst(s,p)*shSt(s).fc<=s.fuel);
+    if(baseShip&&baseShip.at!=null){s.dest=baseShip.at;continue}}
+   const tgs=G.planets.filter(p=>p.owner>=0&&hostile(PIR,p.owner));
    if(tgs.length){const tg=nearest(s,tgs,p=>p.def*10-(p.owner===0&&G.dip.some(d=>d&&d.trade)?60:0));if(tg&&tg.id!==s.at)s.dest=tg.id}
    else if(baseShip&&baseShip.at!=null&&s.at!==baseShip.at)s.dest=baseShip.at;
   }
@@ -203,9 +202,9 @@ const EV={
  veta:{t:'Veta colosal',d:c=>`El núcleo de ${c.p.name} es extraordinariamente rico en metales pesados.`,o:[
   {l:'Registrarla para una futura colonia',h:'+1.500 de mineral en la veta',f:c=>{c.p.dOre+=1500;c.p.ore+=100;return `La veta de ${c.p.name} crece en 1.500 de mineral. Colonízalo para explotarla.`}},
   {l:'Vender los derechos de extracción',h:'+200 créditos',f:()=>{G.f[0].cr+=200;return 'Un consorcio minero paga 200 créditos por los derechos.'}}]},
- deuterio:{t:'Océano de deuterio',d:c=>`Bajo la corteza de ${c.p.name} se extiende un mar de combustible.`,o:[
-  {l:'Cartografiar el yacimiento',h:'+1.200 de combustible en la veta',f:c=>{c.p.dFuel+=1200;c.p.fuel+=150;return 'El yacimiento queda registrado para el futuro.'}},
-  {l:'Bombear y vender el excedente',h:'+90 créditos y depósito lleno',f:c=>{G.f[0].cr+=90;if(c.s)c.s.fuel=T[c.s.type].tank;return 'Llenas el depósito y vendes el resto por 90 créditos.'}}]},
+ deuterio:{t:'Océano de deuterio',d:c=>`Bajo la corteza de ${c.p.name} se extiende un mar de deuterio, muy codiciado por la industria.`,o:[
+  {l:'Cartografiar el yacimiento',h:'+600 de mineral en la veta',f:c=>{c.p.dOre+=600;return 'El yacimiento queda registrado para el futuro.'}},
+  {l:'Vender los derechos de extracción',h:'+150 créditos',f:()=>{G.f[0].cr+=150;return 'Una compañía minera paga 150 créditos por los derechos.'}}]},
  biosfera:{t:'Biosfera singular',d:c=>`La vida microbiana de ${c.p.name} sintetiza proteínas que nadie había visto.`,o:[
   {l:'Tomar muestras',h:'+45 de investigación',f:()=>{G.f[0].rp+=45;return 'Las muestras llegan intactas al laboratorio. +45 de investigación.'}},
   {l:'Llevar los microbios a tu mundo natal',h:'60 %: gran avance biológico · 40 %: una plaga',f:()=>{const h=homeP();if(Math.random()<.6){if(TL(0,'bio')<MAXL){G.f[0].tech.bio++;return `Los microbios mejoran tus cultivos. Biología sube al nivel ${TL(0,'bio')}.`}G.f[0].rp+=100;return '+100 de investigación.'}if(h)h.pop*=.85;return `Una plaga se extiende por ${h?h.name:'tu mundo'}: pierdes el 15 % de la población.`}}]},
@@ -279,7 +278,7 @@ const EV={
   {l:'Recoger solo datos orbitales',h:'+90 de investigación · cierra la cadena',f:()=>{G.f[0].rp+=90;endChain('prec');return 'Obtienes 90 de investigación sin arriesgar recursos.'}}]},
  ch_prec_3:{t:'La bóveda precursora (III/III)',d:c=>`Las puertas cuánticas de ${c.p.name} ceden al fin. Dentro aguardan tres reliquias intactas, pero el núcleo solo mantendrá energía para recuperar una.`,o:[
   {l:'Archivo tecnológico',h:'+2 niveles de ciencia al azar',f:()=>{endChain('prec');moment('Abres la bóveda precursora y recuperas su archivo científico.','g');return randTech('Primer hallazgo:')+' '+randTech('Segundo hallazgo:')}},
-  {l:'Astillero oculto',h:'Ganas un Crucero precursor en tu mundo natal',f:()=>{endChain('prec');const h=homeP();if(h){const lv={prop:Math.min(MAXL,TL(0,'prop')+2),arm:Math.min(MAXL,TL(0,'arm')+2),def:Math.min(MAXL,TL(0,'def')+2)},m=st('cru',0,lv).hp;const s={id:G.nid++,owner:0,type:'cru',lv,x:h.x,y:h.y,at:h.id,dest:null,hp:m,mhp:m,fuel:T.cru.tank,cargo:{pop:0,ore:0},name:'Crucero precursor'};G.ships.push(s)}moment('Reactivas un Crucero precursor de la bóveda.','g');return 'Un Crucero de tecnología avanzada se incorpora a tu flota en tu mundo natal.'}},
+  {l:'Astillero oculto',h:'Ganas un Crucero precursor en tu mundo natal',f:()=>{endChain('prec');const h=homeP();if(h){const lv={prop:Math.min(MAXL,TL(0,'prop')+2),arm:Math.min(MAXL,TL(0,'arm')+2),def:Math.min(MAXL,TL(0,'def')+2)},m=st('cru',0,lv).hp;const s={id:G.nid++,owner:0,type:'cru',lv,x:h.x,y:h.y,at:h.id,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:'Crucero precursor'};G.ships.push(s)}moment('Reactivas un Crucero precursor de la bóveda.','g');return 'Un Crucero de tecnología avanzada se incorpora a tu flota en tu mundo natal.'}},
   {l:'Núcleo de riqueza',h:'+500 créditos y +500 mineral en tu mundo natal',f:()=>{endChain('prec');G.f[0].cr+=500;const h=homeP();if(h)h.ore+=500;moment('Recuperas el tesoro mineral de la bóveda precursora.','g');return '+500 créditos y +500 de mineral almacenados en tu mundo natal.'}}]},
  ch_merc_1:{t:'Flotilla errante (I/III)',d:c=>`Mercaderes nómadas sin bandera piden permiso para atracar en ${c.p.name} y abrir un mercado temporal.`,o:[
   {l:'Conceder puerto franco',h:'Podría abrir una gran ruta comercial (continúa la cadena)',f:()=>{advChain(2,6);return 'La flotilla atraca y promete regresar con una propuesta mayor.'}},
@@ -357,15 +356,21 @@ const VIC={
  dip:{n:'Diplomática',v:'Victoria diplomática',d:'Mantén la paz, el comercio y una opinión amistosa con todos los imperios supervivientes durante 20 turnos seguidos.'},
  eco:{n:'Económica',v:'Victoria económica',d:'Acumula una gran reserva de créditos.'},
  score:{n:'Por puntos',v:'Victoria por puntos',d:'Ten la mejor puntuación al llegar al límite de turnos.'}};
-const GATE={cr:4000,ore:1300,t:16},DIPT=20,DOMF=.6;
+const GATE={cr:4000,ore:1000,t:16},DIPT=20,DOMF=.6;
 const ecoGoal=()=>({s:8000,m:12000,l:16000})[G.opt.size]||12000;
 const domNeed=()=>Math.ceil(G.planets.filter(p=>!isGas(p)).length*DOMF);
 const techSum=o=>Object.values(G.f[o].tech).reduce((a,b)=>a+b,0);
 const nameOf=o=>o===0||(G.dip[o]&&G.dip[o].met)?empA(o):'un imperio desconocido';
 const NameOf=o=>{const s=nameOf(o);return s[0].toUpperCase()+s.slice(1)};
-function score(o){const f=G.f[o],ps=G.planets.filter(p=>p.owner===o);
- const r={pl:ps.length*10,pop:Math.round(ps.reduce((a,p)=>a+p.pop,0)/10),sci:techSum(o)*15,fl:Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk+s.mhp*.1,0)/4),mis:o?0:(G.stats.mis||0)*5};
- r.tot=r.pl+r.pop+r.sci+r.fl+r.mis;return r}
+// socios: imperios con acuerdo comercial en paz (con el jugador) o alianza (entre IAs)
+function partnersOf(o){const out=[];if(o===0){for(let i=1;i<G.f.length;i++)if(G.f[i].alive&&G.dip[i]&&G.dip[i].trade&&G.dip[i].state==='paz')out.push(i);return out}
+ if(G.f[0].alive&&G.dip[o]&&G.dip[o].trade&&G.dip[o].state==='paz')out.push(0);
+ for(const x of G.f)if(x.id&&x.id!==o&&x.alive&&getAid(o,x.id)&&getAid(o,x.id).state==='ali')out.push(x.id);return out}
+function baseScore(o){const f=G.f[o],ps=G.planets.filter(p=>p.owner===o);
+ const r={pl:ps.length*10,pop:Math.round(ps.reduce((a,p)=>a+p.pop,0)/10),sci:techSum(o)*15,fl:Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk+s.mhp*.1,0)/4),
+  eco:Math.round((ps.reduce((a,p)=>a+income(p),0)+(f.trd||0))/2),rel:(f.relics||[]).length*40,thr:(f.thr||0)*10,mis:o?0:(G.stats.mis||0)*5};
+ r.base=r.pl+r.pop+r.sci+r.fl+r.eco+r.rel+r.thr+r.mis;return r}
+function score(o){const r=baseScore(o);r.soc=Math.round(partnersOf(o).reduce((a,i)=>a+baseScore(i).base,0)*.1);r.tot=r.base+r.soc;return r}
 const ranking=()=>G.f.filter(f=>f.alive).map(f=>({o:f.id,s:score(f.id).tot})).sort((a,b)=>b.s-a.s);
 const dipCond=i=>{const d=G.dip[i];return{met:d.met,paz:d.state==='paz',trade:d.trade,op:d.op>=50}};
 const dipOk=()=>{const r=rivals().filter(i=>G.f[i].alive);return r.length>0&&r.every(i=>Object.values(dipCond(i)).every(Boolean))};
@@ -380,10 +385,13 @@ function startGate(o,p){const f=G.f[o];if(f.gate||techSum(o)<5*MAXL||!p.yard||p.
 function endGame(win,k,o){G.over=win?'win':'lose';G.end={k,o,t:G.turn};moment(win?(VIC[k]?VIC[k].v:'Victoria')+'.':k==='fall'?'Tu imperio cae.':`Derrota: ${nameOf(o)} ${vb(o,'gana','ganan')} la partida.`,win?'g':'r');log(win?`${VIC[k]?VIC[k].v:'Victoria'}: ${empA(0)} ${vb(0,'triunfa','triunfan')}.`:k==='fall'?'Tu imperio ha caído.':`Derrota: ${nameOf(o)} ${vb(o,'gana','ganan')} la partida.`,win?'g':'r')}
 function checkVictory(){const V=G.opt.vic;
  if(!G.f[0].alive)return endGame(false,'fall',-1);
+ if(G.endless)return; // tras ganar, el jugador sigue sin más condiciones de victoria
  if(G.f.slice(1).every(f=>!f.alive))return endGame(true,'conq',0);
  for(const f of G.f){if(!f.gate)continue;const p=P(f.gate.p);
   if(!f.alive||p.owner!==f.id){moment(f.id===0?`Pierdes la Puerta Estelar de ${p.name}.`:`Cae la Puerta Estelar de ${nameOf(f.id)}.`,f.id===0?'r':'g');log(f.id===0?`Has perdido ${p.name}: la Puerta Estelar queda abandonada.`:`La Puerta Estelar de ${nameOf(f.id)} en ${p.name} ha sido destruida.`,f.id===0?'r':'g',p.id);f.gate=null;continue}
-  if(--f.gate.left<=0)return endGame(f.id===0,'sci',f.id)}
+  // un asedio sobre el planeta de la Puerta detiene la obra mientras dure
+  if(besieged(p)){if(!f.gate.sg&&(f.id===0||G.known[p.id]))log(f.id===0?`¡${p.name} está bajo asedio! La Puerta Estelar no avanza hasta que lo liberes.`:`El asedio de ${p.name} detiene la Puerta Estelar de ${nameOf(f.id)}.`,f.id===0?'r':'g',p.id);f.gate.sg=1;continue}
+  f.gate.sg=0;if(--f.gate.left<=0)return endGame(f.id===0,'sci',f.id)}
  if(V.dom){const need=domNeed();for(const f of G.f)if(f.alive&&G.planets.filter(p=>p.owner===f.id).length>=need)return endGame(f.id===0,'dom',f.id)}
  if(V.eco&&G.f[0].cr>=ecoGoal())return endGame(true,'eco',0);
  if(V.dip){const was=G.vic.dip;G.vic.dip=dipOk()?was+1:0;if(was&&!G.vic.dip)log('Se rompe la armonía diplomática: el recuento de la victoria diplomática vuelve a cero.','r');if(G.vic.dip>=DIPT)return endGame(true,'dip',0)}

@@ -8,9 +8,9 @@ Marca con `[x]` lo que vayas terminando.
 
 - [x] Galaxia aleatoria de 54 planetas con niebla de guerra.
 - [x] 12 especies con temperatura ideal, tolerancia y rasgos.
-- [x] Economía: impuestos, población, minas, fábricas, laboratorios, defensas, astilleros, mineral y combustible por planeta.
+- [x] Economía: impuestos, población, minas, fábricas, laboratorios, defensas, astilleros y mineral por planeta; importación de mineral.
 - [x] Ciencia: 5 ramas de 6 niveles; desbloquea crucero, destructor y acorazado.
-- [x] 7 tipos de nave, flotas, combustible, reparación en planetas propios.
+- [x] 7 tipos de nave, flotas, reparación en planetas propios. El combustible se sustituyó por **suministro** (desgaste lejos de tus planetas y estaciones) y **mantenimiento** por turno.
 - [x] Combate automático y conquista de planetas.
 - [x] 3 imperios de IA que colonizan, investigan y atacan.
 - [x] Diplomacia con el jugador: líderes con personalidad, opinión, paz y guerra, comercio, tributos, regalos.
@@ -43,7 +43,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [x] **Terraformación**: proyecto planetario (320 cr + 180 min) que mueve la temperatura 5° por turno hacia la ideal y purifica atmósferas tóxicas. Requiere Biología 3. (S)
 - [x] **Niebla de exploración espacial**: los sistemas sin escanear ocultan su tipo, sprite, habitabilidad, recursos, rasgos y agujeros de gusano hasta entrar en el alcance de tus sensores; descubrir mundos habitables lanza aviso y pulso en el mapa. (S)
 - [x] **Red de rutas estelares (hipervías)**: modo de galaxia opcional (`Espacio libre` o `Rutas estelares`) que conecta los planetas en una red con cuellos de botella estratégicos y enrutamiento multi-salto. (M)
-- [ ] **Elementos del mapa**: (L) — *Nebulosas* (reducen sensores enemigos a la mitad) y *Agujeros de gusano* (salto en 1 turno sin combustible) ya implementados; quedan:
+- [ ] **Elementos del mapa**: (L) — *Nebulosas* (reducen sensores enemigos a la mitad) y *Agujeros de gusano* (salto en 1 turno) ya implementados; quedan:
   - Campos de asteroides: frenan a las flotas, pero se pueden minar.
   - Agujeros negros: impiden pasar y dan investigación si los estudias.
   - Estrellas de neutrones: dañan a las naves que se quedan cerca.
@@ -52,6 +52,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [x] **Edictos de imperio**: 4 políticas activables con Cohesión (*Sobrecarga Industrial*, *Fomento Científico*, *Ley Marcial* y *Flota de Emergencia*) con coste de mantenimiento y compensaciones claras. (S)
 - [x] **Excavaciones arqueológicas**: proyectos de 4 turnos en planetas propios con *Ruinas antiguas* o *Mundo hogar abandonado* que otorgan Reliquias permanentes del imperio. (M)
 - [x] **Biosferas y obstáculos**: vida nativa con ventajas y desventajas que se puede estudiar, aprovechar o erradicar, y obstáculos que restan población y espacio de construcción hasta despejarlos con la ciencia necesaria. (M)
+- [x] **Puntuación ampliada**: economía, reliquias, amenazas abatidas (Crisis y leviatanes) y el 10 % de la puntuación de tus socios, además de planetas, población, ciencia, flota y objetivos. Tras ganar puedes seguir jugando. (S)
 - [x] **Red comercial interna**: los planetas envían su comercio a la capital o a una Lonja; las naves hostiles cortan las rutas. Lente *Comercio*. (M)
 - [ ] **Edificios únicos** por planeta con espacios limitados (centro de investigación, bolsa de comercio, escudo planetario, ascensor orbital). (M)
 
