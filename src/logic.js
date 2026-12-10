@@ -25,6 +25,7 @@ const T={
  exp:{n:'Explorador',spd:95,hp:12,atk:0,cr:40,ore:15,tank:120,fc:.08,cargo:0,scan:160},
  col:{n:'Colonizador',spd:55,hp:20,atk:0,cr:60,ore:30,tank:100,fc:.1,cargo:120,scan:80},
  car:{n:'Carguero',spd:60,hp:40,atk:0,cr:90,ore:45,tank:160,fc:.14,cargo:400,scan:80},
+ tro:{n:'Transporte de tropas',spd:62,hp:35,atk:0,cr:70,ore:35,tank:140,fc:.12,cargo:0,scan:80,troop:true},
  fra:{n:'Fragata',spd:75,hp:45,atk:9,cr:110,ore:60,tank:120,fc:.12,cargo:0,scan:100},
  cru:{n:'Crucero',spd:62,hp:120,atk:22,cr:240,ore:140,tank:170,fc:.18,cargo:0,scan:110,req:{arm:1}},
  des:{n:'Destructor',spd:70,hp:160,atk:36,cr:340,ore:200,tank:180,fc:.2,cargo:0,scan:120,req:{arm:2,prop:1}},
@@ -210,6 +211,23 @@ function st(type,o,lv){const t=T[type],pr=lv?lv.prop:TL(o,'prop'),ar=lv?lv.arm:T
  const tankM=hasDoc(o,'exp3')?1.25:1;
  return{spd:Math.round(t.spd*B(o,'spd')*(1+.12*pr)*spdM),atk:Math.round(t.atk*B(o,'atk')*(1+.15*ar)*atkM),hp:Math.round(t.hp*(1+.15*df)),fc:t.fc*(1-.06*pr),scan:Math.round(t.scan*B(o,'scan')*scanM),tank:Math.round(t.tank*tankM)}}
 const shSt=s=>st(s.type,s.owner,s.lv);
+// Posturas de flota, veteranía, almirantes y tropas
+const POSTS={agr:{n:'Agresiva',d:'Combate con normalidad.'},def:{n:'Defensiva',d:'−20 % de daño recibido y −10 % de ataque.'},eva:{n:'Evasiva',d:'Se retira a tu planeta más cercano si el enemigo es claramente más fuerte.'},ase:{n:'Asedio',d:'En órbita de un planeta enemigo sin naves que lo defiendan: −50 % de producción, la población baja y se pierden edificios.'}};
+const RANKS=[{n:'Novata',atk:1,tk:1},{n:'Veterana',atk:1.1,tk:.95},{n:'Élite',atk:1.2,tk:.88}];
+const rankOf=s=>(s.xp||0)>=8?2:(s.xp||0)>=3?1:0;
+const ADMT={ofe:{n:'Ofensivo',d:'+15 % de ataque a las naves que lo acompañan.'},ten:{n:'Tenaz',d:'−15 % de daño recibido por las naves que lo acompañan.'},log:{n:'Logístico',d:'Las naves que lo acompañan reparan un 10 % por turno aunque estén lejos de casa.'}};
+const ADMN=['Ilsa Varn','Doran Kett','Mira Sol','Tavek Oru','Nessa Quill','Bren Halor','Yara Tenn','Odo Fasse','Lio Marek','Seren Vaul','Kael Dross','Ana Rhee','Juno Basq','Teo Varga','Rasha Ilm','Corvin Hale'];
+const ADMCOST=150;
+const maxAdm=o=>1+Math.floor(G.planets.filter(p=>p.owner===o).length/6);
+const admCount=o=>G.ships.filter(s=>s.owner===o&&s.adm).length;
+const canAdm=s=>!!s&&s.owner>=0&&T[s.type].atk>0&&!s.adm&&G.f[s.owner].cr>=ADMCOST&&admCount(s.owner)<maxAdm(s.owner);
+function recruitAdm(s,t){if(!canAdm(s)||!ADMT[t])return false;G.f[s.owner].cr-=ADMCOST;const used=new Set(G.ships.filter(x=>x.adm).map(x=>x.adm.n));
+ s.adm={n:ADMN.find(x=>!used.has(x))||'Almirante '+G.nid,t,v:0};return true}
+const shipAtk=(s,a)=>shSt(s).atk*RANKS[rankOf(s)].atk*(s.post==='def'?.9:1)*(a&&a.t==='ofe'?1.15:1);
+const dmgTaken=(s,a)=>RANKS[rankOf(s)].tk*(s.post==='def'?.8:1)*(a&&a.t==='ten'?.85:1);
+// transportes de tropas necesarios para ocupar un planeta poblado
+const troopsNeed=p=>p.pop<25?0:Math.min(3,Math.ceil(p.pop/150));
+const besieged=p=>p.owner>=0&&G.ships.some(s=>s.at===p.id&&s.post==='ase'&&T[s.type].atk>0&&hostile(s.owner,p.owner))&&!G.ships.some(s=>s.at===p.id&&s.owner===p.owner&&T[s.type].atk>0);
 function upgradeDiff(s){const lv=s.lv;if(!lv)return 0;const o=s.owner,t=T[s.type];return Math.max(0,TL(o,'prop')-lv.prop)+Math.max(0,TL(o,'def')-lv.def)+(t.atk?Math.max(0,TL(o,'arm')-lv.arm):0)}
 function upgradeCost(s,p){const d=upgradeDiff(s);if(!d)return null;const pl=p||(s.at!=null?P(s.at):null),c=pl?shipCost(pl,s.type):T[s.type],k=Math.min(.75,d*.12);return{cr:Math.max(10,Math.round(c.cr*k)),ore:Math.max(5,Math.round(c.ore*k)),d}}
 function upgradeShip(s,p){if(!p||p.owner!==s.owner||!p.yard||s.at!==p.id)return false;const c=upgradeCost(s,p);if(!c||!canAfford(p,c))return false;G.f[s.owner].cr-=c.cr;p.ore-=c.ore;const oldM=s.mhp;s.lv={prop:TL(s.owner,'prop'),arm:TL(s.owner,'arm'),def:TL(s.owner,'def')};const nm=st(s.type,s.owner,s.lv).hp;s.mhp=nm;s.hp=Math.min(nm,s.hp+Math.max(0,nm-oldM));return true}
@@ -397,10 +415,12 @@ function updVis(){const src=sensors(0),allVis=hasMega(0,'matriz');inR=new Set();
  for(const s of G.ships)if(s.owner===0||see(s.x,s.y,false))visS.add(s.id);
  if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))){d.met=true;d.since=G.turn;G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g');moment(`Primer contacto con ${empA(i)}.`)}}}
 
-function econ(p){const f=G.f[p.owner],m=mineRate(p);
+function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
+ if(sg&&!p.sgOn&&p.owner===0)log(`¡${p.name} está bajo asedio! Su producción cae a la mitad hasta que lo liberes.`,'r',p.id);p.sgOn=sg;
+ if(sg){p.pop*=.97;if(Math.random()<.3){const k=['mines','fac','labs'].sort((a,b)=>p[b]-p[a])[0];if(p[k]>0)p[k]--}}
  const mo=Math.min(p.dOre,m*.6),mf=Math.min(p.dFuel,m*.4*pm(p,'fuel'));
  p.ore+=mo;p.dOre-=mo;p.fuel+=mf+(p.megaDone==='recolector'?40:0);p.dFuel-=mf;
- const inc=income(p);f.cr+=p.owner?inc*DF().inc:inc;
+ const inc=income(p)*(sg?.5:1);f.cr+=p.owner?inc*DF().inc:inc;
  if(p.terra){const trg=RC(p.owner).temp,df=trg-p.temp,rate=hasAsc(p.owner,'biologica')?10:5;if(df)p.temp+=Math.sign(df)*Math.min(rate,Math.abs(df));syncType(p);
   if(p.temp===trg){const tx=(p.feats||[]).indexOf('toxica');if(tx>=0)p.feats.splice(tx,1);p.terra=false;if(p.owner===0){log(`Terraformación completada en ${p.name}: ${p.temp}° (${PTYPES[p.ptype].n.toLowerCase()}).`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,'#7be08f');if(typeof playSfx==='function')playSfx('col')}}}
  if(p.exc&&--p.exc.left<=0){p.exc=null;p.excDone=true;const rk=grantRelic(p.owner);
@@ -432,12 +452,20 @@ function move(){for(const s of G.ships){if(s.dest==null)continue;const d=P(s.des
    const nx=!blocked?findPath(d.id,s.goal):null;if(nx&&nx.length)s.dest=nx[0];else s.goal=null}else s.goal=null}
  else{s.x+=(d.x-s.x)/dd*step;s.y+=(d.y-s.y)/dd*step;s.at=null}}}
 function battle(p){
- const here=G.ships.filter(s=>s.at===p.id);
+ let here=G.ships.filter(s=>s.at===p.id);const esc=new Set();
+ // las naves evasivas se retiran si el enemigo es claramente más fuerte
+ for(const o of [...new Set(here.map(s=>s.owner))]){if(o<0)continue;const ev=here.filter(s=>s.owner===o&&s.post==='eva');if(!ev.length)continue;
+  const mineA=here.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk,0)+(p.owner===o?p.def*2:0);
+  const foeA=here.filter(s=>hostile(o,s.owner)).reduce((a,s)=>a+shSt(s).atk,0)+(p.owner>=0&&hostile(o,p.owner)?p.def*2:0);
+  if(foeA>0&&foeA>mineA*1.3){const safe=nearest(p,G.planets.filter(q=>q.owner===o&&q.id!==p.id));
+   for(const s of ev){esc.add(s.id);s.goal=null;s.dest=null;if(safe){const nx=isLanes()?findPath(p.id,safe.id):[safe.id];if(nx&&nx.length){s.dest=nx[0];s.goal=safe.id}}}
+   here=here.filter(s=>!esc.has(s.id));if(o===0)log(`${ev.length>1?ev.length+' naves evasivas se retiran':ev[0].name+' se retira'} de ${p.name} ante un enemigo superior.`,'',p.id)}}
  const os=[...new Set(here.map(s=>s.owner))];
  if(p.owner>=0&&!os.includes(p.owner))os.push(p.owner);
  if(os.length<2)return;
  const defM=o=>(hasDoc(o,'sup3')?1.25:1)*(hasLaw('defensa')?1.25:1)*(hasEdict(o,'marcial')?1.2:1);
- const atkOf=o=>here.filter(s=>s.owner===o&&s.hp>0).reduce((a,s)=>a+shSt(s).atk,0)+(p.owner===o?p.def*2*(1+.15*TL(o,'def'))*pm(p,'def')*defM(o):0);
+ const adm={};for(const s of here)if(s.adm&&!adm[s.owner])adm[s.owner]=s.adm;
+ const atkOf=o=>here.filter(s=>s.owner===o&&s.hp>0).reduce((a,s)=>a+shipAtk(s,adm[o]),0)+(p.owner===o?p.def*2*(1+.15*TL(o,'def'))*pm(p,'def')*defM(o):0);
  if(!os.some(a=>atkOf(a)>0&&os.some(b=>hostile(a,b))))return;
  const pin=os.includes(0)&&os.some(x=>hostile(0,x)),rec=pin||inR.has(p.id);
  const cntBy=arr=>{const m={};for(const s of arr)m[s.type]=(m[s.type]||0)+1;return m};
@@ -451,14 +479,19 @@ function battle(p){
   if(!any)break;
   const bAlive=rec?Object.fromEntries(live.map(o=>[o,here.filter(s=>s.owner===o&&s.hp>0).length])):null;
   const bDef=p.def;
-  for(const o of live){let d=dmg[o];const arm=p.owner===o?8*(1+.15*TL(o,'def'))*pm(p,'def')*defM(o):8;while(d>0){const tg=here.filter(s=>s.owner===o&&s.hp>0),hd=p.owner===o&&p.def>0,n=tg.length+(hd?1:0);if(!n)break;const k=Math.random()*n|0,c=Math.min(d,6);if(k<tg.length)tg[k].hp-=c;else p.def=Math.max(0,p.def-c/arm);d-=c}}
+  for(const o of live){let d=dmg[o];const arm=p.owner===o?8*(1+.15*TL(o,'def'))*pm(p,'def')*defM(o):8;while(d>0){const tg=here.filter(s=>s.owner===o&&s.hp>0),hd=p.owner===o&&p.def>0,n=tg.length+(hd?1:0);if(!n)break;const k=Math.random()*n|0,c=Math.min(d,6);if(k<tg.length)tg[k].hp-=c*dmgTaken(tg[k],adm[o]);else p.def=Math.max(0,p.def-c/arm);d-=c}}
   if(rec){const rDmg={},rLost={},rDef={};for(const o of live){rDmg[o]=Math.round(dmg[o]);rLost[o]=bAlive[o]-here.filter(s=>s.owner===o&&s.hp>0).length;if(p.owner===o&&bDef>p.def)rDef[o]=Math.max(0,Math.ceil(bDef)-Math.ceil(p.def))}rounds.push({r:r+1,dmg:rDmg,lost:rLost,def:rDef})}
  }
  const deadPbase=here.filter(s=>s.type==='pbase'&&s.hp<=0);
  const deadMon=here.filter(s=>s.type==='mon'&&s.hp<=0);
  const deadCri=here.filter(s=>s.type==='cri_q'&&s.hp<=0);
+ {const lostBy={};for(const s of here)if(s.hp<=0)lostBy[s.owner]=(lostBy[s.owner]||0)+1;const defHit=initDef>p.def;
+  for(const s of here){if(s.hp<=0){if(s.adm&&s.owner===0){log(`El almirante ${s.adm.n} cae con ${s.name} en ${p.name}.`,'r',p.id);moment(`Muere el almirante ${s.adm.n} en ${p.name}.`,'r')}continue}
+   if(!(T[s.type].atk>0)||s.owner<0)continue;
+   const hit=os.some(x=>hostile(s.owner,x)&&(lostBy[x]||(x===p.owner&&defHit)));
+   if(hit){const r0=rankOf(s);s.xp=(s.xp||0)+1;if(s.adm)s.adm.v=(s.adm.v||0)+1;const r1=rankOf(s);if(r1>r0&&s.owner===0)log(`${s.name} asciende a ${RANKS[r1].n.toLowerCase()}.`,'g',p.id)}}}
  G.ships=G.ships.filter(s=>s.hp>0);
- const rem=G.ships.filter(s=>s.at===p.id);
+ const rem=G.ships.filter(s=>s.at===p.id&&!esc.has(s.id));
  if(deadCri.length){const winO=pin?0:(rem.find(s=>s.owner>=0)||{}).owner;
   G.ships=G.ships.filter(s=>s.owner!==CRI);
   if(G.crisis){G.crisis.active=false;G.crisis.defeated=true;G.crisis.p=null}
@@ -481,7 +514,9 @@ function battle(p){
    if(old===0){moment(`La Crisis Galáctica arrasa ${p.name}.`,'r');log(`¡La Crisis Galáctica ha purgado ${p.name}!`,'r',p.id)}
    else if(inR.has(p.id))log(`La Crisis Galáctica arrasa ${p.name} (era de ${emp(old)}).`,'r',p.id)}
   else{const att=[...new Set(rem.filter(s=>s.owner>=0&&T[s.type].atk>0&&hostile(s.owner,p.owner)).map(s=>s.owner))];
-   if(att.length){const w=att.sort((a,b)=>atkOf(b)-atkOf(a))[0],old=p.owner;
+   const w=att.length?att.sort((a,b)=>atkOf(b)-atkOf(a))[0]:null,need=w==null?0:troopsNeed(p),trp=w==null?[]:rem.filter(s=>s.owner===w&&T[s.type].troop);
+   if(w===0&&trp.length<need&&(!p.trw||G.turn-p.trw>=5)){p.trw=G.turn;log(`${p.name} está indefenso, pero para ocuparlo necesitas ${need} transporte${need>1?'s':''} de tropas en órbita.`,'r',p.id)}
+   if(w!=null&&trp.length>=need){const old=p.owner;if(need){const u=new Set(trp.slice(0,need).map(s=>s.id));G.ships=G.ships.filter(s=>!u.has(s.id))}
     conq={from:old,to:w};
     Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,tax:10,spec:null,terra:false,exc:null,mega:null,queue:[],lastShip:null});
     if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r')}}}
@@ -583,6 +618,7 @@ function endTurn(){
  for(const s of G.ships){if(s.at==null)continue;const p=P(s.at);
   if(isGas(p)){const need=shSt(s).tank-s.fuel,k=Math.min(need,p.fuel+p.dFuel);if(k>0){s.fuel+=k;const fr=Math.min(p.fuel,k);p.fuel-=fr;p.dFuel-=k-fr}continue}
   if(p.owner!==s.owner)continue;refuel(s,p);s.hp=Math.min(s.mhp,s.hp+s.mhp*(p.yard?.25:.1)*pm(p,'rep'))}
+ for(const a of G.ships.filter(s=>s.adm&&s.adm.t==='log'))for(const s of G.ships)if(s.owner===a.owner&&(a.at!=null?s.at===a.at:s.at==null&&Math.abs(s.x-a.x)<1&&Math.abs(s.y-a.y)<1))s.hp=Math.min(s.mhp,s.hp+s.mhp*.1);
  const was=G.f.map(f=>f.alive);
  for(const f of G.f)f.alive=G.planets.some(p=>p.owner===f.id)||G.ships.some(s=>s.owner===f.id);
  G.f.forEach((f,i)=>{if(i&&was[i]&&!f.alive){log(`${EmpA(i)} ${vb(i,'ha','han',1)} sido eliminad${ag(i)} de la galaxia.`,'g');moment(`${NameOf(i)} ${vb(i,'desaparece','desaparecen')} de la galaxia.`)}});

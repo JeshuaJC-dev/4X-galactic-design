@@ -240,6 +240,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .dipc{background:#0f1529;border-radius:8px;padding:6px 9px}.dipc b{display:block;font-size:13px}.dipc small{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
 .og h3{margin:12px 0 6px}
+.cmps{display:flex;flex-wrap:wrap;gap:4px 10px;margin:-2px 0 10px}.cmp{display:flex;align-items:center;gap:4px;font-size:13px}.seg.post button{min-height:34px;font-size:13px}.tile.adm b{color:#f4c14e}
 .seg{display:flex;flex-wrap:wrap;gap:5px}.seg button{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 10px;min-height:40px}
 .seg button small{font-weight:400;font-size:11.5px;color:var(--dim)}
 .seg button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:#18223c}
@@ -382,6 +383,7 @@ const T={
  exp:{n:'Explorador',spd:95,hp:12,atk:0,cr:40,ore:15,tank:120,fc:.08,cargo:0,scan:160},
  col:{n:'Colonizador',spd:55,hp:20,atk:0,cr:60,ore:30,tank:100,fc:.1,cargo:120,scan:80},
  car:{n:'Carguero',spd:60,hp:40,atk:0,cr:90,ore:45,tank:160,fc:.14,cargo:400,scan:80},
+ tro:{n:'Transporte de tropas',spd:62,hp:35,atk:0,cr:70,ore:35,tank:140,fc:.12,cargo:0,scan:80,troop:true},
  fra:{n:'Fragata',spd:75,hp:45,atk:9,cr:110,ore:60,tank:120,fc:.12,cargo:0,scan:100},
  cru:{n:'Crucero',spd:62,hp:120,atk:22,cr:240,ore:140,tank:170,fc:.18,cargo:0,scan:110,req:{arm:1}},
  des:{n:'Destructor',spd:70,hp:160,atk:36,cr:340,ore:200,tank:180,fc:.2,cargo:0,scan:120,req:{arm:2,prop:1}},
@@ -567,6 +569,23 @@ function st(type,o,lv){const t=T[type],pr=lv?lv.prop:TL(o,'prop'),ar=lv?lv.arm:T
  const tankM=hasDoc(o,'exp3')?1.25:1;
  return{spd:Math.round(t.spd*B(o,'spd')*(1+.12*pr)*spdM),atk:Math.round(t.atk*B(o,'atk')*(1+.15*ar)*atkM),hp:Math.round(t.hp*(1+.15*df)),fc:t.fc*(1-.06*pr),scan:Math.round(t.scan*B(o,'scan')*scanM),tank:Math.round(t.tank*tankM)}}
 const shSt=s=>st(s.type,s.owner,s.lv);
+// Posturas de flota, veteranía, almirantes y tropas
+const POSTS={agr:{n:'Agresiva',d:'Combate con normalidad.'},def:{n:'Defensiva',d:'−20 % de daño recibido y −10 % de ataque.'},eva:{n:'Evasiva',d:'Se retira a tu planeta más cercano si el enemigo es claramente más fuerte.'},ase:{n:'Asedio',d:'En órbita de un planeta enemigo sin naves que lo defiendan: −50 % de producción, la población baja y se pierden edificios.'}};
+const RANKS=[{n:'Novata',atk:1,tk:1},{n:'Veterana',atk:1.1,tk:.95},{n:'Élite',atk:1.2,tk:.88}];
+const rankOf=s=>(s.xp||0)>=8?2:(s.xp||0)>=3?1:0;
+const ADMT={ofe:{n:'Ofensivo',d:'+15 % de ataque a las naves que lo acompañan.'},ten:{n:'Tenaz',d:'−15 % de daño recibido por las naves que lo acompañan.'},log:{n:'Logístico',d:'Las naves que lo acompañan reparan un 10 % por turno aunque estén lejos de casa.'}};
+const ADMN=['Ilsa Varn','Doran Kett','Mira Sol','Tavek Oru','Nessa Quill','Bren Halor','Yara Tenn','Odo Fasse','Lio Marek','Seren Vaul','Kael Dross','Ana Rhee','Juno Basq','Teo Varga','Rasha Ilm','Corvin Hale'];
+const ADMCOST=150;
+const maxAdm=o=>1+Math.floor(G.planets.filter(p=>p.owner===o).length/6);
+const admCount=o=>G.ships.filter(s=>s.owner===o&&s.adm).length;
+const canAdm=s=>!!s&&s.owner>=0&&T[s.type].atk>0&&!s.adm&&G.f[s.owner].cr>=ADMCOST&&admCount(s.owner)<maxAdm(s.owner);
+function recruitAdm(s,t){if(!canAdm(s)||!ADMT[t])return false;G.f[s.owner].cr-=ADMCOST;const used=new Set(G.ships.filter(x=>x.adm).map(x=>x.adm.n));
+ s.adm={n:ADMN.find(x=>!used.has(x))||'Almirante '+G.nid,t,v:0};return true}
+const shipAtk=(s,a)=>shSt(s).atk*RANKS[rankOf(s)].atk*(s.post==='def'?.9:1)*(a&&a.t==='ofe'?1.15:1);
+const dmgTaken=(s,a)=>RANKS[rankOf(s)].tk*(s.post==='def'?.8:1)*(a&&a.t==='ten'?.85:1);
+// transportes de tropas necesarios para ocupar un planeta poblado
+const troopsNeed=p=>p.pop<25?0:Math.min(3,Math.ceil(p.pop/150));
+const besieged=p=>p.owner>=0&&G.ships.some(s=>s.at===p.id&&s.post==='ase'&&T[s.type].atk>0&&hostile(s.owner,p.owner))&&!G.ships.some(s=>s.at===p.id&&s.owner===p.owner&&T[s.type].atk>0);
 function upgradeDiff(s){const lv=s.lv;if(!lv)return 0;const o=s.owner,t=T[s.type];return Math.max(0,TL(o,'prop')-lv.prop)+Math.max(0,TL(o,'def')-lv.def)+(t.atk?Math.max(0,TL(o,'arm')-lv.arm):0)}
 function upgradeCost(s,p){const d=upgradeDiff(s);if(!d)return null;const pl=p||(s.at!=null?P(s.at):null),c=pl?shipCost(pl,s.type):T[s.type],k=Math.min(.75,d*.12);return{cr:Math.max(10,Math.round(c.cr*k)),ore:Math.max(5,Math.round(c.ore*k)),d}}
 function upgradeShip(s,p){if(!p||p.owner!==s.owner||!p.yard||s.at!==p.id)return false;const c=upgradeCost(s,p);if(!c||!canAfford(p,c))return false;G.f[s.owner].cr-=c.cr;p.ore-=c.ore;const oldM=s.mhp;s.lv={prop:TL(s.owner,'prop'),arm:TL(s.owner,'arm'),def:TL(s.owner,'def')};const nm=st(s.type,s.owner,s.lv).hp;s.mhp=nm;s.hp=Math.min(nm,s.hp+Math.max(0,nm-oldM));return true}
@@ -754,10 +773,12 @@ function updVis(){const src=sensors(0),allVis=hasMega(0,'matriz');inR=new Set();
  for(const s of G.ships)if(s.owner===0||see(s.x,s.y,false))visS.add(s.id);
  if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))){d.met=true;d.since=G.turn;G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g');moment(`Primer contacto con ${empA(i)}.`)}}}
 
-function econ(p){const f=G.f[p.owner],m=mineRate(p);
+function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
+ if(sg&&!p.sgOn&&p.owner===0)log(`¡${p.name} está bajo asedio! Su producción cae a la mitad hasta que lo liberes.`,'r',p.id);p.sgOn=sg;
+ if(sg){p.pop*=.97;if(Math.random()<.3){const k=['mines','fac','labs'].sort((a,b)=>p[b]-p[a])[0];if(p[k]>0)p[k]--}}
  const mo=Math.min(p.dOre,m*.6),mf=Math.min(p.dFuel,m*.4*pm(p,'fuel'));
  p.ore+=mo;p.dOre-=mo;p.fuel+=mf+(p.megaDone==='recolector'?40:0);p.dFuel-=mf;
- const inc=income(p);f.cr+=p.owner?inc*DF().inc:inc;
+ const inc=income(p)*(sg?.5:1);f.cr+=p.owner?inc*DF().inc:inc;
  if(p.terra){const trg=RC(p.owner).temp,df=trg-p.temp,rate=hasAsc(p.owner,'biologica')?10:5;if(df)p.temp+=Math.sign(df)*Math.min(rate,Math.abs(df));syncType(p);
   if(p.temp===trg){const tx=(p.feats||[]).indexOf('toxica');if(tx>=0)p.feats.splice(tx,1);p.terra=false;if(p.owner===0){log(`Terraformación completada en ${p.name}: ${p.temp}° (${PTYPES[p.ptype].n.toLowerCase()}).`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,'#7be08f');if(typeof playSfx==='function')playSfx('col')}}}
  if(p.exc&&--p.exc.left<=0){p.exc=null;p.excDone=true;const rk=grantRelic(p.owner);
@@ -789,12 +810,20 @@ function move(){for(const s of G.ships){if(s.dest==null)continue;const d=P(s.des
    const nx=!blocked?findPath(d.id,s.goal):null;if(nx&&nx.length)s.dest=nx[0];else s.goal=null}else s.goal=null}
  else{s.x+=(d.x-s.x)/dd*step;s.y+=(d.y-s.y)/dd*step;s.at=null}}}
 function battle(p){
- const here=G.ships.filter(s=>s.at===p.id);
+ let here=G.ships.filter(s=>s.at===p.id);const esc=new Set();
+ // las naves evasivas se retiran si el enemigo es claramente más fuerte
+ for(const o of [...new Set(here.map(s=>s.owner))]){if(o<0)continue;const ev=here.filter(s=>s.owner===o&&s.post==='eva');if(!ev.length)continue;
+  const mineA=here.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk,0)+(p.owner===o?p.def*2:0);
+  const foeA=here.filter(s=>hostile(o,s.owner)).reduce((a,s)=>a+shSt(s).atk,0)+(p.owner>=0&&hostile(o,p.owner)?p.def*2:0);
+  if(foeA>0&&foeA>mineA*1.3){const safe=nearest(p,G.planets.filter(q=>q.owner===o&&q.id!==p.id));
+   for(const s of ev){esc.add(s.id);s.goal=null;s.dest=null;if(safe){const nx=isLanes()?findPath(p.id,safe.id):[safe.id];if(nx&&nx.length){s.dest=nx[0];s.goal=safe.id}}}
+   here=here.filter(s=>!esc.has(s.id));if(o===0)log(`${ev.length>1?ev.length+' naves evasivas se retiran':ev[0].name+' se retira'} de ${p.name} ante un enemigo superior.`,'',p.id)}}
  const os=[...new Set(here.map(s=>s.owner))];
  if(p.owner>=0&&!os.includes(p.owner))os.push(p.owner);
  if(os.length<2)return;
  const defM=o=>(hasDoc(o,'sup3')?1.25:1)*(hasLaw('defensa')?1.25:1)*(hasEdict(o,'marcial')?1.2:1);
- const atkOf=o=>here.filter(s=>s.owner===o&&s.hp>0).reduce((a,s)=>a+shSt(s).atk,0)+(p.owner===o?p.def*2*(1+.15*TL(o,'def'))*pm(p,'def')*defM(o):0);
+ const adm={};for(const s of here)if(s.adm&&!adm[s.owner])adm[s.owner]=s.adm;
+ const atkOf=o=>here.filter(s=>s.owner===o&&s.hp>0).reduce((a,s)=>a+shipAtk(s,adm[o]),0)+(p.owner===o?p.def*2*(1+.15*TL(o,'def'))*pm(p,'def')*defM(o):0);
  if(!os.some(a=>atkOf(a)>0&&os.some(b=>hostile(a,b))))return;
  const pin=os.includes(0)&&os.some(x=>hostile(0,x)),rec=pin||inR.has(p.id);
  const cntBy=arr=>{const m={};for(const s of arr)m[s.type]=(m[s.type]||0)+1;return m};
@@ -808,14 +837,19 @@ function battle(p){
   if(!any)break;
   const bAlive=rec?Object.fromEntries(live.map(o=>[o,here.filter(s=>s.owner===o&&s.hp>0).length])):null;
   const bDef=p.def;
-  for(const o of live){let d=dmg[o];const arm=p.owner===o?8*(1+.15*TL(o,'def'))*pm(p,'def')*defM(o):8;while(d>0){const tg=here.filter(s=>s.owner===o&&s.hp>0),hd=p.owner===o&&p.def>0,n=tg.length+(hd?1:0);if(!n)break;const k=Math.random()*n|0,c=Math.min(d,6);if(k<tg.length)tg[k].hp-=c;else p.def=Math.max(0,p.def-c/arm);d-=c}}
+  for(const o of live){let d=dmg[o];const arm=p.owner===o?8*(1+.15*TL(o,'def'))*pm(p,'def')*defM(o):8;while(d>0){const tg=here.filter(s=>s.owner===o&&s.hp>0),hd=p.owner===o&&p.def>0,n=tg.length+(hd?1:0);if(!n)break;const k=Math.random()*n|0,c=Math.min(d,6);if(k<tg.length)tg[k].hp-=c*dmgTaken(tg[k],adm[o]);else p.def=Math.max(0,p.def-c/arm);d-=c}}
   if(rec){const rDmg={},rLost={},rDef={};for(const o of live){rDmg[o]=Math.round(dmg[o]);rLost[o]=bAlive[o]-here.filter(s=>s.owner===o&&s.hp>0).length;if(p.owner===o&&bDef>p.def)rDef[o]=Math.max(0,Math.ceil(bDef)-Math.ceil(p.def))}rounds.push({r:r+1,dmg:rDmg,lost:rLost,def:rDef})}
  }
  const deadPbase=here.filter(s=>s.type==='pbase'&&s.hp<=0);
  const deadMon=here.filter(s=>s.type==='mon'&&s.hp<=0);
  const deadCri=here.filter(s=>s.type==='cri_q'&&s.hp<=0);
+ {const lostBy={};for(const s of here)if(s.hp<=0)lostBy[s.owner]=(lostBy[s.owner]||0)+1;const defHit=initDef>p.def;
+  for(const s of here){if(s.hp<=0){if(s.adm&&s.owner===0){log(`El almirante ${s.adm.n} cae con ${s.name} en ${p.name}.`,'r',p.id);moment(`Muere el almirante ${s.adm.n} en ${p.name}.`,'r')}continue}
+   if(!(T[s.type].atk>0)||s.owner<0)continue;
+   const hit=os.some(x=>hostile(s.owner,x)&&(lostBy[x]||(x===p.owner&&defHit)));
+   if(hit){const r0=rankOf(s);s.xp=(s.xp||0)+1;if(s.adm)s.adm.v=(s.adm.v||0)+1;const r1=rankOf(s);if(r1>r0&&s.owner===0)log(`${s.name} asciende a ${RANKS[r1].n.toLowerCase()}.`,'g',p.id)}}}
  G.ships=G.ships.filter(s=>s.hp>0);
- const rem=G.ships.filter(s=>s.at===p.id);
+ const rem=G.ships.filter(s=>s.at===p.id&&!esc.has(s.id));
  if(deadCri.length){const winO=pin?0:(rem.find(s=>s.owner>=0)||{}).owner;
   G.ships=G.ships.filter(s=>s.owner!==CRI);
   if(G.crisis){G.crisis.active=false;G.crisis.defeated=true;G.crisis.p=null}
@@ -838,7 +872,9 @@ function battle(p){
    if(old===0){moment(`La Crisis Galáctica arrasa ${p.name}.`,'r');log(`¡La Crisis Galáctica ha purgado ${p.name}!`,'r',p.id)}
    else if(inR.has(p.id))log(`La Crisis Galáctica arrasa ${p.name} (era de ${emp(old)}).`,'r',p.id)}
   else{const att=[...new Set(rem.filter(s=>s.owner>=0&&T[s.type].atk>0&&hostile(s.owner,p.owner)).map(s=>s.owner))];
-   if(att.length){const w=att.sort((a,b)=>atkOf(b)-atkOf(a))[0],old=p.owner;
+   const w=att.length?att.sort((a,b)=>atkOf(b)-atkOf(a))[0]:null,need=w==null?0:troopsNeed(p),trp=w==null?[]:rem.filter(s=>s.owner===w&&T[s.type].troop);
+   if(w===0&&trp.length<need&&(!p.trw||G.turn-p.trw>=5)){p.trw=G.turn;log(`${p.name} está indefenso, pero para ocuparlo necesitas ${need} transporte${need>1?'s':''} de tropas en órbita.`,'r',p.id)}
+   if(w!=null&&trp.length>=need){const old=p.owner;if(need){const u=new Set(trp.slice(0,need).map(s=>s.id));G.ships=G.ships.filter(s=>!u.has(s.id))}
     conq={from:old,to:w};
     Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,tax:10,spec:null,terra:false,exc:null,mega:null,queue:[],lastShip:null});
     if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r')}}}
@@ -940,6 +976,7 @@ function endTurn(){
  for(const s of G.ships){if(s.at==null)continue;const p=P(s.at);
   if(isGas(p)){const need=shSt(s).tank-s.fuel,k=Math.min(need,p.fuel+p.dFuel);if(k>0){s.fuel+=k;const fr=Math.min(p.fuel,k);p.fuel-=fr;p.dFuel-=k-fr}continue}
   if(p.owner!==s.owner)continue;refuel(s,p);s.hp=Math.min(s.mhp,s.hp+s.mhp*(p.yard?.25:.1)*pm(p,'rep'))}
+ for(const a of G.ships.filter(s=>s.adm&&s.adm.t==='log'))for(const s of G.ships)if(s.owner===a.owner&&(a.at!=null?s.at===a.at:s.at==null&&Math.abs(s.x-a.x)<1&&Math.abs(s.y-a.y)<1))s.hp=Math.min(s.mhp,s.hp+s.mhp*.1);
  const was=G.f.map(f=>f.alive);
  for(const f of G.f)f.alive=G.planets.some(p=>p.owner===f.id)||G.ships.some(s=>s.owner===f.id);
  G.f.forEach((f,i)=>{if(i&&was[i]&&!f.alive){log(`${EmpA(i)} ${vb(i,'ha','han',1)} sido eliminad${ag(i)} de la galaxia.`,'g');moment(`${NameOf(i)} ${vb(i,'desaparece','desaparecen')} de la galaxia.`)}});
@@ -1373,7 +1410,7 @@ const IMG={},SHIPC={};
 if(typeof ART!=='undefined')for(const [k,u] of Object.entries(ART)){const im=new Image();im.onload=()=>{for(const ck in SHIPC)delete SHIPC[ck];if(G)draw()};im.src=u;IMG[k]=im}
 const hasArt=k=>typeof ART!=='undefined'&&!!ART[k];
 const ico=k=>RESART[k]&&hasArt(RESART[k])?`<img class="i ri" src="${ART[RESART[k]]}" alt="" aria-hidden="true">`:`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-const SHIP={exp:'M10 0L-6 4-3 0-6-4Z',col:'M9 0C9 5-5 6-8 3L-6 0-8-3C-5-6 9-5 9 0Z',car:'M10 0L7 5H-8V-5H7Z',fra:'M10 0L-7 6-4 0-7-6Z',cru:'M11 0L2 3-2 8H-8L-6 0-8-8H-2L2-3Z',des:'M12 0L4 2 0 7H-9L-6 2-10 0-6-2-9-7H0L4-2Z',aco:'M12-3V3L5 5 2 10H-10L-8 4-12 0-8-4-10-10H2L5-5Z',pir:'M11 0L-4 8-1 2-9 5-5 0-9-5-1-2-4-8Z',pbase:'M10 0L6 4 8 9 2 7 0 11-2 7-8 9-6 4-10 0-6-4-8-9-2-7 0-11 2-7 8-9 6-4Z',mon:'M11 0C8 5 2 6-1 3L-10 8-6 2-11 0-6-2-10-8-1-3C2-6 8-5 11 0Z',cri_s:'M12 0L2 5-3 9-6 3-11 0-6-3-3-9 2-5Z',cri_q:'M0-12L3-4 11-6 5 0 11 6 3 4 0 12-3 4-11 6-5 0-11-6-3-4Z'};
+const SHIP={exp:'M10 0L-6 4-3 0-6-4Z',col:'M9 0C9 5-5 6-8 3L-6 0-8-3C-5-6 9-5 9 0Z',car:'M10 0L7 5H-8V-5H7Z',tro:'M9 0L6 4H-3L-5 6H-9V-6H-5L-3-4H6Z',fra:'M10 0L-7 6-4 0-7-6Z',cru:'M11 0L2 3-2 8H-8L-6 0-8-8H-2L2-3Z',des:'M12 0L4 2 0 7H-9L-6 2-10 0-6-2-9-7H0L4-2Z',aco:'M12-3V3L5 5 2 10H-10L-8 4-12 0-8-4-10-10H2L5-5Z',pir:'M11 0L-4 8-1 2-9 5-5 0-9-5-1-2-4-8Z',pbase:'M10 0L6 4 8 9 2 7 0 11-2 7-8 9-6 4-10 0-6-4-8-9-2-7 0-11 2-7 8-9 6-4Z',mon:'M11 0C8 5 2 6-1 3L-10 8-6 2-11 0-6-2-10-8-1-3C2-6 8-5 11 0Z',cri_s:'M12 0L2 5-3 9-6 3-11 0-6-3-3-9 2-5Z',cri_q:'M0-12L3-4 11-6 5 0 11 6 3 4 0 12-3 4-11 6-5 0-11-6-3-4Z'};
 function shipSvg(t,c,s=30){const ak=SHIPART[t];
  if(ak&&hasArt(ak)){const lock=c==='#56607a',sz=Math.round(s*1.25),fl=lock?'grayscale(1) brightness(.5) opacity(.75)':`drop-shadow(0 0 ${s>28?4:2}px ${c})`;
   return `<span class="shipi" style="width:${sz}px;height:${sz}px"><img src="${ART[ak]}" alt="" aria-hidden="true" style="filter:${fl}"></span>`}
@@ -1399,7 +1436,9 @@ const selIds=()=>!sel?[]:sel.k==='s'?[sel.id]:sel.k==='g'?sel.ids:[];
 const selShips=()=>selIds().map(id=>G.ships.find(s=>s.id===id)).filter(s=>s&&visS.has(s.id));
 const movers=()=>selShips().filter(s=>s.owner===0);
 function pruneSel(){if(sel&&sel.k!=='p'){const ids=selShips().map(s=>s.id);if(!ids.length){sel=null;if(view==='sel')view=null}else sel=ids.length===1?{k:'s',id:ids[0]}:{k:'g',ids}}}
-const idleList=()=>myS().filter(s=>s.dest==null&&!s.hold&&!s.auto);
+// las naves de guerra que esperan en un planeta propio están de guardia y no cuentan como «sin órdenes»
+const onGuard=s=>s.hold||(T[s.type].atk>0&&s.dest==null&&s.at!=null&&(P(s.at).owner===0||s.post==='ase'));
+const idleList=()=>myS().filter(s=>s.dest==null&&!onGuard(s)&&!s.auto);
 const groupCap=ss=>ss.length>1?Math.min(...ss.map(s=>shSt(s).spd)):1e9;
 function trip(ss,p){const cap=groupCap(ss);let n=0,ok=true;
  for(const s of ss){const x=shSt(s);
@@ -1473,15 +1512,15 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
  const pr_=p=>{const upg=p.yard&&ss.some(s=>s.at===p.id&&upgradeDiff(s)>0),st_=stab(p);
   const bdg=(st_<40?'<span class="bad" title="Estabilidad baja">!</span>':'')+(p.exc||p.mega?'<span style="color:#f4c14e" title="Proyecto en curso">★</span>':'')+(p.terra?'<span class="good" title="Terraformando">✦</span>':'')+(upg?'<span class="good" title="Naves listas para modernizar">↑</span>':'')+(p.yard&&(p.queue&&p.queue.length)?`<span style="color:var(--ac)" title="En cola: ${p.queue.length}">Q${p.queue.length}</span>`:canBuildHere(p)?'<em title="Astillero libre">'+ico('ship')+'</em>':'');
   return `<button class="ol${sel&&sel.k==='p'&&sel.id===p.id?' on':''}" data-sp="${p.id}"><span class="nm">${dot(0)}${p.name}${p.spec?`<span class="sdot" style="background:${SPECS[p.spec].col}" title="Enfoque: ${SPECS[p.spec].n}"></span>`:''}</span><span class="mt">${bdg}${fmt(p.pop)}k</span></button>`};
- const sr=s=>`<button class="ol${ids.includes(s.id)?' on':''}" data-ss="${s.id}"><span class="nm">${shipSvg(s.type,col(0),18)}${s.name}</span><span class="mt">${s.dest!=null?(s.auto?'<span style="color:var(--ac)">auto</span> · ':'')+'→ '+P(s.dest).name+' · '+etaS(s)+'t':s.auto?'<span style="color:var(--ac)">explorando</span>':s.hold?'en guardia':'<em>sin órdenes</em>'}</span></button>`;
+ const sr=s=>`<button class="ol${ids.includes(s.id)?' on':''}" data-ss="${s.id}"><span class="nm">${shipSvg(s.type,col(0),18)}${s.name}</span><span class="mt">${s.dest!=null?(s.auto?'<span style="color:var(--ac)">auto</span> · ':'')+'→ '+P(s.dest).name+' · '+etaS(s)+'t':s.auto?'<span style="color:var(--ac)">explorando</span>':onGuard(s)?'en guardia':'<em>sin órdenes</em>'}</span></button>`;
  // Civiles en filas individuales; naves de guerra agrupadas por órbita o destino
- const civ=ss.filter(s=>!T[s.type].atk).sort((a,b)=>(a.dest==null&&!a.hold&&!a.auto?0:1)-(b.dest==null&&!b.hold&&!b.auto?0:1));
+ const civ=ss.filter(s=>!T[s.type].atk).sort((a,b)=>(a.dest==null&&!onGuard(a)&&!a.auto?0:1)-(b.dest==null&&!onGuard(b)&&!b.auto?0:1));
  const wMap=new Map();
  for(const s of ss.filter(x=>T[x.type].atk)){const k=s.at!=null?'p'+s.at+'|'+(s.dest??''):'d'+(s.dest??'x');if(!wMap.has(k))wMap.set(k,[]);wMap.get(k).push(s)}
- const warRows=[...wMap.values()].sort((a,b)=>(a.some(s=>s.dest==null&&!s.hold)?0:1)-(b.some(s=>s.dest==null&&!s.hold)?0:1)||b.length-a.length).map(arr=>{
+ const warRows=[...wMap.values()].sort((a,b)=>(a.some(s=>s.dest==null&&!onGuard(s))?0:1)-(b.some(s=>s.dest==null&&!onGuard(s))?0:1)||b.length-a.length).map(arr=>{
   if(arr.length===1)return sr(arr[0]);
   const best=arr.slice().sort((a,b)=>T[b.type].hp-T[a.type].hp)[0],gids=arr.map(s=>s.id),on=ids.length===gids.length&&gids.every(i=>ids.includes(i));
-  const s0=arr[0],idN=arr.filter(s=>s.dest==null&&!s.hold).length,dsh=arr.find(s=>s.dest!=null);
+  const s0=arr[0],idN=arr.filter(s=>s.dest==null&&!onGuard(s)).length,dsh=arr.find(s=>s.dest!=null);
   const stTxt=dsh?'→ '+P(dsh.dest).name+' · '+etaS(dsh)+'t':idN?`<em>${idN} sin órd.</em>`:'en guardia';
   const loc=s0.at!=null?' · '+P(s0.at).name:'';
   return `<button class="ol${on?' on':''}" data-sg="${gids.join(',')}"><span class="nm">${shipSvg(best.type,col(0),18)}Flota (${arr.length})<small style="color:var(--dim)">${loc}</small></span><span class="mt">${stTxt}</span></button>`});
@@ -1539,7 +1578,7 @@ function tempBar(p){const r=RC(0),t=tolr(0),lo=Math.max(0,r.temp-t),hi=Math.min(
 function taxNote(p){const g=growth(p)*100;return `≈ +${income(p).toFixed(0)} cr por turno · crecimiento ${g>0?'+':''}${g.toFixed(1)} %`}
 function tile(p,k,n,d){const c=strCost(p.owner,k),lim=k==='def'?capDef(p):cap(p),cur=k==='def'?Math.ceil(p.def):p[k],ok=cur<lim&&canAfford(p,c);
  return `<div class="tile"><span class="cnt">${cur}/${lim}</span><b>${n}</b><small>${d} · ${c.cr} cr${c.ore?' + '+c.ore+' min':''}</small><div class="btns"><button data-a="b" data-k="${k}" data-n="1" ${ok?'':'disabled'}>+1</button><button data-a="b" data-k="${k}" data-n="5" ${ok?'':'disabled'}>+5</button></div></div>`}
-const lrow=s=>`<button class="lr" data-ss="${s.id}"><span style="display:flex;align-items:center;gap:8px">${shipSvg(s.type,col(s.owner),20)}${s.owner===0?s.name:T[s.type].n+' · '+(s.owner<0?NEUT[s.owner].n:RC(s.owner).n)}</span><small>${s.owner!==0?'':s.dest!=null?'→ '+P(s.dest).name:s.hold?'en guardia':'sin órdenes'}</small></button>`;
+const lrow=s=>`<button class="lr" data-ss="${s.id}"><span style="display:flex;align-items:center;gap:8px">${shipSvg(s.type,col(s.owner),20)}${s.owner===0?s.name:T[s.type].n+' · '+(s.owner<0?NEUT[s.owner].n:RC(s.owner).n)}</span><small>${s.owner!==0?'':(s.adm?'★ ':'')+(rankOf(s)?RANKS[rankOf(s)].n.toLowerCase()+' · ':'')+(s.dest!=null?'→ '+P(s.dest).name:onGuard(s)?'en guardia':'sin órdenes')}</small></button>`;
 function orbitHTML(p){const ss=G.ships.filter(s=>s.at===p.id&&visS.has(s.id));if(!ss.length)return '';const mine=ss.filter(s=>s.owner===0);
  const upg=p.owner===0&&p.yard?mine.filter(s=>upgradeDiff(s)>0):[];
  const upgCost=upg.reduce((a,s)=>{const c=upgradeCost(s,p);return{cr:a.cr+c.cr,ore:a.ore+c.ore}},{cr:0,ore:0});
@@ -1553,10 +1592,10 @@ function planetHTML(p){
   <div class="tech" style="margin-top:12px"><b>Datos desconocidos</b><p class="note" style="margin:4px 0 0">El tipo de mundo, su habitabilidad, sus vetas de mineral y combustible y posibles rasgos permanecen ocultos hasta que entre en el alcance de tus sensores.</p><p class="note" style="margin:6px 0 0">Envía un <b>Explorador</b> (o activa su <i>Exploración automática</i>) para cartografiar este sector.</p></div>${orbitHTML(p)}`}
  if(!own){const ownerTxt=isGas(p)?'Gigante gaseoso · no habitable':o<0?'Sin colonizar':emp(o)+' · '+RC(o).n;
   return `<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${dot(o)}${ownerTxt}</p></div></div>${sendHTML(p)}${featBadges(p)}${isGas(p)?`<div class="kv" style="margin-top:8px"><div><small>Combustible atmosférico</small><b>${fmt(p.fuel+p.dFuel)}</b></div><div><small>Habitabilidad</small><b class="bad">No habitable</b></div></div><p class="note">Cualquier nave que orbite un gigante gaseoso reposta combustible automáticamente al pasar el turno.${!G.visited[p.id]?' Sin visitar: puede esconder una anomalía.':''}</p>`:`${tempBar(p)}
-  <div class="kv" style="margin-top:12px"><div><small>Población máx. para ti</small><b>${maxPop(p,0)}k</b></div><div><small>Veta de mineral</small><b>${fmt(p.dOre)}</b></div><div><small>Veta de combustible</small><b>${fmt(p.dFuel)}</b></div>${k&&k.o>=0?`<div><small>Población</small><b>${k.pop}k</b></div><div><small>Defensas</small><b>${k.def}</b></div>`:''}</div>
+  <div class="kv" style="margin-top:12px"><div><small>Población máx. para ti</small><b>${maxPop(p,0)}k</b></div><div><small>Veta de mineral</small><b>${fmt(p.dOre)}</b></div><div><small>Veta de combustible</small><b>${fmt(p.dFuel)}</b></div>${k&&k.o>=0?`<div><small>Población</small><b>${k.pop}k</b></div><div><small>Defensas</small><b>${k.def}</b></div><div><small>Tropas para ocuparlo</small><b>${troopsNeed({pop:k.pop})?troopsNeed({pop:k.pop})+' transporte'+(troopsNeed({pop:k.pop})>1?'s':''):'ninguna'}</b></div>`:''}</div>${besieged(p)&&inR.has(p.id)?'<p class="note bad">Bajo asedio: produce la mitad y pierde población.</p>':''}
   <p class="note">${inR.has(p.id)?'Bajo la vigilancia de tus sensores.':'Datos del turno '+k.t+'.'}${!G.visited[p.id]&&k.o<0?' Sin visitar: puede esconder rasgos o anomalías.':''}${k.o<0?' Lleva un colonizador con colonos para fundar una colonia.':''}</p>`}${orbitHTML(p)}`}
  const g=growth(p)*100,mp=maxPop(p),st_=stab(p),stLbl=st_>=75?'Próspero (+10 % prod.)':st_>=40?'Estable':st_>=25?'Inestable (−20 % prod.)':'¡Disturbios! (−20 % prod.)',stCls=st_>=75?'good':st_<40?'bad':'';
- let h=`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard&&p.spec!=='astillero'?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sendHTML(p)}${yields(p)}${featBadges(p)}
+ let h=(besieged(p)?'<p class="note bad" style="margin:0 0 8px">⚠ Bajo asedio: produce la mitad, pierde población y edificios. Envía naves de guerra para romperlo.</p>':'')+`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard&&p.spec!=='astillero'?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sendHTML(p)}${yields(p)}${featBadges(p)}
  <div class="ml"><span>Población ${fmt(p.pop)}k de ${mp}k</span><span>${g>0?'+':''}${g.toFixed(1)} % por turno</span></div><div class="meter"><i style="width:${Math.min(100,p.pop/mp*100)}%"></i></div>
  <div class="ml" style="margin-top:8px"><span>Estabilidad <b>${st_} %</b></span><span class="${stCls}">${stLbl}</span></div><div class="meter"><i style="width:${st_}%;background:${st_>=75?'var(--ok)':st_<40?'var(--bad)':'var(--warn)'}"></i></div>
  ${tempBar(p)}
@@ -1580,9 +1619,10 @@ function upgGains(s){const x=shSt(s),nx=st(s.type,s.owner),g=[];
 function shipHTML(s){
  const t=T[s.type],x=shSt(s),here=s.at!=null?P(s.at):null,where=here?'en órbita de '+here.name:'en el espacio profundo';
  if(s.owner!==0)return shipHead(s.type,col(s.owner),t.n,`${emp(s.owner)} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Ataque</small><b>${x.atk}</b></div><div><small>Velocidad</small><b>${x.spd}</b></div></div>`;
- let h=shipHead(s.type,col(0),s.name,`${t.n} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Combustible</small><b>${Math.floor(s.fuel)}/${x.tank}</b></div><div><small>Velocidad</small><b>${x.spd} al/turno</b></div><div><small>${t.atk?'Ataque':'Sensores'}</small><b>${t.atk?x.atk:x.scan}</b></div></div>`;
+ let h=shipHead(s.type,col(0),s.name,`${t.n}${t.atk?' · '+RANKS[rankOf(s)].n.toLowerCase():''} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Combustible</small><b>${Math.floor(s.fuel)}/${x.tank}</b></div><div><small>Velocidad</small><b>${x.spd} al/turno</b></div><div><small>${t.atk?'Ataque':'Sensores'}</small><b>${t.atk?x.atk:x.scan}</b></div></div>`;
  if(s.dest!=null){const d=P(s.dest),need=Math.ceil(Math.hypot(d.x-s.x,d.y-s.y)*x.fc);h+=`<p class="res" style="margin-top:12px">${s.auto?'Exploración automática · ':''}Rumbo a ${d.name} · llega en ${etaS(s)} turno(s)${need>s.fuel?' · <span class="bad">sin combustible suficiente</span>':''}</p>`}
  else h+=`<p class="note">${s.auto?'Exploración automática activa: busca planetas sin visitar y reposta sola.':s.hold?'En guardia: no aparece en los avisos. ':'Toca un planeta en el mapa para enviarla'+(matchMedia('(pointer:fine)').matches?' o haz clic derecho sobre él':'')+'.'}</p>`;
+ if(t.atk)h+=fleetCtl([s]);
  const hasY=myP().some(p=>p.yard);
  h+=`<div class="acts">${s.dest!=null?'<button data-a="cancel">Detener</button>':''}${s.type==='exp'?`<button data-a="autoexp" class="${s.auto?'pri':''}">${s.auto?'Detener exploración':'Exploración automática'}</button>`:''}<button data-a="hold">${s.hold?'Quitar guardia':'Mantener posición'}</button>${t.atk&&hasY?`<button data-a="reinf" data-k="${s.type}" title="Encarga una nave igual en tu astillero más cercano">Reforzar (+1 ${t.n})</button>`:''}</div>`;
  if(upgradeDiff(s)>0){const gains=upgGains(s);
@@ -1597,18 +1637,30 @@ function shipHTML(s){
    else if(here.owner<0)h+=`<p class="note">${s.cargo.pop?'':'Necesitas colonos a bordo para fundar una colonia. '}Habitabilidad aquí: ${Math.round(hab(here,0)*100)} % (máx. ${maxPop(here,0)}k).</p>`;
   }else h+=`<p class="note">Carga y descarga en órbita de un planeta.</p>`}
  return h}
+// postura, veteranía y almirante de una nave o flota propia
+function fleetCtl(ss){const war=ss.filter(s=>T[s.type].atk>0);if(!war.length)return '';
+ const cur=war.every(s=>(s.post||'agr')===(war[0].post||'agr'))?(war[0].post||'agr'):null;
+ const rk=[0,0,0];for(const s of war)rk[rankOf(s)]++;
+ const ad=war.find(s=>s.adm),cand=war.slice().sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];
+ let h=`<h3>Postura${cur?'':' · mixta'}</h3><div class="seg post">${Object.entries(POSTS).map(([k,v])=>`<button data-a="post" data-k="${k}" aria-pressed="${cur===k}" title="${v.d}">${v.n}</button>`).join('')}</div><p class="note">${cur?POSTS[cur].d:'Las naves tienen posturas distintas.'}</p>`;
+ h+=`<p class="note" style="margin-top:6px">Veteranía: ${rk.map((n,i)=>n?`${n} ${RANKS[i].n.toLowerCase()}${n>1?'s':''}`:'').filter(Boolean).join(' · ')}. Ganan experiencia al sobrevivir a combates; veteranas +10 % de ataque y élite +20 %.</p>`;
+ if(ad)h+=`<div class="tile adm"><b>★ Almirante ${ad.adm.n} · ${ADMT[ad.adm.t].n}</b><small>${ADMT[ad.adm.t].d} Va a bordo de ${ad.name}${ad.adm.v?` · ${ad.adm.v} combate${ad.adm.v>1?'s':''}`:''}.</small></div>`;
+ else{const ok=canAdm(cand),full=admCount(0)>=maxAdm(0);
+  h+=`<h3>Almirante</h3><p class="note">${full?`Tienes ${admCount(0)} de ${maxAdm(0)} almirantes (uno más por cada 6 planetas).`:`Nombra un almirante para esta ${ss.length>1?'flota':'nave'} (${ADMCOST} cr). Si su nave cae, se pierde.`}</p><div class="acts">${Object.entries(ADMT).map(([k,v])=>`<button data-a="adm" data-k="${k}" ${ok?'':'disabled'} title="${v.d}">${v.n}</button>`).join('')}</div>`}
+ return h}
 function groupHTML(ss){const o=ss[0].owner,own=o===0,best=ss.slice().sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];
  const spd=Math.min(...ss.map(s=>shSt(s).spd)),atk=ss.reduce((a,s)=>a+shSt(s).atk,0),hp=ss.reduce((a,s)=>a+Math.ceil(s.hp),0),mhp=ss.reduce((a,s)=>a+s.mhp,0);
  const sameAt=ss.every(s=>s.at!=null&&s.at===ss[0].at)?P(ss[0].at):null;
  const at=sameAt?'en órbita de '+sameAt.name:'en el espacio';
- let h=shipHead(best.type,col(o),`Flota de ${ss.length} naves`,(own?'':emp(o)+' · ')+at)+`<div class="kv"><div><small>Velocidad de flota</small><b>${spd} al/turno</b></div><div><small>Ataque total</small><b>${atk}</b></div><div><small>Casco</small><b>${hp}/${mhp}</b></div>${own?`<div><small>Combustible mínimo</small><b>${Math.floor(Math.min(...ss.map(s=>s.fuel)))}</b></div>`:''}</div>`;
+ const comp=Object.entries(ss.reduce((m,s)=>(m[s.type]=(m[s.type]||0)+1,m),{})).sort((a,b)=>T[b[0]].hp-T[a[0]].hp).map(([k,n])=>`<span class="cmp">${shipSvg(k,col(o),16)}${n}× ${T[k].n}</span>`).join('');
+ let h=shipHead(best.type,col(o),`Flota de ${ss.length} naves`,(own?'':emp(o)+' · ')+at)+`<div class="cmps">${comp}</div>`+`<div class="kv"><div><small>Velocidad de flota</small><b>${spd} al/turno</b></div><div><small>Ataque total</small><b>${atk}</b></div><div><small>Casco</small><b>${hp}/${mhp}</b></div>${own?`<div><small>Combustible mínimo</small><b>${Math.floor(Math.min(...ss.map(s=>s.fuel)))}</b></div>`:''}</div>`;
  if(own){const mixed=ss.some(s=>T[s.type].atk)&&ss.some(s=>!T[s.type].atk);
   const upg=sameAt&&sameAt.owner===0&&sameAt.yard?ss.filter(s=>upgradeDiff(s)>0):[];
   const uc=upg.reduce((a,s)=>{const c=upgradeCost(s,sameAt);return{cr:a.cr+c.cr,ore:a.ore+c.ore}},{cr:0,ore:0});
   const canAny=upg.some(s=>canAfford(sameAt,upgradeCost(s,sameAt)));
   const wClasses=[...new Set(ss.filter(s=>T[s.type].atk&&unl(0,s.type)).map(s=>s.type))];
   const hasY=myP().some(p=>p.yard);
-  h+=`<p class="note">Toca un planeta para mover la flota: viajan juntas a la velocidad de la más lenta.</p><div class="acts">${ss.some(s=>s.dest!=null)?'<button data-a="cancel">Detener</button>':''}<button data-a="hold">${ss.every(s=>s.hold)?'Quitar guardia':'Mantener posición'}</button>${mixed?'<button data-a="war">Solo naves de guerra</button>':''}${upg.length?`<button class="pri" data-a="upgall" ${canAny?'':'disabled'}>Mejorar ${upg.length} nave${upg.length>1?'s':''} <small>${uc.cr} cr · ${uc.ore} min</small></button>`:''}</div>`;
+  h+=fleetCtl(ss)+`<p class="note">Toca un planeta para mover la flota: viajan juntas a la velocidad de la más lenta.</p><div class="acts">${ss.some(s=>s.dest!=null)?'<button data-a="cancel">Detener</button>':''}<button data-a="hold">${ss.every(s=>s.hold)?'Quitar guardia':'Mantener posición'}</button>${mixed?'<button data-a="war">Solo naves de guerra</button>':''}${upg.length?`<button class="pri" data-a="upgall" ${canAny?'':'disabled'}>Mejorar ${upg.length} nave${upg.length>1?'s':''} <small>${uc.cr} cr · ${uc.ore} min</small></button>`:''}</div>`;
   if(hasY&&wClasses.length)h+=`<div class="acts" style="margin-top:6px">${wClasses.map(k=>`<button data-a="reinf" data-k="${k}" title="Pone en cola en el astillero más cercano">Reforzar +1 ${T[k].n}</button>`).join('')}</div>`}
  return h+`<h3>Naves</h3><div class="list">${ss.map(lrow).join('')}</div>`}
 let plSort={k:'pop',dir:-1};
@@ -1844,6 +1896,8 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'gate':if(p&&p.owner===0&&startGate(0,p)){playSfx('alert');fillMissions()}break;
   case 'ctxmove':closeCtx();if(mv.length){orderMove(mv,+d.id);playSfx('click')}break;
   case 'cancel':for(const x of mv){x.dest=null;x.cap=null;x.auto=false}break;
+  case 'post':if(POSTS[d.k]){for(const x of mv)if(T[x.type].atk>0){if(d.k==='agr')delete x.post;else x.post=d.k}playSfx('click')}break;
+  case 'adm':{const w=mv.filter(x=>T[x.type].atk>0&&!x.adm).sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];if(w&&!mv.some(x=>x.adm)&&recruitAdm(w,d.k)){playSfx('col');log(`${w.adm.n} toma el mando a bordo de ${w.name} (almirante ${ADMT[d.k].n.toLowerCase()}).`,'g');moment(`Nombras al almirante ${w.adm.n}.`,'g')}break}
   case 'hold':{const on=!mv.every(x=>x.hold);for(const x of mv){x.hold=on;x.auto=false;if(on){x.dest=null;x.cap=null}}break}
   case 'autoexp':if(s&&s.type==='exp'){s.auto=!s.auto;if(s.auto){s.hold=false;s.dest=null;s.cap=null;autoExplore(s)}}break;
   case 'selall':{const ids=G.ships.filter(x=>x.at===+d.id&&x.owner===0).map(x=>x.id);if(ids.length)sel=ids.length===1?{k:'s',id:ids[0]}:{k:'g',ids};view='sel';break}
@@ -2006,6 +2060,7 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
   const gt=G.f.find(f=>f.gate&&f.gate.p===p.id);if(gt&&(gt.id===0||G.known[p.id])){ctx.strokeStyle='#f4c14e';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.arc(x,y,r+15,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11px "IBM Plex Sans",sans-serif';label('Puerta Estelar · '+gt.gate.left+' t',x,y-r-20,'#f4c14e')}
   if(G.pirates&&G.pirates.base===p.id&&G.ships.some(s=>s.type==='pbase'&&s.at===p.id)&&G.known[p.id]){ctx.strokeStyle=col(PIR);ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(x,y,r+14,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11px "IBM Plex Sans",sans-serif';label('Base pirata',x,y-r-19,col(PIR))}
   if(G.crisis&&G.crisis.active&&G.crisis.p===p.id){ctx.strokeStyle=col(CRI);ctx.lineWidth=2.5;ctx.setLineDash([6,3]);ctx.beginPath();ctx.arc(x,y,r+16,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11.5px "IBM Plex Sans",sans-serif';label('Nexo de la Crisis',x,y-r-21,col(CRI))}
+  if(o>=0&&(o===0||inR.has(p.id))&&besieged(p)){ctx.strokeStyle='#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([2,4]);ctx.beginPath();ctx.arc(x,y,r+8,0,7);ctx.stroke();ctx.setLineDash([])}
   if(p.megaDone&&o===0){ctx.strokeStyle=MEGAS[p.megaDone].col;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r+11,0,7);ctx.stroke()}
   if(isSel||isHov){ctx.strokeStyle=isSel?'#fff':'rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,r+10,0,7);ctx.stroke();ctx.setLineDash([])}
   if(cam.z>.5||o===0||isSel||isHov||lens!=='pol'){ctx.font=(isSel?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(lt,x,y+r+18,lc);if(lens==='res')resRow(x,y+r+33,gas?[['fuel',p.dFuel+p.fuel]]:[['ore',p.dOre],['fuel',p.dFuel]])}}
@@ -2028,6 +2083,7 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
   else{ctx.scale(sc,sc);ctx.fillStyle=c_;ctx.fill(SP[best.type]);ctx.lineWidth=1.3/sc;ctx.strokeStyle='rgba(4,6,14,.95)';ctx.stroke(SP[best.type])}
   ctx.restore();
   if(arr.length>1){const bx=x+11*sc,by=y-10*sc;ctx.fillStyle='#04060e';ctx.beginPath();ctx.arc(bx,by,7.5,0,7);ctx.fill();ctx.strokeStyle=col(s0.owner);ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(arr.length,bx,by+.5);ctx.textBaseline='alphabetic'}
+  if(arr.some(s=>s.adm)){ctx.font='700 11px "IBM Plex Sans",sans-serif';ctx.textAlign='center';label('★',x-11*sc,y-9*sc,'#f4c14e');ctx.font='700 10px "IBM Plex Sans",sans-serif'}
   stacks.push({x,y,ids:arr.map(s=>s.id),owner:s0.owner})}
  drawFx();
 }
