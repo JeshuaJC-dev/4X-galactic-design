@@ -34,7 +34,7 @@ function initMeta(){
  if(!G.missions){G.missions=[];fillMissions()}
  if(!G.moments)G.moments=[];if(G.stats.maxPl==null)G.stats.maxPl=Math.max(1,G.planets.filter(p=>p.owner===0).length);
  if(!G.battles)G.battles=[];
- for(const p of G.planets){if(!p.ptype)p.ptype=tempType(p.temp,p.id);if(!Array.isArray(p.feats))p.feats=[];if(p.spec===undefined)p.spec=null;if(p.terra===undefined)p.terra=false;if(p.exc===undefined)p.exc=null;if(p.excDone===undefined)p.excDone=false;if(p.mega===undefined)p.mega=null;if(p.megaDone===undefined)p.megaDone=null;if(!Array.isArray(p.queue))p.queue=[];if(p.lastShip===undefined)p.lastShip=null}
+ for(const p of G.planets){if(!p.ptype)p.ptype=tempType(p.temp,p.id);if(!Array.isArray(p.feats))p.feats=[];if(p.spec===undefined)p.spec=null;if(p.terra===undefined)p.terra=false;if(p.exc===undefined)p.exc=null;if(p.excDone===undefined)p.excDone=false;if(p.mega===undefined)p.mega=null;if(p.megaDone===undefined)p.megaDone=null;if(!Array.isArray(p.queue))p.queue=[];if(p.lastShip===undefined)p.lastShip=null;if(p.bio===undefined)genSurface(p,p.owner>=0?()=>1:seeded(G.opt.seed+'|sup|'+p.id))}
  for(const s of G.ships)if(!s.lv)s.lv={prop:TL(s.owner,'prop'),arm:TL(s.owner,'arm'),def:TL(s.owner,'def')};
  if(!G.hist||G.hist.d.length!==G.f.length){G.hist={t:[],d:G.f.map(()=>({sc:[],pl:[],pop:[],fl:[],sci:[]}))};record()}}
 function record(){const h=G.hist;if(h.t[h.t.length-1]===G.turn)return;h.t.push(G.turn);

@@ -253,7 +253,8 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .dipc{background:#0f1529;border-radius:8px;padding:6px 9px}.dipc b{display:block;font-size:13px}.dipc small{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
 .og h3{margin:12px 0 6px}
-.cmps{display:flex;flex-wrap:wrap;gap:4px 10px;margin:-2px 0 10px}.cmp{display:flex;align-items:center;gap:4px;font-size:13px}.seg.post button{min-height:34px;font-size:13px}.tile.adm b{color:#f4c14e}
+.cmps{display:flex;flex-wrap:wrap;gap:4px 10px;margin:-2px 0 10px}.cmp{display:flex;align-items:center;gap:4px;font-size:13px}.seg.post button{min-height:34px;font-size:13px}.tile.bio,.tile.obs{margin-bottom:6px;display:flex;flex-direction:column;gap:3px}.tile.obs{border-color:rgba(255,123,107,.35)}
+.tile.adm b{color:#f4c14e}
 .seg{display:flex;flex-wrap:wrap;gap:5px}.seg button{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 10px;min-height:40px}
 .seg button small{font-weight:400;font-size:11.5px;color:var(--dim)}
 .seg button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:#18223c}
@@ -438,13 +439,57 @@ const SPECS={
  cientifico:{n:'Científico',col:'#a68bff',b:{sci:1.25,tax:.9},d:'+25 % ciencia · −10 % ingresos'},
  fortaleza:{n:'Fortaleza',col:'#7be08f',b:{def:1.4,defCap:1.3,tax:.9},d:'+40 % fuerza y +30 % límite de defensas · −10 % ingresos'},
  astillero:{n:'Astillero',col:'#4fd8ef',b:{ship:.85,rep:1.15,mine:.9},d:'−15 % coste de naves · +15 % reparación · −10 % minería'}};
+// Biosferas: vida nativa con ventajas y desventajas; se pueden estudiar, aprovechar o erradicar
+const BIOS={
+ cristal:{n:'Bosques de cristal',col:'#9fe6ff',t:['helado','tundra','arido'],b:{mine:1.2,grow:.9},d:'Árboles minerales que concentran metales en sus vetas.'},
+ colosos:{n:'Colosos abisales',col:'#5fb4ff',t:['oceanico'],b:{tax:1.2,def:.85},d:'Criaturas del tamaño de islas que atraen a viajeros de toda la galaxia, pero hunden alguna plataforma.'},
+ esporas:{n:'Esporas oníricas',col:'#c99bff',t:['continental','tundra','oceanico'],b:{sci:1.2},st:-8,d:'Nubes de esporas que inspiran ideas brillantes… y pesadillas.'},
+ arrecife:{n:'Arrecife vivo',col:'#6fe3c4',t:['oceanico','continental'],b:{pop:1.15,grow:1.1},d:'Un arrecife que filtra el agua y alimenta a todo lo que lo rodea.'},
+ oxido:{n:'Microbios del óxido',col:'#e0915a',t:['arido','volcanico','yermo','tundra'],b:{mine:.8},study:2.5,d:'Bacterias que devoran metal. Una plaga para las minas, un tesoro para los biólogos.'},
+ enjambre:{n:'Enjambre migratorio',col:'#e8d56f',t:['continental','arido','tundra'],b:{grow:1.15,fac:.9},d:'Nubes de insectos que fertilizan los campos y atascan las fábricas.'},
+ magma:{n:'Vida de magma',col:'#ff7a4f',t:['volcanico'],b:{fac:1.2,grow:.9},d:'Organismos que viven en la lava y calientan las forjas sin coste.'},
+ bosque:{n:'Bosque pensante',col:'#7be08f',t:['continental','oceanico','tundra'],rare:true,b:{sci:1.15,pop:1.1},st:5,d:'Una red de raíces que parece razonar. Sus habitantes viven en calma.'},
+ medusas:{n:'Medusas de las nubes',col:'#ff9bd2',t:['gaseoso'],b:{fuel:1.3},d:'Flotan en la atmósfera y concentran gases útiles.'}};
+const BIO_ST={nat:'Salvaje',est:'En estudio',con:'Estudiada',apr:'Aprovechada'};
+const BIO_COST={est:{cr:80,ore:0,t:5},apr:{cr:200,ore:60},err:{cr:120,ore:20}};
+// Obstáculos: restan población máxima y espacio de construcción hasta despejarlos
+const OBST={
+ glaciar:{n:'Glaciar perpetuo',t:['helado','tundra'],req:['ind',1],cr:120,ore:50,tn:5,rw:{fuel:180},d:'Bajo el hielo hay gas congelado.'},
+ selva:{n:'Selva impenetrable',t:['continental','oceanico'],req:['bio',1],cr:100,ore:30,tn:4,rw:{rp:60},d:'Al abrirla se catalogan especies nuevas.'},
+ volcan:{n:'Volcán desbocado',t:['volcanico','arido'],req:['ind',2],cr:170,ore:80,tn:6,rw:{ore:220},d:'Al sellarlo deja al aire vetas ricas.'},
+ dunas:{n:'Dunas movedizas',t:['arido','yermo'],req:['ind',1],cr:110,ore:40,tn:4,rw:{cr:90},d:'Bajo la arena hay restos que se venden bien.'},
+ cienaga:{n:'Ciénaga ácida',t:['tundra','oceanico','continental'],req:['bio',2],cr:140,ore:40,tn:5,rw:{rp:80},d:'Su química ácida es un misterio para la ciencia.'},
+ grietas:{n:'Grietas sísmicas',t:['helado','tundra','continental','oceanico','arido','volcanico','yermo'],req:['ind',3],cr:200,ore:90,tn:6,rw:{ore:160},d:'Estabilizarlas expone minerales profundos.'},
+ madriguera:{n:'Madrigueras de depredadores',t:['continental','tundra','arido'],req:['arm',1],cr:90,ore:30,tn:3,rw:{cr:60},d:'Pieles y trofeos para el mercado.'}};
+const OBS_POP=.1,OBS_CAP=.15;
+const obsM=(p,k)=>1-k*((p.obs||[]).length);
+const surfKnown=p=>p.owner===0||!!(G&&G.visited&&G.visited[p.id]);
+function bioMult(p,k){const bi=p.bio&&BIOS[p.bio];if(!bi||p.bioSt==='err')return 1;let v=k==='st'?bi.st||0:bi.b[k];if(v==null)return k==='st'?0:1;
+ if(p.bioSt==='apr'&&(k==='st'?v>0:v>1))v=k==='st'?v*2:1+(v-1)*2;return v}
+function genSurface(p,R){p.bio=null;p.bioSt='nat';p.bioT=0;p.obs=[];p.clr=null;p.errT=0;
+ const ok=Object.keys(BIOS).filter(k=>BIOS[k].t.includes(p.ptype));
+ if(ok.length&&R()<(isGas(p)?.25:.32)){const w=ok.map(k=>BIOS[k].rare?.35:1),tot=w.reduce((a,b)=>a+b,0);let r=R()*tot;p.bio=ok.find((k,i)=>(r-=w[i])<0)||ok[0]}
+ if(isGas(p))return;const oo=Object.keys(OBST).filter(k=>OBST[k].t.includes(p.ptype));
+ if(oo.length&&R()<.4){p.obs.push(oo[R()*oo.length|0]);if(R()<.25){const k=oo[R()*oo.length|0];if(!p.obs.includes(k))p.obs.push(k)}}}
+const canClear=(p,k)=>{const o=OBST[k],f=p.owner>=0&&G.f[p.owner];return !!f&&!p.clr&&p.obs.includes(k)&&TL(p.owner,o.req[0])>=o.req[1]&&f.cr>=o.cr&&p.ore>=o.ore};
+function startClear(p,k){if(!canClear(p,k))return false;const o=OBST[k];G.f[p.owner].cr-=o.cr;p.ore-=o.ore;p.clr={k,left:o.tn};return true}
+const canBio=(p,a)=>{const f=p.owner>=0&&G.f[p.owner],c=BIO_COST[a];if(!f||!p.bio||p.bioSt==='err'||f.cr<c.cr||p.ore<c.ore)return false;
+ return a==='est'?p.bioSt==='nat':a==='apr'?p.bioSt==='con':a==='err'?p.bioSt!=='est'&&TL(p.owner,'bio')>=1:false};
+function bioAct(p,a){if(!canBio(p,a))return false;const c=BIO_COST[a],f=G.f[p.owner];f.cr-=c.cr;p.ore-=c.ore;
+ if(a==='est'){p.bioSt='est';p.bioT=c.t}else if(a==='apr')p.bioSt='apr';else{const n=BIOS[p.bio].n;p.bio=null;p.bioSt='nat';p.errT=G.turn+10;if(p.owner===0)log(`Erradicas ${n.toLowerCase()} de ${p.name}. La población lo vive como una pérdida.`,'',p.id)}return true}
+function stepSurface(p){const f=G.f[p.owner];
+ if(p.clr&&--p.clr.left<=0){const k=p.clr.k,o=OBST[k],rw=o.rw;p.clr=null;p.obs=p.obs.filter(x=>x!==k);
+  if(rw.cr)f.cr+=rw.cr;if(rw.rp)f.rp+=rw.rp;if(rw.ore)p.ore+=rw.ore;if(rw.fuel)p.fuel+=rw.fuel;
+  if(p.owner===0){log(`${o.n} despejado en ${p.name}: ${Object.entries(rw).map(([r,v])=>`+${v} ${({cr:'cr',rp:'ciencia',ore:'mineral',fuel:'combustible'})[r]}`).join(', ')}.`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,'#e8c37a')}}
+ if(p.bioSt==='est'&&--p.bioT<=0){const bi=BIOS[p.bio],rp=Math.round((60+12*techSum(p.owner))*(bi.study||1));p.bioSt='con';f.rp+=rp;
+  if(p.owner===0){log(`Estudio de ${bi.n.toLowerCase()} en ${p.name} completado: +${rp} ciencia. Ya puedes aprovecharla.`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,bi.col)}}}
 const isGas=p=>!!(PTYPES[p.ptype]&&PTYPES[p.ptype].gas);
 const tempType=(t,id=0)=>t<20?'helado':t<40?'tundra':t<=60?(id%11<5?'oceanico':'continental'):t<=80?'arido':'volcanico';
 function syncType(p){if(p.ptype==='gaseoso'||p.ptype==='yermo')return;if(p.temp>=40&&p.temp<=60&&(p.ptype==='oceanico'||p.ptype==='continental'))return;p.ptype=tempType(p.temp,p.id)}
 const featKnown=(p,k)=>!PFEATS[k].hid||p.owner===0||!!(G&&G.visited&&G.visited[p.id]);
 const knownFeats=p=>(p.feats||[]).filter(k=>PFEATS[k]&&featKnown(p,k));
 const hiddenFeats=p=>(p.feats||[]).filter(k=>PFEATS[k]&&!featKnown(p,k));
-function pm(p,k){let m=1;const pt=PTYPES[p.ptype];if(pt&&pt.b[k])m*=pt.b[k];for(const f of p.feats||[])if(PFEATS[f]&&PFEATS[f].b[k])m*=PFEATS[f].b[k];const sp=p.spec&&SPECS[p.spec];if(sp&&sp.b[k])m*=sp.b[k];return m}
+function pm(p,k){let m=bioMult(p,k);const pt=PTYPES[p.ptype];if(pt&&pt.b[k])m*=pt.b[k];for(const f of p.feats||[])if(PFEATS[f]&&PFEATS[f].b[k])m*=PFEATS[f].b[k];const sp=p.spec&&SPECS[p.spec];if(sp&&sp.b[k])m*=sp.b[k];return m}
 const DOCTRINES={
  exp:{n:'Expansión',col:'#7be08f',perks:[
   {k:'exp1',n:'Pioneros',d:'+15 % crecimiento poblacional'},
@@ -528,6 +573,7 @@ function startMega(p,k){if(!canMega(p,k))return false;const m=MEGAS[k];G.f[p.own
 function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  let s=75+(10-p.tax)*1.5+Math.min(15,p.def*1.2);
  if(p.spec==='fortaleza')s+=12;
+ s+=bioMult(p,'st');if(p.errT>G.turn)s-=15;
  if(hab(p,o)<.35)s-=10;
  const wars=G.f.filter(f=>f.alive&&f.id!==o&&hostile(o,f.id)).length;
  s-=Math.min(18,wars*6);
@@ -568,8 +614,8 @@ const RC=o=>RACES[G.f[o].race],col=o=>o<-1?NEUT[o].col:RC(o).col,emp=o=>o<-1?NEU
 const B=(o,k)=>o<0?1:(RC(o).b[k]||1),TL=(o,k)=>o<0?0:G.f[o].tech[k];
 const tolr=o=>RC(o).tol+TL(o,'bio')*8+(hasAsc(o,'sintetica')?25:0)+(hasRelic(o,'corazon')?15:0);
 const hab=(p,o)=>isGas(p)?0:Math.max(0,1-Math.abs(p.temp-RC(o).temp)/tolr(o));
-const maxPop=(p,o=p.owner)=>isGas(p)?0:Math.max(10,Math.round((20+380*hab(p,o))*pm(p,'pop')*(hasAsc(o,'biologica')?1.2:1)));
-const cap=p=>Math.floor(10+p.pop*.4);
+const maxPop=(p,o=p.owner)=>isGas(p)?0:Math.max(10,Math.round((20+380*hab(p,o))*pm(p,'pop')*obsM(p,OBS_POP)*(hasAsc(o,'biologica')?1.2:1)));
+const cap=p=>Math.floor((10+p.pop*.4)*obsM(p,OBS_CAP));
 const capDef=p=>Math.floor((5+p.pop*.15)*pm(p,'defCap')*(hasDoc(p.owner,'sup3')?1.25:1));
 const income=p=>{const o=p.owner,lm=(hasLaw('librecom')?1.1:1)*(hasLaw('carrera')?.9:1)*(hasDoc(o,'pro2')?1.15:1)*(hasEdict(o,'fomento')?.85:1)*stabMult(p);
  const facM=(hasAsc(o,'sintetica')?1.2:1)*(hasEdict(o,'sobrecarga')?1.25:1);
@@ -797,6 +843,7 @@ function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
  const mo=Math.min(p.dOre,m*.6),mf=Math.min(p.dFuel,m*.4*pm(p,'fuel'));
  p.ore+=mo;p.dOre-=mo;p.fuel+=mf+(p.megaDone==='recolector'?40:0);p.dFuel-=mf;
  const inc=income(p)*(sg?.5:1);f.cr+=p.owner?inc*DF().inc:inc;
+ stepSurface(p);
  if(p.terra){const trg=RC(p.owner).temp,df=trg-p.temp,rate=hasAsc(p.owner,'biologica')?10:5;if(df)p.temp+=Math.sign(df)*Math.min(rate,Math.abs(df));syncType(p);
   if(p.temp===trg){const tx=(p.feats||[]).indexOf('toxica');if(tx>=0)p.feats.splice(tx,1);p.terra=false;if(p.owner===0){log(`Terraformación completada en ${p.name}: ${p.temp}° (${PTYPES[p.ptype].n.toLowerCase()}).`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,'#7be08f');if(typeof playSfx==='function')playSfx('col')}}}
  if(p.exc&&--p.exc.left<=0){p.exc=null;p.excDone=true;const rk=grantRelic(p.owner);
@@ -934,6 +981,10 @@ function ai(o){
   else if(G.turn>12&&nWar>=3&&nTro<Math.min(3,1+Math.floor(nWar/5))&&f.cr>T.tro.cr+60){if(buildShip(y,'tro'))nTro++}
   else if(G.turn>4){const best=['aco','des','cru','fra'].find(k=>unl(o,k)&&y.ore>=shipCost(y,k).ore)||'fra';if(!buildShip(y,best)&&G.turn%3===0&&f.cr>shipCost(y,'fra').cr*2)buildShip(y,'fra')}}
  if(f.cr>700){const c=mine.find(p=>!p.yard&&p.pop>80&&p.ore>=150);if(c)buildYard(c)}
+ // superficie: despejar obstáculos y estudiar o aprovechar biosferas cuando sobra dinero
+ if(f.cr>320){const cp=mine.filter(p=>!p.clr&&p.obs.length&&p.pop>40).sort((a,b)=>b.pop-a.pop)[0];if(cp){const k=cp.obs.find(k=>canClear(cp,k));if(k)startClear(cp,k)}}
+ if(f.cr>260)for(const p of mine.filter(p=>p.bio)){const bi=BIOS[p.bio],bad=Object.values(bi.b).every(v=>v<1)&&!(bi.st>0);
+  if(bad&&p.bioSt==='con'&&canBio(p,'err')){bioAct(p,'err');break}if(canBio(p,'est')){bioAct(p,'est');break}if(!bad&&f.cr>500&&canBio(p,'apr')){bioAct(p,'apr');break}}
  if(!wantGate&&TL(o,'bio')>=TERRA_REQ&&f.cr>850){const tp=mine.find(p=>!p.terra&&needsTerra(p,o)&&(Math.abs(p.temp-RC(o).temp)>=20||(p.feats||[]).includes('toxica'))&&canTerra(p));if(tp)buildTerra(tp)}
  if(!wantGate&&f.cr>350){const ep=mine.find(p=>canExc(p));if(ep)startExc(ep)}
  if(!wantGate&&techSum(o)>=MEGA_REQ&&f.cr>1500){const mp=mine.find(p=>p.yard&&!p.mega&&!p.megaDone);if(mp){const mk=['recolector','megaast','matriz'].find(k=>canMega(mp,k));if(mk)startMega(mp,mk)}}
@@ -1088,7 +1139,7 @@ function initMeta(){
  if(!G.missions){G.missions=[];fillMissions()}
  if(!G.moments)G.moments=[];if(G.stats.maxPl==null)G.stats.maxPl=Math.max(1,G.planets.filter(p=>p.owner===0).length);
  if(!G.battles)G.battles=[];
- for(const p of G.planets){if(!p.ptype)p.ptype=tempType(p.temp,p.id);if(!Array.isArray(p.feats))p.feats=[];if(p.spec===undefined)p.spec=null;if(p.terra===undefined)p.terra=false;if(p.exc===undefined)p.exc=null;if(p.excDone===undefined)p.excDone=false;if(p.mega===undefined)p.mega=null;if(p.megaDone===undefined)p.megaDone=null;if(!Array.isArray(p.queue))p.queue=[];if(p.lastShip===undefined)p.lastShip=null}
+ for(const p of G.planets){if(!p.ptype)p.ptype=tempType(p.temp,p.id);if(!Array.isArray(p.feats))p.feats=[];if(p.spec===undefined)p.spec=null;if(p.terra===undefined)p.terra=false;if(p.exc===undefined)p.exc=null;if(p.excDone===undefined)p.excDone=false;if(p.mega===undefined)p.mega=null;if(p.megaDone===undefined)p.megaDone=null;if(!Array.isArray(p.queue))p.queue=[];if(p.lastShip===undefined)p.lastShip=null;if(p.bio===undefined)genSurface(p,p.owner>=0?()=>1:seeded(G.opt.seed+'|sup|'+p.id))}
  for(const s of G.ships)if(!s.lv)s.lv={prop:TL(s.owner,'prop'),arm:TL(s.owner,'arm'),def:TL(s.owner,'def')};
  if(!G.hist||G.hist.d.length!==G.f.length){G.hist={t:[],d:G.f.map(()=>({sc:[],pl:[],pop:[],fl:[],sci:[]}))};record()}}
 function record(){const h=G.hist;if(h.t[h.t.length-1]===G.turn)return;h.t.push(G.turn);
@@ -1588,7 +1639,7 @@ function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res
  lg.innerHTML=lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><span style="color:${RESC.fuel}">${ico('fuel')}Combustible</span><small>Lo que queda en la veta de cada planeta</small>`
   :lens==='hab'?`<span>${swc('#7be08f')}Buena</span><span>${swc('#f4c14e')}Media</span><span>${swc('#ff7b6b')}Mala</span><small>Habitabilidad para tu especie</small>`
   :lens==='dip'?`<span>${swc(col(0))}Tuyo</span><span>${swc('#7be08f')}Paz</span><span>${swc('#ff6b5b')}Guerra</span><span>${swc('#ff9340')}Piratas</span><span>${swc('#d95bff')}Bestias</span><small>Relaciones diplomáticas y amenazas</small>`
-  :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:''}
+  :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be08f;margin-right:4px"></i>Biosfera</span><span><i style="display:inline-block;width:7px;height:7px;background:#ff7b6b;margin-right:4px"></i>Obstáculo</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:''}
 
 function yields(p){const m=mineRate(p);return `<div class="yl"><span title="Créditos por turno">${ico('cr')}+${income(p).toFixed(0)}</span><span title="Investigación por turno">${ico('sci')}+${research(p).toFixed(0)}</span><span title="Mineral por turno">${ico('ore')}+${Math.min(p.dOre,m*.6).toFixed(0)}</span><span title="Combustible por turno">${ico('fuel')}+${Math.min(p.dFuel,m*.4*pm(p,'fuel')).toFixed(0)}</span></div>`}
 function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(p),wp=wormPair(p.id),nb=inNeb(p.x,p.y);
@@ -1596,8 +1647,26 @@ function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(
  for(const k of kf){const f=PFEATS[k];b+=`<span class="bdg ${f.bad?'bad':'good'}" title="${f.d}"><b>${f.n}</b> <small>${f.d}</small></span>`}
  if(wp!=null)b+=`<span class="bdg" style="border-color:rgba(182,140,255,.55);color:#cfaeff"><b>Agujero de gusano</b> <small>→ ${P(wp).name} (1 t · 0 comb.)</small></span>`;
  if(nb)b+=`<span class="bdg" style="border-color:rgba(120,170,255,.45);color:#9cc2ff"><b>Nebulosa</b> <small>sensores enemigos −50 %</small></span>`;
+ if(surfKnown(p)){if(p.bio)b+=`<span class="bdg" style="border-color:${BIOS[p.bio].col}88;color:${BIOS[p.bio].col}" title="${BIOS[p.bio].d}"><b>${BIOS[p.bio].n}</b> <small>${bioFx(p)}</small></span>`;
+  for(const k of p.obs||[])b+=`<span class="bdg bad" title="${OBST[k].d}"><b>${OBST[k].n}</b> <small>obstáculo · −${OBS_POP*100} % pob. máx. · −${OBS_CAP*100} % edificios</small></span>`}
  if(hf.length)b+=`<span class="bdg hid">? ${hf.length} rasgo${hf.length>1?'s':''} sin estudiar</span>`;
  return b+'</div>'}
+const FXN={mine:'minería',grow:'crecimiento',tax:'ingresos',def:'defensas',sci:'ciencia',pop:'pob. máx.',fac:'fábricas',fuel:'combustible'};
+function bioFx(p,k=p.bio,st=p.bioSt){const bi=BIOS[k],q={bio:k,bioSt:st};const out=Object.keys(bi.b).map(x=>{const v=Math.round((bioMult(q,x)-1)*100);return `${v>0?'+':'−'}${Math.abs(v)} % ${FXN[x]}`});
+ const s=bioMult(q,'st');if(s)out.push(`${s>0?'+':'−'}${Math.abs(s)} estabilidad`);return out.join(' · ')}
+function surfHTML(p){const f=G.f[0],bi=p.bio&&BIOS[p.bio];if(!bi&&!(p.obs||[]).length&&!(p.errT>G.turn))return '';
+ const cst=c=>`${c.cr} cr${c.ore?' + '+c.ore+' min':''}`;let h='<h3>Superficie</h3>';
+ if(bi){const st=p.bioSt,bt=(a,lbl,c,why)=>{const ok=canBio(p,a);return `<button data-a="bio" data-k="${a}" ${ok?'':'disabled'} title="${ok?'':why||'Faltan recursos'}">${lbl} · ${cst(c)}</button>`};
+  h+=`<div class="tile bio" style="border-color:${bi.col}66"><b style="color:${bi.col}">${bi.n}<span style="color:var(--dim);font-weight:400;font-size:13px"> · ${BIO_ST[st]}</span></b><small>${bi.d}</small><small><b style="color:var(--tx)">${bioFx(p)}</b>${st==='con'?` · si la aprovechas: ${bioFx(p,p.bio,'apr')}`:''}</small>`+
+   (st==='est'?`<p class="note" style="margin:4px 0 0">Estudio en curso: faltan ${p.bioT} turno${p.bioT>1?'s':''}.</p>`:
+   `<div class="btns">${st==='nat'?bt('est',`Estudiar (${BIO_COST.est.t} t)`,BIO_COST.est):''}${st==='con'?bt('apr','Aprovechar',BIO_COST.apr):''}${st!=='apr'?bt('err','Erradicar',BIO_COST.err,TL(0,'bio')<1?'Requiere Biología 1':''):''}</div>`)+
+   `<small class="note">Estudiarla da ciencia y permite aprovecharla (dobla sus ventajas). Erradicarla quita todo su efecto y baja la estabilidad 15 puntos durante 10 turnos.</small></div>`}
+ if(p.errT>G.turn)h+=`<p class="note bad">Pesar por la vida erradicada: −15 estabilidad durante ${p.errT-G.turn} turno${p.errT-G.turn>1?'s':''} más.</p>`;
+ for(const k of p.obs||[]){const o=OBST[k],rq=TL(0,o.req[0])>=o.req[1],run=p.clr&&p.clr.k===k,ok=canClear(p,k);
+  const rw=Object.entries(o.rw).map(([r,v])=>`+${v} ${({cr:'cr',rp:'ciencia',ore:'mineral',fuel:'combustible'})[r]}`).join(', ');
+  h+=`<div class="tile obs"><b>${o.n}</b><small>−${OBS_POP*100} % pob. máx. · −${OBS_CAP*100} % límite de edificios · ${o.d} Al despejarlo: ${rw}.</small>`+
+   (run?`<p class="note" style="margin:4px 0 0">Despejando: faltan ${p.clr.left} turno${p.clr.left>1?'s':''}.</p>`:`<div class="btns"><button data-a="clr" data-k="${k}" ${ok?'':'disabled'}>${rq?`Despejar · ${cst(o)} · ${o.tn} t`:`Requiere ${TECH[o.req[0]].n} ${o.req[1]}`}</button></div>${p.clr&&rq?'<small class="note">Solo se despeja un obstáculo a la vez.</small>':''}`)+'</div>'}
+ return h}
 function specHTML(p){const cur=p.spec,sp=cur&&SPECS[cur];
  return `<h3>Especialización${sp?' · '+sp.n:''}</h3><div class="specs"><button data-a="spec" data-k="" aria-pressed="${!cur}">Equilibrado</button>${Object.entries(SPECS).map(([k,v])=>`<button data-a="spec" data-k="${k}" aria-pressed="${cur===k}" style="--sc:${v.col}" title="${v.d}"><span class="sdot" style="background:${v.col}"></span>${v.n}</button>`).join('')}</div><p class="note" style="margin:2px 0 0">${sp?sp.d:'Sin bonos ni penalizaciones específicas.'}</p>`}
 function excHTML(p){
@@ -1648,7 +1717,7 @@ function planetHTML(p){
  ${tempBar(p)}
  <h3 id="taxh">Impuestos ${p.tax} %</h3><input type="range" min="0" max="30" value="${p.tax}" data-a="tax" aria-label="Impuestos"><p class="note" id="taxn" style="margin-top:2px">${taxNote(p)}</p>
  <div class="kv" style="margin-top:12px"><div><small>Mineral · veta ${fmt(p.dOre)}</small><b>${fmt(p.ore)}</b></div><div><small>Combustible · veta ${fmt(p.dFuel)}</small><b>${fmt(p.fuel)}</b></div></div>
- ${specHTML(p)}
+ ${specHTML(p)}${surfHTML(p)}
  <h3>Construcción</h3><div class="tiles">${tile(p,'mines','Minas','Mineral y combustible')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>
  <h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
  if(!p.yard)h+=`<div class="tile"><b>Construir astillero</b><small>Permite botar una nave por turno · ${COST.yard.cr} cr + ${COST.yard.ore} min</small><div class="btns"><button data-a="yard" ${canAfford(p,COST.yard)?'':'disabled'}>Construir</button></div></div>`;
@@ -1929,6 +1998,8 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'qclr':if(p&&p.owner===0)p.queue=[];break;
   case 'yard':if(p&&p.owner===0&&buildYard(p)){playSfx('build');log('Nuevo astillero en '+p.name+'.','g',p.id)}break;
   case 'spec':if(p&&p.owner===0){p.spec=d.k||null;playSfx('click')}break;
+  case 'clr':if(p&&p.owner===0&&startClear(p,d.k)){playSfx('build');log(`Empiezas a despejar ${OBST[d.k].n.toLowerCase()} en ${p.name}.`,'',p.id)}break;
+  case 'bio':if(p&&p.owner===0){const n=BIOS[p.bio]&&BIOS[p.bio].n;if(bioAct(p,d.k)){playSfx('build');if(d.k==='est')log(`Empieza el estudio de ${n.toLowerCase()} en ${p.name}.`,'',p.id);else if(d.k==='apr')log(`Aprovechas ${n.toLowerCase()} en ${p.name}: sus ventajas se duplican.`,'g',p.id)}}break;
   case 'terra':if(p&&p.owner===0&&buildTerra(p)){playSfx('build');log('Comienza la terraformación en '+p.name+'.','g',p.id)}break;
   case 'upg':if(s&&s.at!=null&&upgradeShip(s,P(s.at))){playSfx('build');log(`${s.name} modernizada en ${P(s.at).name}.`,'g',s.at)}break;
   case 'upgall':{const pl=d.id!=null?P(+d.id):(mv.length&&mv[0].at!=null?P(mv[0].at):null);if(!pl||pl.owner!==0||!pl.yard)break;
@@ -2099,6 +2170,7 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
   else if(lens==='dip'){const dc=o===0?col(0):o>0?(G.dip[o].met?(G.dip[o].state==='war'?'#ff6b5b':'#7be08f'):'#6d7894'):'#434d68';
    if(o>=0){ctx.strokeStyle=dc;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke()}lc=dc}
   else if(lens==='feat'){const kf=knownFeats(p),hf=hiddenFeats(p),wp=wormPair(p.id),badF=kf.find(x=>PFEATS[x].bad);
+   if(surfKnown(p)){const d=r+12;ctx.lineWidth=1.5;ctx.strokeStyle='#05070f';if(p.bio){ctx.fillStyle=BIOS[p.bio].col;ctx.beginPath();ctx.arc(x+d*.72,y-d*.72,4.5,0,7);ctx.fill();ctx.stroke()}if((p.obs||[]).length){ctx.fillStyle='#ff7b6b';ctx.fillRect(x-d*.72-4,y-d*.72-4,8,8);ctx.strokeRect(x-d*.72-4,y-d*.72-4,8,8)}}
    const fc=wp!=null?'#b68cff':badF?'#ff7b6b':kf.length?'#7be08f':hf.length?'#f4c14e':null;
    if(fc){ctx.strokeStyle=fc;ctx.lineWidth=2.5;if(hf.length&&!kf.length&&wp==null)ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.stroke();ctx.setLineDash([]);lc=fc;
     if(kf.length)lt+=' · '+PFEATS[badF||kf[0]].n+(kf.length>1?' +':'');else if(wp!=null)lt+=' · gusano';else if(hf.length)lt+=' · ?'}else lc='rgba(145,155,180,.55)'}

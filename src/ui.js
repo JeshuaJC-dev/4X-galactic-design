@@ -138,7 +138,7 @@ function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res
  lg.innerHTML=lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><span style="color:${RESC.fuel}">${ico('fuel')}Combustible</span><small>Lo que queda en la veta de cada planeta</small>`
   :lens==='hab'?`<span>${swc('#7be08f')}Buena</span><span>${swc('#f4c14e')}Media</span><span>${swc('#ff7b6b')}Mala</span><small>Habitabilidad para tu especie</small>`
   :lens==='dip'?`<span>${swc(col(0))}Tuyo</span><span>${swc('#7be08f')}Paz</span><span>${swc('#ff6b5b')}Guerra</span><span>${swc('#ff9340')}Piratas</span><span>${swc('#d95bff')}Bestias</span><small>Relaciones diplomáticas y amenazas</small>`
-  :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:''}
+  :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be08f;margin-right:4px"></i>Biosfera</span><span><i style="display:inline-block;width:7px;height:7px;background:#ff7b6b;margin-right:4px"></i>Obstáculo</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:''}
 
 function yields(p){const m=mineRate(p);return `<div class="yl"><span title="Créditos por turno">${ico('cr')}+${income(p).toFixed(0)}</span><span title="Investigación por turno">${ico('sci')}+${research(p).toFixed(0)}</span><span title="Mineral por turno">${ico('ore')}+${Math.min(p.dOre,m*.6).toFixed(0)}</span><span title="Combustible por turno">${ico('fuel')}+${Math.min(p.dFuel,m*.4*pm(p,'fuel')).toFixed(0)}</span></div>`}
 function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(p),wp=wormPair(p.id),nb=inNeb(p.x,p.y);
@@ -146,8 +146,26 @@ function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(
  for(const k of kf){const f=PFEATS[k];b+=`<span class="bdg ${f.bad?'bad':'good'}" title="${f.d}"><b>${f.n}</b> <small>${f.d}</small></span>`}
  if(wp!=null)b+=`<span class="bdg" style="border-color:rgba(182,140,255,.55);color:#cfaeff"><b>Agujero de gusano</b> <small>→ ${P(wp).name} (1 t · 0 comb.)</small></span>`;
  if(nb)b+=`<span class="bdg" style="border-color:rgba(120,170,255,.45);color:#9cc2ff"><b>Nebulosa</b> <small>sensores enemigos −50 %</small></span>`;
+ if(surfKnown(p)){if(p.bio)b+=`<span class="bdg" style="border-color:${BIOS[p.bio].col}88;color:${BIOS[p.bio].col}" title="${BIOS[p.bio].d}"><b>${BIOS[p.bio].n}</b> <small>${bioFx(p)}</small></span>`;
+  for(const k of p.obs||[])b+=`<span class="bdg bad" title="${OBST[k].d}"><b>${OBST[k].n}</b> <small>obstáculo · −${OBS_POP*100} % pob. máx. · −${OBS_CAP*100} % edificios</small></span>`}
  if(hf.length)b+=`<span class="bdg hid">? ${hf.length} rasgo${hf.length>1?'s':''} sin estudiar</span>`;
  return b+'</div>'}
+const FXN={mine:'minería',grow:'crecimiento',tax:'ingresos',def:'defensas',sci:'ciencia',pop:'pob. máx.',fac:'fábricas',fuel:'combustible'};
+function bioFx(p,k=p.bio,st=p.bioSt){const bi=BIOS[k],q={bio:k,bioSt:st};const out=Object.keys(bi.b).map(x=>{const v=Math.round((bioMult(q,x)-1)*100);return `${v>0?'+':'−'}${Math.abs(v)} % ${FXN[x]}`});
+ const s=bioMult(q,'st');if(s)out.push(`${s>0?'+':'−'}${Math.abs(s)} estabilidad`);return out.join(' · ')}
+function surfHTML(p){const f=G.f[0],bi=p.bio&&BIOS[p.bio];if(!bi&&!(p.obs||[]).length&&!(p.errT>G.turn))return '';
+ const cst=c=>`${c.cr} cr${c.ore?' + '+c.ore+' min':''}`;let h='<h3>Superficie</h3>';
+ if(bi){const st=p.bioSt,bt=(a,lbl,c,why)=>{const ok=canBio(p,a);return `<button data-a="bio" data-k="${a}" ${ok?'':'disabled'} title="${ok?'':why||'Faltan recursos'}">${lbl} · ${cst(c)}</button>`};
+  h+=`<div class="tile bio" style="border-color:${bi.col}66"><b style="color:${bi.col}">${bi.n}<span style="color:var(--dim);font-weight:400;font-size:13px"> · ${BIO_ST[st]}</span></b><small>${bi.d}</small><small><b style="color:var(--tx)">${bioFx(p)}</b>${st==='con'?` · si la aprovechas: ${bioFx(p,p.bio,'apr')}`:''}</small>`+
+   (st==='est'?`<p class="note" style="margin:4px 0 0">Estudio en curso: faltan ${p.bioT} turno${p.bioT>1?'s':''}.</p>`:
+   `<div class="btns">${st==='nat'?bt('est',`Estudiar (${BIO_COST.est.t} t)`,BIO_COST.est):''}${st==='con'?bt('apr','Aprovechar',BIO_COST.apr):''}${st!=='apr'?bt('err','Erradicar',BIO_COST.err,TL(0,'bio')<1?'Requiere Biología 1':''):''}</div>`)+
+   `<small class="note">Estudiarla da ciencia y permite aprovecharla (dobla sus ventajas). Erradicarla quita todo su efecto y baja la estabilidad 15 puntos durante 10 turnos.</small></div>`}
+ if(p.errT>G.turn)h+=`<p class="note bad">Pesar por la vida erradicada: −15 estabilidad durante ${p.errT-G.turn} turno${p.errT-G.turn>1?'s':''} más.</p>`;
+ for(const k of p.obs||[]){const o=OBST[k],rq=TL(0,o.req[0])>=o.req[1],run=p.clr&&p.clr.k===k,ok=canClear(p,k);
+  const rw=Object.entries(o.rw).map(([r,v])=>`+${v} ${({cr:'cr',rp:'ciencia',ore:'mineral',fuel:'combustible'})[r]}`).join(', ');
+  h+=`<div class="tile obs"><b>${o.n}</b><small>−${OBS_POP*100} % pob. máx. · −${OBS_CAP*100} % límite de edificios · ${o.d} Al despejarlo: ${rw}.</small>`+
+   (run?`<p class="note" style="margin:4px 0 0">Despejando: faltan ${p.clr.left} turno${p.clr.left>1?'s':''}.</p>`:`<div class="btns"><button data-a="clr" data-k="${k}" ${ok?'':'disabled'}>${rq?`Despejar · ${cst(o)} · ${o.tn} t`:`Requiere ${TECH[o.req[0]].n} ${o.req[1]}`}</button></div>${p.clr&&rq?'<small class="note">Solo se despeja un obstáculo a la vez.</small>':''}`)+'</div>'}
+ return h}
 function specHTML(p){const cur=p.spec,sp=cur&&SPECS[cur];
  return `<h3>Especialización${sp?' · '+sp.n:''}</h3><div class="specs"><button data-a="spec" data-k="" aria-pressed="${!cur}">Equilibrado</button>${Object.entries(SPECS).map(([k,v])=>`<button data-a="spec" data-k="${k}" aria-pressed="${cur===k}" style="--sc:${v.col}" title="${v.d}"><span class="sdot" style="background:${v.col}"></span>${v.n}</button>`).join('')}</div><p class="note" style="margin:2px 0 0">${sp?sp.d:'Sin bonos ni penalizaciones específicas.'}</p>`}
 function excHTML(p){
@@ -198,7 +216,7 @@ function planetHTML(p){
  ${tempBar(p)}
  <h3 id="taxh">Impuestos ${p.tax} %</h3><input type="range" min="0" max="30" value="${p.tax}" data-a="tax" aria-label="Impuestos"><p class="note" id="taxn" style="margin-top:2px">${taxNote(p)}</p>
  <div class="kv" style="margin-top:12px"><div><small>Mineral · veta ${fmt(p.dOre)}</small><b>${fmt(p.ore)}</b></div><div><small>Combustible · veta ${fmt(p.dFuel)}</small><b>${fmt(p.fuel)}</b></div></div>
- ${specHTML(p)}
+ ${specHTML(p)}${surfHTML(p)}
  <h3>Construcción</h3><div class="tiles">${tile(p,'mines','Minas','Mineral y combustible')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>
  <h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
  if(!p.yard)h+=`<div class="tile"><b>Construir astillero</b><small>Permite botar una nave por turno · ${COST.yard.cr} cr + ${COST.yard.ore} min</small><div class="btns"><button data-a="yard" ${canAfford(p,COST.yard)?'':'disabled'}>Construir</button></div></div>`;
@@ -479,6 +497,8 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'qclr':if(p&&p.owner===0)p.queue=[];break;
   case 'yard':if(p&&p.owner===0&&buildYard(p)){playSfx('build');log('Nuevo astillero en '+p.name+'.','g',p.id)}break;
   case 'spec':if(p&&p.owner===0){p.spec=d.k||null;playSfx('click')}break;
+  case 'clr':if(p&&p.owner===0&&startClear(p,d.k)){playSfx('build');log(`Empiezas a despejar ${OBST[d.k].n.toLowerCase()} en ${p.name}.`,'',p.id)}break;
+  case 'bio':if(p&&p.owner===0){const n=BIOS[p.bio]&&BIOS[p.bio].n;if(bioAct(p,d.k)){playSfx('build');if(d.k==='est')log(`Empieza el estudio de ${n.toLowerCase()} en ${p.name}.`,'',p.id);else if(d.k==='apr')log(`Aprovechas ${n.toLowerCase()} en ${p.name}: sus ventajas se duplican.`,'g',p.id)}}break;
   case 'terra':if(p&&p.owner===0&&buildTerra(p)){playSfx('build');log('Comienza la terraformación en '+p.name+'.','g',p.id)}break;
   case 'upg':if(s&&s.at!=null&&upgradeShip(s,P(s.at))){playSfx('build');log(`${s.name} modernizada en ${P(s.at).name}.`,'g',s.at)}break;
   case 'upgall':{const pl=d.id!=null?P(+d.id):(mv.length&&mv[0].at!=null?P(mv[0].at):null);if(!pl||pl.owner!==0||!pl.yard)break;
@@ -649,6 +669,7 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
   else if(lens==='dip'){const dc=o===0?col(0):o>0?(G.dip[o].met?(G.dip[o].state==='war'?'#ff6b5b':'#7be08f'):'#6d7894'):'#434d68';
    if(o>=0){ctx.strokeStyle=dc;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke()}lc=dc}
   else if(lens==='feat'){const kf=knownFeats(p),hf=hiddenFeats(p),wp=wormPair(p.id),badF=kf.find(x=>PFEATS[x].bad);
+   if(surfKnown(p)){const d=r+12;ctx.lineWidth=1.5;ctx.strokeStyle='#05070f';if(p.bio){ctx.fillStyle=BIOS[p.bio].col;ctx.beginPath();ctx.arc(x+d*.72,y-d*.72,4.5,0,7);ctx.fill();ctx.stroke()}if((p.obs||[]).length){ctx.fillStyle='#ff7b6b';ctx.fillRect(x-d*.72-4,y-d*.72-4,8,8);ctx.strokeRect(x-d*.72-4,y-d*.72-4,8,8)}}
    const fc=wp!=null?'#b68cff':badF?'#ff7b6b':kf.length?'#7be08f':hf.length?'#f4c14e':null;
    if(fc){ctx.strokeStyle=fc;ctx.lineWidth=2.5;if(hf.length&&!kf.length&&wp==null)ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.stroke();ctx.setLineDash([]);lc=fc;
     if(kf.length)lt+=' · '+PFEATS[badF||kf[0]].n+(kf.length>1?' +':'');else if(wp!=null)lt+=' · gusano';else if(hf.length)lt+=' · ?'}else lc='rgba(145,155,180,.55)'}
