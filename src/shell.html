@@ -155,6 +155,13 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .tuh{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:12px}.tuh button{min-height:28px;padding:0 10px;font-size:12px}
 #tuhl{position:fixed;z-index:7;border:2px solid var(--ac);border-radius:12px;pointer-events:none;box-shadow:0 0 0 4px rgba(0,0,0,.25),0 0 18px var(--ac)}
 @media(prefers-reduced-motion:no-preference){#tuhl{animation:tupulse 1.4s ease-in-out infinite}@keyframes tupulse{50%{box-shadow:0 0 0 7px rgba(0,0,0,.15),0 0 28px var(--ac)}}}
+#achn{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:30;padding:10px 18px;text-align:center;border-color:#f5c451;min-width:240px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#achn small{display:block;color:#f5c451;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}#achn b{display:block;font:700 17px Oxanium,sans-serif}#achn span{font-size:13px;color:var(--dim)}
+.wkly{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--ac);border-radius:12px;background:rgba(80,200,255,.06);margin-bottom:18px}
+.wkly small{color:var(--dim);font-size:12px}.wkly b{display:block;font:700 20px Oxanium,sans-serif;margin:2px 0 4px}.wkly p{margin:0 0 4px}.wkly button{flex:none}
+.achl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.ach{padding:10px 12px;border:1px solid var(--line);border-radius:10px;opacity:.55;display:flex;flex-direction:column;gap:2px}
+.ach.on{opacity:1;border-color:#f5c45188;background:rgba(245,196,81,.06)}.ach.on b{color:#f5c451}.ach span{font-size:13px;color:var(--dim)}.ach small{font-size:11.5px;color:var(--dim)}
+@media(max-width:760px){.wkly{flex-direction:column;align-items:stretch}}
 #endw{display:flex;flex-direction:column;align-items:stretch;gap:6px}
 #autow{display:flex;gap:6px}#autow button{min-height:34px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;backdrop-filter:blur(8px)}
 #autob{flex:1}#autos{min-width:46px;font-variant-numeric:tabular-nums}#autow .i{width:15px;height:15px}
@@ -296,7 +303,9 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <div class="tbtns">
    <button class="pri" id="tcont">Continuar<small id="tcontd"></small></button>
    <button id="tnew">Nueva partida</button>
+   <button id="tweek">Desafío semanal<small id="tweekd"></small></button>
    <button id="tsaves">Partidas guardadas</button>
+   <button id="tach">Logros<small id="tachd"></small></button>
    <button id="thelp">Cómo jugar</button>
    <button id="tcred">Créditos</button>
   </div>
@@ -316,6 +325,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <p class="note bad" id="setwarn">Se perderá la partida en curso.</p>
  <div class="btns" style="margin-top:18px"><button class="pri" id="bfound">Fundar imperio</button><button id="rcancel">Volver</button></div>
 </div></div>
+<div id="achn" class="glass" role="status" hidden></div><div class="ov" id="achc" hidden><div class="card wide"><h2>Logros y desafíos</h2><div id="achb"></div><div class="btns" style="margin-top:16px"><button class="pri" data-close>Volver</button></div></div></div>
 <div id="tuto" class="glass" role="dialog" aria-live="polite" hidden></div><div id="tuhl" aria-hidden="true" hidden></div>
 <div class="ov" id="autoc" hidden><div class="card">
  <h2>Avance automático</h2>

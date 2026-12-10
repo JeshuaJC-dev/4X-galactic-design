@@ -155,6 +155,13 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .tuh{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:12px}.tuh button{min-height:28px;padding:0 10px;font-size:12px}
 #tuhl{position:fixed;z-index:7;border:2px solid var(--ac);border-radius:12px;pointer-events:none;box-shadow:0 0 0 4px rgba(0,0,0,.25),0 0 18px var(--ac)}
 @media(prefers-reduced-motion:no-preference){#tuhl{animation:tupulse 1.4s ease-in-out infinite}@keyframes tupulse{50%{box-shadow:0 0 0 7px rgba(0,0,0,.15),0 0 28px var(--ac)}}}
+#achn{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:30;padding:10px 18px;text-align:center;border-color:#f5c451;min-width:240px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#achn small{display:block;color:#f5c451;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em}#achn b{display:block;font:700 17px Oxanium,sans-serif}#achn span{font-size:13px;color:var(--dim)}
+.wkly{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid var(--ac);border-radius:12px;background:rgba(80,200,255,.06);margin-bottom:18px}
+.wkly small{color:var(--dim);font-size:12px}.wkly b{display:block;font:700 20px Oxanium,sans-serif;margin:2px 0 4px}.wkly p{margin:0 0 4px}.wkly button{flex:none}
+.achl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.ach{padding:10px 12px;border:1px solid var(--line);border-radius:10px;opacity:.55;display:flex;flex-direction:column;gap:2px}
+.ach.on{opacity:1;border-color:#f5c45188;background:rgba(245,196,81,.06)}.ach.on b{color:#f5c451}.ach span{font-size:13px;color:var(--dim)}.ach small{font-size:11.5px;color:var(--dim)}
+@media(max-width:760px){.wkly{flex-direction:column;align-items:stretch}}
 #endw{display:flex;flex-direction:column;align-items:stretch;gap:6px}
 #autow{display:flex;gap:6px}#autow button{min-height:34px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;backdrop-filter:blur(8px)}
 #autob{flex:1}#autos{min-width:46px;font-variant-numeric:tabular-nums}#autow .i{width:15px;height:15px}
@@ -296,7 +303,9 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <div class="tbtns">
    <button class="pri" id="tcont">Continuar<small id="tcontd"></small></button>
    <button id="tnew">Nueva partida</button>
+   <button id="tweek">Desafío semanal<small id="tweekd"></small></button>
    <button id="tsaves">Partidas guardadas</button>
+   <button id="tach">Logros<small id="tachd"></small></button>
    <button id="thelp">Cómo jugar</button>
    <button id="tcred">Créditos</button>
   </div>
@@ -316,6 +325,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <p class="note bad" id="setwarn">Se perderá la partida en curso.</p>
  <div class="btns" style="margin-top:18px"><button class="pri" id="bfound">Fundar imperio</button><button id="rcancel">Volver</button></div>
 </div></div>
+<div id="achn" class="glass" role="status" hidden></div><div class="ov" id="achc" hidden><div class="card wide"><h2>Logros y desafíos</h2><div id="achb"></div><div class="btns" style="margin-top:16px"><button class="pri" data-close>Volver</button></div></div></div>
 <div id="tuto" class="glass" role="dialog" aria-live="polite" hidden></div><div id="tuhl" aria-hidden="true" hidden></div>
 <div class="ov" id="autoc" hidden><div class="card">
  <h2>Avance automático</h2>
@@ -1524,7 +1534,7 @@ renderSfx();
 function render(){
  document.documentElement.style.setProperty('--ac',col(0));
  renderTop();renderOutl();renderSide();renderAlerts();renderLens();draw();drawMini();
- renderAuto();tutoTick();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
+ renderAuto();tutoTick();checkAch();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
 }
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
  const inc=mp.reduce((a,p)=>a+income(p),0),oreR=mp.reduce((a,p)=>a+Math.min(p.dOre,mineRate(p)*.6),0),fuR=mp.reduce((a,p)=>a+Math.min(p.dFuel,mineRate(p)*.4*pm(p,'fuel'))+(p.megaDone==='recolector'?40:0),0);
@@ -2269,10 +2279,10 @@ function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;
  <circle cx="880" cy="150" r="26" fill="#6d7690"/><circle cx="888" cy="158" r="26" fill="#03050c" opacity=".55"/>
  <g class="tfleet">${fl}</g></svg>`}
 function showTitle(){setAuto(false);document.querySelectorAll('.ov').forEach(o=>o.hidden=true);titleArt();$('#tcont').hidden=!G;
- if(G)$('#tcontd').textContent=`${emp(0)} · turno ${G.turn}${G.over?' · partida terminada':''}`;$('#titlec').hidden=false;(G?$('#tcont'):$('#tnew')).focus()}
+ if(G)$('#tcontd').textContent=`${emp(0)} · turno ${G.turn}${G.over?' · partida terminada':''}`;const wk=weekly(),got=achGot();$('#tweekd').textContent=wk.r.n+(wk.rec&&wk.rec.best?` · tu mejor: ${wk.rec.best} pts`:'');$('#tachd').textContent=`${ACH.filter(a=>got[a.k]).length} de ${ACH.length}`;$('#titlec').hidden=false;(G?$('#tcont'):$('#tnew')).focus()}
 function openHelp(){const V=G?G.opt.vic:opt.vic;$('#helpi').textContent=(G?`${G.f.length>2?(G.f.length-1)+' imperios rivales compiten':'Un imperio rival compite'} contigo por ${G.planets.length} planetas.`:'Varios imperios rivales compiten contigo por los planetas de la galaxia.')+` Formas de ganar: ${Object.keys(VIC).filter(k=>V[k]).map(k=>VIC[k].n.toLowerCase()).join(', ')}. Consulta tu progreso en la puntuación de la barra superior.`;$('#help').hidden=false}
 $('#tcont').onclick=()=>{$('#titlec').hidden=true;render();if(G.over)showEnd();else showEvent()};
-$('#tnew').onclick=openSetup;$('#tsaves').onclick=()=>openSaves();$('#thelp').onclick=openHelp;$('#tcred').onclick=()=>{$('#cred').hidden=false};
+$('#tnew').onclick=openSetup;$('#tweek').onclick=startWeekly;$('#tach').onclick=openAch;$('#tsaves').onclick=()=>openSaves();$('#thelp').onclick=openHelp;$('#tcred').onclick=()=>{$('#cred').hidden=false};
 $('#bsave').onclick=()=>openSaves();
 function applyLoaded(g){G=g;initMeta();for(const s of G.ships)if(s.cap===undefined)s.cap=null;
  save();genBg();const h=home();center(h);cam.z=.9;sel={k:'p',id:h.id};view='sel';outl=!mobile();
@@ -2311,6 +2321,66 @@ $('#savec').addEventListener('change',e=>{if(e.target.id!=='savefile')return;con
  rd.onerror=()=>openSaves('No se pudo leer el archivo seleccionado.','bad');rd.readAsText(f)});
 $('#endb').onclick=()=>{if(G)nextTurn()};
 
+/* ---------- logros ---------- */
+const ACHKEY='imperios-vacio-logros',WEEKKEY='imperios-vacio-semanal';
+const achGot=()=>{try{return JSON.parse(localStorage.getItem(ACHKEY))||{}}catch(e){return {}}};
+const won=k=>G.over==='win'&&(!k||G.end.k===k);
+const ACH=[
+ {k:'tuto',n:'Cadete',d:'Completa el tutorial.'},
+ {k:'col',n:'Primeros pasos',d:'Funda tu primera colonia.',c:()=>myP().length>=2},
+ {k:'imp10',n:'Imperio en ciernes',d:'Gobierna 10 planetas a la vez.',c:()=>myP().length>=10},
+ {k:'imp25',n:'Señor de las estrellas',d:'Gobierna 25 planetas a la vez.',c:()=>myP().length>=25},
+ {k:'pop',n:'Multitudes',d:'Alcanza 3.000k de población.',c:()=>myP().reduce((a,p)=>a+p.pop,0)>=3000},
+ {k:'sci',n:'Mente brillante',d:'Lleva una rama de ciencia al nivel máximo.',c:()=>Object.values(G.f[0].tech).some(v=>v>=MAXL)},
+ {k:'kill',n:'Bautismo de fuego',d:'Destruye tu primera nave enemiga.',c:()=>G.stats.kills>=1},
+ {k:'kill50',n:'Azote del vacío',d:'Destruye 50 naves enemigas.',c:()=>G.stats.kills>=50},
+ {k:'conq',n:'Desembarco',d:'Ocupa un planeta enemigo con tus tropas.',c:()=>G.stats.conq>=1},
+ {k:'adm',n:'Al mando',d:'Nombra a tu primer almirante.',c:()=>G.ships.some(s=>s.owner===0&&s.adm)},
+ {k:'elite',n:'Tripulación de élite',d:'Consigue una nave de élite.',c:()=>G.ships.some(s=>s.owner===0&&rankOf(s)===2)},
+ {k:'peace',n:'Rama de olivo',d:'Firma la paz con un imperio.',c:()=>(G.stats.peace||0)>=1},
+ {k:'trade',n:'Rutas comerciales',d:'Comercia con tres imperios a la vez.',c:()=>G.dip.filter(d=>d&&d.trade).length>=3},
+ {k:'relic',n:'Arqueología estelar',d:'Consigue una reliquia.',c:()=>(G.f[0].relics||[]).length>0},
+ {k:'mega',n:'Obra titánica',d:'Termina un megaproyecto.',c:()=>G.planets.some(p=>p.owner===0&&p.megaDone)},
+ {k:'crisis',n:'Amanecer',d:'Sigue en pie cuando la Crisis Galáctica sea derrotada.',c:()=>!!(G.crisis&&G.crisis.defeated)&&G.f[0].alive},
+ {k:'t200',n:'Larga vida',d:'Llega al turno 200.',c:()=>G.turn>=200},
+ ...Object.keys(VIC).map(k=>({k:'v'+k,n:VIC[k].v,d:VIC[k].d.replace(/ (Siempre activa|Los rivales).*$/,''),c:()=>won(k)})),
+ {k:'hard',n:'Contra todo pronóstico',d:'Gana en dificultad Difícil o Brutal.',c:()=>won()&&['dificil','brutal'].includes(G.opt.diff)},
+ {k:'week',n:'Desafío aceptado',d:'Gana un desafío semanal.',c:()=>won()&&!!G.opt.weekly}];
+let achQ=[],achT=0;
+function unlockAch(k){const got=achGot();if(got[k])return;got[k]=Date.now();try{localStorage.setItem(ACHKEY,JSON.stringify(got))}catch(e){}
+ const a=ACH.find(x=>x.k===k);if(a){achQ.push(a);showAchNote()}}
+function showAchNote(){const el=$('#achn');if(!el||achT||!achQ.length)return;const a=achQ.shift();
+ el.innerHTML=`<small>Logro desbloqueado</small><b>${a.n}</b><span>${a.d}</span>`;el.hidden=false;playSfx('col');
+ achT=setTimeout(()=>{el.hidden=true;achT=0;showAchNote()},4200)}
+function checkAch(){if(!G||!G.f[0])return;const got=achGot();for(const a of ACH)if(a.c&&!got[a.k]&&a.c())unlockAch(a.k);if(G.over)weeklyEnd()}
+/* ---------- desafío semanal: misma semilla y regla para todos durante una semana ---------- */
+const WEEKLY=[
+ {n:'Gran galaxia',d:'Galaxia grande con cinco rivales.',o:{size:'l',rivals:5}},
+ {n:'Rutas estrechas',d:'Rutas estelares y tres rivales difíciles.',o:{lanes:'rutas',diff:'dificil',rivals:3}},
+ {n:'Arcas vacías',d:'Empiezas con la mitad de créditos y cuatro rivales.',o:{rivals:4},fx:()=>{G.f[0].cr=Math.round(G.f[0].cr/2)}},
+ {n:'Anillo de fuego',d:'Galaxia en anillo con dos rivales brutales.',o:{shape:'anillo',diff:'brutal',rivals:2}},
+ {n:'Tiempos de hierro',d:'Sin Crisis; solo se gana por conquista, dominio o puntos.',o:{crisis:'off',rivals:4,vic:{conq:true,dom:true,sci:false,dip:false,eco:false,score:true}}},
+ {n:'Contrarreloj',d:'La partida termina en el turno 120.',o:{limit:120,rivals:4}},
+ {n:'Cúmulos',d:'Galaxia en cúmulos con rutas estelares.',o:{shape:'cumulos',lanes:'rutas',rivals:4}}];
+function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
+ const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return {y,w,key:y+'-S'+String(w).padStart(2,'0')}}
+function weekly(){const wk=isoWeek();let rec=null;try{rec=JSON.parse(localStorage.getItem(WEEKKEY))}catch(e){}
+ return Object.assign(wk,{r:WEEKLY[(wk.y*53+wk.w)%WEEKLY.length],race:(wk.y+wk.w*5)%RACES.length,seed:'SEMANA'+wk.y+'S'+wk.w,rec:rec&&rec.key===wk.key?rec:null})}
+function startWeekly(){const wk=weekly();setAuto(false);
+ newGame(wk.race,Object.assign({},DEFOPT,{seed:wk.seed,vic:Object.assign({},DEFVIC)},wk.r.o,{weekly:wk.key}));if(wk.r.fx)wk.r.fx();save();
+ try{localStorage.setItem(WEEKKEY,JSON.stringify(Object.assign({key:wk.key,best:0,won:false},wk.rec,{played:(wk.rec&&wk.rec.played||0)+1})))}catch(e){}
+ genBg();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);outl=!mobile();$('#toasts').innerHTML='';render();
+ log(`Desafío semanal «${wk.r.n}»: ${wk.r.d}`,'g');render()}
+function weeklyEnd(){if(!G.opt.weekly||G.weeklyRec)return;G.weeklyRec=true;const wk=weekly();if(wk.key!==G.opt.weekly)return;
+ const sc=score(0).tot,rec=Object.assign({key:wk.key,best:0,won:false,played:1},wk.rec);rec.best=Math.max(rec.best,sc);rec.won=rec.won||G.over==='win';
+ try{localStorage.setItem(WEEKKEY,JSON.stringify(rec))}catch(e){}save()}
+function openAch(){const got=achGot(),wk=weekly(),r=RACES[wk.race],n=ACH.filter(a=>got[a.k]).length;
+ const fmtD=ts=>new Date(ts).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
+ $('#achb').innerHTML=`<div class="wkly"><div><small>Desafío de la semana ${wk.w} · cambia cada lunes</small><b>${wk.r.n}</b><p>${wk.r.d} Juegas con <span style="color:${r.col}">${r.emp}</span>; la galaxia es la misma para todos esta semana.</p>
+  <p class="note">${wk.rec?`Partidas: ${wk.rec.played||0} · mejor puntuación: ${wk.rec.best||'—'}${wk.rec.won?' · ¡ganado!':''}`:'Aún no lo has jugado.'}</p></div><button class="pri" id="achw">Jugar el desafío</button></div>
+  <h3>Logros · ${n} de ${ACH.length}</h3><div class="achl">${ACH.map(a=>`<div class="ach${got[a.k]?' on':''}"><b>${got[a.k]?'★':'☆'} ${a.n}</b><span>${a.d}</span>${got[a.k]?`<small>${fmtD(got[a.k])}</small>`:''}</div>`).join('')}</div>`;
+ $('#achw').onclick=startWeekly;document.querySelectorAll('.ov').forEach(o=>{if(o.id!=='titlec')o.hidden=true});$('#achc').hidden=false}
+
 /* ---------- tutorial guiado ---------- */
 const TUTOKEY='imperios-vacio-tutorial';
 const tutoDone=()=>{try{return localStorage.getItem(TUTOKEY)==='1'}catch(e){return true}};
@@ -2331,7 +2401,7 @@ const TUTO=[
  {t:'Diplomacia y victoria',d:()=>'En Diplomacia tratas con los imperios que conozcas; en la puntuación ves tu puesto y cómo ganar. ¡Suerte, comandante! Puedes repetir este tutorial desde Ayuda.',hl:['#res [data-v="dip"]','#res [data-v="vic"]']}];
 function startTuto(){tuto={i:0,s:null};document.querySelectorAll('.ov').forEach(o=>{if(o.id==='help')o.hidden=true});enterTuto();render()}
 function enterTuto(){const st=TUTO[tuto.i];tuto.s=st.start?st.start():null;tuto.sc=false}
-function endTuto(done){tuto=null;try{localStorage.setItem(TUTOKEY,'1')}catch(e){}$('#tuto').hidden=true;$('#tuhl').hidden=true;if(done)playSfx('col')}
+function endTuto(done){tuto=null;if(done)unlockAch('tuto');try{localStorage.setItem(TUTOKEY,'1')}catch(e){}$('#tuto').hidden=true;$('#tuhl').hidden=true;if(done)playSfx('col')}
 function tutoTick(){const box=$('#tuto'),hl=$('#tuhl');if(!box)return;if(!tuto||!G||G.over){box.hidden=true;hl.hidden=true;return}
  let st=TUTO[tuto.i];
  while(st.ok&&st.ok(tuto.s||{})){if(++tuto.i>=TUTO.length){endTuto(true);return}enterTuto();st=TUTO[tuto.i]}
