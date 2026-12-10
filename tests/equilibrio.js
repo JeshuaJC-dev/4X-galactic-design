@@ -8,7 +8,7 @@ const src = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
 
 const code = src('logic.js') + '\n' + src('meta.js').replace(/const hostile=[^;]*;/, 'const hostile=(a,b)=>a!==b&&a>=0&&b>=0;') + `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
-save=()=>{};showEnd=()=>{};updVis=()=>{};diplo=()=>{};empireEvent=()=>{};checkMissions=()=>false;arrive=()=>{};log=()=>{};moment=()=>{};
+save=()=>{};showEnd=()=>{};updVis=()=>{};diplo=()=>{};stepCouncil=()=>{};stepThreats=()=>{};stepChains=()=>{};stepCrisis=()=>{};empireEvent=()=>{};checkMissions=()=>false;arrive=()=>{};log=()=>{};moment=()=>{};
 const simEnd=(k,o)=>{G.over='sim';G.end={k,o,t:G.turn}};
 checkVictory=function(){const V=G.opt.vic,alive=G.f.filter(f=>f.alive);
  if(alive.length===1)return simEnd('conq',alive[0].id);

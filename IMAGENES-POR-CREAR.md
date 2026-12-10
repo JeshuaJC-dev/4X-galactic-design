@@ -35,11 +35,11 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 
 | ✓ | Archivo | Color principal | Descripción para pegar |
 |---|---|---|---|
-| [ ] | `recurso-mineral.png` | Ámbar dorado (#e8c37a) | Un cristal de mineral hexagonal y facetado, de color ámbar dorado con vetas metálicas, visto ligeramente desde arriba, silueta compacta y clara, contorno oscuro grueso, fondo transparente. |
-| [ ] | `recurso-combustible.png` | Cian celeste (#6fd0ff) | Una gota de combustible líquido brillante de color cian celeste, con un reflejo blanco arriba a la izquierda y un leve resplandor interior, silueta de gota limpia, contorno oscuro grueso, fondo transparente. |
-| [ ] | `recurso-creditos.png` | Dorado cálido | Una moneda futurista gruesa de metal dorado con un anillo interior grabado y un hueco circular en el centro, vista de frente con un ligero giro, contorno oscuro grueso, fondo transparente. |
-| [ ] | `recurso-ciencia.png` | Violeta azulado | Un núcleo luminoso rodeado por tres órbitas elípticas entrelazadas, como un átomo estilizado, en violeta azulado con brillo suave, silueta simple, contorno oscuro grueso, fondo transparente. |
-| [ ] | `recurso-poblacion.png` | Verde suave | Tres siluetas de personas estilizadas de busto, una delante y dos detrás, en verde suave con borde claro, formas redondeadas y sin rasgos faciales, contorno oscuro grueso, fondo transparente. |
+| [x] | `recurso-mineral.png` | Ámbar dorado (#e8c37a) | Un cristal de mineral hexagonal y facetado, de color ámbar dorado con vetas metálicas, visto ligeramente desde arriba, silueta compacta y clara, contorno oscuro grueso, fondo transparente. |
+| [x] | `recurso-combustible.png` | Cian celeste (#6fd0ff) | Una gota de combustible líquido brillante de color cian celeste, con un reflejo blanco arriba a la izquierda y un leve resplandor interior, silueta de gota limpia, contorno oscuro grueso, fondo transparente. |
+| [x] | `recurso-creditos.png` | Dorado cálido | Una moneda futurista gruesa de metal dorado con un anillo interior grabado y un hueco circular en el centro, vista de frente con un ligero giro, contorno oscuro grueso, fondo transparente. |
+| [x] | `recurso-ciencia.png` | Violeta azulado | Un núcleo luminoso rodeado por tres órbitas elípticas entrelazadas, como un átomo estilizado, en violeta azulado con brillo suave, silueta simple, contorno oscuro grueso, fondo transparente. |
+| [x] | `recurso-poblacion.png` | Verde suave | Tres siluetas de personas estilizadas de busto, una delante y dos detrás, en verde suave con borde claro, formas redondeadas y sin rasgos faciales, contorno oscuro grueso, fondo transparente. |
 
 ---
 
@@ -47,7 +47,7 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 
 | ✓ | Archivo | Tamaño | Descripción para pegar |
 |---|---|---|---|
-| [ ] | `portada.png` | 1920 × 1080 | Una flota de naves de casco claro avanzando hacia un gran planeta turquesa con anillos, frente a una nebulosa violeta y azul; el tercio izquierdo de la imagen es espacio oscuro casi vacío para colocar el título encima; composición épica y tranquila. |
+| [x] | `portada.png` | 1920 × 1080 | Una flota de naves de casco claro avanzando hacia un gran planeta turquesa con anillos, frente a una nebulosa violeta y azul; el tercio izquierdo de la imagen es espacio oscuro casi vacío para colocar el título encima; composición épica y tranquila. |
 
 ---
 
@@ -57,14 +57,14 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 
 | ✓ | Archivo | Descripción para pegar |
 |---|---|---|
-| [ ] | `planeta-helado-1.png` | Planeta cubierto de hielo y nieve, con grietas profundas de color azul brillante y casquetes blancos. |
-| [ ] | `planeta-tundra-1.png` | Planeta de roca fría gris azulada con escarcha, manchas de musgo verde apagado y nubes finas. |
-| [ ] | `planeta-oceanico-1.png` | Planeta casi todo océano azul profundo, con pequeños archipiélagos verdes y remolinos de nubes blancas. |
-| [ ] | `planeta-continental-1.png` | Planeta con continentes verdes y marrones, mares azules y nubes blancas, aspecto acogedor. |
-| [ ] | `planeta-arido-1.png` | Planeta de sabana ocre y cañones rojizos, con pocas nubes y algún lago seco. |
-| [ ] | `planeta-volcanico-1.png` | Planeta de roca negra con ríos de lava naranja incandescente y columnas de humo. |
-| [ ] | `planeta-gaseoso-1.png` | Gigante gaseoso con bandas horizontales de tonos crema, ocre y marrón, y una gran tormenta ovalada. |
-| [ ] | `planeta-yermo.png` | Planeta de roca gris sin atmósfera, lleno de cráteres de distintos tamaños. |
+| [x] | `planeta-helado-1.png` | Planeta cubierto de hielo y nieve, con grietas profundas de color azul brillante y casquetes blancos. |
+| [x] | `planeta-tundra-1.png` | Planeta de roca fría gris azulada con escarcha, manchas de musgo verde apagado y nubes finas. |
+| [x] | `planeta-oceanico-1.png` | Planeta casi todo océano azul profundo, con pequeños archipiélagos verdes y remolinos de nubes blancas. |
+| [x] | `planeta-continental-1.png` | Planeta con continentes verdes y marrones, mares azules y nubes blancas, aspecto acogedor. |
+| [x] | `planeta-arido-1.png` | Planeta de sabana ocre y cañones rojizos, con pocas nubes y algún lago seco. |
+| [x] | `planeta-volcanico-1.png` | Planeta de roca negra con ríos de lava naranja incandescente y columnas de humo. |
+| [x] | `planeta-gaseoso-1.png` | Gigante gaseoso con bandas horizontales de tonos crema, ocre y marrón, y una gran tormenta ovalada. |
+| [x] | `planeta-yermo.png` | Planeta de roca gris sin atmósfera, lleno de cráteres de distintos tamaños. |
 
 ---
 
@@ -74,13 +74,13 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 
 | ✓ | Archivo | Descripción para pegar |
 |---|---|---|
-| [ ] | `nave-explorador.png` | Nave diminuta y estilizada en forma de flecha, con alas finas, una antena larga y un único motor. |
-| [ ] | `nave-colonizador.png` | Nave redondeada y abultada, con módulos habitables en forma de cápsula y paneles solares plegados. |
-| [ ] | `nave-carguero.png` | Nave rectangular y robusta, con contenedores de carga a los lados y dos motores grandes detrás. |
+| [x] | `nave-explorador.png` | Nave diminuta y estilizada en forma de flecha, con alas finas, una antena larga y un único motor. |
+| [x] | `nave-colonizador.png` | Nave redondeada y abultada, con módulos habitables en forma de cápsula y paneles solares plegados. |
+| [x] | `nave-carguero.png` | Nave rectangular y robusta, con contenedores de carga a los lados y dos motores grandes detrás. |
 | [ ] | `nave-fragata.png` | Nave de guerra ligera en forma de punta de lanza, con dos alas cortas y un cañón delantero. |
-| [ ] | `nave-crucero.png` | Nave de guerra mediana y alargada, con torretas en el lomo y tres motores. |
-| [ ] | `nave-destructor.png` | Nave de guerra grande y angulosa, con alas en flecha, varias torretas y un casco escalonado. |
-| [ ] | `nave-acorazado.png` | Nave colosal y maciza, con un casco blindado en capas, muchas torretas y una batería de motores. |
+| [x] | `nave-crucero.png` | Nave de guerra mediana y alargada, con torretas en el lomo y tres motores. |
+| [x] | `nave-destructor.png` | Nave de guerra grande y angulosa, con alas en flecha, varias torretas y un casco escalonado. |
+| [x] | `nave-acorazado.png` | Nave colosal y maciza, con un casco blindado en capas, muchas torretas y una batería de motores. |
 
 ---
 

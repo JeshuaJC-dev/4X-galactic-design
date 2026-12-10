@@ -33,22 +33,24 @@ Lo que hace que una partida tenga principio, nudo y final.
   - Las IAs también pueden ganar por dominio, ciencia (construyen su propia Puerta Estelar) o puntos.
 - [x] **Puntuación** visible en todo momento (planetas, población, ciencia, flota, objetivos). (S)
 - [x] **Pantalla final con gráficas**: evolución de planetas, población, flota y ciencia de cada imperio turno a turno, y un resumen de momentos clave. Guardar un historial ligero por turno en `G.hist`. (M) — También se pueden consultar durante la partida desde el panel de victoria.
-- [ ] **Varias ranuras de guardado** y exportar o importar la partida como texto. (S)
+- [x] **Varias ranuras de guardado** y exportar o importar la partida como archivo `.json` (para copia en la nube) o como texto. (S) — 3 ranuras locales, descarga/carga directa de archivo `.json` y texto `IV2:...` accesibles desde la barra superior y la pantalla de inicio.
 - [ ] **Modo hierro** (un solo guardado, sin deshacer). (S)
 
 ## 2. Galaxia y planetas
 
-- [ ] **Tipos de planeta** según temperatura y tamaño: helado, tundra, oceánico, continental, árido, desértico, volcánico, yermo y gigante gaseoso. Cada tipo con un modificador (p. ej. oceánico +crecimiento, volcánico +minería, gaseoso no habitable pero con combustible). (M)
-- [ ] **Rasgos de planeta**: ruinas, lunas, anillos, atmósfera tóxica, fauna peligrosa, mundo hogar abandonado. Algunos se descubren al explorarlos. (M)
-- [ ] **Terraformación**: un edificio caro que mueve la temperatura 5° por turno hacia la ideal. Requiere Biología 3. (S)
-- [ ] **Elementos del mapa**: (L)
-  - Nebulosas: ocultan naves y reducen los sensores.
+- [x] **Tipos de planeta** según temperatura y tamaño: helado, tundra, oceánico, continental, árido, volcánico, yermo y gigante gaseoso. Cada tipo con su sprite y modificadores (oceánico +crecimiento, volcánico +minería, gaseoso no habitable pero reposta combustible en órbita). (M)
+- [x] **Rasgos de planeta**: anillos, lunas ricas, campo magnético, ruinas antiguas, geotermia activa, atmósfera tóxica, fauna peligrosa y mundo hogar abandonado. Los rasgos ocultos se descubren al visitar el planeta. (M)
+- [x] **Terraformación**: proyecto planetario (320 cr + 180 min) que mueve la temperatura 5° por turno hacia la ideal y purifica atmósferas tóxicas. Requiere Biología 3. (S)
+- [x] **Niebla de exploración espacial**: los sistemas sin escanear ocultan su tipo, sprite, habitabilidad, recursos, rasgos y agujeros de gusano hasta entrar en el alcance de tus sensores; descubrir mundos habitables lanza aviso y pulso en el mapa. (S)
+- [x] **Red de rutas estelares (hipervías)**: modo de galaxia opcional (`Espacio libre` o `Rutas estelares`) que conecta los planetas en una red con cuellos de botella estratégicos y enrutamiento multi-salto. (M)
+- [ ] **Elementos del mapa**: (L) — *Nebulosas* (reducen sensores enemigos a la mitad) y *Agujeros de gusano* (salto en 1 turno sin combustible) ya implementados; quedan:
   - Campos de asteroides: frenan a las flotas, pero se pueden minar.
-  - Agujeros de gusano: conectan dos puntos lejanos.
   - Agujeros negros: impiden pasar y dan investigación si los estudias.
   - Estrellas de neutrones: dañan a las naves que se quedan cerca.
-- [ ] **Especialización de planetas**: elegir un enfoque (minero, industrial, científico, fortaleza, astillero) que da bonos y cambia su icono en el mapa. (S)
-- [ ] **Felicidad o estabilidad** por planeta: depende de impuestos, guerra, especie y edificios; con estabilidad baja hay revueltas e independencia. (M)
+- [x] **Especialización de planetas**: elegir un enfoque (minero, industrial, científico, fortaleza, astillero) que da bonos y muestra su icono propio en el mapa. (S)
+- [x] **Felicidad o estabilidad** por planeta: depende de impuestos, guerra, defensas, enfoque *Fortaleza* y edictos; alta estabilidad da +10 % producción, baja penaliza −20 % y por debajo del 25 % provoca disturbios. (M)
+- [x] **Edictos de imperio**: 4 políticas activables con Cohesión (*Sobrecarga Industrial*, *Fomento Científico*, *Ley Marcial* y *Flota de Emergencia*) con coste de mantenimiento y compensaciones claras. (S)
+- [x] **Excavaciones arqueológicas**: proyectos de 4 turnos en planetas propios con *Ruinas antiguas* o *Mundo hogar abandonado* que otorgan Reliquias permanentes del imperio. (M)
 - [ ] **Edificios únicos** por planeta con espacios limitados (centro de investigación, bolsa de comercio, escudo planetario, ascensor orbital). (M)
 
 ## 3. Especies y población
@@ -64,49 +66,56 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [ ] **Árbol de ciencia con dependencias** en lugar de ramas lineales, con tecnologías que desbloquean edificios, módulos y decisiones. Mostrarlo como un grafo. (L)
 - [ ] **Tecnologías raras** que solo salen de anomalías o ruinas. (S)
 - [ ] **Robo de tecnología** mediante espías. (M)
-- [ ] **Megaproyectos**: Puerta Estelar, Anillo Orbital, Escudo Galáctico. Varios turnos de construcción y un efecto enorme. (M) — La Puerta Estelar ya existe como victoria científica.
+- [x] **Doctrinas y Sendas de Ascensión**: recurso de Cohesión para desbloquear 4 árboles de Doctrinas (*Expansión*, *Supremacía*, *Prosperidad*, *Descubrimiento*, 12 rasgos) que culminan al 4.º rasgo en una Senda de Ascensión única por partida (*Sintética*, *Biológica* o *Energética*). (L)
+- [x] **Megaproyectos**: Puerta Estelar (victoria científica) más 3 megaproyectos de partida tardía desbloqueados a 15 niveles de ciencia: *Matriz de Sensores* (revela toda la galaxia), *Megaastillero* (2 naves/turno y −15 % coste) y *Recolector Estelar* (+90 cr y +40 combustible/turno). (M)
 
 ## 5. Naves y combate
 
-- [ ] **Diseñador de naves** por módulos: casco (tamaño), armas (láser, misiles, cañón de masa), defensa (blindaje, escudos), motor, sensores, bodega. Las armas y escudos tienen ventajas cruzadas (los escudos paran láseres, el blindaje para misiles). (L)
-- [ ] **Mejorar naves antiguas** en un astillero pagando la diferencia. (S)
+- [x] **Diseñador táctico ligero de flotas**: doctrina de armamento (*Láser*, *Cinética*, *Misiles*) y defensa (*Escudos*, *Blindaje*, *Punto de defensa*) con ventajas cruzadas en combate, visible en Ciencia, Diplomacia e Informes de batalla. (M) — El diseñador completo por módulos queda como expansión futura.
+- [x] **Mejorar naves antiguas** en un astillero pagando la diferencia. (S) — Cada nave guarda los niveles de tecnología con los que se construyó (`lv`); en cualquier astillero propio puedes modernizar una nave o toda la flota en órbita.
 - [ ] **Experiencia de flota**: veterana, élite; y almirantes con rasgos. (M)
 - [ ] **Posturas de flota**: agresiva, defensiva, evasiva o bloqueo (impide colonizar y comerciar). (M)
-- [ ] **Informe de batalla**: ventana con las fuerzas, los daños ronda a ronda y lo que se perdió. (M)
-- [ ] **Combate visible**: animación corta de disparos sobre el mapa al resolver batallas. (M)
+- [x] **Informe de batalla**: ventana con las fuerzas, los daños ronda a ronda y lo que se perdió. (M) — Accesible desde el aviso tras combatir, las notificaciones y el Registro (se guardan las últimas 25 batallas).
+- [x] **Combate visible**: animación corta de disparos, chispas y onda expansiva sobre el mapa al resolver batallas. (M)
 - [ ] **Invasión terrestre**: tropas que hay que desembarcar para conquistar un planeta con población. (M)
 - [ ] **Asedio y bombardeo orbital**: reducir defensas, población o edificios. (S)
 - [ ] **Estaciones espaciales** y minas espaciales para defender puntos clave. (M)
-- [ ] **Colas de construcción** en astilleros y "repetir último pedido". (S)
+- [x] **Colas de construcción** en astilleros y "repetir último pedido". (S) — Hasta 8 naves en cola por astillero, botón «Repetir último» y vaciado rápido.
+- [x] **Reforzar flotas**: botón *Reforzar* en naves y flotas de guerra para poner en cola automáticamente el reemplazo en el astillero propio más cercano. (S) — Plantillas de composición completa quedan como mejora futura.
 
 ## 6. Diplomacia e IA
 
-- [ ] **Diplomacia entre IAs**: alianzas, guerras y paces entre ellas, no solo con el jugador. (M)
+- [x] **Diplomacia entre IAs**: alianzas, guerras y paces entre ellas, no solo con el jugador. (M) — Matriz `G.aidip` con guerras, paces, alianzas con bono comercial, reacción coordinada ante Puertas Estelares y relaciones visibles en el panel Diplomacia.
 - [ ] **Alianzas** con el jugador: comparten visión y se defienden. (M)
 - [ ] **Acuerdos de investigación**, de fronteras abiertas y de no agresión. (S)
 - [ ] **Comercio de recursos** (mineral por créditos, tecnologías). (M)
-- [ ] **Consejo galáctico**: votaciones periódicas sobre leyes que afectan a todos (prohibir acorazados, impuesto común, embargo a un imperio). (L)
+- [x] **Consejo galáctico**: votaciones periódicas ponderadas por peso diplomático sobre 6 leyes galácticas (desarme, red científica, libre comercio, protección planetaria, defensa mutua y movilización), accesible en la pestaña *Consejo* de Diplomacia. (L)
 - [ ] **Espionaje**: agentes que roban ciencia, sabotean astilleros o incitan revueltas. (L)
 - [ ] **IA más lista**: defender planetas amenazados, retirarse si pierde, reunir flotas antes de atacar, usar cargueros, elegir mejores planetas, priorizar por personalidad. (L)
 - [ ] **Retratos animados o expresiones** del líder según su opinión de ti. (S con imágenes)
 
 ## 7. Sucesos y narrativa
 
-- [ ] **Cadenas de sucesos** de varias partes repartidas en el tiempo (p. ej. una señal precursora que lleva a un mundo oculto en tres pasos). (M)
+- [x] **Cadenas de sucesos** de varias partes repartidas en el tiempo (p. ej. una señal precursora que lleva a un mundo oculto en tres pasos). (M) — 3 cadenas de 3 pasos (*Señal precursora*, *Flotilla errante* y *Ecos de la colmena*) con decisiones y recompensas finales.
 - [ ] **Más sucesos**, unos 40 en total, con condiciones (solo en guerra, solo con cierta especie, solo con cierto planeta). (M)
-- [ ] **Piratas**: facción hostil que aparece a mitad de partida, ataca rutas comerciales y tiene una base que se puede destruir. (M)
-- [ ] **Crisis final** hacia el turno 150: una amenaza externa (enjambre, flota de otra galaxia, plaga de máquinas) que obliga a cooperar. (L)
-- [ ] **Monstruos espaciales** que vagan por el mapa y protegen botines. (M)
+- [x] **Piratas**: facción hostil que aparece a mitad de partida, ataca rutas comerciales y tiene una base que se puede destruir. (M) — Base pirata destruible (+400 cr y +100 ciencia), corsarios saqueadores y opción de pagar peaje por 15 turnos de tregua.
+- [x] **Crisis final**: amenaza galáctica configurable (*Enjambre del Abismo* o *Flota Autónoma Antigua*) con Nexo destruible, oleadas, respuesta diplomática común (+25 opinión), IA aliada contra el Nexo y Reliquia exclusiva *Núcleo de la Crisis*. (L)
+- [x] **Monstruos espaciales** que vagan por el mapa y protegen botines. (M) — 1–3 Leviatanes del vacío según tamaño de galaxia custodiando mundos ricos (+300 cr y +140 ciencia al abatirlos).
 - [ ] **Precursores**: una historia oculta que se va descubriendo con las anomalías, con recompensa final. (M)
 
 ## 8. Interfaz y comodidad
 
 - [x] **Avance automático**: los turnos pasan solos (1 turno cada 2 s, 1 s o 0,5 s) y se detienen con sucesos, combates o avisos nuevos, elegibles en sus opciones. Las naves se deslizan entre turnos. Tecla Espacio. (S)
 - [ ] **Tutorial guiado** en las primeras partidas (resaltar botones paso a paso). (M)
-- [ ] **Exploración automática** para exploradores. (S)
+- [x] **Exploración automática** para exploradores. (S) — Busca planetas sin visitar, evita mundos hostiles conocidos y reposta en planetas propios o gigantes gaseosos.
 - [ ] **Rutas de carguero repetitivas** (llevar mineral de A a B cada vez). (M)
 - [ ] **Colonización automática** opcional. (S)
-- [ ] **Vista de lista de planetas** ordenable por población, producción o habitabilidad. (S)
+- [x] **Vista de lista de planetas** ordenable por población, producción o habitabilidad. (S) — En el panel Imperio, ordenable por población, habitabilidad, ingresos, ciencia, minería o nombre.
+- [x] **Fronteras territoriales en el mapa**: zonas de influencia translúcidas y bordes coloreados por imperio en la vista Política para leer el control galáctico de un vistazo. (S)
+- [x] **Outliner plegable con flotas agrupadas e insignias**: secciones plegables, agrupación de naves de guerra por flota/órbita e indicadores rápidos en planetas (cola, terraformación, mejoras). (S)
+- [x] **Ajuste de desbordamientos del HUD**: barra superior compactada sin recortes con cifras altas y altura dinámica del panel lateral para no solaparse con los avisos de `#br`. (S)
+- [x] **Nuevas lentes de mapa y buscador rápido**: lentes *Diplo* y *Rasgos* (`1`–`5`) y buscador galáctico rápido (`Ctrl+F` o `/`) para saltar a cualquier planeta, rasgo, enfoque o flota. (S)
+- [x] **Diario de situaciones y proyectos**: pestaña dedicada en Registro con la cadena de sucesos activa, votaciones del Consejo, terraformaciones, Puerta Estelar, amenazas localizadas e informes de batalla recientes. (S)
 - [ ] **Historial deshacer** del último movimiento dentro del turno. (S)
 - [ ] **Línea de tiempo de sucesos** filtrable en el registro. (S)
 - [ ] **Accesibilidad**: tamaño de texto ajustable, modo de alto contraste, colores para daltónicos en las facciones. (S) — Las gráficas ya distinguen cada imperio con un trazo propio y etiquetas, pero los colores de facción siguen siendo difíciles de separar para daltónicos (cian/verde y rosa/cian).
@@ -114,9 +123,9 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 ## 9. Audio, imagen y sensaciones
 
-- [ ] **Imágenes propias**: ver `ASSETS.md`. (M para integrarlas)
-- [ ] **Música ambiental** por fases (paz, guerra, crisis) y efectos de sonido (clic, fin de turno, alerta, batalla, colonización). Con control de volumen. (M)
-- [ ] **Animaciones**: naves que se desplazan suavemente al pasar el turno, planetas que giran, pulso en los planetas recién colonizados. (M)
+- [ ] **Imágenes propias**: ver `ASSETS.md`. (M para integrarlas) — Integrados 20 recursos en WebP e incrustados en `index.html` por `build.py`: portada, 5 recursos, 8 tipos de planeta y 6 sprites de naves (`explorador`, `colonizador`, `carguero`, `crucero`, `destructor` y `acorazado`, teñidos automáticamente por imperio). Quedan `nave-fragata`, retratos de especies y anomalías.
+- [ ] **Música ambiental** por fases (paz, guerra, crisis) y efectos de sonido (clic, fin de turno, alerta, batalla, colonización). Con control de volumen. (M) — Efectos de sonido sintetizados con Web Audio API (clic, turno, construcción, colonización/ciencia, batalla, alerta) y botón de silencio en la barra superior ya integrados; queda la música ambiental.
+- [x] **Animaciones**: naves que se desplazan suavemente al pasar el turno, disparos/chispas en batallas y pulso expansivo al colonizar o completar terraformaciones. (M)
 - [ ] **Partículas y brillo** en motores y batallas. (S)
 
 ## 10. Rejugabilidad y progresión
@@ -131,7 +140,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [ ] **Separar en módulos ES** y quizá usar un bundler ligero (esbuild) en lugar de `build.py`. (S)
 - [x] **Pruebas automáticas**: simular 200 turnos con Playwright y comprobar que no hay errores ni bloqueos. (S) — Ver `tests/`.
 - [x] **Equilibrado**: script que juega muchas partidas IA contra IA y mide qué especie gana más. (M) — `tests/equilibrio.js`. Con 1.200 partidas en galaxia media (6 imperios), las victorias por especie pasaron de 7,5–31,5 % a 12,8–18,4 % (lo justo sería 16,7 %), y los huecos iniciales quedaron igualados. Cambios: mundos natales mejor repartidos y lejos del centro, al menos 4 planetas buenos en la zona de cada uno, y ajustes de tolerancia y rasgos de las especies.
-- [ ] **Ritmo de la victoria científica**: en partidas IA contra IA, más del 90 % termina con una Puerta Estelar hacia el turno 175. Valorar encarecerla o hacer que la IA reaccione cuando otro imperio la construye. (S)
+- [x] **Ritmo de la victoria científica**: Puerta Estelar ajustada a 3.000 cr, 1.200 min y 14 turnos; las IAs hostiles reaccionan enviando sus flotas a destruir Puertas Estelares rivales y defienden la suya propia. (S)
 - [ ] **Rendimiento** en galaxias grandes: dibujar solo lo visible, cachear el fondo. (S)
 - [ ] **Publicación en GitHub Pages** para que cualquiera juegue desde una dirección fija. (S)
 - [ ] **Versión instalable (PWA)** para jugar sin conexión desde el móvil. (S)
@@ -139,10 +148,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 ## Orden recomendado
 
-1. Pantalla de inicio, opciones de partida, varias victorias y pantalla final con gráficas.
-2. Integrar las primeras imágenes (planetas, naves, especies, sucesos).
-3. Tipos y rasgos de planeta, especialización y terraformación.
-4. Piratas, monstruos y cadenas de sucesos.
-5. Informe de batalla, mejoras de naves y mejor IA militar.
-6. Sonido y animaciones.
-7. Diseñador de naves, consejo galáctico y crisis final.
+1. **Oleada 1 (UI, mapa y sensaciones):** fronteras territoriales en el mapa, arreglos de solapamiento de `#top`/`#br`, outliner plegable con flotas agrupadas, combate visible y pulsos en el mapa, y efectos de sonido Web Audio.
+2. **Oleada 2 (estrategia de gran escala):** rutas estelares opcionales (hipervías, nebulosas, agujeros de gusano), Doctrinas y Sendas de Ascensión, Consejo Galáctico y nuevas lentes/diario de situaciones.
+3. **Oleada 3 (profundidad tardía):** crisis final, diseñador táctico ligero (láser/cinético/misiles vs escudos/blindaje), gestor de flotas, espionaje, excavaciones arqueológicas y megaproyectos extra.
+4. **Arte restante:** integrar los lotes pendientes de `ASSETS.md` (naves, especies, anomalías).

@@ -6,11 +6,11 @@ Lee esto antes de tocar el código.
 
 | Archivo | Contenido |
 |---|---|
-| `src/shell.html` | HTML, CSS y ventanas emergentes. Tiene los marcadores `/*LOGIC*/`, `/*META*/` y `/*UI*/` donde se insertan los scripts. |
-| `src/logic.js` | Datos y reglas: especies (`RACES`), ciencia (`TECH`), naves (`T`), costes (`COST`), generación de galaxia (`newGame`), economía (`econ`), movimiento (`move`), combate (`battle`), IA (`ai`), fin de turno (`endTurn`), guardado (`save`/`loadGame`). |
-| `src/meta.js` | Diplomacia (`PERS`, `hostile`, `diplo`, `declare`, `makePeace`), sucesos con decisiones (`EV`, `ANOMK`, `EMPK`, `arrive`, `empireEvent`) y objetivos (`MIS`, `fillMissions`, `checkMissions`). |
+| `src/shell.html` | HTML, CSS y ventanas emergentes. Tiene los marcadores `/*ART*/`, `/*LOGIC*/`, `/*META*/` y `/*UI*/` donde se insertan las imágenes y los scripts. |
+| `src/logic.js` | Datos y reglas: especies (`RACES`), tipos/rasgos/especializaciones de planeta (`PTYPES`, `PFEATS`, `SPECS`), doctrinas y ascensión (`DOCTRINES`, `ASCENSIONS`), ciencia (`TECH`), naves (`T`), costes (`COST`), generación de galaxia y rutas (`newGame`, `genLanes`, `findPath`), economía (`econ`), movimiento (`move`), combate (`battle`), IA (`ai`), fin de turno (`endTurn`), guardado (`save`/`loadGame`). |
+| `src/meta.js` | Diplomacia (`PERS`, `hostile`, `diplo`, `declare`, `makePeace`), Consejo Galáctico (`LAWS`, `dipWeight`, `stepCouncil`), sucesos con decisiones (`EV`, `ANOMK`, `EMPK`, `arrive`, `empireEvent`) y objetivos (`MIS`, `fillMissions`, `checkMissions`). |
 | `src/ui.js` | Interfaz: barra superior, lista lateral, panel contextual, avisos, notificaciones, menú contextual, mapa en canvas, minimapa, atajos de teclado. |
-| `build.py` | Concatena todo en `index.html`. Ejecútalo tras cada cambio. |
+| `build.py` | Incrusta `assets/*.webp` (o `.png`) en `ART` y concatena `src/` en `index.html`. Ejecútalo tras cada cambio. Usa `node tests/optimizar-assets.js` tras añadir nuevos PNG en `assets/`. |
 
 El número de rivales es variable (1–5): recorre siempre `G.f` o usa `rivals()`, nunca supongas 3.
 
@@ -20,14 +20,15 @@ Los tres scripts comparten un mismo bloque `{ ... }`, así que se ven entre sí.
 
 Todo vive en el objeto global `G` (se guarda entero en `localStorage` con la clave `imperios-vacio-v2`):
 
-- `G.planets[]`: `{id,name,x,y,temp,size,owner,pop,mines,fac,labs,def,yard,tax,ore,fuel,dOre,dFuel,built}`. `owner` es -1 si está libre; 0 es el jugador.
-- `G.ships[]`: `{id,owner,type,x,y,at,dest,hp,mhp,fuel,cargo:{pop,ore},name,cap,hold}`.
-- `G.f[]`: facciones `{id,race,cr,alive,tech:{prop,arm,def,ind,bio},res,rp}`. La 0 es el jugador.
-- `G.opt`: opciones de partida `{size:'s'|'m'|'l',shape,rivals,diff,seed}`. `G.W`, `G.H`: tamaño del mapa (las variables globales `W` y `H` se copian de aquí al cargar).
-- `G.dip[1..n]`: relación del jugador con cada IA `{met,state:'paz'|'war',op,trade,since,truce,fear,ask}`.
+- `G.planets[]`: `{id,name,x,y,temp,size,ptype,feats,spec,terra,exc,excDone,mega,megaDone,queue,lastShip,owner,pop,mines,fac,labs,def,yard,tax,ore,fuel,dOre,dFuel,built}`. `owner` es -1 si está libre; 0 es el jugador. `ptype` es el tipo de planeta (`PTYPES`), `feats` sus rasgos (`PFEATS`), `spec` su especialización (`SPECS` o `null`), `terra` si está terraformando, `exc`/`excDone` las excavaciones arqueológicas, `mega`/`megaDone` los megaproyectos (`MEGAS`) y `queue`/`lastShip` la cola del astillero (`built` es contador de naves botadas este turno).
+- `G.ships[]`: `{id,owner,type,lv:{prop,arm,def},x,y,at,dest,goal,hp,mhp,fuel,cargo:{pop,ore},name,cap,hold,auto}`. `lv` guarda los niveles tecnológicos con los que se construyó o modernizó la nave (`shSt(s)`), `goal` el destino final en navegación por rutas estelares y `auto` activa la exploración automática en exploradores.
+- `G.f[]`: facciones `{id,race,cr,alive,tech:{prop,arm,def,ind,bio},res,rp,coh,doc,asc,edicts,relics,loadout}`. La 0 es el jugador. `coh` es la Cohesión acumulada, `doc[]` los rasgos de Doctrina adoptados, `asc` la Senda de Ascensión, `edicts[]` los Edictos activos (`EDICTS`), `relics[]` las Reliquias (`RELICS`) y `loadout` la doctrina táctica `{w,d}` (`LOAD_W`/`LOAD_D`).
+- `G.opt`: opciones de partida `{size:'s'|'m'|'l',shape,lanes:'libre'|'rutas',crisis:'on'|'off',rivals,diff,seed}`. `G.W`, `G.H`: tamaño del mapa (las variables globales `W` y `H` se copian de aquí al cargar). `G.lanes[]` guarda aristas `[a,b]` de hipervías (cuando `lanes==='rutas'`), `G.nebs[]` nebulosas `{x,y,r}` y `G.worms[]` pares `[a,b]` de agujeros de gusano.
+- `G.dip[1..n]`: relación del jugador con cada IA `{met,state:'paz'|'war',op,trade,since,truce,fear,ask}`. `G.aidip['a-b']`: diplomacia entre IAs (`paz`|`war`|`ali`). `G.council`: estado del Consejo Galáctico `{founded,laws[],vote,next}`.
+- `G.pirates`: estado de los piratas (`owner = -2`, base destruible `pbase` y corsarios `pir`). Los monstruos espaciales usan `owner = -3` (`mon`). `G.crisis`: Crisis Galáctica (`owner = -4`, `cri_q` Nexo y `cri_s` Vanguardias, `{active,defeated,k,p,nextWave}`). `G.chains`: cadena de sucesos activa (`prec`|`merc`|`eco`) y completadas.
 - `G.opt.vic` (formas de ganar activas) y `G.opt.limit` (turno final de la victoria por puntos). `G.vic.dip`: turnos seguidos cumpliendo la victoria diplomática. `G.f[i].gate`: Puerta Estelar en construcción `{p,left}`. `G.end`: `{k,o,t}` con el tipo de final, el ganador y el turno. Las reglas de victoria están en `meta.js` (`VIC`, `score`, `checkVictory`).
 - `G.hist`: historial por turno `{t:[turnos], d:[por imperio {sc,pl,pop,fl,sci}]}` (`null` cuando el imperio ya no existe); lo rellena `record()` al final de cada turno. `G.moments[]`: momentos clave `{t,m,c}` para la pantalla final; añádelos con `moment(texto,'g'|'r')`.
-- `G.known`, `G.visited`, `G.events[]` (cola de sucesos), `G.missions[]`, `G.stats`, `G.log[]`.
+- `G.known`, `G.visited`, `G.events[]` (cola de sucesos), `G.battles[]` (últimos 25 informes de batalla), `G.missions[]`, `G.stats`, `G.log[]`.
 
 Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mira `initMeta()`), o cambia la clave de guardado.
 
