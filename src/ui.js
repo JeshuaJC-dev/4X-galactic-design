@@ -86,7 +86,7 @@ renderSfx();
 function render(){
  document.documentElement.style.setProperty('--ac',col(0));
  renderTop();renderOutl();renderSide();renderAlerts();renderLens();draw();drawMini();
- renderAuto();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
+ renderAuto();tutoTick();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
 }
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
  const inc=mp.reduce((a,p)=>a+income(p),0),oreR=mp.reduce((a,p)=>a+Math.min(p.dOre,mineRate(p)*.6),0),fuR=mp.reduce((a,p)=>a+Math.min(p.dFuel,mineRate(p)*.4*pm(p,'fuel'))+(p.megaDone==='recolector'?40:0),0);
@@ -808,7 +808,7 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(
 $('#vics').addEventListener('click',e=>{const b=e.target.closest('[data-vic]');if(b){opt.vic[b.dataset.vic]=!opt.vic[b.dataset.vic];renderSetup();return}const l=e.target.closest('[data-o=limit]');if(l){opt.limit=+l.dataset.v;renderSetup()}});
 $('#seedr').onclick=()=>{$('#seedi').value=newSeed()};
 $('#bfound').onclick=()=>{const first=!G;opt.seed=$('#seedi').value.trim().toUpperCase().slice(0,16);try{localStorage.setItem(OPTKEY,JSON.stringify(Object.assign({},opt,{seed:''})))}catch(e){}
- newGame(pickRace,opt);opt.seed='';genBg();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);outl=!mobile();$('#toasts').innerHTML='';render();if(first)openHelp()};
+ newGame(pickRace,opt);opt.seed='';genBg();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);outl=!mobile();$('#toasts').innerHTML='';render();if(!tutoDone())startTuto();else if(first)openHelp()};
 $('#rcancel').onclick=showTitle;
 function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;
  if(hasArt('portada')){b.innerHTML=`<img class="tcover" src="${ART.portada}" alt="">`;return}
@@ -872,6 +872,50 @@ $('#savec').addEventListener('change',e=>{if(e.target.id!=='savefile')return;con
  const rd=new FileReader();rd.onload=()=>{const g=importSave(rd.result);if(g)applyLoaded(g);else openSaves('El archivo seleccionado no es una partida válida de Imperios del Vacío.','bad')};
  rd.onerror=()=>openSaves('No se pudo leer el archivo seleccionado.','bad');rd.readAsText(f)});
 $('#endb').onclick=()=>{if(G)nextTurn()};
+
+/* ---------- tutorial guiado ---------- */
+const TUTOKEY='imperios-vacio-tutorial';
+const tutoDone=()=>{try{return localStorage.getItem(TUTOKEY)==='1'}catch(e){return true}};
+let tuto=null;
+
+const myType=k=>myS().find(s=>s.type===k);
+// cada paso: texto, elementos a resaltar (el primero visible) y condición para avanzar solo (sin ella, botón Siguiente)
+const TUTO=[
+ {t:'Bienvenida',d:()=>`Diriges ${empA(0)} desde ${homeP()?homeP().name:'tu mundo natal'}. Expándete, investiga y negocia hasta cumplir una de las formas de ganar. Este tutorial dura un par de minutos.`,hl:[]},
+ {t:'Tu mundo natal',d:()=>`Selecciona ${homeP().name} en la lista de la izquierda o tocándolo en el mapa.`,hl:()=>[`#ol [data-sp="${homeP().id}"]`,'#mtog'],ok:()=>sel&&sel.k==='p'&&sel.id===homeP().id},
+ {t:'Construye',d:()=>'Las minas dan mineral y combustible, las fábricas créditos y los laboratorios ciencia. Construye dos edificios cualesquiera.',hl:['#pane .tiles'],start:()=>({n:homeP().mines+homeP().fac+homeP().labs}),ok:s=>homeP().mines+homeP().fac+homeP().labs>=s.n+2},
+ {t:'Investiga',d:()=>'Abre la ciencia en la barra superior: ahí eliges qué rama investigar. Cada nivel mejora tus naves, tu industria o los climas que toleras.',hl:['#res [data-v="sci"]'],ok:()=>view==='sci'},
+ {t:'Coloniza',d:()=>'Selecciona el colonizador: ya lleva colonos a bordo. Después toca un planeta cercano con buen clima para enviarlo (la vista Clima del mapa te ayuda).',hl:()=>{const c=myType('col');return c?[`#ol [data-ss="${c.id}"]`,'#mtog','#lens [data-lens="hab"]']:[]},ok:()=>{const c=myType('col');return !c||c.dest!=null||myP().length>1}},
+ {t:'Explora',d:()=>'Selecciona el explorador y activa su exploración automática: descubrirá planetas y anomalías por su cuenta.',hl:()=>{const e=myType('exp');return e?[`#pane [data-a="autoexp"]`,`#ol [data-ss="${e.id}"]`,'#mtog']:[]},ok:()=>{const e=myType('exp');return !e||e.auto||e.dest!=null}},
+ {t:'Fin del turno',d:()=>'Cuando hayas dado tus órdenes, pasa el turno (también con Intro). Tus naves se mueven y los rivales actúan.',hl:['#endb'],start:()=>({t:G.turn}),ok:s=>G.turn>s.t},
+ {t:'Avisos',d:()=>'Aquí aparece lo que necesita tu atención: naves sin órdenes, enemigos cerca, astilleros libres… Tócalos para ir directamente.',hl:['#al']},
+ {t:'Avance automático',d:()=>'Con Auto los turnos pasan solos hasta que ocurre algo importante. Con el botón de ajustes eliges la velocidad y qué lo detiene.',hl:['#autow']},
+ {t:'Diplomacia y victoria',d:()=>'En Diplomacia tratas con los imperios que conozcas; en la puntuación ves tu puesto y cómo ganar. ¡Suerte, comandante! Puedes repetir este tutorial desde Ayuda.',hl:['#res [data-v="dip"]','#res [data-v="vic"]']}];
+function startTuto(){tuto={i:0,s:null};document.querySelectorAll('.ov').forEach(o=>{if(o.id==='help')o.hidden=true});enterTuto();render()}
+function enterTuto(){const st=TUTO[tuto.i];tuto.s=st.start?st.start():null;tuto.sc=false}
+function endTuto(done){tuto=null;try{localStorage.setItem(TUTOKEY,'1')}catch(e){}$('#tuto').hidden=true;$('#tuhl').hidden=true;if(done)playSfx('col')}
+function tutoTick(){const box=$('#tuto'),hl=$('#tuhl');if(!box)return;if(!tuto||!G||G.over){box.hidden=true;hl.hidden=true;return}
+ let st=TUTO[tuto.i];
+ while(st.ok&&st.ok(tuto.s||{})){if(++tuto.i>=TUTO.length){endTuto(true);return}enterTuto();st=TUTO[tuto.i]}
+ box.hidden=false;
+ box.innerHTML=`<div class="tuh"><small>Tutorial · ${tuto.i+1}/${TUTO.length}</small><button data-tu="skip">Saltar</button></div><b>${st.t}</b><p>${st.d()}</p>${st.ok?'<p class="note">Se avanza solo cuando lo hagas.</p>':''}<div class="btns">${tuto.i&&TUTO.slice(0,tuto.i).some(x=>!x.ok||x.start||!x.ok({}))?'<button data-tu="prev">Atrás</button>':''}${st.ok?'':`<button class="pri" data-tu="next">${tuto.i===TUTO.length-1?'Terminar':'Siguiente'}</button>`}</div>`;
+ placeTuto()}
+function placeTuto(){const hl=$('#tuhl');if(!tuto){hl.hidden=true;return}const st=TUTO[tuto.i],sels=typeof st.hl==='function'?st.hl():st.hl;
+ // el primer elemento visible y no tapado por otro (en el móvil el panel cubre la lista)
+ const box=$('#tuto'),seen=e=>{if(!e||e.offsetParent===null||!e.getClientRects().length)return false;
+  if(!tuto.sc&&e.closest('#side,#ol')){e.scrollIntoView({block:'nearest'});}
+  const r=e.getBoundingClientRect(),x=Math.min(innerWidth-2,Math.max(1,r.left+r.width/2)),y=Math.min(innerHeight-2,Math.max(1,r.top+Math.min(r.height/2,20)));
+  box.style.pointerEvents='none';const t=document.elementFromPoint(x,y);box.style.pointerEvents='';return !!t&&(e.contains(t)||t.contains(e))};
+ const el=sels.map(s=>document.querySelector(s)).find(seen);tuto.sc=true;
+ if(!el){hl.hidden=true;return}const r=el.getBoundingClientRect(),cl=el.closest('#side,#outl'),c=cl?cl.getBoundingClientRect():{top:0,bottom:innerHeight,left:0,right:innerWidth};
+ const t=Math.max(r.top,c.top)-5,b=Math.min(r.bottom,c.bottom)+5,l=Math.max(r.left,c.left)-5,rt=Math.min(r.right,c.right)+5;
+ if(b-t<12){hl.hidden=true;return}
+ Object.assign(hl.style,{left:l+'px',top:t+'px',width:rt-l+'px',height:b-t+'px'});hl.hidden=false}
+$('#tuto').addEventListener('click',e=>{const b=e.target.closest('[data-tu]');if(!b||!tuto)return;const k=b.dataset.tu;
+ if(k==='skip')endTuto(false);else if(k==='prev'){do tuto.i--;while(tuto.i>0&&TUTO[tuto.i].ok&&!TUTO[tuto.i].start&&TUTO[tuto.i].ok({}));tuto.i=Math.max(0,tuto.i);enterTuto()}else if(k==='next'){if(++tuto.i>=TUTO.length){endTuto(true);return}enterTuto()}
+ playSfx('click');tutoTick()});
+addEventListener('resize',()=>tuto&&placeTuto());document.addEventListener('scroll',()=>tuto&&placeTuto(),true);
+$('#ttuto').onclick=()=>{if(!G)return;$('#help').hidden=true;startTuto()};
 
 /* ---------- avance automático ---------- */
 const AUTOKEY='imperios-vacio-auto',ASPD=[[2000,'1×'],[1000,'2×'],[500,'4×']];

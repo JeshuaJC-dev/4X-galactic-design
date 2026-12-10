@@ -150,6 +150,11 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 #br{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:380px}
 .al{display:flex;align-items:center;gap:8px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;min-height:36px;backdrop-filter:blur(8px)}
 .al .i{color:var(--warn)}.al.b .i{color:var(--bad)}.al.r .i{color:var(--ac)}
+#tuto{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(400px,calc(100% - 20px));padding:14px 16px;z-index:8;font-size:14.5px;box-shadow:0 10px 40px rgba(0,0,0,.6);border-color:var(--ac)}
+#tuto b{font:700 17px Oxanium,sans-serif;display:block;margin:2px 0 4px}#tuto p{margin:0 0 8px;line-height:1.45}#tuto .btns{margin-top:6px}
+.tuh{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:12px}.tuh button{min-height:28px;padding:0 10px;font-size:12px}
+#tuhl{position:fixed;z-index:7;border:2px solid var(--ac);border-radius:12px;pointer-events:none;box-shadow:0 0 0 4px rgba(0,0,0,.25),0 0 18px var(--ac)}
+@media(prefers-reduced-motion:no-preference){#tuhl{animation:tupulse 1.4s ease-in-out infinite}@keyframes tupulse{50%{box-shadow:0 0 0 7px rgba(0,0,0,.15),0 0 28px var(--ac)}}}
 #endw{display:flex;flex-direction:column;align-items:stretch;gap:6px}
 #autow{display:flex;gap:6px}#autow button{min-height:34px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;backdrop-filter:blur(8px)}
 #autob{flex:1}#autos{min-width:46px;font-variant-numeric:tabular-nums}#autow .i{width:15px;height:15px}
@@ -261,7 +266,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  #side{left:6px;right:6px;bottom:94px;top:auto;width:auto;max-height:54%;z-index:4}
  #br{left:8px;right:8px;bottom:8px;max-width:none;flex-direction:row;align-items:stretch;justify-content:flex-end}
  #al{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;flex:1}.al{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:30px;font-size:12.5px;padding:0 9px;display:block;text-align:left}.al .i{margin-right:6px}
- #endb{min-width:0;min-height:52px;padding:4px 16px}#endw{gap:4px}#autow{gap:4px}#autow button{min-height:30px;padding:0 7px;font-size:12px}#autob span{display:none}
+ #endb{min-width:0;min-height:52px;padding:4px 16px}#tuto{top:154px;bottom:auto;font-size:13px;padding:10px 12px;max-height:190px;overflow:auto}#tuto b{font-size:15px}#tuto p{margin-bottom:6px}#tuto .note{display:none}#endw{gap:4px}#autow{gap:4px}#autow button{min-height:30px;padding:0 7px;font-size:12px}#autob span{display:none}
  #toasts{top:52px;width:calc(100% - 16px)}
 }
 @media(min-width:761px){#al{display:flex;flex-direction:column;align-items:flex-end;gap:6px}}
@@ -311,6 +316,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <p class="note bad" id="setwarn">Se perderá la partida en curso.</p>
  <div class="btns" style="margin-top:18px"><button class="pri" id="bfound">Fundar imperio</button><button id="rcancel">Volver</button></div>
 </div></div>
+<div id="tuto" class="glass" role="dialog" aria-live="polite" hidden></div><div id="tuhl" aria-hidden="true" hidden></div>
 <div class="ov" id="autoc" hidden><div class="card">
  <h2>Avance automático</h2>
  <p>Los turnos pasan solos hasta que ocurre algo importante. Puedes dar órdenes mientras tanto. Pulsa <b>Espacio</b> para pausar o seguir.</p>
@@ -345,7 +351,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <li><b>Combate y mejoras.</b> El combate se resuelve al coincidir en un planeta y genera un informe ronda a ronda (accesible desde los avisos o el Registro). Un planeta sin defensas ni naves propias cae ante naves de guerra. Al investigar nuevas tecnologías, puedes modernizar tus naves antiguas en cualquier astillero propio pagando la diferencia.</li>
  </ul>
  <p><kbd>Intro</kbd> fin del turno · <kbd>Espacio</kbd> avance automático · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>T</kbd> doctrinas · <kbd>P</kbd> diplomacia/consejo · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> diario/registro · <kbd>V</kbd> victoria · <kbd>1</kbd>–<kbd>5</kbd> vistas del mapa</p>
- <button class="pri" data-close>Al mando</button>
+ <div class="btns"><button class="pri" data-close>Al mando</button><button id="ttuto">Repetir el tutorial</button></div>
 </div></div>
 <div class="ov" id="evc" hidden><div class="card"><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
 <div class="ov" id="batc" hidden><div class="card wide" id="batb"></div></div>
@@ -1518,7 +1524,7 @@ renderSfx();
 function render(){
  document.documentElement.style.setProperty('--ac',col(0));
  renderTop();renderOutl();renderSide();renderAlerts();renderLens();draw();drawMini();
- renderAuto();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
+ renderAuto();tutoTick();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
 }
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
  const inc=mp.reduce((a,p)=>a+income(p),0),oreR=mp.reduce((a,p)=>a+Math.min(p.dOre,mineRate(p)*.6),0),fuR=mp.reduce((a,p)=>a+Math.min(p.dFuel,mineRate(p)*.4*pm(p,'fuel'))+(p.megaDone==='recolector'?40:0),0);
@@ -2240,7 +2246,7 @@ $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(
 $('#vics').addEventListener('click',e=>{const b=e.target.closest('[data-vic]');if(b){opt.vic[b.dataset.vic]=!opt.vic[b.dataset.vic];renderSetup();return}const l=e.target.closest('[data-o=limit]');if(l){opt.limit=+l.dataset.v;renderSetup()}});
 $('#seedr').onclick=()=>{$('#seedi').value=newSeed()};
 $('#bfound').onclick=()=>{const first=!G;opt.seed=$('#seedi').value.trim().toUpperCase().slice(0,16);try{localStorage.setItem(OPTKEY,JSON.stringify(Object.assign({},opt,{seed:''})))}catch(e){}
- newGame(pickRace,opt);opt.seed='';genBg();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);outl=!mobile();$('#toasts').innerHTML='';render();if(first)openHelp()};
+ newGame(pickRace,opt);opt.seed='';genBg();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);outl=!mobile();$('#toasts').innerHTML='';render();if(!tutoDone())startTuto();else if(first)openHelp()};
 $('#rcancel').onclick=showTitle;
 function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;
  if(hasArt('portada')){b.innerHTML=`<img class="tcover" src="${ART.portada}" alt="">`;return}
@@ -2304,6 +2310,50 @@ $('#savec').addEventListener('change',e=>{if(e.target.id!=='savefile')return;con
  const rd=new FileReader();rd.onload=()=>{const g=importSave(rd.result);if(g)applyLoaded(g);else openSaves('El archivo seleccionado no es una partida válida de Imperios del Vacío.','bad')};
  rd.onerror=()=>openSaves('No se pudo leer el archivo seleccionado.','bad');rd.readAsText(f)});
 $('#endb').onclick=()=>{if(G)nextTurn()};
+
+/* ---------- tutorial guiado ---------- */
+const TUTOKEY='imperios-vacio-tutorial';
+const tutoDone=()=>{try{return localStorage.getItem(TUTOKEY)==='1'}catch(e){return true}};
+let tuto=null;
+
+const myType=k=>myS().find(s=>s.type===k);
+// cada paso: texto, elementos a resaltar (el primero visible) y condición para avanzar solo (sin ella, botón Siguiente)
+const TUTO=[
+ {t:'Bienvenida',d:()=>`Diriges ${empA(0)} desde ${homeP()?homeP().name:'tu mundo natal'}. Expándete, investiga y negocia hasta cumplir una de las formas de ganar. Este tutorial dura un par de minutos.`,hl:[]},
+ {t:'Tu mundo natal',d:()=>`Selecciona ${homeP().name} en la lista de la izquierda o tocándolo en el mapa.`,hl:()=>[`#ol [data-sp="${homeP().id}"]`,'#mtog'],ok:()=>sel&&sel.k==='p'&&sel.id===homeP().id},
+ {t:'Construye',d:()=>'Las minas dan mineral y combustible, las fábricas créditos y los laboratorios ciencia. Construye dos edificios cualesquiera.',hl:['#pane .tiles'],start:()=>({n:homeP().mines+homeP().fac+homeP().labs}),ok:s=>homeP().mines+homeP().fac+homeP().labs>=s.n+2},
+ {t:'Investiga',d:()=>'Abre la ciencia en la barra superior: ahí eliges qué rama investigar. Cada nivel mejora tus naves, tu industria o los climas que toleras.',hl:['#res [data-v="sci"]'],ok:()=>view==='sci'},
+ {t:'Coloniza',d:()=>'Selecciona el colonizador: ya lleva colonos a bordo. Después toca un planeta cercano con buen clima para enviarlo (la vista Clima del mapa te ayuda).',hl:()=>{const c=myType('col');return c?[`#ol [data-ss="${c.id}"]`,'#mtog','#lens [data-lens="hab"]']:[]},ok:()=>{const c=myType('col');return !c||c.dest!=null||myP().length>1}},
+ {t:'Explora',d:()=>'Selecciona el explorador y activa su exploración automática: descubrirá planetas y anomalías por su cuenta.',hl:()=>{const e=myType('exp');return e?[`#pane [data-a="autoexp"]`,`#ol [data-ss="${e.id}"]`,'#mtog']:[]},ok:()=>{const e=myType('exp');return !e||e.auto||e.dest!=null}},
+ {t:'Fin del turno',d:()=>'Cuando hayas dado tus órdenes, pasa el turno (también con Intro). Tus naves se mueven y los rivales actúan.',hl:['#endb'],start:()=>({t:G.turn}),ok:s=>G.turn>s.t},
+ {t:'Avisos',d:()=>'Aquí aparece lo que necesita tu atención: naves sin órdenes, enemigos cerca, astilleros libres… Tócalos para ir directamente.',hl:['#al']},
+ {t:'Avance automático',d:()=>'Con Auto los turnos pasan solos hasta que ocurre algo importante. Con el botón de ajustes eliges la velocidad y qué lo detiene.',hl:['#autow']},
+ {t:'Diplomacia y victoria',d:()=>'En Diplomacia tratas con los imperios que conozcas; en la puntuación ves tu puesto y cómo ganar. ¡Suerte, comandante! Puedes repetir este tutorial desde Ayuda.',hl:['#res [data-v="dip"]','#res [data-v="vic"]']}];
+function startTuto(){tuto={i:0,s:null};document.querySelectorAll('.ov').forEach(o=>{if(o.id==='help')o.hidden=true});enterTuto();render()}
+function enterTuto(){const st=TUTO[tuto.i];tuto.s=st.start?st.start():null;tuto.sc=false}
+function endTuto(done){tuto=null;try{localStorage.setItem(TUTOKEY,'1')}catch(e){}$('#tuto').hidden=true;$('#tuhl').hidden=true;if(done)playSfx('col')}
+function tutoTick(){const box=$('#tuto'),hl=$('#tuhl');if(!box)return;if(!tuto||!G||G.over){box.hidden=true;hl.hidden=true;return}
+ let st=TUTO[tuto.i];
+ while(st.ok&&st.ok(tuto.s||{})){if(++tuto.i>=TUTO.length){endTuto(true);return}enterTuto();st=TUTO[tuto.i]}
+ box.hidden=false;
+ box.innerHTML=`<div class="tuh"><small>Tutorial · ${tuto.i+1}/${TUTO.length}</small><button data-tu="skip">Saltar</button></div><b>${st.t}</b><p>${st.d()}</p>${st.ok?'<p class="note">Se avanza solo cuando lo hagas.</p>':''}<div class="btns">${tuto.i&&TUTO.slice(0,tuto.i).some(x=>!x.ok||x.start||!x.ok({}))?'<button data-tu="prev">Atrás</button>':''}${st.ok?'':`<button class="pri" data-tu="next">${tuto.i===TUTO.length-1?'Terminar':'Siguiente'}</button>`}</div>`;
+ placeTuto()}
+function placeTuto(){const hl=$('#tuhl');if(!tuto){hl.hidden=true;return}const st=TUTO[tuto.i],sels=typeof st.hl==='function'?st.hl():st.hl;
+ // el primer elemento visible y no tapado por otro (en el móvil el panel cubre la lista)
+ const box=$('#tuto'),seen=e=>{if(!e||e.offsetParent===null||!e.getClientRects().length)return false;
+  if(!tuto.sc&&e.closest('#side,#ol')){e.scrollIntoView({block:'nearest'});}
+  const r=e.getBoundingClientRect(),x=Math.min(innerWidth-2,Math.max(1,r.left+r.width/2)),y=Math.min(innerHeight-2,Math.max(1,r.top+Math.min(r.height/2,20)));
+  box.style.pointerEvents='none';const t=document.elementFromPoint(x,y);box.style.pointerEvents='';return !!t&&(e.contains(t)||t.contains(e))};
+ const el=sels.map(s=>document.querySelector(s)).find(seen);tuto.sc=true;
+ if(!el){hl.hidden=true;return}const r=el.getBoundingClientRect(),cl=el.closest('#side,#outl'),c=cl?cl.getBoundingClientRect():{top:0,bottom:innerHeight,left:0,right:innerWidth};
+ const t=Math.max(r.top,c.top)-5,b=Math.min(r.bottom,c.bottom)+5,l=Math.max(r.left,c.left)-5,rt=Math.min(r.right,c.right)+5;
+ if(b-t<12){hl.hidden=true;return}
+ Object.assign(hl.style,{left:l+'px',top:t+'px',width:rt-l+'px',height:b-t+'px'});hl.hidden=false}
+$('#tuto').addEventListener('click',e=>{const b=e.target.closest('[data-tu]');if(!b||!tuto)return;const k=b.dataset.tu;
+ if(k==='skip')endTuto(false);else if(k==='prev'){do tuto.i--;while(tuto.i>0&&TUTO[tuto.i].ok&&!TUTO[tuto.i].start&&TUTO[tuto.i].ok({}));tuto.i=Math.max(0,tuto.i);enterTuto()}else if(k==='next'){if(++tuto.i>=TUTO.length){endTuto(true);return}enterTuto()}
+ playSfx('click');tutoTick()});
+addEventListener('resize',()=>tuto&&placeTuto());document.addEventListener('scroll',()=>tuto&&placeTuto(),true);
+$('#ttuto').onclick=()=>{if(!G)return;$('#help').hidden=true;startTuto()};
 
 /* ---------- avance automático ---------- */
 const AUTOKEY='imperios-vacio-auto',ASPD=[[2000,'1×'],[1000,'2×'],[500,'4×']];
