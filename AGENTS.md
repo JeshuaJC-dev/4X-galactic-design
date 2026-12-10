@@ -10,6 +10,7 @@ Lee esto antes de tocar el código.
 | `src/logic.js` | Datos y reglas: especies (`RACES`), tipos/rasgos/especializaciones de planeta (`PTYPES`, `PFEATS`, `SPECS`), doctrinas y ascensión (`DOCTRINES`, `ASCENSIONS`), ciencia (`TECH`), naves (`T`), costes (`COST`), generación de galaxia y rutas (`newGame`, `genLanes`, `findPath`), economía (`econ`), movimiento (`move`), combate (`battle`), IA (`ai`), fin de turno (`endTurn`), guardado (`save`/`loadGame`). |
 | `src/meta.js` | Diplomacia (`PERS`, `hostile`, `diplo`, `declare`, `makePeace`), Consejo Galáctico (`LAWS`, `dipWeight`, `stepCouncil`), sucesos con decisiones (`EV`, `ANOMK`, `EMPK`, `arrive`, `empireEvent`) y objetivos (`MIS`, `fillMissions`, `checkMissions`). |
 | `src/ui.js` | Interfaz: barra superior, lista lateral, panel contextual, avisos, notificaciones, menú contextual, mapa en canvas, minimapa, atajos de teclado. |
+| `manifest.webmanifest`, `sw.js`, `iconos/` | Web instalable: solo se cargan cuando el juego se sirve por http(s) y no en localhost. Si cambias qué archivos hay, sube la versión de `CACHE` en `sw.js`. `.github/workflows/pages.yml` publica en GitHub Pages. |
 | `build.py` | Incrusta `assets/*.webp` (o `.png`) en `ART` y concatena `src/` en `index.html`. Ejecútalo tras cada cambio. Usa `node tests/optimizar-assets.js` tras añadir nuevos PNG en `assets/`. |
 
 El número de rivales es variable (1–5): recorre siempre `G.f` o usa `rivals()`, nunca supongas 3.
@@ -29,6 +30,10 @@ Todo vive en el objeto global `G` (se guarda entero en `localStorage` con la cla
 - `G.opt.vic` (formas de ganar activas) y `G.opt.limit` (turno final de la victoria por puntos). `G.vic.dip`: turnos seguidos cumpliendo la victoria diplomática. `G.f[i].gate`: Puerta Estelar en construcción `{p,left}`. `G.end`: `{k,o,t}` con el tipo de final, el ganador y el turno. Las reglas de victoria están en `meta.js` (`VIC`, `score`, `checkVictory`).
 - `G.hist`: historial por turno `{t:[turnos], d:[por imperio {sc,pl,pop,fl,sci}]}` (`null` cuando el imperio ya no existe); lo rellena `record()` al final de cada turno. `G.moments[]`: momentos clave `{t,m,c}` para la pantalla final; añádelos con `moment(texto,'g'|'r')`.
 - `G.known`, `G.visited`, `G.events[]` (cola de sucesos), `G.battles[]` (últimos 25 informes de batalla), `G.missions[]`, `G.stats`, `G.log[]`.
+
+- Flotas y combate: cada nave puede tener `post` (`agr`|`def`|`eva`|`ase`, ver `POSTS`), `xp` (rango con `rankOf(s)`: novata, veterana, élite) y `adm` `{n,t,v}` (almirante, ver `ADMT`). Los planetas guardan `trw` (último aviso de tropas) y `sgOn` (turno en que empezó el asedio). Para ocupar un planeta poblado hacen falta `troopsNeed(p)` transportes (`tro`) en órbita; `besieged(p)` dice si está bajo asedio. La IA guarda su plan de ataque en `G.f[i].war` `{tg,rally,t}`.
+- `G.opt.weekly` es la semana del desafío semanal (`2026-S50`) y `G.weeklyRec` marca que ya se guardó su puntuación.
+- Fuera de `G`, en `localStorage`: `imperios-vacio-logros` (logros desbloqueados, `ACH`), `imperios-vacio-semanal` (récord del desafío de la semana, `WEEKLY`) e `imperios-vacio-tutorial` (tutorial visto, `TUTO`).
 
 Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mira `initMeta()`), o cambia la clave de guardado.
 

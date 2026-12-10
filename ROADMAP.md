@@ -73,12 +73,12 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 - [x] **Diseñador táctico ligero de flotas**: doctrina de armamento (*Láser*, *Cinética*, *Misiles*) y defensa (*Escudos*, *Blindaje*, *Punto de defensa*) con ventajas cruzadas en combate, visible en Ciencia, Diplomacia e Informes de batalla. (M) — El diseñador completo por módulos queda como expansión futura.
 - [x] **Mejorar naves antiguas** en un astillero pagando la diferencia. (S) — Cada nave guarda los niveles de tecnología con los que se construyó (`lv`); en cualquier astillero propio puedes modernizar una nave o toda la flota en órbita.
-- [ ] **Experiencia de flota**: veterana, élite; y almirantes con rasgos. (M)
-- [ ] **Posturas de flota**: agresiva, defensiva, evasiva o bloqueo (impide colonizar y comerciar). (M)
+- [x] **Experiencia de flota**: veterana, élite; y almirantes con rasgos. (M) — Las naves ganan experiencia al sobrevivir a combates (veterana +10 % de ataque, élite +20 % y menos daño). Almirantes *Ofensivo*, *Tenaz* o *Logístico* (150 cr, uno más por cada 6 planetas) que se pierden si cae su nave.
+- [x] **Posturas de flota**: agresiva, defensiva, evasiva o bloqueo (impide colonizar y comerciar). (M) — *Agresiva*, *Defensiva* (−20 % daño recibido, −10 % ataque), *Evasiva* (se retira ante un enemigo 1,3 veces más fuerte) y *Asedio* (bloquea el planeta: mitad de minería e ingresos, pierde población y edificios).
 - [x] **Informe de batalla**: ventana con las fuerzas, los daños ronda a ronda y lo que se perdió. (M) — Accesible desde el aviso tras combatir, las notificaciones y el Registro (se guardan las últimas 25 batallas).
 - [x] **Combate visible**: animación corta de disparos, chispas y onda expansiva sobre el mapa al resolver batallas. (M)
-- [ ] **Invasión terrestre**: tropas que hay que desembarcar para conquistar un planeta con población. (M)
-- [ ] **Asedio y bombardeo orbital**: reducir defensas, población o edificios. (S)
+- [x] **Invasión terrestre**: tropas que hay que desembarcar para conquistar un planeta con población. (M) — Nave *Transporte de tropas*; un planeta con 25k o más de población necesita de 1 a 3 transportes en órbita para ocuparlo.
+- [x] **Asedio y bombardeo orbital**: reducir defensas, población o edificios. (S) — Postura *Asedio*, con aro rojo en el mapa y aviso en el panel del planeta.
 - [ ] **Estaciones espaciales** y minas espaciales para defender puntos clave. (M)
 - [x] **Colas de construcción** en astilleros y "repetir último pedido". (S) — Hasta 8 naves en cola por astillero, botón «Repetir último» y vaciado rápido.
 - [x] **Reforzar flotas**: botón *Reforzar* en naves y flotas de guerra para poner en cola automáticamente el reemplazo en el astillero propio más cercano. (S) — Plantillas de composición completa quedan como mejora futura.
@@ -91,7 +91,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [ ] **Comercio de recursos** (mineral por créditos, tecnologías). (M)
 - [x] **Consejo galáctico**: votaciones periódicas ponderadas por peso diplomático sobre 6 leyes galácticas (desarme, red científica, libre comercio, protección planetaria, defensa mutua y movilización), accesible en la pestaña *Consejo* de Diplomacia. (L)
 - [ ] **Espionaje**: agentes que roban ciencia, sabotean astilleros o incitan revueltas. (L)
-- [ ] **IA más lista**: defender planetas amenazados, retirarse si pierde, reunir flotas antes de atacar, usar cargueros, elegir mejores planetas, priorizar por personalidad. (L)
+- [ ] **IA más lista**: defender planetas amenazados, retirarse si pierde, reunir flotas antes de atacar, usar cargueros, elegir mejores planetas, priorizar por personalidad. (L) — Hecho: defiende planetas con naves enemigas en camino, reúne la flota en un planeta propio y ataca solo con ventaja (1,3×), asedia y trae tropas, usa la postura evasiva, va a repostar y nombra almirantes. Falta: cargueros y prioridades por personalidad.
 - [ ] **Retratos animados o expresiones** del líder según su opinión de ti. (S con imágenes)
 
 ## 7. Sucesos y narrativa
@@ -106,7 +106,8 @@ Lo que hace que una partida tenga principio, nudo y final.
 ## 8. Interfaz y comodidad
 
 - [x] **Avance automático**: los turnos pasan solos (1 turno cada 2 s, 1 s o 0,5 s) y se detienen con sucesos, combates o avisos nuevos, elegibles en sus opciones. Las naves se deslizan entre turnos. Tecla Espacio. (S)
-- [ ] **Tutorial guiado** en las primeras partidas (resaltar botones paso a paso). (M)
+- [x] **Tutorial guiado** en las primeras partidas (resaltar botones paso a paso). (M) — 10 pasos que avanzan solos al hacer lo que piden; se puede saltar y repetir desde Ayuda.
+- [x] **Web instalable**: manifiesto, iconos y service worker para instalarlo y jugar sin conexión; flujo de GitHub Actions para publicarlo en GitHub Pages (hay que activar Pages en el repositorio).
 - [x] **Exploración automática** para exploradores. (S) — Busca planetas sin visitar, evita mundos hostiles conocidos y reposta en planetas propios o gigantes gaseosos.
 - [ ] **Rutas de carguero repetitivas** (llevar mineral de A a B cada vez). (M)
 - [ ] **Colonización automática** opcional. (S)
@@ -130,9 +131,9 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 ## 10. Rejugabilidad y progresión
 
-- [ ] **Logros** (ganar con cada especie, ganar sin guerras, conquistar 10 planetas en un turno...). (S)
+- [x] **Logros** (ganar con cada especie, ganar sin guerras, conquistar 10 planetas en un turno...). (S) — 25 logros guardados en el navegador, con aviso y pantalla propia en el menú principal.
 - [ ] **Desbloqueos** entre partidas: especies, rasgos, sucesos o galaxias nuevas al lograr cosas. (M)
-- [ ] **Desafíos semanales** con una semilla fija y reglas especiales; puntuación local para comparar. (M)
+- [x] **Desafíos semanales** con una semilla fija y reglas especiales; puntuación local para comparar. (M) — Semilla y especie según la semana ISO, siete reglas que rotan; guarda partidas jugadas, mejor puntuación y si lo ganaste.
 - [ ] **Escenarios** predefinidos (galaxia en guerra, último bastión, carrera científica). (M)
 
 ## 11. Técnico

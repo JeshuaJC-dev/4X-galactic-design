@@ -77,6 +77,7 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 | [x] | `nave-explorador.png` | Nave diminuta y estilizada en forma de flecha, con alas finas, una antena larga y un único motor. |
 | [x] | `nave-colonizador.png` | Nave redondeada y abultada, con módulos habitables en forma de cápsula y paneles solares plegados. |
 | [x] | `nave-carguero.png` | Nave rectangular y robusta, con contenedores de carga a los lados y dos motores grandes detrás. |
+| [ ] | `nave-transporte.png` | Nave de transporte de tropas, ancha y blindada, con compuertas de desembarco a los lados y dos motores cortos. |
 | [ ] | `nave-fragata.png` | Nave de guerra ligera en forma de punta de lanza, con dos alas cortas y un cañón delantero. |
 | [x] | `nave-crucero.png` | Nave de guerra mediana y alargada, con torretas en el lomo y tres motores. |
 | [x] | `nave-destructor.png` | Nave de guerra grande y angulosa, con alas en flecha, varias torretas y un casco escalonado. |

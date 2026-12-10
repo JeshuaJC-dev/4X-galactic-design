@@ -41,7 +41,7 @@ Lista de imágenes a crear (por ejemplo con una IA de imágenes). Guárdalas en 
 
 **Sprite del mapa: 256×256, fondo transparente, vista cenital, morro apuntando a la derecha, casco gris claro o blanco sin colores fuertes** (el juego las tiñe con el color de cada imperio).
 
-`nave-explorador` ✓, `nave-colonizador` ✓, `nave-carguero` ✓, `nave-fragata` (pendiente), `nave-crucero` ✓, `nave-destructor` ✓, `nave-acorazado` ✓
+`nave-explorador` ✓, `nave-colonizador` ✓, `nave-carguero` ✓, `nave-transporte` (pendiente), `nave-fragata` (pendiente), `nave-crucero` ✓, `nave-destructor` ✓, `nave-acorazado` ✓
 
 Que se note el tamaño: el explorador pequeño y fino, el acorazado enorme y robusto.
 
