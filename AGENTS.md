@@ -68,3 +68,5 @@ node equilibrio.js 1200 '{"size":"m","rivals":5}' # partidas IA contra IA sin na
 Si tocas especies (`RACES`), economía, ciencia o la generación de la galaxia (`placeHomes`, `FAIRGOOD`), vuelve a pasar `equilibrio.js`: con 1.200 partidas el margen de ruido es de ±1–2 puntos.
 
 Los textos con un imperio como sujeto deben concordar: usa `empA(o)` (con artículo), `vb(o,'singular','plural')` y `ag(o)` para el género (los Clanes Tharn son plural y el Gremio Solano, masculino).
+
+Las especies (`RACES`) se identifican por su posición: añade las nuevas siempre al final para no romper partidas guardadas, con su artículo en la lista `art`, su líder en `meta.js` y su emblema en `emblem()`. Rasgos disponibles en `b`: `tax`, `atk`, `sci`, `grow`, `mine`, `spd`, `scan`, `hp` (casco), `def` (defensas planetarias), `pop` (población máxima), `fac` (fábricas), `ship` (coste de naves, menos de 1 abarata), `trade` (comercio) y `stab` (puntos de estabilidad, se suma).

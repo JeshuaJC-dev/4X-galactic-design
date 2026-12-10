@@ -10,7 +10,13 @@ const PERS={
  ['Reina Ktik-Ah','expansionista','La Colmena crece. La Colmena observa. La Colmena decidirá.','La Colmena necesita vuestros mundos.'],
  ['Gran Mercader Oruno','mercader','¡Clientes nuevos! Seguro que podemos hacer grandes negocios juntos.','Lamentablemente, la guerra también es un negocio.'],
  ['El Coro de Ilith','cientifico','Vuestra señal es nueva para nosotros. Queremos comprenderla.','Hemos calculado que vuestra existencia es un riesgo.'],
- ['Kan Durgo','agresivo','Los clanes no se arrodillan. Veremos si vosotros sí.','¡A la caza, clanes!']].forEach((x,i)=>{const r=RACES[i];r.lead=x[0];r.pers=x[1];r.hi=x[2];r.wq=x[3]});
+ ['Kan Durgo','agresivo','Los clanes no se arrodillan. Veremos si vosotros sí.','¡A la caza, clanes!'],
+ ['Padre General Tomás de Lira','diplomatico','La paz sea con vosotros. Llevamos siglos fundando colegios entre las estrellas: quizá podamos aprender juntos.','Hemos agotado la vía de la razón. Que el cielo juzgue lo que viene.'],
+ ['Marea Alta Sheluun','mercader','Las corrientes nos traen hasta vosotros. Fluyamos juntos y prosperaremos.','Hasta el mar más tranquilo conoce la tormenta.'],
+ ['Gran Roca Durmak','agresivo','Vuestros planetas parecen… nutritivos.','Os masticaremos como a la piedra.'],
+ ['La Voz Única','cientifico','Ya sabíamos que vendríais. Os escuchamos desde hace tiempo.','Vuestros pensamientos se han vuelto hostiles. Respondemos igual.'],
+ ['Capitana Ysra Vel','agresivo','No tenemos hogar, solo rumbo. ¿Qué rumbo tomáis vosotros?','La Armada nunca retrocede.'],
+ ['El Primer Esporo','expansionista','Crecemos despacio. Crecemos siempre.','Os cubriremos como cubrimos la roca.']].forEach((x,i)=>{const r=RACES[i];r.lead=x[0];r.pers=x[1];r.hi=x[2];r.wq=x[3]});
 const aidKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 const getAid=(a,b)=>G.aidip&&G.aidip[aidKey(a,b)];
 const hostile=(a,b)=>a!==b&&a!==-1&&b!==-1&&(a<-1||b<-1?((a===PIR&&b===0)||(b===PIR&&a===0)?!(G.pirates&&G.pirates.truce>G.turn):true):a===0||b===0?G.dip[a||b].state==='war':(getAid(a,b)?getAid(a,b).state==='war':true));

@@ -7,7 +7,7 @@ Marca con `[x]` lo que vayas terminando.
 ## Lo que ya existe
 
 - [x] Galaxia aleatoria de 54 planetas con niebla de guerra.
-- [x] 6 especies con temperatura ideal, tolerancia y rasgos.
+- [x] 12 especies con temperatura ideal, tolerancia y rasgos.
 - [x] Economía: impuestos, población, minas, fábricas, laboratorios, defensas, astilleros, mineral y combustible por planeta.
 - [x] Ciencia: 5 ramas de 6 niveles; desbloquea crucero, destructor y acorazado.
 - [x] 7 tipos de nave, flotas, combustible, reparación en planetas propios.
@@ -57,7 +57,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 ## 3. Especies y población
 
-- [ ] **Más especies** (8–10 en total) y algunas desbloqueables. (S por especie)
+- [ ] **Más especies** (8–10 en total) y algunas desbloqueables. (S por especie) — Hecho: 12 especies (Jesuitas, Ondari, Grakk, Syllar, Varuun y Myrr añadidas). Faltan las desbloqueables.
 - [ ] **Rasgos más variados**: acuáticos, litófagos (comen mineral), nómadas (naves más baratas), longevos, telepáticos (ven más lejos). (M)
 - [ ] **Poblaciones mixtas**: al conquistar un planeta conservas a sus habitantes; cada especie habita mejor su clima. (L)
 - [ ] **Especies nativas primitivas** en algunos planetas: integrarlas, protegerlas o explotarlas. (M)

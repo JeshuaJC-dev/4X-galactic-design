@@ -386,14 +386,20 @@ const RACES=[
  {n:'Vey',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,b:{grow:1.4,tax:.8},d:'Insectoides de mundos fríos que se multiplican sin descanso.'},
  {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:45,b:{tax:1.1,mine:1.1,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
  {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:48,b:{sci:1.4},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
- {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:48,b:{spd:1.25,scan:1.3,mine:1.2,grow:1.15},d:'Nómadas de mundos volcánicos, exploradores incansables.'}];
-['la','la','la','el','la','los'].forEach((a,i)=>RACES[i].art=a);
+ {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:48,b:{spd:1.25,scan:1.3,mine:1.2,grow:1.15},d:'Nómadas de mundos volcánicos, exploradores incansables.'},
+ {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.2,stab:10,trade:1.1},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza.'},
+ {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.25,trade:1.2,atk:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.'},
+ {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:42,b:{mine:1.3,hp:1.2,grow:.85},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel.'},
+ {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:46,b:{scan:1.5,sci:1.1,stab:8,atk:.9},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz.'},
+ {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:50,b:{ship:.8,spd:1.1,pop:.9},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia, aunque viven apretados.'},
+ {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.5,pop:1.15,spd:.85},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
+['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
 const PIR=-2,MON=-3,CRI=-4,isNeut=o=>o<-1;
 const NEUT={[-2]:{n:'Piratas',emp:'Piratas del Vacío',col:'#ff9340',art:'los'},[-3]:{n:'Bestias',emp:'Bestias del Vacío',col:'#d95bff',art:'las'},[-4]:{n:'Crisis',emp:'Crisis Galáctica',col:'#ff2e63',art:'la'}};
 const vb=(o,s,p,rev)=>o===CRI?s:o<-1?p:(RC(o).art==='los'&&(rev||o===0||(G.dip&&G.dip[o]&&G.dip[o].met))?p:s),ag=o=>o===CRI?'a':o<-1?(o===MON?'as':'os'):({la:'a',el:'o',los:'os'})[RC(o).art];
 const empA=o=>o<-1?NEUT[o].art+' '+NEUT[o].emp:RC(o).art+' '+RC(o).emp,EmpA=o=>{const s=empA(o);return s[0].toUpperCase()+s.slice(1)};
-const BL={tax:'ingresos',atk:'ataque',sci:'ciencia',grow:'crecimiento',mine:'minería',spd:'velocidad',scan:'sensores'};
-const traits=r=>Object.entries(r.b).map(([k,v])=>`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`).join(' · ');
+const BL={tax:'ingresos',atk:'ataque',sci:'ciencia',grow:'crecimiento',mine:'minería',spd:'velocidad',scan:'sensores',hp:'casco de naves',def:'defensas planetarias',pop:'población máxima',fac:'fábricas',ship:'coste de naves',stab:'estabilidad',trade:'comercio'};
+const traits=r=>Object.entries(r.b).map(([k,v])=>k==='stab'?`+${v} ${BL[k]}`:`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`).join(' · ');
 const TECH={
  prop:{n:'Propulsión',d:'+12 % velocidad y −6 % consumo de combustible por nivel.'},
  arm:{n:'Armamento',d:'+15 % ataque por nivel. Desbloquea cruceros (1), destructores (2) y acorazados (4).'},
@@ -493,7 +499,8 @@ function syncType(p){if(p.ptype==='gaseoso'||p.ptype==='yermo')return;if(p.temp>
 const featKnown=(p,k)=>!PFEATS[k].hid||p.owner===0||!!(G&&G.visited&&G.visited[p.id]);
 const knownFeats=p=>(p.feats||[]).filter(k=>PFEATS[k]&&featKnown(p,k));
 const hiddenFeats=p=>(p.feats||[]).filter(k=>PFEATS[k]&&!featKnown(p,k));
-function pm(p,k){let m=bioMult(p,k);const pt=PTYPES[p.ptype];if(pt&&pt.b[k])m*=pt.b[k];for(const f of p.feats||[])if(PFEATS[f]&&PFEATS[f].b[k])m*=PFEATS[f].b[k];const sp=p.spec&&SPECS[p.spec];if(sp&&sp.b[k])m*=sp.b[k];return m}
+const RPM={def:1,fac:1,ship:1};
+function pm(p,k){let m=bioMult(p,k);if(RPM[k]&&p.owner>=0&&G&&G.f[p.owner])m*=B(p.owner,k);const pt=PTYPES[p.ptype];if(pt&&pt.b[k])m*=pt.b[k];for(const f of p.feats||[])if(PFEATS[f]&&PFEATS[f].b[k])m*=PFEATS[f].b[k];const sp=p.spec&&SPECS[p.spec];if(sp&&sp.b[k])m*=sp.b[k];return m}
 const DOCTRINES={
  exp:{n:'Expansión',col:'#7be08f',perks:[
   {k:'exp1',n:'Pioneros',d:'+15 % crecimiento poblacional'},
@@ -577,7 +584,7 @@ function startMega(p,k){if(!canMega(p,k))return false;const m=MEGAS[k];G.f[p.own
 function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  let s=75+(10-p.tax)*1.5+Math.min(15,p.def*1.2);
  if(p.spec==='fortaleza')s+=12;
- s+=bioMult(p,'st');if(p.errT>G.turn)s-=15;
+ s+=bioMult(p,'st')+(RC(o).b.stab||0);if(p.errT>G.turn)s-=15;
  if(hab(p,o)<.35)s-=10;
  const wars=G.f.filter(f=>f.alive&&f.id!==o&&hostile(o,f.id)).length;
  s-=Math.min(18,wars*6);
@@ -618,7 +625,7 @@ const RC=o=>RACES[G.f[o].race],col=o=>o<-1?NEUT[o].col:RC(o).col,emp=o=>o<-1?NEU
 const B=(o,k)=>o<0?1:(RC(o).b[k]||1),TL=(o,k)=>o<0?0:G.f[o].tech[k];
 const tolr=o=>RC(o).tol+TL(o,'bio')*8+(hasAsc(o,'sintetica')?25:0)+(hasRelic(o,'corazon')?15:0);
 const hab=(p,o)=>isGas(p)?0:Math.max(0,1-Math.abs(p.temp-RC(o).temp)/tolr(o));
-const maxPop=(p,o=p.owner)=>isGas(p)?0:Math.max(10,Math.round((20+380*hab(p,o))*pm(p,'pop')*obsM(p,OBS_POP)*(hasAsc(o,'biologica')?1.2:1)));
+const maxPop=(p,o=p.owner)=>isGas(p)?0:Math.max(10,Math.round((20+380*hab(p,o))*pm(p,'pop')*B(o,'pop')*obsM(p,OBS_POP)*(hasAsc(o,'biologica')?1.2:1)));
 const cap=p=>Math.floor((10+p.pop*.4)*obsM(p,OBS_CAP));
 const capDef=p=>Math.floor((5+p.pop*.15)*pm(p,'defCap')*(hasDoc(p.owner,'sup3')?1.25:1));
 const income=p=>{const o=p.owner,lm=(hasLaw('librecom')?1.1:1)*(hasLaw('carrera')?.9:1)*(hasDoc(o,'pro2')?1.15:1)*(hasEdict(o,'fomento')?.85:1)*stabMult(p);
@@ -635,7 +642,7 @@ function st(type,o,lv){const t=T[type],pr=lv?lv.prop:TL(o,'prop'),ar=lv?lv.arm:T
  const atkM=(hasDoc(o,'sup1')?1.15:1)*(hasAsc(o,'energetica')?1.2:1)*(hasLaw('carrera')?1.1:1)*(hasEdict(o,'armada')?1.15:1)*(hasRelic(o,'nucleo')?1.15:1);
  const scanM=(hasDoc(o,'dis1')?1.25:1)*(hasAsc(o,'energetica')?1.3:1)*(hasRelic(o,'baliza')?1.35:1);
  const tankM=hasDoc(o,'exp3')?1.25:1;
- return{spd:Math.round(t.spd*B(o,'spd')*(1+.12*pr)*spdM),atk:Math.round(t.atk*B(o,'atk')*(1+.15*ar)*atkM),hp:Math.round(t.hp*(1+.15*df)),fc:t.fc*(1-.06*pr),scan:Math.round(t.scan*B(o,'scan')*scanM),tank:Math.round(t.tank*tankM)}}
+ return{spd:Math.round(t.spd*B(o,'spd')*(1+.12*pr)*spdM),atk:Math.round(t.atk*B(o,'atk')*(1+.15*ar)*atkM),hp:Math.round(t.hp*(1+.15*df)*B(o,'hp')),fc:t.fc*(1-.06*pr),scan:Math.round(t.scan*B(o,'scan')*scanM),tank:Math.round(t.tank*tankM)}}
 const shSt=s=>T[s.type].fixed?staSt(s):st(s.type,s.owner,s.lv);
 /* ---------- estaciones orbitales: una «nave» fija con nivel (slv) y módulos (mods) ---------- */
 const STAMOD={bat:{n:'Baterías',d:'+120 % ataque y +50 % casco.'},mue:{n:'Muelle',d:'Repara un 25 % por turno y llena el combustible de tus naves en órbita.'},rad:{n:'Radar',d:'+150 de alcance de sensores.'},lon:{n:'Lonja',d:'Centro comercial: recoge el comercio de los planetas cercanos (lente Comercio).'}};
@@ -698,7 +705,13 @@ function emblem(i,s=56){const c=RACES[i].col,sw=`fill="none" stroke="${c}" strok
  `<path d="M28 5l20 11.5v23L28 51 8 39.5v-23z" ${sw}/><path d="M28 18l9 5v10l-9 5-9-5V23z" fill="${c}"/>`,
  `<circle cx="28" cy="28" r="10" fill="${c}"/>`+Array.from({length:8},(_,k)=>{const a=k*Math.PI/4;return `<line x1="${28+Math.cos(a)*15}" y1="${28+Math.sin(a)*15}" x2="${28+Math.cos(a)*24}" y2="${28+Math.sin(a)*24}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`}).join(''),
  `<path d="M28 4l16 24-16 24-16-24z" ${sw}/><path d="M28 4v48M12 28h32" stroke="${c}" stroke-width="2"/><path d="M28 16l8 12-8 12-8-12z" fill="${c}"/>`,
- `<path d="M10 14l18 11 18-11M10 26l18 11 18-11M10 38l18 11 18-11" ${sw} stroke-width="4" stroke-linecap="round"/>`];
+ `<path d="M10 14l18 11 18-11M10 26l18 11 18-11M10 38l18 11 18-11" ${sw} stroke-width="4" stroke-linecap="round"/>`,
+ `<path d="M28 18c-6-4-13-5-18-4v26c5-1 12 0 18 4 6-4 13-5 18-4V14c-5-1-12 0-18 4z" ${sw}/><path d="M28 18v26" stroke="${c}" stroke-width="2"/>`+[-60,-30,0,30,60].map(a=>{const r=a*Math.PI/180;return `<line x1="${28+Math.sin(r)*12}" y1="${12-Math.cos(r)*4}" x2="${28+Math.sin(r)*16}" y2="${8-Math.cos(r)*6}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`}).join(''),
+ `<path d="M6 22c5-6 10-6 15 0s10 6 15 0 10-6 14 0M6 34c5-6 10-6 15 0s10 6 15 0 10-6 14 0" ${sw} stroke-linecap="round"/><circle cx="28" cy="44" r="4" fill="${c}"/>`,
+ `<path d="M14 10h28l8 18-8 18H14L6 28z" ${sw}/><path d="M22 18l8 9-5 9 7 6" ${sw} stroke-width="2.5"/>`,
+ `<path d="M5 28c7-11 15-16 23-16s16 5 23 16c-7 11-15 16-23 16S12 39 5 28z" ${sw}/><circle cx="28" cy="28" r="7" fill="${c}"/>`,
+ `<path d="M8 40l20-26 20 26-20-9z" ${sw}/><path d="M18 46l10-12 10 12" ${sw} stroke-width="2.5"/>`,
+ `<path d="M10 30c0-11 8-18 18-18s18 7 18 18z" ${sw}/><path d="M24 30v16h8V30" ${sw}/><circle cx="19" cy="23" r="2.5" fill="${c}"/><circle cx="30" cy="19" r="2.5" fill="${c}"/><circle cx="37" cy="25" r="2.5" fill="${c}"/>`];
  return `<svg width="${s}" height="${s}" viewBox="0 0 56 56" aria-hidden="true">${g[i]}</svg>`}
 
 /* ---------- opciones de partida ---------- */
@@ -752,7 +765,7 @@ function lanePrev(src){if(laneCache.lanes!==G.lanes)laneCache={lanes:G.lanes,pre
  for(let it=0;it<n;it++){let u=-1,bd=1e18;for(let i=0;i<n;i++)if(!vis[i]&&dist[i]<bd){bd=dist[i];u=i}if(u<0)break;vis[u]=1;for(const [v,w] of adj[u])if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}
  return laneCache.prev[src]=prev}
 const capitalOf=o=>G.planets.filter(p=>p.owner===o).sort((a,b)=>b.pop-a.pop)[0];
-const tradeVal=p=>p.pop*TRADE_K*pm(p,'tax');
+const tradeVal=p=>p.pop*TRADE_K*pm(p,'tax')*B(p.owner,'trade');
 function tradePartners(o){if(o===0)return G.dip.filter(d=>d&&d.trade&&d.state==='paz').length;
  return (G.dip[o]&&G.dip[o].trade&&G.dip[o].state==='paz'?1:0)+G.f.filter(x=>x.id&&x.id!==o&&x.alive&&getAid&&getAid(o,x.id)&&getAid(o,x.id).state==='ali').length}
 function segD(s,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((s.x-a.x)*dx+(s.y-a.y)*dy)/l));return Math.hypot(a.x+t*dx-s.x,a.y+t*dy-s.y)}
@@ -808,7 +821,8 @@ function newGame(race,opt){
  while(pts.length<sz.pl&&tries<20000){tries++;if(tries%3000===0)dmin*=.9;let [x,y]=gen();x=Math.max(50,Math.min(W-50,x));y=Math.max(50,Math.min(H-50,y));if(pts.some(p=>Math.hypot(p.x-x,p.y-y)<dmin))continue;pts.push({x,y})}
  const nm=names(pts.length);
  const planets=pts.map((q,i)=>({id:i,name:nm[i],x:Math.round(q.x),y:Math.round(q.y),temp:Math.round(rnd(0,100)),size:Math.round(rnd(4,9)),ptype:null,feats:[],spec:null,terra:false,queue:[],lastShip:null,owner:-1,pop:0,mines:0,fac:0,labs:0,def:0,yard:false,tax:10,ore:Math.round(rnd(0,80)),fuel:Math.round(rnd(0,60)),dOre:Math.round(rnd(300,1800)),dFuel:Math.round(rnd(200,1200)),built:false}));
- const others=RACES.map((_,i)=>i).filter(i=>i!==race);for(let i=others.length-1;i>0;i--){const j=RNG()*(i+1)|0;[others[i],others[j]]=[others[j],others[i]]}
+ // los rivales se barajan con su propio generador: añadir especies no cambia la galaxia de cada semilla
+ const RR=seeded(opt.seed+'|rivales'),others=RACES.map((_,i)=>i).filter(i=>i!==race);for(let i=others.length-1;i>0;i--){const j=RR()*(i+1)|0;[others[i],others[j]]=[others[j],others[i]]}
  const rs=[race,...others.slice(0,opt.rivals)];
  const {homes,protectedP}=placeHomes(planets,rs);
  const hFeats=['anillos','lunas','magneto','ruinas','geotermia','toxica','fauna'];
@@ -1182,7 +1196,13 @@ const PERS={
  ['Reina Ktik-Ah','expansionista','La Colmena crece. La Colmena observa. La Colmena decidirá.','La Colmena necesita vuestros mundos.'],
  ['Gran Mercader Oruno','mercader','¡Clientes nuevos! Seguro que podemos hacer grandes negocios juntos.','Lamentablemente, la guerra también es un negocio.'],
  ['El Coro de Ilith','cientifico','Vuestra señal es nueva para nosotros. Queremos comprenderla.','Hemos calculado que vuestra existencia es un riesgo.'],
- ['Kan Durgo','agresivo','Los clanes no se arrodillan. Veremos si vosotros sí.','¡A la caza, clanes!']].forEach((x,i)=>{const r=RACES[i];r.lead=x[0];r.pers=x[1];r.hi=x[2];r.wq=x[3]});
+ ['Kan Durgo','agresivo','Los clanes no se arrodillan. Veremos si vosotros sí.','¡A la caza, clanes!'],
+ ['Padre General Tomás de Lira','diplomatico','La paz sea con vosotros. Llevamos siglos fundando colegios entre las estrellas: quizá podamos aprender juntos.','Hemos agotado la vía de la razón. Que el cielo juzgue lo que viene.'],
+ ['Marea Alta Sheluun','mercader','Las corrientes nos traen hasta vosotros. Fluyamos juntos y prosperaremos.','Hasta el mar más tranquilo conoce la tormenta.'],
+ ['Gran Roca Durmak','agresivo','Vuestros planetas parecen… nutritivos.','Os masticaremos como a la piedra.'],
+ ['La Voz Única','cientifico','Ya sabíamos que vendríais. Os escuchamos desde hace tiempo.','Vuestros pensamientos se han vuelto hostiles. Respondemos igual.'],
+ ['Capitana Ysra Vel','agresivo','No tenemos hogar, solo rumbo. ¿Qué rumbo tomáis vosotros?','La Armada nunca retrocede.'],
+ ['El Primer Esporo','expansionista','Crecemos despacio. Crecemos siempre.','Os cubriremos como cubrimos la roca.']].forEach((x,i)=>{const r=RACES[i];r.lead=x[0];r.pers=x[1];r.hi=x[2];r.wq=x[3]});
 const aidKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 const getAid=(a,b)=>G.aidip&&G.aidip[aidKey(a,b)];
 const hostile=(a,b)=>a!==b&&a!==-1&&b!==-1&&(a<-1||b<-1?((a===PIR&&b===0)||(b===PIR&&a===0)?!(G.pirates&&G.pirates.truce>G.turn):true):a===0||b===0?G.dip[a||b].state==='war':(getAid(a,b)?getAid(a,b).state==='war':true));
