@@ -203,6 +203,7 @@ kbd{font:600 12px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px s
 .opbar{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#c8473a,#5b6480 50%,#4fae6a);margin:4px 0 2px}.opbar i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #04060e}
 .tech.warb{border-color:rgba(255,123,107,.6)}
 .acts button small{font-weight:400;color:inherit;opacity:.75}
+.acts.imp{flex-wrap:nowrap}.acts.imp button{flex:1 1 0;min-width:0;font-size:12px;padding:4px 6px;line-height:1.25;display:flex;flex-direction:column;align-items:center}
 .danger{background:#7a2219;border-color:var(--bad)}
 .evart{display:block;margin:0 auto 14px;width:120px;height:120px}
 .res{background:var(--pan2);border-radius:8px;padding:10px 12px;font-weight:600}
@@ -353,7 +354,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <li><b>Órdenes y exploración.</b> Los sistemas lejanos empiezan <b>sin explorar</b>: su tipo, habitabilidad y recursos no se revelan hasta que entran en tus sensores. Selecciona una nave o una flota y toca un planeta para enviarla (clic derecho con ratón). Los exploradores pueden activar la <b>exploración automática</b> y los astilleros admiten <b>colas de construcción</b> y «repetir último».</li>
   <li><b>Avisos.</b> Abajo a la derecha aparece lo que necesita tu atención: naves sin órdenes, astilleros libres, investigación por elegir, amenazas.</li>
   <li><b>Planetas, rasgos y terraformación.</b> Cada planeta tiene un tipo (helado, oceánico, volcánico, yermo, gigante gaseoso…) y puede ocultar rasgos que se descubren al visitarlo. Los gigantes gaseosos no se colonizan, pero repostan a cualquier nave en órbita. Puedes especializar cada colonia y, con Biología 3, terraformar su clima hacia tu temperatura ideal.</li>
-  <li><b>Economía.</b> Impuestos y fábricas dan créditos; minas, mineral y combustible, que se quedan en cada planeta. Con impuestos por encima del 15 % la población baja.</li>
+  <li><b>Economía.</b> Impuestos y fábricas dan créditos; minas, mineral y combustible, que se quedan en cada planeta. Si te falta mineral o combustible en un planeta, puedes <b>importarlo</b> desde su panel pagando créditos. Con impuestos por encima del 15 % la población baja.</li>
   <li><b>Ciencia.</b> Población y laboratorios investigan la rama elegida: mejores naves, industria, más planetas habitables y nuevos diseños.</li>
   <li><b>Objetivos, sucesos y amenazas.</b> Arriba a la izquierda tienes tres objetivos con recompensa. Las anomalías, sucesos y <b>cadenas de historia</b> en tres pasos te obligan a elegir. Además, <b>leviatanes del vacío</b> protegen planetas ricos y los <b>piratas</b> pueden levantar una base destruible en la frontera.</li>
   <li><b>Victoria.</b> Al empezar eliges las formas de ganar: conquista, dominio, ciencia (con la Puerta Estelar), diplomacia, economía o puntos. El botón de puntuación de la barra superior muestra tu progreso y el de tus rivales, que también pueden ganar.</li>
@@ -364,7 +365,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <li><b>Logros y desafío semanal.</b> Desde el menú principal ves tus logros y juegas el desafío de la semana: misma galaxia, especie y regla especial para todos, con tu mejor puntuación guardada. Si sirves el juego por web, puedes instalarlo y jugar sin conexión.</li>
   <li><b>Avance automático.</b> El botón <b>Auto</b> junto a «Fin del turno» pasa los turnos solo y se detiene cuando ocurre algo importante. Con el botón de ajustes eliges la velocidad y qué lo detiene.</li>
   <li><b>Superficie, estaciones y comercio.</b> Algunos planetas tienen <b>biosferas</b> (vida nativa con ventajas y desventajas: estúdiala, aprovéchala o errádicala) y <b>obstáculos</b> que restan población y espacio hasta despejarlos. Puedes construir <b>estaciones orbitales</b> con módulos, también en sistemas libres para reclamarlos. Tus planetas comercian con la capital o con una estación con <b>Lonja</b>; las naves enemigas en el camino cortan las rutas (lente <b>Comercio</b>, tecla <kbd>6</kbd>).</li>
-  <li><b>Combate y mejoras.</b> El combate se resuelve al coincidir en un planeta y genera un informe ronda a ronda (accesible desde los avisos o el Registro). Para ocupar un planeta poblado sin defensas necesitas además <b>transportes de tropas</b> en órbita (el panel del planeta dice cuántos). Cada flota tiene una <b>postura</b>: agresiva, defensiva, evasiva (se retira ante un enemigo muy superior) o <b>asedio</b> (bloquea el planeta y bombardea su población y edificios). Las naves ganan <b>experiencia</b> (veterana, élite) y puedes ponerles un <b>almirante</b>. Al investigar nuevas tecnologías, puedes modernizar tus naves antiguas en cualquier astillero propio pagando la diferencia.</li>
+  <li><b>Combate y mejoras.</b> El combate se resuelve al coincidir en un planeta y genera un informe ronda a ronda (accesible desde los avisos o el Registro). Para ocupar un planeta poblado sin defensas necesitas además <b>transportes de tropas</b> en órbita (el panel del planeta dice cuántos). Cada flota tiene una <b>postura</b>: agresiva, defensiva, evasiva (se retira ante un enemigo muy superior) o <b>asedio</b> (bloquea el planeta, bombardea su población y edificios y desgasta sus defensas). Las naves ganan <b>experiencia</b> (veterana, élite) y puedes ponerles un <b>almirante</b>. Al investigar nuevas tecnologías, puedes modernizar tus naves antiguas en cualquier astillero propio pagando la diferencia.</li>
  </ul>
  <p><kbd>Intro</kbd> fin del turno · <kbd>Espacio</kbd> avance automático · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>T</kbd> doctrinas · <kbd>P</kbd> diplomacia/consejo · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> diario/registro · <kbd>V</kbd> victoria · <kbd>1</kbd>–<kbd>5</kbd> vistas del mapa</p>
  <div class="btns"><button class="pri" data-close>Al mando</button><button id="ttuto">Repetir el tutorial</button></div>
@@ -386,13 +387,13 @@ const RACES=[
  {n:'Vey',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,b:{grow:1.4,tax:.8},d:'Insectoides de mundos fríos que se multiplican sin descanso.'},
  {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:45,b:{tax:1.1,mine:1.1,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
  {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:48,b:{sci:1.4},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
- {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:48,b:{spd:1.25,scan:1.3,mine:1.2,grow:1.15},d:'Nómadas de mundos volcánicos, exploradores incansables.'},
- {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.2,stab:10,trade:1.1},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza.'},
- {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.25,trade:1.2,atk:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.'},
- {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:42,b:{mine:1.3,hp:1.2,grow:.85},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel.'},
- {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:46,b:{scan:1.5,sci:1.1,stab:8,atk:.9},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz.'},
- {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:50,b:{ship:.8,spd:1.1,pop:.9},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia, aunque viven apretados.'},
- {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.5,pop:1.15,spd:.85},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
+ {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:48,b:{spd:1.25,scan:1.3,mine:1.15,grow:1.1},d:'Nómadas de mundos volcánicos, exploradores incansables.'},
+ {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.1,stab:5,trade:1.05},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza.'},
+ {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.2,trade:1.15,atk:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.'},
+ {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:42,b:{mine:1.3,hp:1.25,atk:1.15},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel.'},
+ {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:46,b:{scan:1.5,sci:1.2,stab:6,atk:.9},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz.'},
+ {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:50,b:{ship:.75,spd:1.15,atk:1.1},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.'},
+ {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.25,pop:1.05,spd:.85},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
 ['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
 const PIR=-2,MON=-3,CRI=-4,isNeut=o=>o<-1;
 const NEUT={[-2]:{n:'Piratas',emp:'Piratas del Vacío',col:'#ff9340',art:'los'},[-3]:{n:'Bestias',emp:'Bestias del Vacío',col:'#d95bff',art:'las'},[-4]:{n:'Crisis',emp:'Crisis Galáctica',col:'#ff2e63',art:'la'}};
@@ -895,6 +896,10 @@ function autoExplore(s,taken){
  const depot=nearest(s,refuels);
  if(depot){const dp=isLanes()?findPath(s.at,depot.id):[depot.id];if(dp&&dp.length&&(wormPair(s.at)===dp[0]||dst(s,P(dp[0]))*x.fc*1.02<=s.fuel)){s.dest=dp[0];s.goal=depot.id;s.cap=null;return true}}
  s.auto=false;log(`${s.name} detiene la exploración automática: sin planetas alcanzables.`,'',s.at);return false}
+// importar mineral o combustible a un planeta propio, a precio fijo
+const ORE_P=3,FUEL_P=2,ORE_LOT=100;
+function buyOre(p,n){const c=n*ORE_P;if(p.owner<0||n<=0||G.f[p.owner].cr<c)return false;G.f[p.owner].cr-=c;p.ore+=n;return true}
+function buyFuel(p,n){const c=n*FUEL_P;if(p.owner<0||n<=0||G.f[p.owner].cr<c)return false;G.f[p.owner].cr-=c;p.fuel+=n;return true}
 function buildYard(p){if(p.yard||!canAfford(p,COST.yard))return false;G.f[p.owner].cr-=COST.yard.cr;p.ore-=COST.yard.ore;p.yard=true;return true}
 function buildTerra(p){const c=terraCost(p.owner);if(!canTerra(p))return false;G.f[p.owner].cr-=c.cr;p.ore-=c.ore;p.terra=true;return true}
 
@@ -912,7 +917,9 @@ function updVis(){const src=sensors(0),allVis=hasMega(0,'matriz');inR=new Set();
  if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))){d.met=true;d.since=G.turn;G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g');moment(`Primer contacto con ${empA(i)}.`)}}}
 
 function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
- if(sg&&!p.sgOn&&p.owner===0)log(`¡${p.name} está bajo asedio! Su producción cae a la mitad hasta que lo liberes.`,'r',p.id);p.sgOn=sg;
+ if(sg&&!p.sgOn&&p.owner===0)log(`¡${p.name} está bajo asedio! Su producción cae a la mitad y sus defensas se desgastan hasta que lo liberes.`,'r',p.id);p.sgOn=sg;
+ // el asedio desgasta las defensas: −10 % por turno
+ if(sg)p.def=Math.max(0,p.def*.9-.5);
  if(sg){p.pop*=.97;if(Math.random()<.3){const k=['mines','fac','labs'].sort((a,b)=>p[b]-p[a])[0];if(p[k]>0)p[k]--}}
  const mo=Math.min(p.dOre,m*.6),mf=Math.min(p.dFuel,m*.4*pm(p,'fuel'));
  p.ore+=mo;p.dOre-=mo;p.fuel+=mf+(p.megaDone==='recolector'?40:0);p.dFuel-=mf;
@@ -1046,6 +1053,10 @@ function ai(o){
    else if((p.feats||[]).includes('ruinas')||(p.feats||[]).includes('hogar')||(cnt('cientifico')<2&&p.labs>=6))p.spec='cientifico';
    else if(p.dOre>1200&&cnt('minero')<2)p.spec='minero';
    else if(p.fac>=12&&cnt('industrial')<2)p.spec='industrial'}}
+ // naves sin combustible en un planeta propio sin reservas: compra el que falta (antes de gastar en edificios)
+ for(const s of myS){if(s.at==null||s.dest!=null)continue;const here=P(s.at),x=shSt(s);if(here.owner!==o||s.fuel>=x.tank*.4||here.fuel>=x.tank-s.fuel||f.cr<150)continue;buyFuel(here,Math.ceil(x.tank-s.fuel-here.fuel));refuel(s,here)}
+ // si sobra dinero, compra mineral para sus astilleros (igual que el jugador)
+ if(f.cr>1200)for(const y of mine.filter(p=>p.yard&&p.ore<250)){const n=Math.min(250-y.ore,Math.floor((f.cr-1000)/ORE_P));if(n>0)buyOre(y,n)}
  const cols=myS.filter(s=>s.type==='col'),free=G.planets.filter(p=>p.owner<0&&!isGas(p)&&!(staAt(p)&&staAt(p).owner!==o));
  let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
  const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=5*MAXL,gp=wantGate?mine.filter(p=>p.yard).sort((a,b)=>b.ore-a.ore)[0]:null;
@@ -1100,7 +1111,8 @@ function ai(o){
  const p_def=p=>p.def*2*(1+.15*TL(p.owner,'def'))*pm(p,'def');
  const defOf=p=>p.def*2*(1+.15*TL(p.owner,'def'))*pm(p,'def')+G.ships.filter(x=>x.at===p.id&&x.owner===p.owner&&T[x.type].atk>0).reduce((a,x)=>a+shSt(x).atk,0);
  // 0. repostar: naves con poco combustible en un planeta sin reservas van a un gigante gaseoso o a un planeta propio con combustible
- for(const s of idle){const x=shSt(s),here=P(s.at);if(s.fuel>=x.tank*.4||isGas(here)||(here.owner===o&&here.fuel>=x.tank*.5))continue;
+ for(const s of [...idle,...myS.filter(t=>T[t.type].troop&&t.dest==null&&t.at!=null)]){const x=shSt(s),here=P(s.at);
+  if(s.fuel>=x.tank*.4||isGas(here)||(here.owner===o&&here.fuel>=x.tank*.5))continue;
   const dp=nearest(s,G.planets.filter(q=>q.id!==s.at&&((isGas(q)&&q.fuel+q.dFuel>60)||(q.owner===o&&q.fuel>x.tank))&&dst(s,q)*x.fc*1.05<=s.fuel));if(dp)sendToward(s,dp)}
  let pool=idle.filter(s=>s.dest==null&&(P(s.at).owner===o||!(P(s.at).owner>=0&&hostile(o,P(s.at).owner))));
  // 1. defender los planetas propios amenazados
@@ -1126,7 +1138,7 @@ function ai(o){
   if(at.length>=2&&gp>=defOf(tg)*1.3+10){for(const s of at){s.post='eva';sendToward(s,tg)}
    const tr=tros.filter(t=>t.at===rally.id).slice(0,troopsNeed(tg));for(const t of tr)sendToward(t,tg);f.war=null}
   else{for(const s of pool)if(s.at!==rally.id){s.post='agr';sendToward(s,rally)}
-   for(const t of tros)if(t.at!==rally.id&&P(t.at).owner===o)sendToward(t,rally)}}
+   for(const t of tros)if(t.dest==null&&t.at!==rally.id&&P(t.at).owner===o)sendToward(t,rally)}}
 }
 
 function endTurn(){
@@ -1539,11 +1551,11 @@ function checkMissions(){if(!G.missions)return;let done=false;
 const VIC={
  conq:{n:'Conquista',v:'Victoria por conquista',d:'Elimina a todos los imperios rivales. Siempre activa.'},
  dom:{n:'Dominio',v:'Victoria por dominio',d:'Controla el 60 % de los planetas de la galaxia. Los rivales también pueden lograrla.'},
- sci:{n:'Científica',v:'Victoria científica',d:'Completa las cinco ramas de ciencia y termina la Puerta Estelar en uno de tus astilleros (14 turnos). Los rivales intentarán detenerla.'},
+ sci:{n:'Científica',v:'Victoria científica',d:'Completa las cinco ramas de ciencia y termina la Puerta Estelar en uno de tus astilleros (16 turnos). Los rivales intentarán detenerla.'},
  dip:{n:'Diplomática',v:'Victoria diplomática',d:'Mantén la paz, el comercio y una opinión amistosa con todos los imperios supervivientes durante 20 turnos seguidos.'},
  eco:{n:'Económica',v:'Victoria económica',d:'Acumula una gran reserva de créditos.'},
  score:{n:'Por puntos',v:'Victoria por puntos',d:'Ten la mejor puntuación al llegar al límite de turnos.'}};
-const GATE={cr:3000,ore:1200,t:14},DIPT=20,DOMF=.6;
+const GATE={cr:4000,ore:1300,t:16},DIPT=20,DOMF=.6;
 const ecoGoal=()=>({s:8000,m:12000,l:16000})[G.opt.size]||12000;
 const domNeed=()=>Math.ceil(G.planets.filter(p=>!isGas(p)).length*DOMF);
 const techSum=o=>Object.values(G.f[o].tech).reduce((a,b)=>a+b,0);
@@ -1821,6 +1833,7 @@ function planetHTML(p){
  ${tempBar(p)}
  <h3 id="taxh">Impuestos ${p.tax} %</h3><input type="range" min="0" max="30" value="${p.tax}" data-a="tax" aria-label="Impuestos"><p class="note" id="taxn" style="margin-top:2px">${taxNote(p)}</p>
  <div class="kv" style="margin-top:12px"><div><small>Mineral · veta ${fmt(p.dOre)}</small><b>${fmt(p.ore)}</b></div><div><small>Combustible · veta ${fmt(p.dFuel)}</small><b>${fmt(p.fuel)}</b></div></div>
+ <div class="acts imp" style="margin-top:6px"><button data-a="buyore" title="Importar: compra mineral a ${ORE_P} cr por unidad" ${G.f[0].cr>=ORE_LOT*ORE_P?'':'disabled'}>Importar ${ORE_LOT} min<small>${ORE_LOT*ORE_P} cr</small></button><button data-a="buyfuel" title="Importar: compra combustible a ${FUEL_P} cr por unidad" ${G.f[0].cr>=ORE_LOT*FUEL_P?'':'disabled'}>Importar ${ORE_LOT} comb.<small>${ORE_LOT*FUEL_P} cr</small></button></div>
  ${tradeLine(p)}${specHTML(p)}${surfHTML(p)}${staHTML(p)}
  <h3>Construcción</h3><div class="tiles">${tile(p,'mines','Minas','Mineral y combustible')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>
  <h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
@@ -2105,6 +2118,8 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'lod':if(LOAD_D[d.k]){if(!G.f[0].loadout)G.f[0].loadout={w:'laser',d:'escudo'};G.f[0].loadout.d=d.k;playSfx('click')}break;
   case 'qdel':if(p&&p.owner===0&&p.queue)p.queue.splice(+d.i,1);break;
   case 'qclr':if(p&&p.owner===0)p.queue=[];break;
+  case 'buyore':if(p&&p.owner===0&&buyOre(p,ORE_LOT)){playSfx('build');log(`Importas ${ORE_LOT} de mineral a ${p.name}.`,'g',p.id)}break;
+  case 'buyfuel':if(p&&p.owner===0&&buyFuel(p,ORE_LOT)){playSfx('build');log(`Importas ${ORE_LOT} de combustible a ${p.name}.`,'g',p.id)}break;
   case 'yard':if(p&&p.owner===0&&buildYard(p)){playSfx('build');log('Nuevo astillero en '+p.name+'.','g',p.id)}break;
   case 'spec':if(p&&p.owner===0){p.spec=d.k||null;playSfx('click')}break;
   case 'stahere':{const q=P(+d.id);if(q&&buildSta(q,0)){playSfx('build');log(`Puesto avanzado establecido en ${q.name}: el sistema es tuyo.`,'g',q.id);if(typeof addFx==='function')addFx('pulse',q.x,q.y,col(0))}}break;

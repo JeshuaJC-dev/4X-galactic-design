@@ -6,13 +6,13 @@ const RACES=[
  {n:'Vey',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,b:{grow:1.4,tax:.8},d:'Insectoides de mundos fríos que se multiplican sin descanso.'},
  {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:45,b:{tax:1.1,mine:1.1,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
  {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:48,b:{sci:1.4},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
- {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:48,b:{spd:1.25,scan:1.3,mine:1.2,grow:1.15},d:'Nómadas de mundos volcánicos, exploradores incansables.'},
- {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.2,stab:10,trade:1.1},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza.'},
- {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.25,trade:1.2,atk:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.'},
- {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:42,b:{mine:1.3,hp:1.2,grow:.85},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel.'},
- {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:46,b:{scan:1.5,sci:1.1,stab:8,atk:.9},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz.'},
- {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:50,b:{ship:.8,spd:1.1,pop:.9},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia, aunque viven apretados.'},
- {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.5,pop:1.15,spd:.85},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
+ {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:48,b:{spd:1.25,scan:1.3,mine:1.15,grow:1.1},d:'Nómadas de mundos volcánicos, exploradores incansables.'},
+ {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.1,stab:5,trade:1.05},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza.'},
+ {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.2,trade:1.15,atk:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.'},
+ {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:42,b:{mine:1.3,hp:1.25,atk:1.15},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel.'},
+ {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:46,b:{scan:1.5,sci:1.2,stab:6,atk:.9},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz.'},
+ {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:50,b:{ship:.75,spd:1.15,atk:1.1},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.'},
+ {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.25,pop:1.05,spd:.85},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
 ['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
 const PIR=-2,MON=-3,CRI=-4,isNeut=o=>o<-1;
 const NEUT={[-2]:{n:'Piratas',emp:'Piratas del Vacío',col:'#ff9340',art:'los'},[-3]:{n:'Bestias',emp:'Bestias del Vacío',col:'#d95bff',art:'las'},[-4]:{n:'Crisis',emp:'Crisis Galáctica',col:'#ff2e63',art:'la'}};
@@ -515,6 +515,10 @@ function autoExplore(s,taken){
  const depot=nearest(s,refuels);
  if(depot){const dp=isLanes()?findPath(s.at,depot.id):[depot.id];if(dp&&dp.length&&(wormPair(s.at)===dp[0]||dst(s,P(dp[0]))*x.fc*1.02<=s.fuel)){s.dest=dp[0];s.goal=depot.id;s.cap=null;return true}}
  s.auto=false;log(`${s.name} detiene la exploración automática: sin planetas alcanzables.`,'',s.at);return false}
+// importar mineral o combustible a un planeta propio, a precio fijo
+const ORE_P=3,FUEL_P=2,ORE_LOT=100;
+function buyOre(p,n){const c=n*ORE_P;if(p.owner<0||n<=0||G.f[p.owner].cr<c)return false;G.f[p.owner].cr-=c;p.ore+=n;return true}
+function buyFuel(p,n){const c=n*FUEL_P;if(p.owner<0||n<=0||G.f[p.owner].cr<c)return false;G.f[p.owner].cr-=c;p.fuel+=n;return true}
 function buildYard(p){if(p.yard||!canAfford(p,COST.yard))return false;G.f[p.owner].cr-=COST.yard.cr;p.ore-=COST.yard.ore;p.yard=true;return true}
 function buildTerra(p){const c=terraCost(p.owner);if(!canTerra(p))return false;G.f[p.owner].cr-=c.cr;p.ore-=c.ore;p.terra=true;return true}
 
@@ -532,7 +536,9 @@ function updVis(){const src=sensors(0),allVis=hasMega(0,'matriz');inR=new Set();
  if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))){d.met=true;d.since=G.turn;G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g');moment(`Primer contacto con ${empA(i)}.`)}}}
 
 function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
- if(sg&&!p.sgOn&&p.owner===0)log(`¡${p.name} está bajo asedio! Su producción cae a la mitad hasta que lo liberes.`,'r',p.id);p.sgOn=sg;
+ if(sg&&!p.sgOn&&p.owner===0)log(`¡${p.name} está bajo asedio! Su producción cae a la mitad y sus defensas se desgastan hasta que lo liberes.`,'r',p.id);p.sgOn=sg;
+ // el asedio desgasta las defensas: −10 % por turno
+ if(sg)p.def=Math.max(0,p.def*.9-.5);
  if(sg){p.pop*=.97;if(Math.random()<.3){const k=['mines','fac','labs'].sort((a,b)=>p[b]-p[a])[0];if(p[k]>0)p[k]--}}
  const mo=Math.min(p.dOre,m*.6),mf=Math.min(p.dFuel,m*.4*pm(p,'fuel'));
  p.ore+=mo;p.dOre-=mo;p.fuel+=mf+(p.megaDone==='recolector'?40:0);p.dFuel-=mf;
@@ -666,6 +672,10 @@ function ai(o){
    else if((p.feats||[]).includes('ruinas')||(p.feats||[]).includes('hogar')||(cnt('cientifico')<2&&p.labs>=6))p.spec='cientifico';
    else if(p.dOre>1200&&cnt('minero')<2)p.spec='minero';
    else if(p.fac>=12&&cnt('industrial')<2)p.spec='industrial'}}
+ // naves sin combustible en un planeta propio sin reservas: compra el que falta (antes de gastar en edificios)
+ for(const s of myS){if(s.at==null||s.dest!=null)continue;const here=P(s.at),x=shSt(s);if(here.owner!==o||s.fuel>=x.tank*.4||here.fuel>=x.tank-s.fuel||f.cr<150)continue;buyFuel(here,Math.ceil(x.tank-s.fuel-here.fuel));refuel(s,here)}
+ // si sobra dinero, compra mineral para sus astilleros (igual que el jugador)
+ if(f.cr>1200)for(const y of mine.filter(p=>p.yard&&p.ore<250)){const n=Math.min(250-y.ore,Math.floor((f.cr-1000)/ORE_P));if(n>0)buyOre(y,n)}
  const cols=myS.filter(s=>s.type==='col'),free=G.planets.filter(p=>p.owner<0&&!isGas(p)&&!(staAt(p)&&staAt(p).owner!==o));
  let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
  const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=5*MAXL,gp=wantGate?mine.filter(p=>p.yard).sort((a,b)=>b.ore-a.ore)[0]:null;
@@ -720,7 +730,8 @@ function ai(o){
  const p_def=p=>p.def*2*(1+.15*TL(p.owner,'def'))*pm(p,'def');
  const defOf=p=>p.def*2*(1+.15*TL(p.owner,'def'))*pm(p,'def')+G.ships.filter(x=>x.at===p.id&&x.owner===p.owner&&T[x.type].atk>0).reduce((a,x)=>a+shSt(x).atk,0);
  // 0. repostar: naves con poco combustible en un planeta sin reservas van a un gigante gaseoso o a un planeta propio con combustible
- for(const s of idle){const x=shSt(s),here=P(s.at);if(s.fuel>=x.tank*.4||isGas(here)||(here.owner===o&&here.fuel>=x.tank*.5))continue;
+ for(const s of [...idle,...myS.filter(t=>T[t.type].troop&&t.dest==null&&t.at!=null)]){const x=shSt(s),here=P(s.at);
+  if(s.fuel>=x.tank*.4||isGas(here)||(here.owner===o&&here.fuel>=x.tank*.5))continue;
   const dp=nearest(s,G.planets.filter(q=>q.id!==s.at&&((isGas(q)&&q.fuel+q.dFuel>60)||(q.owner===o&&q.fuel>x.tank))&&dst(s,q)*x.fc*1.05<=s.fuel));if(dp)sendToward(s,dp)}
  let pool=idle.filter(s=>s.dest==null&&(P(s.at).owner===o||!(P(s.at).owner>=0&&hostile(o,P(s.at).owner))));
  // 1. defender los planetas propios amenazados
@@ -746,7 +757,7 @@ function ai(o){
   if(at.length>=2&&gp>=defOf(tg)*1.3+10){for(const s of at){s.post='eva';sendToward(s,tg)}
    const tr=tros.filter(t=>t.at===rally.id).slice(0,troopsNeed(tg));for(const t of tr)sendToward(t,tg);f.war=null}
   else{for(const s of pool)if(s.at!==rally.id){s.post='agr';sendToward(s,rally)}
-   for(const t of tros)if(t.at!==rally.id&&P(t.at).owner===o)sendToward(t,rally)}}
+   for(const t of tros)if(t.dest==null&&t.at!==rally.id&&P(t.at).owner===o)sendToward(t,rally)}}
 }
 
 function endTurn(){

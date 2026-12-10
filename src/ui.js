@@ -233,6 +233,7 @@ function planetHTML(p){
  ${tempBar(p)}
  <h3 id="taxh">Impuestos ${p.tax} %</h3><input type="range" min="0" max="30" value="${p.tax}" data-a="tax" aria-label="Impuestos"><p class="note" id="taxn" style="margin-top:2px">${taxNote(p)}</p>
  <div class="kv" style="margin-top:12px"><div><small>Mineral · veta ${fmt(p.dOre)}</small><b>${fmt(p.ore)}</b></div><div><small>Combustible · veta ${fmt(p.dFuel)}</small><b>${fmt(p.fuel)}</b></div></div>
+ <div class="acts imp" style="margin-top:6px"><button data-a="buyore" title="Importar: compra mineral a ${ORE_P} cr por unidad" ${G.f[0].cr>=ORE_LOT*ORE_P?'':'disabled'}>Importar ${ORE_LOT} min<small>${ORE_LOT*ORE_P} cr</small></button><button data-a="buyfuel" title="Importar: compra combustible a ${FUEL_P} cr por unidad" ${G.f[0].cr>=ORE_LOT*FUEL_P?'':'disabled'}>Importar ${ORE_LOT} comb.<small>${ORE_LOT*FUEL_P} cr</small></button></div>
  ${tradeLine(p)}${specHTML(p)}${surfHTML(p)}${staHTML(p)}
  <h3>Construcción</h3><div class="tiles">${tile(p,'mines','Minas','Mineral y combustible')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>
  <h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
@@ -517,6 +518,8 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'lod':if(LOAD_D[d.k]){if(!G.f[0].loadout)G.f[0].loadout={w:'laser',d:'escudo'};G.f[0].loadout.d=d.k;playSfx('click')}break;
   case 'qdel':if(p&&p.owner===0&&p.queue)p.queue.splice(+d.i,1);break;
   case 'qclr':if(p&&p.owner===0)p.queue=[];break;
+  case 'buyore':if(p&&p.owner===0&&buyOre(p,ORE_LOT)){playSfx('build');log(`Importas ${ORE_LOT} de mineral a ${p.name}.`,'g',p.id)}break;
+  case 'buyfuel':if(p&&p.owner===0&&buyFuel(p,ORE_LOT)){playSfx('build');log(`Importas ${ORE_LOT} de combustible a ${p.name}.`,'g',p.id)}break;
   case 'yard':if(p&&p.owner===0&&buildYard(p)){playSfx('build');log('Nuevo astillero en '+p.name+'.','g',p.id)}break;
   case 'spec':if(p&&p.owner===0){p.spec=d.k||null;playSfx('click')}break;
   case 'stahere':{const q=P(+d.id);if(q&&buildSta(q,0)){playSfx('build');log(`Puesto avanzado establecido en ${q.name}: el sistema es tuyo.`,'g',q.id);if(typeof addFx==='function')addFx('pulse',q.x,q.y,col(0))}}break;
