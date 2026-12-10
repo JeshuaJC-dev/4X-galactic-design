@@ -51,6 +51,8 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [x] **Felicidad o estabilidad** por planeta: depende de impuestos, guerra, defensas, enfoque *Fortaleza* y edictos; alta estabilidad da +10 % producción, baja penaliza −20 % y por debajo del 25 % provoca disturbios. (M)
 - [x] **Edictos de imperio**: 4 políticas activables con Cohesión (*Sobrecarga Industrial*, *Fomento Científico*, *Ley Marcial* y *Flota de Emergencia*) con coste de mantenimiento y compensaciones claras. (S)
 - [x] **Excavaciones arqueológicas**: proyectos de 4 turnos en planetas propios con *Ruinas antiguas* o *Mundo hogar abandonado* que otorgan Reliquias permanentes del imperio. (M)
+- [x] **Biosferas y obstáculos**: vida nativa con ventajas y desventajas que se puede estudiar, aprovechar o erradicar, y obstáculos que restan población y espacio de construcción hasta despejarlos con la ciencia necesaria. (M)
+- [x] **Red comercial interna**: los planetas envían su comercio a la capital o a una Lonja; las naves hostiles cortan las rutas. Lente *Comercio*. (M)
 - [ ] **Edificios únicos** por planeta con espacios limitados (centro de investigación, bolsa de comercio, escudo planetario, ascensor orbital). (M)
 
 ## 3. Especies y población
@@ -79,7 +81,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [x] **Combate visible**: animación corta de disparos, chispas y onda expansiva sobre el mapa al resolver batallas. (M)
 - [x] **Invasión terrestre**: tropas que hay que desembarcar para conquistar un planeta con población. (M) — Nave *Transporte de tropas*; un planeta con 25k o más de población necesita de 1 a 3 transportes en órbita para ocuparlo.
 - [x] **Asedio y bombardeo orbital**: reducir defensas, población o edificios. (S) — Postura *Asedio*, con aro rojo en el mapa y aviso en el panel del planeta.
-- [ ] **Estaciones espaciales** y minas espaciales para defender puntos clave. (M)
+- [x] **Estaciones espaciales** y minas espaciales para defender puntos clave. (M) — Estaciones orbitales de 3 niveles con módulos (*Baterías*, *Muelle*, *Radar*, *Lonja*) en planetas propios o como puesto avanzado en sistemas libres, que quedan reclamados. Faltan las minas espaciales.
 - [x] **Colas de construcción** en astilleros y "repetir último pedido". (S) — Hasta 8 naves en cola por astillero, botón «Repetir último» y vaciado rápido.
 - [x] **Reforzar flotas**: botón *Reforzar* en naves y flotas de guerra para poner en cola automáticamente el reemplazo en el astillero propio más cercano. (S) — Plantillas de composición completa quedan como mejora futura.
 
