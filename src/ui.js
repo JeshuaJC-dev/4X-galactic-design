@@ -89,7 +89,7 @@ function render(){
  renderAuto();tutoTick();checkAch();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
 }
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
- const inc=mp.reduce((a,p)=>a+income(p),0),oreR=mp.reduce((a,p)=>a+Math.min(p.dOre,mineRate(p)*.6),0),fuR=mp.reduce((a,p)=>a+Math.min(p.dFuel,mineRate(p)*.4*pm(p,'fuel'))+(p.megaDone==='recolector'?40:0),0);
+ const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,oreR=mp.reduce((a,p)=>a+Math.min(p.dOre,mineRate(p)*.6),0),fuR=mp.reduce((a,p)=>a+Math.min(p.dFuel,mineRate(p)*.4*pm(p,'fuel'))+(p.megaDone==='recolector'?40:0),0);
  const rs=f.res?`${TECH[f.res].n} ${f.tech[f.res]+1}${rp>0?' · '+Math.max(1,Math.ceil((tcost(f.tech[f.res])-f.rp)/rp))+' t':''}`:'<span class="bad">elige investigación</span>';
  $('#res').innerHTML=
  `<button class="chip${view==='emp'?' on':''}" data-v="emp" title="Créditos del imperio e ingresos por turno">${ico('cr')}<b>${fmt(f.cr)}</b><em>+${fmt(inc)}</em></button>`+
@@ -133,11 +133,12 @@ function renderSide(){let h='';
  const pane=$('#pane'),k=viewKey(),keep=pane.dataset.k===k?pane.scrollTop:0;pane.innerHTML=h;pane.scrollTop=keep;pane.dataset.k=k}
 const RESC={ore:'#e8c37a',fuel:'#6fd0ff'};
 const swc=c=>`<i style="background:${c}"></i>`;
-function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res','Recursos'],['dip','Diplo'],['feat','Rasgos']].map(([k,n])=>`<button data-lens="${k}" aria-pressed="${lens===k}" title="Vista del mapa: ${n}">${n}</button>`).join('');
+function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res','Recursos'],['dip','Diplo'],['feat','Rasgos'],['trade','Comercio']].map(([k,n])=>`<button data-lens="${k}" aria-pressed="${lens===k}" title="Vista del mapa: ${n}">${n}</button>`).join('');
  const lg=$('#lleg');lg.hidden=lens==='pol';
  lg.innerHTML=lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><span style="color:${RESC.fuel}">${ico('fuel')}Combustible</span><small>Lo que queda en la veta de cada planeta</small>`
   :lens==='hab'?`<span>${swc('#7be08f')}Buena</span><span>${swc('#f4c14e')}Media</span><span>${swc('#ff7b6b')}Mala</span><small>Habitabilidad para tu especie</small>`
   :lens==='dip'?`<span>${swc(col(0))}Tuyo</span><span>${swc('#7be08f')}Paz</span><span>${swc('#ff6b5b')}Guerra</span><span>${swc('#ff9340')}Piratas</span><span>${swc('#d95bff')}Bestias</span><small>Relaciones diplomáticas y amenazas</small>`
+  :lens==='trade'?(()=>{const tn=tradeNet(0);return `<span>${swc(col(0))}Ruta</span><span>${swc('#ff6b5b')}Cortada</span><span>${swc('#f4c14e')}Centro</span><small>+${fmt(tn.tot)} cr/turno de comercio interno${tn.mult>1?` (×${tn.mult.toFixed(1)} por acuerdos)`:''}${tn.cut?` · ${tn.cut} ruta${tn.cut>1?'s':''} cortada${tn.cut>1?'s':''}`:''}. Alcance de ${TRADE_R} desde la capital o una Lonja.</small>`})()
   :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be08f;margin-right:4px"></i>Biosfera</span><span><i style="display:inline-block;width:7px;height:7px;background:#ff7b6b;margin-right:4px"></i>Obstáculo</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:''}
 
 function yields(p){const m=mineRate(p);return `<div class="yl"><span title="Créditos por turno">${ico('cr')}+${income(p).toFixed(0)}</span><span title="Investigación por turno">${ico('sci')}+${research(p).toFixed(0)}</span><span title="Mineral por turno">${ico('ore')}+${Math.min(p.dOre,m*.6).toFixed(0)}</span><span title="Combustible por turno">${ico('fuel')}+${Math.min(p.dFuel,m*.4*pm(p,'fuel')).toFixed(0)}</span></div>`}
@@ -153,6 +154,9 @@ function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(
 const FXN={mine:'minería',grow:'crecimiento',tax:'ingresos',def:'defensas',sci:'ciencia',pop:'pob. máx.',fac:'fábricas',fuel:'combustible'};
 function bioFx(p,k=p.bio,st=p.bioSt){const bi=BIOS[k],q={bio:k,bioSt:st};const out=Object.keys(bi.b).map(x=>{const v=Math.round((bioMult(q,x)-1)*100);return `${v>0?'+':'−'}${Math.abs(v)} % ${FXN[x]}`});
  const s=bioMult(q,'st');if(s)out.push(`${s>0?'+':'−'}${Math.abs(s)} estabilidad`);return out.join(' · ')}
+function tradeLine(p){const tn=tradeNet(0),r=tn.routes.find(x=>x.src===p),hb=tn.hubs.find(h=>h.p===p);if(!r)return '';
+ const t=hb?`Centro comercial: recoge <b>+${fmt(hb.v)} cr/turno</b> de ${tn.routes.filter(x=>x.hub===hb&&!x.cut).length} planeta(s).`:r.cut?`<span class="bad">Ruta comercial cortada</span> hacia ${r.hub.p.name}: hay naves hostiles en el camino (${r.v.toFixed(1)} cr/turno perdidos).`:r.hub?`Comercio: +${r.v.toFixed(1)} cr/turno hacia ${r.hub.p.name}.`:`Sin red comercial: está a más de ${TRADE_R} de tu capital y de cualquier Lonja.`;
+ return `<p class="note" style="margin:8px 0 0">${t} <button class="lnk" data-lens="trade">Ver lente Comercio</button></p>`}
 function staHTML(p){const sa=staAt(p),cst=c=>`${c.cr} cr${c.ore?' + '+c.ore+' min':''}`;
  if(sa&&sa.owner!==0){if(!visS.has(sa.id)&&!inR.has(p.id))return '';const x=shSt(sa);
   return `<h3>Estación orbital</h3><div class="tile sta"><b>${dot(sa.owner)}Estación de ${emp(sa.owner)} · nivel ${sa.slv}</b><small>Casco ${Math.ceil(sa.hp)}/${sa.mhp} · ataque ${x.atk}${sa.mods.length?' · '+sa.mods.map(k=>STAMOD[k].n).join(', '):''}${p.owner<0?' · reclama el sistema: nadie más puede colonizarlo':''}</small></div>`}
@@ -229,7 +233,7 @@ function planetHTML(p){
  ${tempBar(p)}
  <h3 id="taxh">Impuestos ${p.tax} %</h3><input type="range" min="0" max="30" value="${p.tax}" data-a="tax" aria-label="Impuestos"><p class="note" id="taxn" style="margin-top:2px">${taxNote(p)}</p>
  <div class="kv" style="margin-top:12px"><div><small>Mineral · veta ${fmt(p.dOre)}</small><b>${fmt(p.ore)}</b></div><div><small>Combustible · veta ${fmt(p.dFuel)}</small><b>${fmt(p.fuel)}</b></div></div>
- ${specHTML(p)}${surfHTML(p)}${staHTML(p)}
+ ${tradeLine(p)}${specHTML(p)}${surfHTML(p)}${staHTML(p)}
  <h3>Construcción</h3><div class="tiles">${tile(p,'mines','Minas','Mineral y combustible')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>
  <h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
  if(!p.yard)h+=`<div class="tile"><b>Construir astillero</b><small>Permite botar una nave por turno · ${COST.yard.cr} cr + ${COST.yard.ore} min</small><div class="btns"><button data-a="yard" ${canAfford(p,COST.yard)?'':'disabled'}>Construir</button></div></div>`;
@@ -453,6 +457,7 @@ function getAlerts(){const f=G.f[0],a=[];
  const ub=(G.battles||[]).filter(b=>b.unseen);
  if(ub.length)a.push({k:'bat',t:`Informe de batalla: ${ub[0].pn}${ub.length>1?' (+'+(ub.length-1)+')':''}`,c:ub[0].win===false?'b':'r',i:'warn',list:ub});
  const thr=myP().filter(p=>G.ships.some(s=>s.owner!==0&&hostile(0,s.owner)&&T[s.type].atk&&visS.has(s.id)&&Math.hypot(s.x-p.x,s.y-p.y)<=130));
+ const tcut=tradeNet(0).cut;if(tcut)a.push({k:'trade',t:`${tcut} ruta${tcut>1?'s':''} comercial${tcut>1?'es':''} cortada${tcut>1?'s':''}`,c:'r',i:'warn'});
  if(thr.length)a.push({k:'thr',t:`Naves enemigas cerca de ${thr[0].name}${thr.length>1?' y '+(thr.length-1)+' más':''}`,c:'b',list:thr});
  if(!f.res&&Object.keys(TECH).some(k=>f.tech[k]<MAXL))a.push({k:'res',t:'Elige una investigación',c:'r',i:'sci'});
  if(canAscend(0))a.push({k:'doc',t:'Elige tu Senda de Ascensión',c:'r',i:'doc'});
@@ -471,6 +476,7 @@ function renderAlerts(){$('#al').innerHTML=G.over?'':getAlerts().map(x=>`<button
 function alertAct(k){if(autoHot===k)autoHot=null;const a=getAlerts().find(x=>x.k===k);if(!a)return;
  if(k==='bat'){openBattle(a.list[0].id);return}
  if(k==='res'){view='sci';render();return}
+ if(k==='trade'){lens='trade';render();return}
  if(k==='doc'){view='doc';render();return}
  if(k==='con'){view='dip';dipTab='con';render();return}
  const i=alIdx[k]=((alIdx[k]??-1)+1)%a.list.length,o=a.list[i];
@@ -664,6 +670,11 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
    else ctx.lineTo(c,e);
    ctx.stroke()}ctx.setLineDash([]);label(tr.n+' t'+(tr.ok?'':' · sin combustible'),c,e-pr(p)-12,tr.ok?'#fff':'#ff7b6b')}
  // planets
+ if(lens==='trade'){const tn=tradeNet(0);ctx.save();ctx.lineCap='round';
+  for(const r of tn.routes){if(!r.hub||r.ids.length<2)continue;ctx.strokeStyle=r.cut?'rgba(255,107,91,.85)':col(0);ctx.globalAlpha=r.cut?1:.75;ctx.lineWidth=r.cut?2:1.5+Math.min(4,r.v/4);ctx.setLineDash(r.cut?[6,5]:[]);
+   ctx.beginPath();r.ids.forEach((id,i)=>{const q=P(id),[x,y]=w2s(q.x,q.y);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+  ctx.setLineDash([]);ctx.globalAlpha=1;for(const h of tn.hubs){const [x,y]=w2s(h.p.x,h.p.y);ctx.strokeStyle='#f4c14e';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(x,y,TRADE_R*cam.z,0,7);ctx.stroke()}
+  ctx.restore()}
  for(const p of G.planets){const [x,y]=w2s(p.x,p.y);if(x<-60||y<-60||x>cw+60||y>ch+60)continue;
   const k=G.known[p.id],disc=p.owner===0||!!k;
   const isSel=sel&&sel.k==='p'&&sel.id===p.id,isHov=hov&&hov.k==='p'&&hov.id===p.id;
@@ -685,6 +696,9 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
     if(p.terra&&o===0){ctx.strokeStyle='#7be08f';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(x,y,r+7.5,0,7);ctx.stroke();ctx.setLineDash([])}
     if(o===0&&p.spec)specGlyph(p.spec,x-r-8,y-r-8);
     else if(p.yard&&(o===0||(k&&k.yard))){ctx.fillStyle=col(o);ctx.fillRect(x-r-9,y-r-9,5,5)}}}
+  else if(lens==='trade'){if(o===0){const tn=tradeNet(0),rt=tn.routes.find(r=>r.src===p),hb=tn.hubs.find(h=>h.p===p);
+    if(hb){ctx.strokeStyle='#f4c14e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.stroke();lc='#f4c14e';lt+=` · centro +${fmt(hb.v)}`}
+    else if(rt){lc=rt.cut?'#ff7b6b':rt.hub?'rgba(220,228,245,.9)':'#8d97b0';lt+=rt.cut?' · cortada':rt.hub?` · +${rt.v.toFixed(1)}`:' · sin red'}}else lc='rgba(145,155,180,.45)'}
   else if(lens==='hab'){const hc=gas?'#5d6882':habCol(hb);ctx.strokeStyle=hc;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke();lc=hc;lt+=gas?' · gas':' · '+Math.round(hb*100)+'%'}
   else if(lens==='dip'){const dc=o===0?col(0):o>0?(G.dip[o].met?(G.dip[o].state==='war'?'#ff6b5b':'#7be08f'):'#6d7894'):'#434d68';
    if(o>=0){ctx.strokeStyle=dc;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke()}lc=dc}
@@ -1144,7 +1158,7 @@ document.addEventListener('keydown',e=>{if(!G)return;const open=[...document.que
  else if(k==='h'){center(home());draw();drawMini()}
  else if(k==='g'){if(movers().length)act({a:'hold'})}
  else if(k==='c'||k==='i'||k==='l'||k==='p'||k==='v'||k==='t'){const v={c:'sci',i:'emp',l:'log',p:'dip',v:'vic',t:'doc'}[k];view=view===v?null:v;render()}
- else if(k==='1'||k==='2'||k==='3'||k==='4'||k==='5'){lens=['pol','hab','res','dip','feat'][+k-1];render()}});
+ else if(k==='1'||k==='2'||k==='3'||k==='4'||k==='5'||k==='6'){lens=['pol','hab','res','dip','feat','trade'][+k-1];render()}});
 addEventListener('resize',()=>{if(G){if(!mobile()&&!outl)outl=true;render()}});
 
 G=loadGame();

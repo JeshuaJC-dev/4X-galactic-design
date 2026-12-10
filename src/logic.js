@@ -361,6 +361,37 @@ function findPath(fromId,toId){
  if(prev[toId]<0)return null;
  const path=[];for(let cur=toId;cur!==fromId;cur=prev[cur])path.push(cur);
  return path.reverse()}
+/* ---------- red comercial: cada planeta envía su comercio a la capital o a la Lonja más cercana ---------- */
+const TRADE_R=340,TRADE_K=.05;
+let laneCache={lanes:null,prev:{}};
+// árbol de caminos más cortos por rutas estelares desde un planeta (las rutas no cambian durante la partida)
+function lanePrev(src){if(laneCache.lanes!==G.lanes)laneCache={lanes:G.lanes,prev:{}};if(laneCache.prev[src])return laneCache.prev[src];
+ const n=G.planets.length,adj=Array.from({length:n},()=>[]);for(const [a,b] of G.lanes){const d=dst(P(a),P(b));adj[a].push([b,d]);adj[b].push([a,d])}
+ for(const [a,b] of G.worms||[]){adj[a].push([b,30]);adj[b].push([a,30])}
+ const dist=new Float64Array(n).fill(1e18),prev=new Int16Array(n).fill(-1),vis=new Uint8Array(n);dist[src]=0;
+ for(let it=0;it<n;it++){let u=-1,bd=1e18;for(let i=0;i<n;i++)if(!vis[i]&&dist[i]<bd){bd=dist[i];u=i}if(u<0)break;vis[u]=1;for(const [v,w] of adj[u])if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}
+ return laneCache.prev[src]=prev}
+const capitalOf=o=>G.planets.filter(p=>p.owner===o).sort((a,b)=>b.pop-a.pop)[0];
+const tradeVal=p=>p.pop*TRADE_K*pm(p,'tax');
+function tradePartners(o){if(o===0)return G.dip.filter(d=>d&&d.trade&&d.state==='paz').length;
+ return (G.dip[o]&&G.dip[o].trade&&G.dip[o].state==='paz'?1:0)+G.f.filter(x=>x.id&&x.id!==o&&x.alive&&getAid&&getAid(o,x.id)&&getAid(o,x.id).state==='ali').length}
+function segD(s,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((s.x-a.x)*dx+(s.y-a.y)*dy)/l));return Math.hypot(a.x+t*dx-s.x,a.y+t*dy-s.y)}
+let tradeMemo={k:'',v:null};
+function tradeNet(o){const f=G.f[o];if(!f||!f.alive)return {routes:[],hubs:[],tot:0,mult:1,cut:0};
+ const mine=G.planets.filter(p=>p.owner===o),sts=G.ships.filter(s=>s.owner===o&&isSta(s)&&s.mods.includes('lon')),k=[G.turn,o,G.ships.length,mine.length,sts.length,G.ships.reduce((a,s)=>a+(s.dest!=null),0)].join('|');
+ if(!tradeMemo[o]||tradeMemo[o].k!==k){const cap=capitalOf(o),hubs=[];if(cap)hubs.push({p:cap,lon:sts.some(s=>s.at===cap.id),v:0});
+  for(const s of sts)if(!cap||s.at!==cap.id)hubs.push({p:P(s.at),lon:true,v:0});
+  const foes=G.ships.filter(s=>T[s.type].atk>0&&s.owner!==o&&hostile(o,s.owner)),lanes=isLanes(),mult=1+.1*tradePartners(o),routes=[];
+  const occ=new Set(foes.filter(s=>s.at!=null).map(s=>s.at)),fly=foes.filter(s=>s.at==null),blocked=q=>occ.has(q.id);
+  for(const p of mine){const hb=hubs.filter(h=>dst(h.p,p)<=TRADE_R).sort((a,b)=>dst(a.p,p)-dst(b.p,p))[0];if(!hb){routes.push({src:p,hub:null,ids:null,v:tradeVal(p),cut:false,far:true});continue}
+   let ids=[p.id];if(lanes&&p!==hb.p){const pv=lanePrev(hb.p.id);if(pv[p.id]<0&&p.id!==hb.p.id){routes.push({src:p,hub:null,ids:null,v:tradeVal(p),cut:false,far:true});continue}for(let c=p.id;c!==hb.p.id;){c=pv[c];ids.push(c)}}else if(p!==hb.p)ids.push(hb.p.id);
+   let cut=besieged(p)||ids.some(i=>blocked(P(i)));
+   if(!cut&&!lanes&&ids.length>1)cut=foes.some(s=>segD(s,p,hb.p)<35);
+   if(!cut&&lanes)for(let i=1;i<ids.length&&!cut;i++)cut=fly.some(s=>segD(s,P(ids[i-1]),P(ids[i]))<20);
+   const v=tradeVal(p)*mult*(hb.lon?1.25:1);routes.push({src:p,hub:hb,ids,v,cut});if(!cut)hb.v+=v}
+  const ok=routes.filter(r=>r.hub&&!r.cut);
+  tradeMemo[o]={k,v:{routes,hubs,mult,tot:ok.reduce((a,r)=>a+r.v,0),cut:routes.filter(r=>r.cut).length}}}
+ return tradeMemo[o].v}
 const DF=()=>DIFF[G.opt.diff]||DIFF.normal;
 const rivals=()=>G.f.slice(1).map(f=>f.id);
 function shapeGen(shape,nc){const cx=W/2,cy=H/2,rx=W/2-50,ry=H/2-50,TAU=Math.PI*2;
@@ -714,6 +745,8 @@ function endTurn(){
  move();
  for(const p of G.planets)battle(p);
  let inc=0;for(const p of G.planets)if(p.owner>=0){const r=econ(p);if(p.owner===0)inc+=r}
+ for(const f of G.f){if(!f.alive)continue;const tn=tradeNet(f.id);f.cr+=f.id?tn.tot*DF().inc:tn.tot;
+  if(f.id===0)for(const r of tn.routes){if(r.cut&&!r.src.tcut)log(`Ruta comercial de ${r.src.name} cortada: hay naves hostiles en el camino.`,'r',r.src.id);r.src.tcut=r.cut}}
  for(const p of G.planets)if(p.owner===0&&p.yard&&p.queue&&p.queue.length){
   while(canBuildHere(p)&&p.queue.length){const nt=p.queue[0];if(!unl(0,nt)||!canAfford(p,shipCost(p,nt)))break;p.queue.shift();const sh=buildShip(p,nt);if(sh)log(`${sh.name} sale del astillero de ${p.name} (cola).`,'g',p.id)}}
  for(const f of G.f){if(!f.alive)continue;f.rp+=rpOf(f.id)*(f.id?DF().sci:1);f.coh=(f.coh||0)+cohRate(f.id);
