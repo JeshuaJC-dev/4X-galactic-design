@@ -7,7 +7,7 @@ const IMG={},SHIPC={};
 if(typeof ART!=='undefined')for(const [k,u] of Object.entries(ART)){const im=new Image();im.onload=()=>{for(const ck in SHIPC)delete SHIPC[ck];if(G)draw()};im.src=u;IMG[k]=im}
 const hasArt=k=>typeof ART!=='undefined'&&!!ART[k];
 const ico=k=>RESART[k]&&hasArt(RESART[k])?`<img class="i ri" src="${ART[RESART[k]]}" alt="" aria-hidden="true">`:`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-const SHIP={exp:'M10 0L-6 4-3 0-6-4Z',col:'M9 0C9 5-5 6-8 3L-6 0-8-3C-5-6 9-5 9 0Z',car:'M10 0L7 5H-8V-5H7Z',tro:'M9 0L6 4H-3L-5 6H-9V-6H-5L-3-4H6Z',fra:'M10 0L-7 6-4 0-7-6Z',cru:'M11 0L2 3-2 8H-8L-6 0-8-8H-2L2-3Z',des:'M12 0L4 2 0 7H-9L-6 2-10 0-6-2-9-7H0L4-2Z',aco:'M12-3V3L5 5 2 10H-10L-8 4-12 0-8-4-10-10H2L5-5Z',pir:'M11 0L-4 8-1 2-9 5-5 0-9-5-1-2-4-8Z',pbase:'M10 0L6 4 8 9 2 7 0 11-2 7-8 9-6 4-10 0-6-4-8-9-2-7 0-11 2-7 8-9 6-4Z',mon:'M11 0C8 5 2 6-1 3L-10 8-6 2-11 0-6-2-10-8-1-3C2-6 8-5 11 0Z',cri_s:'M12 0L2 5-3 9-6 3-11 0-6-3-3-9 2-5Z',cri_q:'M0-12L3-4 11-6 5 0 11 6 3 4 0 12-3 4-11 6-5 0-11-6-3-4Z'};
+const SHIP={exp:'M10 0L-6 4-3 0-6-4Z',col:'M9 0C9 5-5 6-8 3L-6 0-8-3C-5-6 9-5 9 0Z',car:'M10 0L7 5H-8V-5H7Z',tro:'M9 0L6 4H-3L-5 6H-9V-6H-5L-3-4H6Z',est:'M8 0L4 7H-4L-8 0-4-7H4Z',fra:'M10 0L-7 6-4 0-7-6Z',cru:'M11 0L2 3-2 8H-8L-6 0-8-8H-2L2-3Z',des:'M12 0L4 2 0 7H-9L-6 2-10 0-6-2-9-7H0L4-2Z',aco:'M12-3V3L5 5 2 10H-10L-8 4-12 0-8-4-10-10H2L5-5Z',pir:'M11 0L-4 8-1 2-9 5-5 0-9-5-1-2-4-8Z',pbase:'M10 0L6 4 8 9 2 7 0 11-2 7-8 9-6 4-10 0-6-4-8-9-2-7 0-11 2-7 8-9 6-4Z',mon:'M11 0C8 5 2 6-1 3L-10 8-6 2-11 0-6-2-10-8-1-3C2-6 8-5 11 0Z',cri_s:'M12 0L2 5-3 9-6 3-11 0-6-3-3-9 2-5Z',cri_q:'M0-12L3-4 11-6 5 0 11 6 3 4 0 12-3 4-11 6-5 0-11-6-3-4Z'};
 function shipSvg(t,c,s=30){const ak=SHIPART[t];
  if(ak&&hasArt(ak)){const lock=c==='#56607a',sz=Math.round(s*1.25),fl=lock?'grayscale(1) brightness(.5) opacity(.75)':`drop-shadow(0 0 ${s>28?4:2}px ${c})`;
   return `<span class="shipi" style="width:${sz}px;height:${sz}px"><img src="${ART[ak]}" alt="" aria-hidden="true" style="filter:${fl}"></span>`}
@@ -27,11 +27,11 @@ function planetSvg(p,s){const k=G.known[p.id];
  const rFront=rings?'<path d="M2 32a30 8.5 0 0 0 60 0" fill="none" stroke="rgba(215,225,245,.55)" stroke-width="2.5" transform="rotate(-18 32 32)"/>':'';
  return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none">${rBack}${body}${rFront}${o>=0?`<circle cx="32" cy="32" r="29.5" fill="none" stroke="${col(o)}" stroke-width="3"/>`:''}</svg>`}
 const dot=o=>`<span class="dot" style="background:${o!==-1?col(o):'#56607a'}"></span>`;
-const myP=()=>G.planets.filter(p=>p.owner===0),myS=()=>G.ships.filter(s=>s.owner===0);
+const myP=()=>G.planets.filter(p=>p.owner===0),myS=()=>G.ships.filter(s=>s.owner===0&&!isSta(s));
 const home=()=>myP()[0]||G.planets[0];
 const selIds=()=>!sel?[]:sel.k==='s'?[sel.id]:sel.k==='g'?sel.ids:[];
 const selShips=()=>selIds().map(id=>G.ships.find(s=>s.id===id)).filter(s=>s&&visS.has(s.id));
-const movers=()=>selShips().filter(s=>s.owner===0);
+const movers=()=>selShips().filter(s=>s.owner===0&&!isSta(s));
 function pruneSel(){if(sel&&sel.k!=='p'){const ids=selShips().map(s=>s.id);if(!ids.length){sel=null;if(view==='sel')view=null}else sel=ids.length===1?{k:'s',id:ids[0]}:{k:'g',ids}}}
 // las naves de guerra que esperan en un planeta propio están de guardia y no cuentan como «sin órdenes»
 const onGuard=s=>s.hold||(T[s.type].atk>0&&s.dest==null&&s.at!=null&&(P(s.at).owner===0||s.post==='ase'));
@@ -153,6 +153,19 @@ function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(
 const FXN={mine:'minería',grow:'crecimiento',tax:'ingresos',def:'defensas',sci:'ciencia',pop:'pob. máx.',fac:'fábricas',fuel:'combustible'};
 function bioFx(p,k=p.bio,st=p.bioSt){const bi=BIOS[k],q={bio:k,bioSt:st};const out=Object.keys(bi.b).map(x=>{const v=Math.round((bioMult(q,x)-1)*100);return `${v>0?'+':'−'}${Math.abs(v)} % ${FXN[x]}`});
  const s=bioMult(q,'st');if(s)out.push(`${s>0?'+':'−'}${Math.abs(s)} estabilidad`);return out.join(' · ')}
+function staHTML(p){const sa=staAt(p),cst=c=>`${c.cr} cr${c.ore?' + '+c.ore+' min':''}`;
+ if(sa&&sa.owner!==0){if(!visS.has(sa.id)&&!inR.has(p.id))return '';const x=shSt(sa);
+  return `<h3>Estación orbital</h3><div class="tile sta"><b>${dot(sa.owner)}Estación de ${emp(sa.owner)} · nivel ${sa.slv}</b><small>Casco ${Math.ceil(sa.hp)}/${sa.mhp} · ataque ${x.atk}${sa.mods.length?' · '+sa.mods.map(k=>STAMOD[k].n).join(', '):''}${p.owner<0?' · reclama el sistema: nadie más puede colonizarlo':''}</small></div>`}
+ if(sa){const x=shSt(sa),L=sa.slv,nx=STA_UP[L+1],uw=staUpWhy(sa);
+  let h=`<h3>Estación orbital · nivel ${L}</h3><div class="tile sta"><div class="kv"><div><small>Casco</small><b>${Math.ceil(sa.hp)}/${sa.mhp}</b></div><div><small>Ataque</small><b>${x.atk}</b></div><div><small>Sensores</small><b>${Math.round(x.scan)}</b></div><div><small>Módulos</small><b>${sa.mods.length}/${L}</b></div></div>`;
+  if(sa.mods.length)h+=`<div class="mods">${sa.mods.map(k=>`<span class="bdg good" title="${STAMOD[k].d}"><b>${STAMOD[k].n}</b> <small>${STAMOD[k].d}</small></span>`).join('')}</div>`;
+  const free=Object.keys(STAMOD).filter(k=>!sa.mods.includes(k));
+  if(free.length&&sa.mods.length<L)h+=`<small>Añade un módulo (${cst(staPay(p,0,STA_MOD))}):</small><div class="btns">${free.map(k=>{const w=modWhy(sa,k);return `<button data-a="stamod" data-k="${k}" ${w?'disabled':''} title="${w||STAMOD[k].d}">${STAMOD[k].n}</button>`}).join('')}</div>`;
+  if(nx)h+=`<div class="btns"><button data-a="staup" ${uw?'disabled':''}>${uw&&uw!=='Faltan recursos'?uw:`Mejorar a nivel ${L+1} · ${cst(staPay(p,0,nx))}`}</button></div><small class="note">Cada nivel suma casco, ataque y un hueco de módulo.</small>`;
+  return h+'</div>'}
+ if(!(p.owner===0||(p.owner<0&&G.ships.some(s=>s.at===p.id&&s.owner===0&&!isSta(s)))))return '';
+ const w=staWhy(p,0),c=staPay(p,0,STA_UP[1]);
+ return `<h3>Estación orbital</h3><div class="tile sta"><b>Construir estación orbital</b><small>${p.owner===0?'Defiende el planeta con su propio armamento y admite módulos: baterías, muelle, radar o lonja comercial.':'Puesto avanzado: reclama el sistema (nadie más podrá colonizarlo), amplía tus sensores y admite módulos. Sin mineral local, se paga en créditos.'} Tienes ${staCount(0)} de ${maxSta(0)} (una más por cada 4 planetas).</small><div class="btns"><button data-a="sta" ${w?'disabled':''}>${w&&w!=='Faltan recursos'?w:'Construir · '+cst(c)}</button></div></div>`}
 function surfHTML(p){const f=G.f[0],bi=p.bio&&BIOS[p.bio];if(!bi&&!(p.obs||[]).length&&!(p.errT>G.turn))return '';
  const cst=c=>`${c.cr} cr${c.ore?' + '+c.ore+' min':''}`;let h='<h3>Superficie</h3>';
  if(bi){const st=p.bioSt,bt=(a,lbl,c,why)=>{const ok=canBio(p,a);return `<button data-a="bio" data-k="${a}" ${ok?'':'disabled'} title="${ok?'':why||'Faltan recursos'}">${lbl} · ${cst(c)}</button>`};
@@ -208,7 +221,7 @@ function planetHTML(p){
  if(!own){const ownerTxt=isGas(p)?'Gigante gaseoso · no habitable':o<0?'Sin colonizar':emp(o)+' · '+RC(o).n;
   return `<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${dot(o)}${ownerTxt}</p></div></div>${sendHTML(p)}${featBadges(p)}${isGas(p)?`<div class="kv" style="margin-top:8px"><div><small>Combustible atmosférico</small><b>${fmt(p.fuel+p.dFuel)}</b></div><div><small>Habitabilidad</small><b class="bad">No habitable</b></div></div><p class="note">Cualquier nave que orbite un gigante gaseoso reposta combustible automáticamente al pasar el turno.${!G.visited[p.id]?' Sin visitar: puede esconder una anomalía.':''}</p>`:`${tempBar(p)}
   <div class="kv" style="margin-top:12px"><div><small>Población máx. para ti</small><b>${maxPop(p,0)}k</b></div><div><small>Veta de mineral</small><b>${fmt(p.dOre)}</b></div><div><small>Veta de combustible</small><b>${fmt(p.dFuel)}</b></div>${k&&k.o>=0?`<div><small>Población</small><b>${k.pop}k</b></div><div><small>Defensas</small><b>${k.def}</b></div><div><small>Tropas para ocuparlo</small><b>${troopsNeed({pop:k.pop})?troopsNeed({pop:k.pop})+' transporte'+(troopsNeed({pop:k.pop})>1?'s':''):'ninguna'}</b></div>`:''}</div>${besieged(p)&&inR.has(p.id)?'<p class="note bad">Bajo asedio: produce la mitad y pierde población.</p>':''}
-  <p class="note">${inR.has(p.id)?'Bajo la vigilancia de tus sensores.':'Datos del turno '+k.t+'.'}${!G.visited[p.id]&&k.o<0?' Sin visitar: puede esconder rasgos o anomalías.':''}${k.o<0?' Lleva un colonizador con colonos para fundar una colonia.':''}</p>`}${orbitHTML(p)}`}
+  <p class="note">${inR.has(p.id)?'Bajo la vigilancia de tus sensores.':'Datos del turno '+k.t+'.'}${!G.visited[p.id]&&k.o<0?' Sin visitar: puede esconder rasgos o anomalías.':''}${k.o<0?' Lleva un colonizador con colonos para fundar una colonia.':''}</p>`}${staHTML(p)}${orbitHTML(p)}`}
  const g=growth(p)*100,mp=maxPop(p),st_=stab(p),stLbl=st_>=75?'Próspero (+10 % prod.)':st_>=40?'Estable':st_>=25?'Inestable (−20 % prod.)':'¡Disturbios! (−20 % prod.)',stCls=st_>=75?'good':st_<40?'bad':'';
  let h=(besieged(p)?'<p class="note bad" style="margin:0 0 8px">⚠ Bajo asedio: produce la mitad, pierde población y edificios. Envía naves de guerra para romperlo.</p>':'')+`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard&&p.spec!=='astillero'?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sendHTML(p)}${yields(p)}${featBadges(p)}
  <div class="ml"><span>Población ${fmt(p.pop)}k de ${mp}k</span><span>${g>0?'+':''}${g.toFixed(1)} % por turno</span></div><div class="meter"><i style="width:${Math.min(100,p.pop/mp*100)}%"></i></div>
@@ -216,7 +229,7 @@ function planetHTML(p){
  ${tempBar(p)}
  <h3 id="taxh">Impuestos ${p.tax} %</h3><input type="range" min="0" max="30" value="${p.tax}" data-a="tax" aria-label="Impuestos"><p class="note" id="taxn" style="margin-top:2px">${taxNote(p)}</p>
  <div class="kv" style="margin-top:12px"><div><small>Mineral · veta ${fmt(p.dOre)}</small><b>${fmt(p.ore)}</b></div><div><small>Combustible · veta ${fmt(p.dFuel)}</small><b>${fmt(p.fuel)}</b></div></div>
- ${specHTML(p)}${surfHTML(p)}
+ ${specHTML(p)}${surfHTML(p)}${staHTML(p)}
  <h3>Construcción</h3><div class="tiles">${tile(p,'mines','Minas','Mineral y combustible')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>
  <h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
  if(!p.yard)h+=`<div class="tile"><b>Construir astillero</b><small>Permite botar una nave por turno · ${COST.yard.cr} cr + ${COST.yard.ore} min</small><div class="btns"><button data-a="yard" ${canAfford(p,COST.yard)?'':'disabled'}>Construir</button></div></div>`;
@@ -251,8 +264,11 @@ function shipHTML(s){
    if(gas)h+=`<p class="note">Gigante gaseoso: no habitable. Tu nave reposta combustible aquí al pasar el turno.</p>`;
    else if(here.owner<0)h+=`<p class="note">${s.cargo.pop?'':'Necesitas colonos a bordo para fundar una colonia. '}Habitabilidad aquí: ${Math.round(hab(here,0)*100)} % (máx. ${maxPop(here,0)}k).</p>`;
   }else h+=`<p class="note">Carga y descarga en órbita de un planeta.</p>`}
- return h}
+ return h+outpostHTML(s.at)}
 // postura, veteranía y almirante de una nave o flota propia
+// botón de puesto avanzado cuando tus naves orbitan un sistema libre sin estación
+function outpostHTML(at){if(at==null)return '';const p=P(at);if(p.owner>=0||staAt(p))return '';const w=staWhy(p,0),c=staPay(p,0,STA_UP[1]);
+ return `<h3>Puesto avanzado</h3><div class="tile sta"><small>Construye una estación orbital en ${p.name}: reclama el sistema (nadie más podrá colonizarlo), amplía tus sensores y admite módulos.</small><div class="btns"><button data-a="stahere" data-id="${p.id}" ${w?'disabled':''}>${w&&w!=='Faltan recursos'?w:'Construir · '+c.cr+' cr'}</button></div></div>`}
 function fleetCtl(ss){const war=ss.filter(s=>T[s.type].atk>0);if(!war.length)return '';
  const cur=war.every(s=>(s.post||'agr')===(war[0].post||'agr'))?(war[0].post||'agr'):null;
  const rk=[0,0,0];for(const s of war)rk[rankOf(s)]++;
@@ -314,7 +330,7 @@ function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)
   h+=card('dip',`<div class="ml"><span>Turnos de armonía</span><span>${G.vic.dip} de ${DIPT}</span></div>${meter(G.vic.dip,DIPT)}<p class="note">La opinión tiende a volver a su nivel natural: el comercio y los regalos la mantienen alta.</p><div class="list" style="margin-top:8px">${riv.map(i=>{const c=dipCond(i);return `<div class="dipc"><b>${G.dip[i].met?RC(i).emp:'Imperio desconocido'}</b><small>${yes(c.met,'contacto')} ${yes(c.paz,'paz')} ${yes(c.trade,'comercio')} ${yes(c.op,'opinión amistosa')}</small></div>`}).join('')}</div>`)}
  if(V.eco){const g=ecoGoal(),c=G.f[0].cr;h+=card('eco',`<div class="ml"><span>Créditos acumulados</span><span>${fmt(c)} de ${fmt(g)}</span></div>${meter(c,g)}`)}
  if(V.score){const i=r.findIndex(x=>x.o===0);h+=card('score',`<div class="ml"><span>Tu puesto</span><span>${i+1}.º de ${r.length}</span></div>${meter(G.turn,G.opt.limit)}<p class="note">${i===0?'Vas en cabeza.':`Te faltan ${fmt(r[0].s-r[i].s)} puntos para alcanzar a ${nameOf(r[0].o)}.`}</p>`)}
- return h}
+ return h+(own&&ss.every(x=>x.at===ss[0].at)?outpostHTML(ss[0].at):'')}
 function sciHTML(){const f=G.f[0],rp=rpOf(0);
  let h=`<h2>Ciencia</h2><p class="sub">+${fmt(rp)} puntos por turno · ${fmt(f.rp)} en reserva</p>${f.res?'':'<p class="note bad">No hay ninguna investigación en curso: elige una rama.</p>'}<div style="height:12px"></div>`;
  h+=Object.entries(TECH).map(([k,t])=>{const l=f.tech[k],c=tcost(l),cur=f.res===k;
@@ -497,6 +513,10 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'qclr':if(p&&p.owner===0)p.queue=[];break;
   case 'yard':if(p&&p.owner===0&&buildYard(p)){playSfx('build');log('Nuevo astillero en '+p.name+'.','g',p.id)}break;
   case 'spec':if(p&&p.owner===0){p.spec=d.k||null;playSfx('click')}break;
+  case 'stahere':{const q=P(+d.id);if(q&&buildSta(q,0)){playSfx('build');log(`Puesto avanzado establecido en ${q.name}: el sistema es tuyo.`,'g',q.id);if(typeof addFx==='function')addFx('pulse',q.x,q.y,col(0))}}break;
+  case 'sta':if(p&&buildSta(p,0)){playSfx('build');log(`Estación orbital construida en ${p.name}.`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,col(0))}break;
+  case 'staup':{const sa=p&&staAt(p);if(sa&&sa.owner===0&&upSta(sa)){playSfx('build');log(`Estación de ${p.name} mejorada a nivel ${sa.slv}.`,'g',p.id)}}break;
+  case 'stamod':{const sa=p&&staAt(p);if(sa&&sa.owner===0&&addMod(sa,d.k)){playSfx('build');log(`Módulo ${STAMOD[d.k].n} instalado en la estación de ${p.name}.`,'g',p.id)}}break;
   case 'clr':if(p&&p.owner===0&&startClear(p,d.k)){playSfx('build');log(`Empiezas a despejar ${OBST[d.k].n.toLowerCase()} en ${p.name}.`,'',p.id)}break;
   case 'bio':if(p&&p.owner===0){const n=BIOS[p.bio]&&BIOS[p.bio].n;if(bioAct(p,d.k)){playSfx('build');if(d.k==='est')log(`Empieza el estudio de ${n.toLowerCase()} en ${p.name}.`,'',p.id);else if(d.k==='apr')log(`Aprovechas ${n.toLowerCase()} en ${p.name}: sus ventajas se duplican.`,'g',p.id)}}break;
   case 'terra':if(p&&p.owner===0&&buildTerra(p)){playSfx('build');log('Comienza la terraformación en '+p.name+'.','g',p.id)}break;
@@ -683,9 +703,14 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
   if(isSel||isHov){ctx.strokeStyle=isSel?'#fff':'rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,r+10,0,7);ctx.stroke();ctx.setLineDash([])}
   if(cam.z>.5||o===0||isSel||isHov||lens!=='pol'){ctx.font=(isSel?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(lt,x,y+r+18,lc);if(lens==='res')resRow(x,y+r+33,gas?[['fuel',p.dFuel+p.fuel]]:[['ore',p.dOre],['fuel',p.dFuel]])}}
  // fleets as stacks
- stacks=[];lastPos.clear();const gk=glideK(),gm=new Map();
- for(const s of G.ships){if(!visS.has(s.id))continue;const key=(s.at!=null?'p'+s.at:Math.round(s.x)+','+Math.round(s.y))+'|'+s.owner;if(!gm.has(key))gm.set(key,[]);gm.get(key).push(s)}
+ stacks=[];lastPos.clear();const gk=glideK(),gm=new Map(),staDraw=[];
+ for(const s of G.ships){if(!visS.has(s.id))continue;if(isSta(s)){staDraw.push(s);continue}const key=(s.at!=null?'p'+s.at:Math.round(s.x)+','+Math.round(s.y))+'|'+s.owner;if(!gm.has(key))gm.set(key,[]);gm.get(key).push(s)}
  const oi={},sc=Math.min(1.15,Math.max(.62,.45+cam.z*.45));ctx.font='700 10px "IBM Plex Sans",sans-serif';
+ // estaciones: hexágono abajo a la izquierda del planeta, con un punto por nivel
+ for(const s of staDraw){const p=P(s.at),[px,py]=w2s(p.x,p.y),rr=pr(p)+9*sc,x=px-rr*.75,y=py+rr*.75,c_=col(s.owner);
+  ctx.save();ctx.translate(x,y);ctx.scale(sc*1.15,sc*1.15);ctx.fillStyle='#0a1020';ctx.strokeStyle=c_;ctx.lineWidth=2;ctx.fill(SP.est);ctx.stroke(SP.est);
+  ctx.fillStyle=c_;for(let i=0;i<(s.slv||1);i++){ctx.beginPath();ctx.arc(-3.2+i*3.2,0,1.3,0,7);ctx.fill()}ctx.restore();
+  if(s.hp<s.mhp*.99){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(x-9,y+10*sc,18,3);ctx.fillStyle=s.hp<s.mhp*.4?'#ff7b6b':'#7be08f';ctx.fillRect(x-9,y+10*sc,18*s.hp/s.mhp,3)}}
  for(const arr of gm.values()){const s0=arr[0],best=arr.slice().sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];let x,y,a=0;
   if(s0.at!=null){const p=P(s0.at),i=oi[p.id]=(oi[p.id]??-1)+1,[px,py]=w2s(p.x,p.y),rr=pr(p)+11*sc+5,an=-Math.PI/4+i*1.15;x=px+Math.cos(an)*rr;y=py+Math.sin(an)*rr}
   else[x,y]=w2s(s0.x,s0.y);
