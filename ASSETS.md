@@ -41,7 +41,7 @@ Lista de imágenes a crear (por ejemplo con una IA de imágenes). Guárdalas en 
 
 **Sprite del mapa: 256×256, fondo transparente, vista cenital, morro apuntando a la derecha, casco gris claro o blanco sin colores fuertes** (el juego las tiñe con el color de cada imperio).
 
-`nave-explorador` ✓, `nave-colonizador` ✓, `nave-carguero` ✓, `nave-transporte` (pendiente), `nave-fragata` (pendiente), `nave-crucero` ✓, `nave-destructor` ✓, `nave-acorazado` ✓
+`nave-explorador` ✓, `nave-colonizador` ✓, `nave-carguero` ✓, `nave-transporte` ✓, `nave-fragata` ✓, `nave-crucero` ✓, `nave-destructor` ✓, `nave-acorazado` ✓
 
 Que se note el tamaño: el explorador pequeño y fino, el acorazado enorme y robusto.
 
@@ -53,12 +53,18 @@ Que se note el tamaño: el explorador pequeño y fino, el acorazado enorme y rob
 
 | Archivo | Descripción |
 |---|---|
-| `especie-humanos` | Humanos con uniforme de exploración |
-| `especie-kessari` | Reptiles de desierto, cultura guerrera |
-| `especie-vey` | Insectoides de mundos fríos, colmena |
-| `especie-solanos` | Mercaderes de piel cálida, ropa ornamentada |
-| `especie-lumini` | Seres cristalinos, translúcidos y rosados |
-| `especie-tharn` | Nómadas volcánicos, piel oscura con brillos de lava |
+| `especie-humanos` ✓ | Humanos con uniforme de exploración |
+| `especie-kessari` ✓ | Reptiles de desierto, cultura guerrera |
+| `especie-vey` ✓ | Insectoides de mundos fríos, colmena |
+| `especie-solanos` ✓ | Mercaderes de piel cálida, ropa ornamentada |
+| `especie-lumini` ✓ | Seres cristalinos, translúcidos y rosados |
+| `especie-tharn` ✓ | Nómadas volcánicos, piel oscura con brillos de lava |
+| `especie-jesuitas` ✓ | Eruditos y misioneros con hábito espacial |
+| `especie-ondari` ✓ | Anfibios de mundos oceánicos |
+| `especie-grakk` | Gigantes minerales de mundos volcánicos |
+| `especie-syllar` ✓ | Mente colectiva telepática bioluminiscente |
+| `especie-varuun` ✓ | Nómadas espaciales de flotas generacionales |
+| `especie-myrr` ✓ | Red fúngica simbiótica |
 
 **Líderes: 512×512**, uno por especie (`lider-humanos`, `lider-kessari`…), con expresión más seria. Se usan en diplomacia. Más adelante, variantes `-contento` y `-enfadado`.
 
@@ -84,7 +90,7 @@ Que se note el tamaño: el explorador pequeño y fino, el acorazado enorme y rob
 
 **1024×576 (16:9), escena dramática.**
 
-- Anomalías: `evento-ruinas`, `evento-pecio`, `evento-veta-colosal`, `evento-oceano-deuterio`, `evento-biosfera`, `evento-baliza`, `evento-cristales`, `evento-criatura`, `evento-colonia-perdida`, `evento-mundo-jardin`, `evento-socorro`.
+- Anomalías: `evento-ruinas` ✓, `evento-pecio` ✓, `evento-veta-colosal` ✓, `evento-oceano-deuterio` ✓, `evento-biosfera` ✓, `evento-baliza` ✓, `evento-cristales` ✓, `evento-criatura` ✓, `evento-colonia` ✓, `evento-jardin` ✓, `evento-socorro`.
 - Sucesos internos: `evento-huelga`, `evento-academia`, `evento-refugiados`, `evento-meteorito`, `evento-edad-de-oro`, `evento-contrabando`.
 - Diplomacia y amenazas: `evento-primer-contacto`, `evento-guerra`, `evento-paz`, `evento-piratas`, `evento-crisis`.
 

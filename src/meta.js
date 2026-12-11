@@ -24,6 +24,7 @@ const power=o=>G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk+s.hp*.
 const ratio=o=>power(o)/Math.max(1,power(0));
 const opTxt=v=>v>=50?'Amistosa':v>=15?'Cordial':v>-15?'Neutral':v>-50?'Fría':'Hostil';
 function initMeta(){
+ if(typeof clearCaches==='function')clearCaches();
  if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.opt.lanes)G.opt.lanes='libre';if(!G.opt.crisis)G.opt.crisis='on';if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;
  if(!Array.isArray(G.lanes))G.lanes=[];if(!Array.isArray(G.nebs))G.nebs=[];if(!Array.isArray(G.worms))G.worms=[];
  for(const f of G.f){if(f.coh==null)f.coh=0;if(!Array.isArray(f.doc))f.doc=[];if(f.asc===undefined)f.asc=null;if(!Array.isArray(f.edicts))f.edicts=[];if(!Array.isArray(f.relics))f.relics=[];if(!f.loadout)f.loadout={w:['laser','cinetica','misil'][f.race%3],d:['escudo','blindaje','punto'][f.race%3]}}

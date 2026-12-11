@@ -1,6 +1,6 @@
 // Service worker de Imperios del Vacío: guarda el juego para jugar sin conexión.
 // Sirve la copia guardada al instante y la actualiza en segundo plano; la versión nueva se ve al recargar.
-const CACHE = 'imperios-v1';
+const CACHE = 'imperios-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './iconos/icono-192.png', './iconos/icono-512.png', './iconos/icono-maskable-512.png', './iconos/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

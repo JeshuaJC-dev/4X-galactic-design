@@ -127,7 +127,8 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 ## 9. Audio, imagen y sensaciones
 
-- [ ] **Imágenes propias**: ver `ASSETS.md`. (M para integrarlas) — Integrados 20 recursos en WebP e incrustados en `index.html` por `build.py`: portada, 5 recursos, 8 tipos de planeta y 6 sprites de naves (`explorador`, `colonizador`, `carguero`, `crucero`, `destructor` y `acorazado`, teñidos automáticamente por imperio). Quedan `nave-fragata`, retratos de especies y anomalías.
+- [x] **Rediseño visual estilo Stellaris**: paleta cian oscuro/obsidiana con bordes metálicos y acentos dorados, barra vertical izquierda de mando (`#rail`) con avisos, escudo del imperio en cabecera, encabezado del outliner (`Resumen del imperio`), marcos con emblema para retratos de especie y banners 16:9 a sangre para anomalías y sucesos. (M)
+- [ ] **Imágenes propias**: ver `ASSETS.md`. (M para integrarlas) — Integrados **43 recursos en WebP** (662 KB totales) e incrustados en `index.html` por `build.py`: portada, 5 recursos, 8 tipos de planeta, las **8 naves** (`explorador`, `colonizador`, `carguero`, `transporte`, `fragata`, `crucero`, `destructor` y `acorazado`), 11 de 12 retratos de especies (solo falta `grakk`) y 10 de 11 escenas 16:9 de anomalías (solo falta `socorro`).
 - [ ] **Música ambiental** por fases (paz, guerra, crisis) y efectos de sonido (clic, fin de turno, alerta, batalla, colonización). Con control de volumen. (M) — Efectos de sonido sintetizados con Web Audio API (clic, turno, construcción, colonización/ciencia, batalla, alerta) y botón de silencio en la barra superior ya integrados; queda la música ambiental.
 - [x] **Animaciones**: naves que se desplazan suavemente al pasar el turno, disparos/chispas en batallas y pulso expansivo al colonizar o completar terraformaciones. (M)
 - [ ] **Partículas y brillo** en motores y batallas. (S)

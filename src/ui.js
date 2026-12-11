@@ -1,12 +1,18 @@
 /* ---------- UI helpers ---------- */
-const ICON={play:'<path d="M5 3.2v9.6L12.6 8z"/>',pause:'<path d="M5.5 3.5v9M10.5 3.5v9"/>',tune:'<path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/>',volOn:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 5.4a3.8 3.8 0 0 1 0 5.2M12.8 3.6a6.4 6.4 0 0 1 0 8.8"/>',volOff:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 6l3.2 4M14.2 6L11 10"/>',doc:'<path d="M3 4.5h10M3 8h10M3 11.5h6M11 10l1.5 1.5L15 9"/>',cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>'};
+const ICON={play:'<path d="M5 3.2v9.6L12.6 8z"/>',pause:'<path d="M5.5 3.5v9M10.5 3.5v9"/>',tune:'<path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/>',volOn:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 5.4a3.8 3.8 0 0 1 0 5.2M12.8 3.6a6.4 6.4 0 0 1 0 8.8"/>',volOff:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 6l3.2 4M14.2 6L11 10"/>',doc:'<path d="M3 4.5h10M3 8h10M3 11.5h6M11 10l1.5 1.5L15 9"/>',cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>',find:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>'};
 const RESART={cr:'recurso-creditos',sci:'recurso-ciencia',pop:'recurso-poblacion',ore:'recurso-mineral',fuel:'recurso-combustible'};
 const SHIPART={exp:'nave-explorador',col:'nave-colonizador',car:'nave-carguero',tro:'nave-transporte',fra:'nave-fragata',cru:'nave-crucero',des:'nave-destructor',aco:'nave-acorazado'};
-const SHIPSZ={exp:25,col:29,car:29,fra:27,cru:33,des:37,aco:43};
+const RACEART=['especie-humanos','especie-kessari','especie-vey','especie-solanos','especie-lumini','especie-tharn','especie-jesuitas','especie-ondari','especie-grakk','especie-syllar','especie-varuun','especie-myrr'];
+const EVART={ruinas:'evento-ruinas',pecio:'evento-pecio',veta:'evento-veta-colosal',deuterio:'evento-oceano-deuterio',biosfera:'evento-biosfera',baliza:'evento-baliza',cristales:'evento-cristales',criatura:'evento-criatura',colonia:'evento-colonia',jardin:'evento-jardin',socorro:'evento-socorro',ch_prec_1:'evento-baliza',ch_prec_2:'evento-ruinas',ch_prec_3:'evento-ruinas',ch_eco_1:'evento-biosfera',ch_eco_2:'evento-biosfera',ch_eco_3:'evento-jardin',piratas:'evento-pecio',crisis:'evento-cristales'};
+const SHIPSZ={exp:25,col:29,car:29,tro:29,fra:27,cru:33,des:37,aco:43};
 const IMG={},SHIPC={};
 if(typeof ART!=='undefined')for(const [k,u] of Object.entries(ART)){const im=new Image();im.onload=()=>{for(const ck in SHIPC)delete SHIPC[ck];if(G)draw()};im.src=u;IMG[k]=im}
 const hasArt=k=>typeof ART!=='undefined'&&!!ART[k];
-const ico=k=>RESART[k]&&hasArt(RESART[k])?`<img class="i ri" src="${ART[RESART[k]]}" alt="" aria-hidden="true">`:`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const sico=k=>`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const ico=k=>RESART[k]&&hasArt(RESART[k])?`<img class="i ri" src="${ART[RESART[k]]}" alt="" aria-hidden="true">`:sico(k);
+function portrait(i,sz=64,cls=''){const ak=RACEART[i],c=(RACES[i]&&RACES[i].col)||'#56607a';
+ if(ak&&hasArt(ak))return `<div class="port${cls?' '+cls:''}" style="width:${sz}px;height:${sz}px;--c:${c}"><img src="${ART[ak]}" alt=""><span class="pemb">${emblem(i,Math.max(14,Math.min(20,Math.round(sz*.26))))}</span></div>`;
+ return `<div class="port${cls?' '+cls:''}" style="width:${sz}px;height:${sz}px;--c:${c};display:grid;place-items:center">${emblem(i,Math.round(sz*.78))}</div>`}
 const SHIP={exp:'M10 0L-6 4-3 0-6-4Z',col:'M9 0C9 5-5 6-8 3L-6 0-8-3C-5-6 9-5 9 0Z',car:'M10 0L7 5H-8V-5H7Z',tro:'M9 0L6 4H-3L-5 6H-9V-6H-5L-3-4H6Z',est:'M8 0L4 7H-4L-8 0-4-7H4Z',fra:'M10 0L-7 6-4 0-7-6Z',cru:'M11 0L2 3-2 8H-8L-6 0-8-8H-2L2-3Z',des:'M12 0L4 2 0 7H-9L-6 2-10 0-6-2-9-7H0L4-2Z',aco:'M12-3V3L5 5 2 10H-10L-8 4-12 0-8-4-10-10H2L5-5Z',pir:'M11 0L-4 8-1 2-9 5-5 0-9-5-1-2-4-8Z',pbase:'M10 0L6 4 8 9 2 7 0 11-2 7-8 9-6 4-10 0-6-4-8-9-2-7 0-11 2-7 8-9 6-4Z',mon:'M11 0C8 5 2 6-1 3L-10 8-6 2-11 0-6-2-10-8-1-3C2-6 8-5 11 0Z',cri_s:'M12 0L2 5-3 9-6 3-11 0-6-3-3-9 2-5Z',cri_q:'M0-12L3-4 11-6 5 0 11 6 3 4 0 12-3 4-11 6-5 0-11-6-3-4Z'};
 function shipSvg(t,c,s=30){const ak=SHIPART[t];
  if(ak&&hasArt(ak)){const lock=c==='#56607a',sz=Math.round(s*1.25),fl=lock?'grayscale(1) brightness(.5) opacity(.75)':`drop-shadow(0 0 ${s>28?4:2}px ${c})`;
@@ -87,10 +93,28 @@ renderSfx();
 /* ---------- render ---------- */
 function render(){
  document.documentElement.style.setProperty('--ac',col(0));
- renderTop();renderOutl();renderSide();renderAlerts();renderLens();draw();drawMini();
+ renderTop();renderRail();renderOutl();renderSide();renderAlerts();renderLens();draw();drawMini();
  renderAuto();tutoTick();checkAch();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
 }
+function renderRail(){const r=$('#rail');if(!r)return;
+ const f=G.f[0],noRes=!f.res&&Object.keys(TECH).some(k=>f.tech[k]<MAXL);
+ const docOk=canUnlockDoc(0)||canAscend(0);
+ const wars=G.dip.filter(d=>d&&d.state==='war').length,cv=G.council&&G.council.vote&&G.council.vote.votes[0]==null;
+ const cri=G.crisis&&G.crisis.active,bat=(G.battles||[]).some(b=>b.t>=G.turn-1&&!b.seen);
+ const items=[
+  ['emp','pl','Imperio y colonias (tecla I)',''],
+  ['sci','sci','Ciencia y doctrina táctica (tecla C)',noRes?'r':''],
+  ['doc','doc','Doctrinas, Edictos y Reliquias (tecla T)',docOk?'c':''],
+  ['dip','flag','Diplomacia y Consejo Galáctico (tecla P)',wars?'r':cv?'w':''],
+  ['log','turn','Diario de situaciones y registro (tecla L)',cri?'r':bat?'w':''],
+  ['vic','star','Victoria y gráficas (tecla V)','']
+ ];
+ r.innerHTML=items.map(([k,ic,ti,dt])=>`<button data-nav="${k}" class="${view===k?'on':''}" title="${ti}" aria-label="${ti}">${sico(ic)}${dt?`<span class="rdot${dt==='c'?'':' '+dt}"></span>`:''}</button>`).join('')+
+  `<span class="rsep"></span><button data-a="find" title="Buscador galáctico (Ctrl+F)" aria-label="Buscador galáctico">${sico('find')}</button>`;
+}
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
+ const tc=$('#tcrest');if(tc){tc.innerHTML=emblem(f.race,20);tc.style.borderColor=col(0);tc.title=RC(0).emp+' · Imperio (tecla I)'}
+ const ot=$('#oturn');if(ot)ot.textContent='T'+G.turn;
  const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,upk=upkeep(0),net=inc-upk,oreR=mp.reduce((a,p)=>a+Math.min(p.dOre,mineRate(p)*.6),0);
  const rs=f.res?`${TECH[f.res].n} ${f.tech[f.res]+1}${rp>0?' · '+Math.max(1,Math.ceil((tcost(f.tech[f.res])-f.rp)/rp))+' t':''}`:'<span class="bad">elige investigación</span>';
  $('#res').innerHTML=
@@ -146,7 +170,7 @@ function yields(p){const m=mineRate(p);return `<div class="yl"><span title="Cré
 function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(p),wp=wormPair(p.id),nb=inNeb(p.x,p.y);
  let b=`<div class="badges"><span class="bdg" title="${pt.d}"><b>${pt.n}</b> <small>${pt.d}</small></span>`;
  for(const k of kf){const f=PFEATS[k];b+=`<span class="bdg ${f.bad?'bad':'good'}" title="${f.d}"><b>${f.n}</b> <small>${f.d}</small></span>`}
- if(wp!=null)b+=`<span class="bdg" style="border-color:rgba(182,140,255,.55);color:#cfaeff"><b>Agujero de gusano</b> <small>→ ${P(wp).name} (1 t · 0 comb.)</small></span>`;
+ if(wp!=null)b+=`<span class="bdg" style="border-color:rgba(182,140,255,.55);color:#cfaeff"><b>Agujero de gusano</b> <small>→ ${P(wp).name} (salto en 1 t)</small></span>`;
  if(nb)b+=`<span class="bdg" style="border-color:rgba(120,170,255,.45);color:#9cc2ff"><b>Nebulosa</b> <small>sensores enemigos −50 %</small></span>`;
  if(surfKnown(p)){if(p.bio)b+=`<span class="bdg" style="border-color:${BIOS[p.bio].col}88;color:${BIOS[p.bio].col}" title="${BIOS[p.bio].d}"><b>${BIOS[p.bio].n}</b> <small>${bioFx(p)}</small></span>`;
   for(const k of p.obs||[])b+=`<span class="bdg bad" title="${OBST[k].d}"><b>${OBST[k].n}</b> <small>obstáculo · −${OBS_POP*100} % pob. máx. · −${OBS_CAP*100} % edificios</small></span>`}
@@ -255,7 +279,7 @@ function shipHTML(s){
  if(s.owner!==0)return shipHead(s.type,col(s.owner),t.n,`${emp(s.owner)} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Ataque</small><b>${x.atk}</b></div><div><small>Velocidad</small><b>${x.spd}</b></div></div>`;
  let h=shipHead(s.type,col(0),s.name,`${t.n}${t.atk?' · '+RANKS[rankOf(s)].n.toLowerCase():''} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Suministro</small><b class="${supplied(s)?'good':'bad'}">${supplied(s)?'Abastecida':'Desgaste −5 %/t'}</b></div><div><small>Velocidad</small><b>${x.spd} al/turno</b></div><div><small>${t.atk?'Ataque':'Sensores'}</small><b>${t.atk?x.atk:x.scan}</b></div></div>`;
  if(s.dest!=null){const d=P(s.dest);h+=`<p class="res" style="margin-top:12px">${s.auto?'Exploración automática · ':''}Rumbo a ${d.name} · llega en ${etaS(s)} turno(s)${!(isGas(d)||inSup(0,d.x,d.y))?' · <span class="bad">destino sin suministro</span>':''}</p>`}
- else h+=`<p class="note">${s.auto?'Exploración automática activa: busca planetas sin visitar y reposta sola.':s.hold?'En guardia: no aparece en los avisos. ':'Toca un planeta en el mapa para enviarla'+(matchMedia('(pointer:fine)').matches?' o haz clic derecho sobre él':'')+'.'}</p>`;
+ else h+=`<p class="note">${s.auto?'Exploración automática activa: busca planetas sin visitar de forma autónoma.':s.hold?'En guardia: no aparece en los avisos. ':'Toca un planeta en el mapa para enviarla'+(matchMedia('(pointer:fine)').matches?' o haz clic derecho sobre él':'')+'.'}</p>`;
  if(t.atk)h+=fleetCtl([s]);
  const hasY=myP().some(p=>p.yard);
  h+=`<div class="acts">${s.dest!=null?'<button data-a="cancel">Detener</button>':''}${s.type==='exp'?`<button data-a="autoexp" class="${s.auto?'pri':''}">${s.auto?'Detener exploración':'Exploración automática'}</button>`:''}<button data-a="hold">${s.hold?'Quitar guardia':'Mantener posición'}</button>${t.atk&&hasY?`<button data-a="reinf" data-k="${s.type}" title="Encarga una nave igual en tu astillero más cercano">Reforzar (+1 ${t.n})</button>`:''}</div>`;
@@ -306,7 +330,7 @@ function sortPlanets(list){const k=plSort.k,d=plSort.dir;
  const val=p=>k==='pop'?p.pop:k==='hab'?hab(p,0):k==='inc'?income(p):k==='sci'?research(p):k==='mine'?mineRate(p):p.name;
  return list.slice().sort((a,b)=>{const va=val(a),vb=val(b);return typeof va==='string'?va.localeCompare(vb,'es')*d:(va-vb)*d})}
 function empHTML(){const mine=myP(),tot=k=>mine.reduce((a,p)=>a+p[k],0),r=RC(0),sorted=sortPlanets(mine);
- return `<div class="hd">${emblem(G.f[0].race,52)}<div><h2>${r.emp}</h2><p class="sub">${r.n} · clima ideal ${r.temp}° (±${tolr(0)}°)</p></div></div><p class="note" style="margin:0 0 12px">${traits(r)}</p>
+ return `<div class="hd">${portrait(G.f[0].race,68)}<div><h2>${r.emp}</h2><p class="sub">${r.n} · clima ideal ${r.temp}° (±${tolr(0)}°)</p></div></div><p class="note" style="margin:0 0 12px">${traits(r)}</p>
  <div class="kv"><div><small>Población</small><b>${fmt(tot('pop'))}k</b></div><div><small>Ingresos</small><b>${fmt(mine.reduce((a,p)=>a+income(p),0))} cr/turno</b></div><div><small>Investigación</small><b>${fmt(rpOf(0))}/turno</b></div><div><small>Naves</small><b>${myS().length}</b></div></div>
  <p class="note">Galaxia ${(SIZES[G.opt.size]||SIZES.m).n.toLowerCase()} · ${(SHAPES[G.opt.shape]||'Disco').toLowerCase()} · ${G.planets.length} planetas · dificultad ${DF().n.toLowerCase()}${G.opt.seed?` · semilla <b>${G.opt.seed}</b>`:''}</p>
  <h3>Censo galáctico · planetas por imperio</h3>${G.f.map(f=>{const n=G.planets.filter(p=>p.owner===f.id).length;return `<div class="bar"><span>${dot(f.id)}${emp(f.id)}</span><span class="track"><i style="width:${n/G.planets.length*100}%;background:${col(f.id)}"></i></span><b>${n}</b></div>`}).join('')}
@@ -388,7 +412,7 @@ function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]
  for(let i=1;i<G.f.length;i++){const d=G.dip[i],r=RC(i),f=G.f[i];
   if(!d.met){h+=`<div class="tech"><div class="th"><b>Imperio desconocido</b><span>sin contacto</span></div><p class="note">Encuentra sus naves o planetas para establecer contacto.</p></div>`;continue}
   const op=Math.round(d.op),rt=ratio(i),pw=rt>1.3?'<span class="bad">Más fuerte que tú</span>':rt<.77?'<span class="good">Más débil que tú</span>':'Parecido al tuyo',wait=d.ask>G.turn;
-  h+=`<div class="tech${d.state==='war'?' warb':''}"><div class="hd" style="margin-bottom:10px">${emblem(f.race,44)}<div><b style="font:700 18px/1.1 Oxanium,sans-serif;color:${r.col}">${r.emp}</b><p class="sub" style="margin:2px 0 0">${r.lead} · ${PERS[r.pers].n.toLowerCase()}</p></div></div>`;
+  h+=`<div class="tech${d.state==='war'?' warb':''}"><div class="hd" style="margin-bottom:10px">${portrait(f.race,60)}<div><b style="font:700 18px/1.1 Oxanium,sans-serif;color:${r.col}">${r.emp}</b><p class="sub" style="margin:2px 0 0">${r.lead} · ${PERS[r.pers].n.toLowerCase()}</p></div></div>`;
   if(!f.alive){h+='<p class="note">Este imperio ha sido eliminado.</p></div>';continue}
   const rels=[];
   for(let j=1;j<G.f.length;j++){if(j===i||!G.f[j].alive||!G.dip[j].met)continue;const ad=getAid(i,j);if(!ad)continue;
@@ -539,6 +563,7 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'cvote':if(voteCouncil(d.k)){playSfx('click');log('Voto registrado en el Consejo Galáctico.');}break;
   case 'gocon':view='dip';dipTab='con';break;
   case 'stats':openStats();return;
+  case 'find':openFind();return;
   case 'gate':if(p&&p.owner===0&&startGate(0,p)){playSfx('alert');fillMissions()}break;
   case 'ctxmove':closeCtx();if(mv.length){orderMove(mv,+d.id);playSfx('click')}break;
   case 'cancel':for(const x of mv){x.dest=null;x.cap=null;x.auto=false}break;
@@ -859,7 +884,7 @@ const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[
  ['rivals','Imperios rivales',[1,2,3,4,5].map(n=>[n,String(n)])],
  ['diff','Dificultad',Object.entries(DIFF).map(([k,v])=>[k,v.n])]];
 opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;
-function renderRaces(){$('#races').innerHTML=RACES.map((r,i)=>`<button class="rc" data-r="${i}" aria-pressed="${i===pickRace}" style="border-color:${i===pickRace?r.col:'var(--line)'}">${emblem(i)}<b style="color:${r.col}">${r.n}</b><small>${r.emp} · clima ideal ${r.temp}° (±${r.tol}°)</small><small>${r.d}<br><span style="color:var(--ink)">${traits(r)}</span></small></button>`).join('')}
+function renderRaces(){$('#races').innerHTML=RACES.map((r,i)=>`<button class="rc" data-r="${i}" aria-pressed="${i===pickRace}" style="border-color:${i===pickRace?r.col:'var(--line)'}">${portrait(i,68)}<b style="color:${r.col}">${r.n}</b><small>${r.emp} · clima ideal ${r.temp}° (±${r.tol}°)</small><small>${r.d}<br><span style="color:var(--ink)">${traits(r)}</span></small></button>`).join('')}
 function renderSetup(){renderRaces();
  $('#opts').innerHTML=OPTS.map(([k,n,vs])=>`<div class="og"><h3>${n}</h3><div class="seg" role="group" aria-label="${n}">${vs.map(([v,l,sub])=>`<button data-o="${k}" data-v="${v}" aria-pressed="${String(opt[k])===String(v)}">${l}${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>${k==='diff'?`<p class="note">${DIFF[opt.diff].d}</p>`:''}</div>`).join('');
  $('#vics').innerHTML=Object.entries(VIC).map(([k,v])=>`<button class="vt" data-vic="${k}" aria-pressed="${!!opt.vic[k]}" ${k==='conq'?'disabled':''}><b>${v.n}</b><small>${k==='eco'?`Acumula ${fmt(({s:8000,m:12000,l:16000})[opt.size])} créditos (según el tamaño de la galaxia).`:v.d}</small></button>`).join('')+
@@ -1097,8 +1122,8 @@ function showEvent(){const box=$('#evc');let e=G.events[0];
  while(e&&e.k&&(!EV[e.k]||(e.o!=null&&!G.f[e.o].alive))){G.events.shift();e=G.events[0]}
  if(!e){box.hidden=true;return}
  if(!e.k){$('#evart').innerHTML=ANOMART;$('#evt').textContent=e.t;$('#evd').textContent=e.d;$('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="old">Continuar</button>`;$('#evo .res').textContent=e.r;box.hidden=false;return}
- const E=EV[e.k],c=evCtx(e);
- $('#evart').innerHTML=E.art==='dip'?`<div class="evp" style="--c:${col(e.o)}">${emblem(G.f[e.o].race,92)}</div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
+ const E=EV[e.k],c=evCtx(e),eak=EVART[e.k];
+ $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
  $('#evt').textContent=typeof E.t==='function'?E.t(c):E.t;$('#evd').textContent=E.d(c);
  $('#evo').innerHTML=E.o.map((o,i)=>{const ok=!o.ok||o.ok(c),h=typeof o.h==='function'?o.h(c):o.h;return `<button class="opt" data-ev="${i}" ${ok?'':'disabled'}><b>${o.l}</b>${h?`<small>${h}</small>`:''}</button>`}).join('');
  if(box.hidden)playSfx('alert');
@@ -1128,7 +1153,7 @@ $('#findc').addEventListener('click',e=>{const g=e.target.closest('[data-fgo]');
  else{const sh=G.ships.find(x=>x.id===+id);if(sh){center(sh);sel={k:'s',id:sh.id};view='sel'}}
  playSfx('click');render()});
 document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&&e.target!==cv)closeCtx();
- const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-v],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ltab],[data-doctab]');if(!t||t.disabled||t.tagName==='INPUT'||t.closest('.ov'))return;const d=t.dataset;
+ const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ltab],[data-doctab]');if(!t||t.disabled||t.tagName==='INPUT'||t.closest('.ov'))return;const d=t.dataset;
  if(d.sp!=null){closeCtx();sel={k:'p',id:+d.sp};view='sel';if(t.closest('#outl,.list'))center(P(+d.sp));if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.ss!=null){sel={k:'s',id:+d.ss};view='sel';const s=selShips()[0];if(s&&t.closest('#outl,.list'))center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.sg!=null){const gids=d.sg.split(',').map(Number).filter(id=>G.ships.some(x=>x.id===id));if(gids.length){sel=gids.length===1?{k:'s',id:gids[0]}:{k:'g',ids:gids};view='sel';const s=selShips()[0];if(s)center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}}
@@ -1136,7 +1161,7 @@ document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&
  else if(d.dtab){dipTab=d.dtab;playSfx('click');render()}
  else if(d.ltab){logTab=d.ltab;playSfx('click');render()}
  else if(d.doctab){docTab=d.doctab;playSfx('click');render()}
- else if(d.v){view=view===d.v?null:d.v;playSfx('click');render()}
+ else if(d.v||d.nav){const nv=d.v||d.nav;view=view===nv?null:nv;playSfx('click');render()}
  else if(d.al){playSfx('click');alertAct(d.al)}
  else if(d.bat!=null){t.classList.contains('toast')&&t.remove();playSfx('click');openBattle(+d.bat)}
  else if(d.p!=null){const p=P(+d.p);center(p);sel={k:'p',id:p.id};view='sel';t.classList.contains('toast')&&t.remove();playSfx('click');render()}

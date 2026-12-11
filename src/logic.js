@@ -1,18 +1,18 @@
 const $=s=>document.querySelector(s);
 const KEY='imperios-vacio-v2',OPTKEY='imperios-vacio-opciones',MAXL=6;let W=1400,H=1000;
 const RACES=[
- {n:'Humanos',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:53,b:{tax:1.05},d:'Adaptables y comerciantes. Toleran climas muy variados.'},
- {n:'Kessari',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:48,b:{atk:1.3,mine:1.1},d:'Reptiles de mundos desérticos, con una cultura guerrera.'},
+ {n:'Humanos',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:48,b:{tax:1.05},d:'Adaptables y comerciantes. Toleran climas muy variados.'},
+ {n:'Kessari',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:50,b:{atk:1.3,mine:1.15,fac:1.05},d:'Reptiles de mundos desérticos, con una cultura guerrera.'},
  {n:'Vey',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,b:{grow:1.4,tax:.8},d:'Insectoides de mundos fríos que se multiplican sin descanso.'},
- {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:45,b:{tax:1.1,mine:1.1,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
- {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:48,b:{sci:1.4,def:1.25,grow:1.2},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
+ {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:42,b:{tax:1.08,mine:1.08,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
+ {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:56,b:{sci:1.4,def:1.25,grow:1.2,tax:1.18,mine:1.12},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
  {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:48,b:{spd:1.25,scan:1.3,mine:1.15,grow:1.1},d:'Nómadas de mundos volcánicos, exploradores incansables.'},
  {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.1,stab:5,trade:1.05},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza.'},
- {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.15,trade:1.1,atk:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.'},
- {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:42,b:{mine:1.3,hp:1.25,atk:1.15},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel.'},
- {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:46,b:{scan:1.5,sci:1.2,stab:6,def:1.15,pop:1.1},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz.'},
- {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:50,b:{ship:.85,spd:1.15},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.'},
- {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.1,spd:.85},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
+ {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.1,trade:1.1,atk:.85,mine:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.'},
+ {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:48,b:{mine:1.3,hp:1.25,atk:1.15,fac:1.08},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel.'},
+ {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:52,b:{scan:1.5,sci:1.25,stab:8,def:1.15,pop:1.2,tax:1.14},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz.'},
+ {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:45,b:{ship:.88,spd:1.15,tax:.95},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.'},
+ {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.1,spd:.85,tax:.88},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
 ['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
 const PIR=-2,MON=-3,CRI=-4,isNeut=o=>o<-1;
 const NEUT={[-2]:{n:'Piratas',emp:'Piratas del Vacío',col:'#ff9340',art:'los'},[-3]:{n:'Bestias',emp:'Bestias del Vacío',col:'#d95bff',art:'las'},[-4]:{n:'Crisis',emp:'Crisis Galáctica',col:'#ff2e63',art:'la'}};
@@ -388,9 +388,10 @@ const tradeVal=p=>p.pop*TRADE_K*pm(p,'tax')*B(p.owner,'trade');
 function tradePartners(o){if(o===0)return G.dip.filter(d=>d&&d.trade&&d.state==='paz').length;
  return (G.dip[o]&&G.dip[o].trade&&G.dip[o].state==='paz'?1:0)+G.f.filter(x=>x.id&&x.id!==o&&x.alive&&getAid&&getAid(o,x.id)&&getAid(o,x.id).state==='ali').length}
 function segD(s,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((s.x-a.x)*dx+(s.y-a.y)*dy)/l));return Math.hypot(a.x+t*dx-s.x,a.y+t*dy-s.y)}
-let tradeMemo={k:'',v:null};
+let tradeMemo={};
+function clearCaches(){tradeMemo={};for(const k in supC)delete supC[k];laneCache={lanes:null,prev:{}}}
 function tradeNet(o){const f=G.f[o];if(!f||!f.alive)return {routes:[],hubs:[],tot:0,mult:1,cut:0};
- const mine=G.planets.filter(p=>p.owner===o),sts=G.ships.filter(s=>s.owner===o&&isSta(s)&&s.mods.includes('lon')),k=[G.turn,o,G.ships.length,mine.length,sts.length,G.ships.reduce((a,s)=>a+(s.dest!=null),0)].join('|');
+ const mine=G.planets.filter(p=>p.owner===o),sts=G.ships.filter(s=>s.owner===o&&isSta(s)&&s.mods.includes('lon')),k=[G.opt.seed,G.turn,o,G.ships.length,mine.length,sts.length,tradePartners(o),mine.reduce((a,p)=>a+(p.spec?p.spec.charCodeAt(0):0),0),G.ships.reduce((a,s)=>a+(s.dest!=null),0)].join('|');
  if(!tradeMemo[o]||tradeMemo[o].k!==k){const cap=capitalOf(o),hubs=[];if(cap)hubs.push({p:cap,lon:sts.some(s=>s.at===cap.id),v:0});
   for(const s of sts)if(!cap||s.at!==cap.id)hubs.push({p:P(s.at),lon:true,v:0});
   const foes=G.ships.filter(s=>T[s.type].atk>0&&s.owner!==o&&hostile(o,s.owner)),lanes=isLanes(),mult=1+.1*tradePartners(o),routes=[];
@@ -482,7 +483,7 @@ function addNeut(o,type,p,lv){lv=lv||{prop:0,arm:0,def:0};const t=T[type],m=st(t
 // suministro: cerca de tus planetas y estaciones, o en órbita de un gigante gaseoso, tus naves se mantienen; lejos sufren desgaste
 const SUP_R=210,SUP_W=.05,SUP_MIN=.25,supC={};
 const supR=o=>SUP_R*(1+.08*TL(o,'prop'))*(hasDoc(o,'exp3')?1.25:1);
-function supSrc(o){const k=G.turn+'|'+G.ships.length+'|'+G.planets.reduce((a,p)=>a+(p.owner===o?p.id+1:0),0)+'|'+TL(o,'prop');
+function supSrc(o){const k=[G.opt.seed,G.turn,G.ships.length,G.planets.reduce((a,p)=>a+(p.owner===o?p.id+1:0),0),TL(o,'prop'),hasDoc(o,'exp3')?1:0,G.ships.filter(s=>s.owner===o&&isSta(s)&&s.mods.includes('mue')).length].join('|');
  if(!supC[o]||supC[o].k!==k){const r=supR(o);supC[o]={k,v:[...G.planets.filter(p=>p.owner===o).map(p=>({x:p.x,y:p.y,r})),...G.ships.filter(s=>s.owner===o&&isSta(s)).map(s=>({x:s.x,y:s.y,r:r*(s.mods.includes('mue')?1.6:1)}))]}}
  return supC[o].v}
 const inSup=(o,x,y)=>o<0||supSrc(o).some(q=>Math.hypot(q.x-x,q.y-y)<=q.r);

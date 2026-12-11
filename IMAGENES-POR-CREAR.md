@@ -68,7 +68,7 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 
 ---
 
-## 4. Naves (7 imágenes)
+## 4. Naves (8 imágenes)
 
 **Tamaño:** 256 × 256 px, fondo transparente, vista cenital (desde arriba), **morro apuntando a la derecha**. Casco gris claro o blanco sin colores fuertes, porque el juego las tiñe con el color de cada imperio. Que se note el tamaño relativo: el explorador pequeño y fino, el acorazado enorme.
 
@@ -77,26 +77,32 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 | [x] | `nave-explorador.png` | Nave diminuta y estilizada en forma de flecha, con alas finas, una antena larga y un único motor. |
 | [x] | `nave-colonizador.png` | Nave redondeada y abultada, con módulos habitables en forma de cápsula y paneles solares plegados. |
 | [x] | `nave-carguero.png` | Nave rectangular y robusta, con contenedores de carga a los lados y dos motores grandes detrás. |
-| [ ] | `nave-transporte.png` | Nave de transporte de tropas, ancha y blindada, con compuertas de desembarco a los lados y dos motores cortos. |
-| [ ] | `nave-fragata.png` | Nave de guerra ligera en forma de punta de lanza, con dos alas cortas y un cañón delantero. |
+| [x] | `nave-transporte.png` | Nave de transporte de tropas, ancha y blindada, con compuertas de desembarco a los lados y dos motores cortos. |
+| [x] | `nave-fragata.png` | Nave de guerra ligera en forma de punta de lanza, con dos alas cortas y un cañón delantero. |
 | [x] | `nave-crucero.png` | Nave de guerra mediana y alargada, con torretas en el lomo y tres motores. |
 | [x] | `nave-destructor.png` | Nave de guerra grande y angulosa, con alas en flecha, varias torretas y un casco escalonado. |
 | [x] | `nave-acorazado.png` | Nave colosal y maciza, con un casco blindado en capas, muchas torretas y una batería de motores. |
 
 ---
 
-## 5. Especies (6 imágenes)
+## 5. Especies (12 imágenes)
 
 **Tamaño:** 768 × 768 px, retrato de busto, fondo oscuro liso. Serán los retratos de cada especie en la elección de especie y en diplomacia.
 
 | ✓ | Archivo | Descripción para pegar |
 |---|---|---|
-| [ ] | `especie-humanos.png` | Persona humana con uniforme de exploración azul oscuro con detalles cian, mirada decidida. |
-| [ ] | `especie-kessari.png` | Reptil humanoide de escamas rojizas y cresta ósea, con armadura ceremonial de guerrero del desierto. |
-| [ ] | `especie-vey.png` | Insectoide de caparazón violeta con antenas y ojos compuestos, en un ambiente frío y escarchado. |
-| [ ] | `especie-solanos.png` | Humanoide de piel dorada cálida con ropa ornamentada de mercader y joyas geométricas. |
-| [ ] | `especie-lumini.png` | Ser cristalino, translúcido y rosado, con luz interior y facetas como de gema, de aspecto sereno. |
-| [ ] | `especie-tharn.png` | Humanoide de piel oscura con grietas que brillan como lava, con ropa nómada de viaje y gafas protectoras. |
+| [x] | `especie-humanos.png` | Persona humana con uniforme de exploración azul oscuro con detalles cian, mirada decidida. |
+| [x] | `especie-kessari.png` | Reptil humanoide de escamas rojizas y cresta ósea, con armadura ceremonial de guerrero del desierto. |
+| [x] | `especie-vey.png` | Insectoide de caparazón violeta con antenas y ojos compuestos, en un ambiente frío y escarchado. |
+| [x] | `especie-solanos.png` | Humanoide de piel dorada cálida con ropa ornamentada de mercader y joyas geométricas. |
+| [x] | `especie-lumini.png` | Ser cristalino, translúcido y rosado, con luz interior y facetas como de gema, de aspecto sereno. |
+| [x] | `especie-tharn.png` | Humanoide de piel oscura con grietas que brillan como lava, con ropa nómada de viaje y gafas protectoras. |
+| [x] | `especie-jesuitas.png` | Erudito y misionero humano con hábito espacial oscuro de ribete marfil y broche geométrico de astrolabio. |
+| [x] | `especie-ondari.png` | Anfibio humanoide de mundos oceánicos, piel azul cobalto y crestas finas, con túnica elegante de mercader. |
+| [ ] | `especie-grakk.png` | Gigante mineral de mundos volcánicos, rostro y hombros de placas de roca bronce y vetas metálicas, ojos ámbar. |
+| [x] | `especie-syllar.png` | Ser telepático de mente colectiva, piel azul pizarra con filamentos neuronales bioluminiscentes verde lima. |
+| [x] | `especie-varuun.png` | Nómada espacial curtido de flotas generacionales, implantes de astillero en la sien y traje de vuelo con ribete turquesa. |
+| [x] | `especie-myrr.png` | Ser fúngico simbiótico con placas de hongo carmesí en cabeza y hombros y filamentos de micelio pálido. |
 
 ---
 
@@ -106,16 +112,16 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 
 | ✓ | Archivo | Descripción para pegar |
 |---|---|---|
-| [ ] | `evento-ruinas.png` | Ruinas de una civilización extinta en un planeta polvoriento, con una cámara sellada que emite una luz tenue. |
-| [ ] | `evento-pecio.png` | Un viejo buque de guerra a la deriva, sin luces, orbitando un planeta, con el casco casi entero. |
-| [ ] | `evento-veta-colosal.png` | Un cañón gigantesco que deja al descubierto una veta de metal brillante en el núcleo de un planeta. |
-| [ ] | `evento-oceano-deuterio.png` | Un mar subterráneo de combustible azul luminoso bajo una corteza helada agrietada. |
-| [ ] | `evento-biosfera.png` | Vida microbiana bioluminiscente que cubre rocas y charcas de un planeta extraño. |
-| [ ] | `evento-baliza.png` | Una baliza antigua y solitaria en una superficie rocosa, que proyecta un mapa estelar holográfico. |
-| [ ] | `evento-cristales.png` | Un campo de cristales enormes que vibran y emiten ondas de luz. |
-| [ ] | `evento-criatura.png` | Una criatura colosal dormida en órbita de un planeta, con minerales incrustados que brillan en su piel. |
-| [ ] | `evento-colonia-perdida.png` | Un asentamiento humilde construido con restos de una antigua nave colonia, con luces cálidas al anochecer. |
-| [ ] | `evento-mundo-jardin.png` | Un planeta exuberante con máquinas antiguas gigantes que regulan su atmósfera. |
+| [x] | `evento-ruinas.png` | Ruinas de una civilización extinta en un planeta polvoriento, con una cámara sellada que emite una luz tenue. |
+| [x] | `evento-pecio.png` | Un viejo buque de guerra a la deriva, sin luces, orbitando un planeta, con el casco casi entero. |
+| [x] | `evento-veta-colosal.png` | Un cañón gigantesco que deja al descubierto una veta de metal brillante en el núcleo de un planeta. |
+| [x] | `evento-oceano-deuterio.png` | Un mar subterráneo de combustible azul luminoso bajo una corteza helada agrietada. |
+| [x] | `evento-biosfera.png` | Vida microbiana bioluminiscente que cubre rocas y charcas de un planeta extraño. |
+| [x] | `evento-baliza.png` | Una baliza antigua y solitaria en una superficie rocosa, que proyecta un mapa estelar holográfico. |
+| [x] | `evento-cristales.png` | Un campo de cristales enormes que vibran y emiten ondas de luz. |
+| [x] | `evento-criatura.png` | Una criatura colosal dormida en órbita de un planeta, con minerales incrustados que brillan en su piel. |
+| [x] | `evento-colonia.png` | Un asentamiento humilde construido con restos de una antigua nave colonia, con luces cálidas al anochecer. |
+| [x] | `evento-jardin.png` | Un planeta exuberante con máquinas antiguas gigantes que regulan su atmósfera. |
 | [ ] | `evento-socorro.png` | Una nave civil averiada que lanza destellos de emergencia cerca de un planeta. |
 
 ---
