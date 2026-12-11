@@ -279,6 +279,11 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
 .og h3{margin:12px 0 6px}
 .cmps{display:flex;flex-wrap:wrap;gap:4px 10px;margin:-2px 0 10px}.cmp{display:flex;align-items:center;gap:4px;font-size:13px}.seg.post button{min-height:34px;font-size:13px}.lnk{background:none;border:0;padding:0;min-height:0;color:var(--ac);text-decoration:underline;font:inherit;cursor:pointer}
+#tt{position:fixed;z-index:30;pointer-events:none;padding:9px 12px;font-size:12.5px;max-width:320px;min-width:180px;border-radius:6px;border:1px solid var(--line2);box-shadow:0 8px 28px rgba(0,0,0,.6)}
+#tt[hidden]{display:none}#tt h4{font:700 14px/1.2 Oxanium,sans-serif;margin:0 0 6px;color:#f0f8fb}#tt h5{font:700 11px/1 Oxanium,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:9px 0 3px}#tt p{margin:0}
+.ttr{display:flex;justify-content:space-between;gap:14px;padding:1px 0}.ttr span{color:var(--dim)}.ttr b{font-variant-numeric:tabular-nums}.ttr.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}.ttr.tot span{color:var(--ink)}
+.ttn{color:var(--dim);font-size:11.5px;line-height:1.35;margin-top:7px!important}
+.tile.bld .bc{margin:4px 0 7px}.tile.bld .meter{margin:5px 0 2px}.btns2{display:flex;gap:5px}
 .ptabs{position:sticky;top:-15px;z-index:3;background:var(--pan);margin:10px -15px 12px;padding:8px 15px;border-bottom:1px solid var(--line)}
 .shl{display:grid;gap:6px}
 .shc{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;text-align:left;padding:9px 10px;height:auto;font-weight:400;align-items:start}
@@ -329,6 +334,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <div id="br"><div id="al"></div><div id="endw"><div id="autow"><button id="autob" aria-pressed="false"></button><button id="autos"></button><button id="autoo" title="Velocidad y cuándo se detiene" aria-label="Opciones del avance automático"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/></svg></button></div><button id="endb" class="pri"><b>Fin del turno</b><small id="endt2"></small></button></div></div>
  <div id="toasts"></div>
  <div id="tip" class="glass" hidden></div>
+ <div id="tt" class="glass" hidden></div>
  <div id="ctx" class="glass" hidden></div>
 </div>
 <div class="ov title" id="titlec" hidden>

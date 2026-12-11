@@ -41,6 +41,8 @@ Todo vive en el objeto global `G` (se guarda entero en `localStorage` con la cla
 - `G.opt.weekly` es la semana del desafío semanal (`2026-S50`) y `G.weeklyRec` marca que ya se guardó su puntuación.
 - Fuera de `G`, en `localStorage`: `imperios-vacio-logros` (logros desbloqueados, `ACH`), `imperios-vacio-semanal` (récord del desafío de la semana, `WEEKLY`) e `imperios-vacio-tutorial` (tutorial visto, `TUTO`).
 
+- UI: el panel del planeta propio tiene pestañas (`plTab`: `res`, `edi`, `ast`, `mas`; botones `data-ptab`). Los `title` de cualquier botón se muestran con el tooltip propio `#tt` (al final de `ui.js`); un elemento con `data-tt="cr|sci|ore|pop|fleet|coh|score"` muestra un desglose calculado al pasar el ratón. `f.rq[]` es la cola de investigación (la siguiente rama arranca sola al terminar la actual).
+
 Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mira `initMeta()`), o cambia la clave de guardado.
 
 ## Reglas de la casa

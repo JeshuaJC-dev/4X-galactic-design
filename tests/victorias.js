@@ -32,7 +32,7 @@ const SC = {
   await resolve();
   await page.evaluate(src => { const G = JSON.parse(localStorage.getItem('imperios-vacio-v2')); (0, eval)('(' + src + ')')(G); localStorage.setItem('imperios-vacio-v2', JSON.stringify(G)); }, SC[scen].toString());
   await page.goto(url); await page.click('#tcont'); await resolve();
-  if (scen === 'sci') { const id = await page.evaluate(() => JSON.parse(localStorage.getItem('imperios-vacio-v2')).planets.find(p => p.owner === 0).id); await page.click(`[data-sp="${id}"]`); await page.click('[data-a="gate"]'); }
+  if (scen === 'sci') { const id = await page.evaluate(() => JSON.parse(localStorage.getItem('imperios-vacio-v2')).planets.find(p => p.owner === 0).id); await page.click(`[data-sp="${id}"]`); await page.click('[data-ptab="mas"]'); await page.click('[data-a="gate"]'); }
   let t = 0, sawGate = false; const trace = [];
   for (; t < 30; t++) {
     await resolve();

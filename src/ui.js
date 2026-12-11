@@ -118,13 +118,13 @@ function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>
  const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,upk=upkeep(0),net=inc-upk,oreR=mp.reduce((a,p)=>a+Math.min(p.dOre,mineRate(p)*.6),0);
  const rs=f.res?`${TECH[f.res].n} ${f.tech[f.res]+1}${rp>0?' · '+Math.max(1,Math.ceil((tcost(f.tech[f.res])-f.rp)/rp))+' t':''}`:'<span class="bad">elige investigación</span>';
  $('#res').innerHTML=
- `<button class="chip${view==='emp'?' on':''}" data-v="emp" title="Créditos del imperio · ingresos ${fmt(inc)} − mantenimiento de la flota ${fmt(upk)} por turno">${ico('cr')}<b>${fmt(f.cr)}</b><em${net<0?' class="bad"':''}>${net<0?'−':'+'}${fmt(Math.abs(net))}</em></button>`+
- `<button class="chip${view==='sci'?' on':''}" data-v="sci" title="Investigación por turno y rama en curso">${ico('sci')}<b>+${fmt(rp)}</b><span>${rs}</span></button>`+
- (()=>{const r=ranking(),i=r.findIndex(x=>x.o===0);return `<button class="chip${view==='vic'?' on':''}" data-v="vic" title="Tu puntuación, tu puesto y las formas de ganar${G.opt.vic.score?' (turno '+G.turn+' de '+G.opt.limit+')':''}">${ico('star')}<b>${fmt(i>=0?r[i].s:0)}</b><span>${i+1}.º/${r.length}</span></button>`})()+
- `<button class="chip" data-v="emp" title="Población total">${ico('pop')}<b>${fmt(sum('pop'))}k</b></button>`+
- `<button class="chip" data-v="emp" title="Mineral en tus planetas y extracción por turno">${ico('ore')}<b>${fmt(sum('ore'))}</b><em>+${fmt(oreR)}</em></button>`+
- `<button class="chip" data-v="emp" title="Planetas y naves · capacidad naval ${navCap(0)} (las naves que la superan pagan mantenimiento)">${ico('pl')}<b>${mp.length}</b>${ico('ship')}<b${myS().length>navCap(0)?' class="bad"':''}>${myS().length}/${navCap(0)}</b></button>`+
- `<button class="chip${view==='doc'?' on':''}" data-v="doc" title="Cohesión, Doctrinas y Sendas de Ascensión (tecla T)">${ico('doc')}<b>${fmt(f.coh||0)}</b>${canAscend(0)||canUnlockDoc(0)?'<em title="Disponible">●</em>':''}</button>`+
+ `<button class="chip${view==='emp'?' on':''}" data-v="emp" data-tt="cr">${ico('cr')}<b>${fmt(f.cr)}</b><em${net<0?' class="bad"':''}>${net<0?'−':'+'}${fmt(Math.abs(net))}</em></button>`+
+ `<button class="chip${view==='sci'?' on':''}" data-v="sci" data-tt="sci">${ico('sci')}<b>+${fmt(rp)}</b><span>${rs}</span></button>`+
+ (()=>{const r=ranking(),i=r.findIndex(x=>x.o===0);return `<button class="chip${view==='vic'?' on':''}" data-v="vic" data-tt="score">${ico('star')}<b>${fmt(i>=0?r[i].s:0)}</b><span>${i+1}.º/${r.length}</span></button>`})()+
+ `<button class="chip" data-v="emp" data-tt="pop">${ico('pop')}<b>${fmt(sum('pop'))}k</b></button>`+
+ `<button class="chip" data-v="emp" data-tt="ore">${ico('ore')}<b>${fmt(sum('ore'))}</b><em>+${fmt(oreR)}</em></button>`+
+ `<button class="chip" data-v="emp" data-tt="fleet">${ico('pl')}<b>${mp.length}</b>${ico('ship')}<b${myS().length>navCap(0)?' class="bad"':''}>${myS().length}/${navCap(0)}</b></button>`+
+ `<button class="chip${view==='doc'?' on':''}" data-v="doc" data-tt="coh">${ico('doc')}<b>${fmt(f.coh||0)}</b>${canAscend(0)||canUnlockDoc(0)?'<em title="Disponible">●</em>':''}</button>`+
  `<button class="chip${view==='dip'?' on':''}" data-v="dip" title="Relaciones con otros imperios y Consejo Galáctico" aria-label="Diplomacia">${ico('flag')}<b class="lbl">Diplomacia</b>${(()=>{const w=G.dip.filter(d=>d&&d.state==='war').length,cv=G.council&&G.council.vote&&G.council.vote.votes[0]==null;return w?`<em class="n">${w} guerra${w>1?'s':''}</em>`:cv?'<em>voto</em>':''})()}</button>`+
  `<button class="chip${view==='log'?' on':''}" data-v="log" title="Diario de situaciones y registro" aria-label="Registro">${ico('turn')}<b class="lbl">Registro</b></button>`;
 }
@@ -233,8 +233,11 @@ function terraHTML(p){if(isGas(p))return '';const rate=hasAsc(0,'biologica')?10:
 function tempBar(p){const r=RC(0),t=tolr(0),lo=Math.max(0,r.temp-t),hi=Math.min(100,r.temp+t),h=Math.round(hab(p,0)*100);
  return `<h3>Temperatura ${p.temp}° · habitabilidad para ti <span class="${h>=60?'good':h<25?'bad':'warn'}">${h} %</span></h3><div class="tbar"><div class="tz" style="left:${lo}%;width:${hi-lo}%"></div><div class="tp" style="left:${p.temp}%"></div></div><div class="ml"><span>0°</span><span>tu rango ${lo}°–${hi}°</span><span>100°</span></div>`}
 function taxNote(p){const g=growth(p)*100;return `≈ +${income(p).toFixed(0)} cr por turno · crecimiento ${g>0?'+':''}${g.toFixed(1)} %`}
-function tile(p,k,n,d){const c=strCost(p.owner,k),lim=k==='def'?capDef(p):cap(p),cur=k==='def'?Math.ceil(p.def):p[k],ok=cur<lim&&canAfford(p,c);
- return `<div class="tile"><span class="cnt">${cur}/${lim}</span><b>${n}</b><small>${d} · ${c.cr} cr${c.ore?' + '+c.ore+' min':''}</small><div class="btns"><button data-a="b" data-k="${k}" data-n="1" ${ok?'':'disabled'}>+1</button><button data-a="b" data-k="${k}" data-n="5" ${ok?'':'disabled'}>+5</button></div></div>`}
+function tile(p,k,n,d){const c=strCost(p.owner,k),lim=k==='def'?capDef(p):cap(p),cur=k==='def'?Math.ceil(p.def):p[k],f=G.f[0],full=cur>=lim,crOk=f.cr>=c.cr,oreOk=p.ore>=c.ore,ok=!full&&crOk&&oreOk;
+ const fn={mines:mineRate,fac:income,labs:research}[k],unit={mines:'mineral',fac:'cr',labs:'ciencia'}[k],gain=fn?fn(Object.assign({},p,{[k]:p[k]+1}))-fn(p):0;
+ const why=full?`Límite alcanzado (${lim}). Crece con la población del planeta.`:!crOk&&!oreOk?'Faltan créditos y mineral':!crOk?'Faltan créditos':!oreOk?'Faltan minerales en este planeta':'';
+ const tot=m=>`${c.cr*m} cr${c.ore?' + '+c.ore*m+' min':''}`;
+ return `<div class="tile bld"><span class="cnt">${cur}/${lim}</span><b>${n}</b><small>${d}${gain>0?` · cada una <b class="good" style="display:inline">+${gain.toFixed(1)} ${unit}</b>/turno`:''}</small><div class="meter"><i style="width:${Math.min(100,cur/lim*100)}%"></i></div><small class="bc">Coste: <span class="${crOk?'':'bad'}">${c.cr} cr</span>${c.ore?` + <span class="${oreOk?'':'bad'}">${c.ore} min</span>`:''}${why?`<br><span class="bad">${why}</span>`:''}</small><div class="btns"><button data-a="b" data-k="${k}" data-n="1" ${ok?'':'disabled'} title="Construir 1 por ${tot(1)}">+1</button><button data-a="b" data-k="${k}" data-n="5" ${ok?'':'disabled'} title="Construir hasta 5 (hasta ${tot(5)}, según lo que puedas pagar)">+5</button></div></div>`}
 const lrow=s=>`<button class="lr" data-ss="${s.id}"><span style="display:flex;align-items:center;gap:8px">${shipSvg(s.type,col(s.owner),20)}${s.owner===0?s.name:T[s.type].n+' · '+(s.owner<0?NEUT[s.owner].n:RC(s.owner).n)}</span><small>${s.owner!==0?'':(s.adm?'★ ':'')+(rankOf(s)?RANKS[rankOf(s)].n.toLowerCase()+' · ':'')+(s.dest!=null?'→ '+P(s.dest).name:onGuard(s)?'en guardia':'sin órdenes')}</small></button>`;
 function orbitHTML(p){const ss=G.ships.filter(s=>s.at===p.id&&visS.has(s.id));if(!ss.length)return '';const mine=ss.filter(s=>s.owner===0);
  const upg=p.owner===0&&p.yard?mine.filter(s=>upgradeDiff(s)>0):[];
@@ -375,7 +378,7 @@ function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)
 function sciHTML(){const f=G.f[0],rp=rpOf(0);
  let h=`<h2>Ciencia</h2><p class="sub">+${fmt(rp)} puntos por turno · ${fmt(f.rp)} en reserva</p>${f.res?'':'<p class="note bad">No hay ninguna investigación en curso: elige una rama.</p>'}<div style="height:12px"></div>`;
  h+=Object.entries(TECH).map(([k,t])=>{const l=f.tech[k],c=tcost(l),cur=f.res===k;
-  return `<div class="tech${cur?' on':''}"><div class="th"><b>${t.n}</b><span>nivel ${l} de ${MAXL}</span></div><div class="pips">${Array.from({length:MAXL},(_,i)=>`<i class="${i<l?'f':''}"></i>`).join('')}</div><p class="note" style="margin:0 0 8px">${t.d}</p>${l>=MAXL?'<p class="note good">Rama completada.</p>':`${cur?`<div class="meter"><i style="width:${Math.min(100,f.rp/c*100)}%"></i></div>`:''}<div class="th"><small style="color:var(--dim)">Nivel ${l+1}: ${c} puntos${rp>0?' · '+Math.max(1,Math.ceil((c-f.rp)/rp))+' turno(s)':''}</small><button data-a="res" data-k="${k}" class="${cur?'':'pri'}" ${cur?'disabled':''}>${cur?'En curso':'Investigar'}</button></div>`}</div>`}).join('');
+  return `<div class="tech${cur?' on':''}"><div class="th"><b>${t.n}</b><span>nivel ${l} de ${MAXL}</span></div><div class="pips">${Array.from({length:MAXL},(_,i)=>`<i class="${i<l?'f':''}"></i>`).join('')}</div><p class="note" style="margin:0 0 8px">${t.d}</p>${l>=MAXL?'<p class="note good">Rama completada.</p>':`${cur?`<div class="meter"><i style="width:${Math.min(100,f.rp/c*100)}%"></i></div>`:''}<div class="th"><small style="color:var(--dim)">Nivel ${l+1}: ${c} puntos${rp>0?' · '+Math.max(1,Math.ceil((c-f.rp)/rp))+' turno(s)':''}</small><span class="btns2"><button data-a="res" data-k="${k}" class="${cur?'':'pri'}" ${cur?'disabled':''}>${cur?'En curso':'Investigar ya'}</button>${!cur&&f.res?`<button data-a="rq" data-k="${k}" aria-pressed="${(f.rq||[]).includes(k)}" title="Se investigará automáticamente al terminar la rama actual">${(f.rq||[]).includes(k)?'En cola #'+((f.rq||[]).indexOf(k)+1):'+ Cola'}</button>`:''}</span></div>`}</div>`}).join('');
  const lo=loadoutOf(0);
  h+=`<h3>Doctrina táctica de flotas</h3><div class="tech"><p class="note" style="margin:0 0 8px">Adapta el armamento y la defensa de tus flotas para contrarrestar a tus rivales o a la Crisis.</p>
  <div class="ml"><span>Armamento principal</span><span style="color:var(--ac)">${LOAD_W[lo.w].n}</span></div>
@@ -568,7 +571,8 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'upgall':{const pl=d.id!=null?P(+d.id):(mv.length&&mv[0].at!=null?P(mv[0].at):null);if(!pl||pl.owner!==0||!pl.yard)break;
    const list=(d.id!=null?G.ships.filter(x=>x.at===pl.id&&x.owner===0):mv).filter(x=>x.at===pl.id&&upgradeDiff(x)>0);
    let n=0;for(const x of list)if(upgradeShip(x,pl))n++;if(n){playSfx('build');log(`${n} nave${n>1?'s':''} modernizada${n>1?'s':''} en ${pl.name}.`,'g',pl.id)}break}
-  case 'res':G.f[0].res=d.k;playSfx('click');break;
+  case 'res':G.f[0].res=d.k;G.f[0].rq=(G.f[0].rq||[]).filter(x=>x!==d.k);playSfx('click');break;
+  case 'rq':{const f=G.f[0];f.rq=f.rq||[];const i=f.rq.indexOf(d.k);if(i>=0)f.rq.splice(i,1);else if(f.res!==d.k)f.rq.push(d.k);playSfx('click');break}
   case 'perk':if(unlockPerk(0,d.tr,+d.i)){playSfx('col');log(`Doctrina adoptada: ${DOCTRINES[d.tr].perks[+d.i].n}.`,'g')}break;
   case 'asc':if(pickAsc(0,d.k)){playSfx('col');log(`Senda de Ascensión elegida: ${ASCENSIONS[d.k].n}.`,'g');moment(`Tu imperio abraza la ${ASCENSIONS[d.k].n}.`,'g')}break;
   case 'cvote':if(voteCouncil(d.k)){playSfx('click');log('Voto registrado en el Consejo Galáctico.');}break;
@@ -1208,3 +1212,35 @@ if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','iconos/apple-touch-icon.png'],['icon','iconos/icono-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)}
  if('serviceWorker' in navigator&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 showTitle();
+
+/* ---------- tooltips enriquecidos: convierten cualquier title en un cuadro propio y muestran desgloses ---------- */
+{const TT=$('#tt');let cur=null;
+ const row=(a,b,c)=>`<div class="ttr"><span>${a}</span><b${c?` class="${c}"`:''}>${b}</b></div>`,sg=v=>(v<0?'−':'+')+fmt(Math.abs(v));
+ const top=(arr,fn,f2,n=6)=>arr.map(p=>({p,v:fn(p)})).sort((a,b)=>b.v-a.v).slice(0,n).filter(x=>x.v>0).map(x=>row(x.p.name,f2(x.v))).join('');
+ function ttTop(k){const f=G.f[0],mp=myP();
+  if(k==='cr'){const pl=mp.reduce((a,p)=>a+income(p),0),tr=tradeNet(0).tot;let st=0,sh=0,n=0;for(const x of G.ships){if(x.owner!==0)continue;if(isSta(x))st+=upkOf(x);else{sh+=upkOf(x);n++}}
+   const cap=navCap(0),over=n>cap?sh*(n-cap)/n:0,net=pl+tr-st-over;
+   return `<h4>Créditos por turno</h4>${row('Impuestos y fábricas ('+mp.length+' planetas)',sg(pl))}${row('Comercio',sg(tr))}${row('Estaciones orbitales',sg(-st))}${row(`Flota sobre la capacidad (${n}/${cap})`,sg(-over),over>0?'bad':'')}<div class="ttr tot"><span>Neto</span><b class="${net<0?'bad':'good'}">${sg(net)}</b></div><h5>Mayores ingresos</h5>${top(mp,income,v=>sg(v))}<p class="ttn">Clic para abrir el resumen del imperio.</p>`}
+  if(k==='sci'){const rp=rpOf(0),c=f.res?tcost(f.tech[f.res]):0;
+   return `<h4>Investigación por turno</h4>${row('Total',sg(rp))}${row('En reserva',fmt(f.rp))}${f.res?row('Rama en curso',`${TECH[f.res].n} ${f.tech[f.res]+1}`)+row('Coste',fmt(c))+row('Turnos restantes',rp>0?Math.max(1,Math.ceil((c-f.rp)/rp)):'—'):'<p class="ttn bad">No hay investigación en curso.</p>'}${(f.rq||[]).length?row('En cola',f.rq.map(x=>TECH[x].n).join(' → ')):''}<h5>Mayores laboratorios</h5>${top(mp,research,v=>sg(v))}`}
+  if(k==='ore'){const eff=p=>Math.min(p.dOre,mineRate(p)*.6),ex=mp.reduce((a,p)=>a+eff(p),0);
+   return `<h4>Mineral</h4>${row('Almacenado en tus planetas',fmt(mp.reduce((a,p)=>a+p.ore,0)))}${row('Extracción por turno',sg(ex))}${row('Veta restante total',fmt(mp.reduce((a,p)=>a+p.dOre,0)))}<h5>Mayores minas</h5>${top(mp,eff,v=>sg(v))}<p class="ttn">Cada planeta usa su propio mineral: lo necesitas en el planeta donde construyes.</p>`}
+  if(k==='pop')return `<h4>Población</h4>${row('Total',fmt(mp.reduce((a,p)=>a+p.pop,0))+'k')}${row('Capacidad máxima',fmt(mp.reduce((a,p)=>a+maxPop(p),0))+'k')}<h5>Mayores colonias</h5>${top(mp,p=>p.pop,v=>fmt(v)+'k')}`;
+  if(k==='fleet'){const sh=myS().filter(x=>!isSta(x)),cap=navCap(0),by={};for(const x of sh)by[x.type]=(by[x.type]||0)+1;
+   return `<h4>Planetas y flota</h4>${row('Planetas',mp.length)}${row('Naves',`${sh.length} de ${cap} libres`,sh.length>cap?'bad':'')}<h5>Composición</h5>${Object.entries(by).map(([t,n])=>row(T[t].n,'×'+n)).join('')||'<p class="ttn">Sin naves.</p>'}<p class="ttn">Capacidad naval = 4 + 1 por planeta. Las naves por encima pagan un 3 % de su precio por turno; las estaciones pagan siempre.</p>`}
+  if(k==='coh'){const n=(f.doc||[]).length;return `<h4>Cohesión</h4>${row('Acumulada',fmt(f.coh||0))}${row('Por turno',(cohRate(0)>=0?'+':'')+cohRate(0).toFixed(1))}${n<12?row('Siguiente rasgo',fmt(docCost(n))):''}${row('Rasgos adoptados',n+'/12')}<p class="ttn">Se gasta en Doctrinas y Edictos. Clic para abrir.</p>`}
+  if(k==='score'){const r=ranking(),i=r.findIndex(x=>x.o===0),m=score(0);
+   return `<h4>Puntuación · puesto ${i+1}.º de ${r.length}</h4>${[['Planetas',m.pl],['Población',m.pop],['Ciencia',m.sci],['Flota',m.fl],['Economía',m.eco],['Reliquias',m.rel],['Amenazas',m.thr],['Socios',m.soc],['Objetivos',m.mis]].map(([a,b])=>row(a,fmt(b))).join('')}<div class="ttr tot"><span>Total</span><b>${fmt(m.tot)}</b></div>${G.opt.vic.score?`<p class="ttn">Turno ${G.turn} de ${G.opt.limit}.</p>`:''}`}
+  return ''}
+ function hide(){TT.hidden=true;cur=null}
+ function place(el){const r=el.getBoundingClientRect(),w=TT.offsetWidth,h=TT.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let x=Math.min(vw-w-8,Math.max(8,r.left)),y=r.bottom+6;if(y+h>vh-8)y=Math.max(8,r.top-h-6);TT.style.left=x+'px';TT.style.top=y+'px'}
+ document.addEventListener('pointerover',e=>{if(!G||e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('[data-tt],[title],[data-title]');
+  if(!el||el===cur||el.closest('#tt'))return;if(!el)return hide();
+  let html='';if(el.dataset.tt)html=ttTop(el.dataset.tt);else{if(el.hasAttribute('title')){el.dataset.title=el.getAttribute('title');el.removeAttribute('title')}const t=el.dataset.title;if(t)html=`<p>${t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])}</p>`}
+  if(!html)return hide();cur=el;TT.innerHTML=html;TT.hidden=false;place(el)});
+ document.addEventListener('pointerout',e=>{if(cur&&(!e.relatedTarget||!cur.contains(e.relatedTarget)))hide()});
+ document.addEventListener('pointerdown',hide);
+ document.addEventListener('keydown',hide);
+ new MutationObserver(()=>{if(cur&&!document.body.contains(cur))hide()}).observe(document.body,{childList:true,subtree:true});
+}

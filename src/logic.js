@@ -776,7 +776,7 @@ function endTurn(){
    const before=BUILDABLE.filter(k=>unl(f.id,k));
    f.rp-=tcost(f.tech[f.res]);f.tech[f.res]++;
    if(f.id===0){log(`Investigación completada: ${TECH[f.res].n} nivel ${f.tech[f.res]}.`,'g');if(typeof playSfx==='function')playSfx('col');for(const k of BUILDABLE)if(unl(0,k)&&!before.includes(k))log(`Nuevo diseño de nave disponible: ${T[k].n}.`,'g')}
-   if(f.tech[f.res]>=MAXL){if(f.id===0)moment(`Completas la rama de ${TECH[f.res].n}.`,'g');if(f.id===0)log(`Rama de ${TECH[f.res].n} completada: elige otra investigación.`);f.res=null}}}
+   if(f.tech[f.res]>=MAXL){if(f.id===0)moment(`Completas la rama de ${TECH[f.res].n}.`,'g');const dn=TECH[f.res].n;f.res=null;while(f.rq&&f.rq.length&&!f.res){const nx=f.rq.shift();if(f.tech[nx]<MAXL)f.res=nx}if(f.id===0)log(f.res?`Rama de ${dn} completada: sigue ${TECH[f.res].n} (de tu cola).`:`Rama de ${dn} completada: elige otra investigación.`)}}}
  for(const s of G.ships){if(s.owner<0||isSta(s))continue;const p=s.at!=null?P(s.at):null;
   if(p&&p.owner===s.owner){s.hp=Math.min(s.mhp,s.hp+s.mhp*(p.yard?.25:.1)*pm(p,'rep'));s.oos=0;continue}
   // fuera de suministro: desgaste del 5 % por turno hasta el 25 % del casco
