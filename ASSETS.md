@@ -61,7 +61,7 @@ Que se note el tamaño: el explorador pequeño y fino, el acorazado enorme y rob
 | `especie-tharn` ✓ | Nómadas volcánicos, piel oscura con brillos de lava |
 | `especie-jesuitas` ✓ | Eruditos y misioneros con hábito espacial |
 | `especie-ondari` ✓ | Anfibios de mundos oceánicos |
-| `especie-grakk` | Gigantes minerales de mundos volcánicos |
+| `especie-grakk` ✓ | Gigantes minerales de mundos volcánicos |
 | `especie-syllar` ✓ | Mente colectiva telepática bioluminiscente |
 | `especie-varuun` ✓ | Nómadas espaciales de flotas generacionales |
 | `especie-myrr` ✓ | Red fúngica simbiótica |
@@ -90,7 +90,7 @@ Que se note el tamaño: el explorador pequeño y fino, el acorazado enorme y rob
 
 **1024×576 (16:9), escena dramática.**
 
-- Anomalías: `evento-ruinas` ✓, `evento-pecio` ✓, `evento-veta-colosal` ✓, `evento-oceano-deuterio` ✓, `evento-biosfera` ✓, `evento-baliza` ✓, `evento-cristales` ✓, `evento-criatura` ✓, `evento-colonia` ✓, `evento-jardin` ✓, `evento-socorro`.
+- Anomalías: `evento-ruinas` ✓, `evento-pecio` ✓, `evento-veta-colosal` ✓, `evento-oceano-deuterio` ✓, `evento-biosfera` ✓, `evento-baliza` ✓, `evento-cristales` ✓, `evento-criatura` ✓, `evento-colonia` ✓, `evento-jardin` ✓, `evento-socorro` ✓.
 - Sucesos internos: `evento-huelga`, `evento-academia`, `evento-refugiados`, `evento-meteorito`, `evento-edad-de-oro`, `evento-contrabando`.
 - Diplomacia y amenazas: `evento-primer-contacto`, `evento-guerra`, `evento-paz`, `evento-piratas`, `evento-crisis`.
 

@@ -43,6 +43,11 @@ Todo vive en el objeto global `G` (se guarda entero en `localStorage` con la cla
 
 - UI: el panel del planeta propio tiene pestañas (`plTab`: `res`, `edi`, `ast`, `mas`; botones `data-ptab`). Los `title` de cualquier botón se muestran con el tooltip propio `#tt` (al final de `ui.js`); un elemento con `data-tt="cr|sci|ore|pop|fleet|coh|score"` muestra un desglose calculado al pasar el ratón. `f.rq[]` es la cola de investigación (la siguiente rama arranca sola al terminar la actual).
 
+- Tutorial: botón «Tutorial» del menú → `newTutorial()` (`logic.js`) genera una galaxia fija (`G.opt.tuto`, `G.tuto={target,gas,rich}`) sin piratas, crisis, eventos ni IA, que se guarda en `imperios-vacio-v2-tuto` (la partida real no se toca; `leaveTutorial()` la recarga). Los pasos están en `TUTO` (`ui.js`); un paso con `tab:` abre esa pestaña del planeta.
+- Transferencia: `unload(s,p,np,no)` descarga parcial (una colonia nueva exige `COL_MIN` colonos) y `setCargo(s,p,k,to)` ajusta la carga en un planeta propio. La interfaz (`xferHTML`) guarda los deslizadores en `XF[nave]`.
+- Cristal (`cry`): mineral estratégico global del imperio (`f.cry`). Vetas en `p.dCry` (los mundos natales 600, ~28 % del resto, gigantes gaseosos 1.500). Las minas extraen `CRY_MINE` (5 %) de su producción en cristal; el módulo de estación `col` (Colector, solo en gigantes gaseosos) da `CRY_COL`/turno. Lo piden cruceros, destructores, acorazados y las estaciones de nivel 3 (campo `cry` en el coste; `canAfford`, `pay` y `buildShip` ya lo descuentan). `buyCry(o,n)` lo importa a `CRY_P` cr. Se genera con su propia semilla (`seed|cristal`) para no cambiar la galaxia de cada semilla.
+- Especies: toda especie salvo los Humanos (`lvl:1`, «sencilla») tiene al menos una debilidad en `b`; `traits(r)` pinta buffs en verde y debuffs en rojo.
+
 Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mira `initMeta()`), o cambia la clave de guardado.
 
 ## Reglas de la casa

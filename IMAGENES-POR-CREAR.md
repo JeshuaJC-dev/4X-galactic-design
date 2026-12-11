@@ -99,7 +99,7 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 | [x] | `especie-tharn.png` | Humanoide de piel oscura con grietas que brillan como lava, con ropa nómada de viaje y gafas protectoras. |
 | [x] | `especie-jesuitas.png` | Erudito y misionero humano con hábito espacial oscuro de ribete marfil y broche geométrico de astrolabio. |
 | [x] | `especie-ondari.png` | Anfibio humanoide de mundos oceánicos, piel azul cobalto y crestas finas, con túnica elegante de mercader. |
-| [ ] | `especie-grakk.png` | Gigante mineral de mundos volcánicos, rostro y hombros de placas de roca bronce y vetas metálicas, ojos ámbar. |
+| [x] | `especie-grakk.png` | Gigante mineral de mundos volcánicos, rostro y hombros de placas de roca bronce y vetas metálicas, ojos ámbar. |
 | [x] | `especie-syllar.png` | Ser telepático de mente colectiva, piel azul pizarra con filamentos neuronales bioluminiscentes verde lima. |
 | [x] | `especie-varuun.png` | Nómada espacial curtido de flotas generacionales, implantes de astillero en la sien y traje de vuelo con ribete turquesa. |
 | [x] | `especie-myrr.png` | Ser fúngico simbiótico con placas de hongo carmesí en cabeza y hombros y filamentos de micelio pálido. |
@@ -122,7 +122,7 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 | [x] | `evento-criatura.png` | Una criatura colosal dormida en órbita de un planeta, con minerales incrustados que brillan en su piel. |
 | [x] | `evento-colonia.png` | Un asentamiento humilde construido con restos de una antigua nave colonia, con luces cálidas al anochecer. |
 | [x] | `evento-jardin.png` | Un planeta exuberante con máquinas antiguas gigantes que regulan su atmósfera. |
-| [ ] | `evento-socorro.png` | Una nave civil averiada que lanza destellos de emergencia cerca de un planeta. |
+| [x] | `evento-socorro.png` | Una nave civil averiada que lanza destellos de emergencia cerca de un planeta. |
 
 ---
 

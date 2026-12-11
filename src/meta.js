@@ -27,7 +27,7 @@ function initMeta(){
  if(typeof clearCaches==='function')clearCaches();
  if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.opt.lanes)G.opt.lanes='libre';if(!G.opt.crisis)G.opt.crisis='on';if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;
  if(!Array.isArray(G.lanes))G.lanes=[];if(!Array.isArray(G.nebs))G.nebs=[];if(!Array.isArray(G.worms))G.worms=[];
- for(const f of G.f){if(f.coh==null)f.coh=0;if(!Array.isArray(f.doc))f.doc=[];if(f.asc===undefined)f.asc=null;if(!Array.isArray(f.edicts))f.edicts=[];if(!Array.isArray(f.relics))f.relics=[];if(!f.loadout)f.loadout={w:['laser','cinetica','misil'][f.race%3],d:['escudo','blindaje','punto'][f.race%3]}}
+ for(const f of G.f){if(f.cry==null)f.cry=0;if(f.coh==null)f.coh=0;if(!Array.isArray(f.doc))f.doc=[];if(f.asc===undefined)f.asc=null;if(!Array.isArray(f.edicts))f.edicts=[];if(!Array.isArray(f.relics))f.relics=[];if(!f.loadout)f.loadout={w:['laser','cinetica','misil'][f.race%3],d:['escudo','blindaje','punto'][f.race%3]}}
  if(!G.council)G.council={founded:false,laws:[],vote:null,next:20};
  if(!G.crisis)G.crisis={active:false,defeated:false,k:null,p:null,nextWave:0};
  if(!G.dip)G.dip=[null,...rivals().map(i=>({met:false,state:'paz',op:PERS[RC(i).pers].base,trade:false,since:0,truce:0,fear:0,ask:0}))];
@@ -41,7 +41,7 @@ function initMeta(){
  if(!G.missions){G.missions=[];fillMissions()}
  if(!G.moments)G.moments=[];if(G.stats.maxPl==null)G.stats.maxPl=Math.max(1,G.planets.filter(p=>p.owner===0).length);
  if(!G.battles)G.battles=[];
- for(const p of G.planets){if(!p.ptype)p.ptype=tempType(p.temp,p.id);if(!Array.isArray(p.feats))p.feats=[];if(p.spec===undefined)p.spec=null;if(p.terra===undefined)p.terra=false;if(p.exc===undefined)p.exc=null;if(p.excDone===undefined)p.excDone=false;if(p.mega===undefined)p.mega=null;if(p.megaDone===undefined)p.megaDone=null;if(!Array.isArray(p.queue))p.queue=[];if(p.lastShip===undefined)p.lastShip=null;if(p.bio===undefined)genSurface(p,p.owner>=0?()=>1:seeded(G.opt.seed+'|sup|'+p.id))}
+ for(const p of G.planets){if(!p.ptype)p.ptype=tempType(p.temp,p.id);if(p.dCry===undefined){const h=((p.id+1)*2654435761>>>0)%100;p.dCry=isGas(p)?1500:h<28?300+(h*17%600):0}if(!Array.isArray(p.feats))p.feats=[];if(p.spec===undefined)p.spec=null;if(p.terra===undefined)p.terra=false;if(p.exc===undefined)p.exc=null;if(p.excDone===undefined)p.excDone=false;if(p.mega===undefined)p.mega=null;if(p.megaDone===undefined)p.megaDone=null;if(!Array.isArray(p.queue))p.queue=[];if(p.lastShip===undefined)p.lastShip=null;if(p.bio===undefined)genSurface(p,p.owner>=0?()=>1:seeded(G.opt.seed+'|sup|'+p.id))}
  for(const s of G.ships)if(!s.lv)s.lv={prop:TL(s.owner,'prop'),arm:TL(s.owner,'arm'),def:TL(s.owner,'def')};
  if(!G.hist||G.hist.d.length!==G.f.length){G.hist={t:[],d:G.f.map(()=>({sc:[],pl:[],pop:[],fl:[],sci:[]}))};record()}}
 function record(){const h=G.hist;if(h.t[h.t.length-1]===G.turn)return;h.t.push(G.turn);
@@ -310,7 +310,7 @@ function arrive(p,s){if(G.visited[p.id])return;
  const rev=(p.feats||[]).filter(k=>PFEATS[k]&&PFEATS[k].hid);
  G.visited[p.id]=1;
  if(s.owner===0&&rev.length)log(`Rasgo descubierto en ${p.name}: ${rev.map(k=>PFEATS[k].n).join(', ')}.`,rev.every(k=>PFEATS[k].bad)?'r':'g',p.id);
- if(p.owner>=0||Math.random()>.45)return;
+ if(p.owner>=0||Math.random()>.45||isTuto())return;
  const pool=isGas(p)?ANOMK.filter(k=>k!=='colonia'&&k!=='jardin'&&k!=='veta'):ANOMK;
  const k=pool[Math.random()*pool.length|0];G.events.push({k,p:p.id,s:s.id});log(`Anomalía en ${p.name}: ${EV[k].t}.`,'g',p.id)}
 const CHAINS=[['prec',8],['merc',12],['eco',18]];
@@ -352,12 +352,12 @@ function checkMissions(){if(!G.missions)return;let done=false;
 /* ---------- victorias y puntuación ---------- */
 const VIC={
  conq:{n:'Conquista',v:'Victoria por conquista',d:'Elimina a todos los imperios rivales. Siempre activa.'},
- dom:{n:'Dominio',v:'Victoria por dominio',d:'Controla el 60 % de los planetas de la galaxia. Los rivales también pueden lograrla.'},
- sci:{n:'Científica',v:'Victoria científica',d:'Completa las cinco ramas de ciencia y termina la Puerta Estelar en uno de tus astilleros (16 turnos). Los rivales intentarán detenerla.'},
+ dom:{n:'Dominio',v:'Victoria por dominio',d:'Controla el 50 % de los planetas de la galaxia. Los rivales también pueden lograrla.'},
+ sci:{n:'Científica',v:'Victoria científica',d:'Completa las cinco ramas de ciencia y termina la Puerta Estelar en uno de tus astilleros (17 turnos). Los rivales intentarán detenerla.'},
  dip:{n:'Diplomática',v:'Victoria diplomática',d:'Mantén la paz, el comercio y una opinión amistosa con todos los imperios supervivientes durante 20 turnos seguidos.'},
  eco:{n:'Económica',v:'Victoria económica',d:'Acumula una gran reserva de créditos.'},
  score:{n:'Por puntos',v:'Victoria por puntos',d:'Ten la mejor puntuación al llegar al límite de turnos.'}};
-const GATE={cr:4000,ore:1000,t:16},DIPT=20,DOMF=.6;
+const GATE={cr:3900,ore:950,t:17},DIPT=20,DOMF=.5;
 const ecoGoal=()=>({s:8000,m:12000,l:16000})[G.opt.size]||12000;
 const domNeed=()=>Math.ceil(G.planets.filter(p=>!isGas(p)).length*DOMF);
 const techSum=o=>Object.values(G.f[o].tech).reduce((a,b)=>a+b,0);
@@ -402,7 +402,7 @@ function endText(){const w=G.over==='win',e=G.end||{},o=e.o,t=e.t||G.turn,me=emp
  const nameOf=x=>empA(x),NameOf=x=>EmpA(x);
  switch(endKind()){
   case 'conq':return `${Me} ${vb(0,'ha','han')} eliminado a ${G.f.length>2?'todos sus rivales':'su único rival'} en ${t} turnos. La galaxia entera responde ahora ante ti.`;
-  case 'dom':return w?`${Me} ${vb(0,'controla','controlan')} ${G.planets.filter(p=>p.owner===0).length} de los ${G.planets.filter(p=>!isGas(p)).length} planetas habitables en el turno ${t}. Ningún imperio puede desafiar ya tu hegemonía.`:`${NameOf(o)} ${vb(o,'controla','controlan',1)} el 60 % de los planetas habitables en el turno ${t}. Tu imperio sobrevive, pero ya no decide su destino.`;
+  case 'dom':return w?`${Me} ${vb(0,'controla','controlan')} ${G.planets.filter(p=>p.owner===0).length} de los ${G.planets.filter(p=>!isGas(p)).length} planetas habitables en el turno ${t}. Ningún imperio puede desafiar ya tu hegemonía.`:`${NameOf(o)} ${vb(o,'controla','controlan',1)} el 50 % de los planetas habitables en el turno ${t}. Tu imperio sobrevive, pero ya no decide su destino.`;
   case 'sci':return w?`La Puerta Estelar se abre en el turno ${t}. ${Me} ${vb(0,'da','dan')} el salto a otras galaxias y ${vb(0,'deja','dejan')} atrás a sus rivales.`:`${NameOf(o)} ${vb(o,'ha','han',1)} abierto su Puerta Estelar en el turno ${t} y ${vb(o,'ha','han',1)} dado el salto a otras galaxias. Tu imperio queda atrás.`;
   case 'dip':return `Tras ${DIPT} turnos de paz, comercio y amistad, los imperios de la galaxia reconocen a ${me} como guía de una nueva federación.`;
   case 'eco':return `${Me} ${vb(0,'reúne','reúnen')} ${fmt(G.f[0].cr)} créditos en el turno ${t}. Su riqueza compra la lealtad de la galaxia entera.`;

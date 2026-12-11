@@ -1,25 +1,25 @@
 const $=s=>document.querySelector(s);
 const KEY='imperios-vacio-v2',OPTKEY='imperios-vacio-opciones',MAXL=6;let W=1400,H=1000;
 const RACES=[
- {n:'Humanos',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:48,b:{tax:1.05},d:'Adaptables y comerciantes. Toleran climas muy variados.'},
- {n:'Kessari',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:50,b:{atk:1.3,mine:1.15,fac:1.05},d:'Reptiles de mundos desérticos, con una cultura guerrera.'},
+ {n:'Humanos',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:40,b:{tax:1.02},lvl:1,d:'Adaptables y comerciantes. Toleran climas muy variados. Sin defectos: la mejor opción para empezar.'},
+ {n:'Kessari',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:46,b:{atk:1.22,mine:1.1,fac:1.05,sci:.9},d:'Reptiles de mundos desérticos, con una cultura guerrera: fuertes en el campo de batalla, pero poco dados al estudio.'},
  {n:'Vey',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,b:{grow:1.4,tax:.8},d:'Insectoides de mundos fríos que se multiplican sin descanso.'},
- {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:42,b:{tax:1.08,mine:1.08,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
- {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:12,tol:56,b:{sci:1.4,def:1.25,grow:1.2,tax:1.18,mine:1.12},d:'Seres cristalinos de mundos helados, obsesionados con el saber.'},
- {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:48,b:{spd:1.25,scan:1.3,mine:1.15,grow:1.1},d:'Nómadas de mundos volcánicos, exploradores incansables.'},
- {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.1,stab:5,trade:1.05},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza.'},
+ {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:42,b:{tax:1.12,mine:1.12,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
+ {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:18,tol:64,b:{sci:1.4,def:1.25,grow:1.2,tax:1.2,mine:1.28,pop:1.1,atk:.9},d:'Seres cristalinos de mundos helados, obsesionados con el saber. Frágiles en la guerra.'},
+ {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:46,b:{spd:1.25,scan:1.3,mine:1.15,grow:1.05,def:.85},d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y fortifican poco.'},
+ {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.24,stab:6,trade:1.15,tax:1.05,atk:.85,hp:.9},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Pacifistas: sus naves son frágiles.'},
  {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.1,trade:1.1,atk:.85,mine:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.'},
- {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:48,b:{mine:1.3,hp:1.25,atk:1.15,fac:1.08},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel.'},
- {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:52,b:{scan:1.5,sci:1.25,stab:8,def:1.15,pop:1.2,tax:1.14},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz.'},
- {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:45,b:{ship:.88,spd:1.15,tax:.95},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.'},
- {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.1,spd:.85,tax:.88},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
+ {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:48,b:{mine:1.25,hp:1.18,atk:1.12,fac:1.08,sci:.9,grow:.9},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Crecen despacio y desdeñan la ciencia.'},
+ {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:52,b:{scan:1.5,sci:1.35,stab:8,def:1.15,pop:1.2,tax:1.22,atk:.9,mine:.9},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra y a la minería.'},
+ {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:45,b:{ship:.91,spd:1.15,tax:.94},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.'},
+ {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.2,spd:.85,tax:.9},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
 ['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
 const PIR=-2,MON=-3,CRI=-4,isNeut=o=>o<-1;
 const NEUT={[-2]:{n:'Piratas',emp:'Piratas del Vacío',col:'#ff9340',art:'los'},[-3]:{n:'Bestias',emp:'Bestias del Vacío',col:'#d95bff',art:'las'},[-4]:{n:'Crisis',emp:'Crisis Galáctica',col:'#ff2e63',art:'la'}};
 const vb=(o,s,p,rev)=>o===CRI?s:o<-1?p:(RC(o).art==='los'&&(rev||o===0||(G.dip&&G.dip[o]&&G.dip[o].met))?p:s),ag=o=>o===CRI?'a':o<-1?(o===MON?'as':'os'):({la:'a',el:'o',los:'os'})[RC(o).art];
 const empA=o=>o<-1?NEUT[o].art+' '+NEUT[o].emp:RC(o).art+' '+RC(o).emp,EmpA=o=>{const s=empA(o);return s[0].toUpperCase()+s.slice(1)};
 const BL={tax:'ingresos',atk:'ataque',sci:'ciencia',grow:'crecimiento',mine:'minería',spd:'velocidad',scan:'sensores',hp:'casco de naves',def:'defensas planetarias',pop:'población máxima',fac:'fábricas',ship:'coste de naves',stab:'estabilidad',trade:'comercio'};
-const traits=r=>Object.entries(r.b).map(([k,v])=>k==='stab'?`+${v} ${BL[k]}`:`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`).join(' · ');
+const traits=r=>Object.entries(r.b).map(([k,v])=>{const good=k==='ship'?v<1:k==='stab'?v>0:v>1,t=k==='stab'?`${v>0?'+':'−'}${Math.abs(v)} ${BL[k]}`:`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`;return `<span class="${good?'good':'bad'}">${t}</span>`}).join(' · ');
 const TECH={
  prop:{n:'Propulsión',d:'+12 % velocidad y +8 % alcance de suministro por nivel.'},
  arm:{n:'Armamento',d:'+15 % ataque por nivel. Desbloquea cruceros (1), destructores (2) y acorazados (4).'},
@@ -34,16 +34,16 @@ const T={
  est:{n:'Estación orbital',fixed:true,spd:0,hp:180,atk:10,cr:180,ore:100,cargo:0,scan:110},
  tro:{n:'Transporte de tropas',spd:62,hp:35,atk:0,cr:70,ore:35,cargo:0,scan:80,troop:true},
  fra:{n:'Fragata',spd:75,hp:45,atk:9,cr:110,ore:60,cargo:0,scan:100},
- cru:{n:'Crucero',spd:62,hp:120,atk:22,cr:240,ore:140,cargo:0,scan:110,req:{arm:1}},
- des:{n:'Destructor',spd:70,hp:160,atk:36,cr:340,ore:200,cargo:0,scan:120,req:{arm:2,prop:1}},
- aco:{n:'Acorazado',spd:50,hp:380,atk:70,cr:600,ore:380,cargo:0,scan:130,req:{arm:4,def:3}},
+ cru:{n:'Crucero',spd:62,hp:120,atk:22,cr:240,ore:140,cry:14,cargo:0,scan:110,req:{arm:1}},
+ des:{n:'Destructor',spd:70,hp:160,atk:36,cr:340,ore:200,cry:32,cargo:0,scan:120,req:{arm:2,prop:1}},
+ aco:{n:'Acorazado',spd:50,hp:380,atk:70,cr:600,ore:280,cry:85,cargo:0,scan:130,req:{arm:4,def:3}},
  pir:{n:'Corsario pirata',npc:true,spd:72,hp:65,atk:14,cr:0,ore:0,cargo:0,scan:90},
  pbase:{n:'Base pirata',npc:true,spd:0,hp:280,atk:24,cr:0,ore:0,cargo:0,scan:120},
  mon:{n:'Leviatán del vacío',npc:true,spd:52,hp:220,atk:28,cr:0,ore:0,cargo:0,scan:90},
  cri_s:{n:'Vanguardia abisal',npc:true,spd:66,hp:260,atk:48,cr:0,ore:0,cargo:0,scan:130},
  cri_q:{n:'Nexo de la Crisis',npc:true,spd:0,hp:950,atk:75,cr:0,ore:0,cargo:0,scan:160}};
 const BUILDABLE=Object.keys(T).filter(k=>!T[k].npc&&!T[k].fixed);
-const COST={mines:{cr:4,ore:0},fac:{cr:6,ore:1},labs:{cr:8,ore:2},def:{cr:10,ore:3},yard:{cr:250,ore:150},terra:{cr:320,ore:180}};
+const COST={mines:{cr:4,ore:0},fac:{cr:6,ore:1},labs:{cr:8,ore:2},def:{cr:22,ore:8},yard:{cr:250,ore:150},terra:{cr:320,ore:180}};
 const TERRA_REQ=3;
 const PTYPES={
  helado:{n:'Helado',art:'planeta-helado-1',b:{sci:1.1},d:'+10 % ciencia'},
@@ -236,7 +236,7 @@ const shipCost=(p,type)=>{const t=T[type],o=p.owner;let k=pm(p,'ship');
  if(hasRelic(o,'forja'))k*=.85;
  if(p.megaDone==='megaast')k*=.85;
  if((type==='cru'||type==='des'||type==='aco')&&hasLaw('desarme'))k*=1.3;
- return{cr:Math.round(t.cr*k),ore:Math.round(t.ore*k)}};
+ return{cr:Math.round(t.cr*k),ore:Math.round(t.ore*k),cry:Math.round((t.cry||0)*k)}};
 const needsTerra=(p,o=p.owner)=>!isGas(p)&&(p.temp!==RC(o).temp||(p.feats||[]).includes('toxica'));
 const canTerra=p=>p.owner>=0&&!p.terra&&needsTerra(p)&&TL(p.owner,'bio')>=TERRA_REQ&&canAfford(p,terraCost(p.owner));
 let G=null,sel=null,view=null,lens='pol',cam={x:W/2,y:H/2,z:.7},visS=new Set(),inR=new Set(),pickRace=0;
@@ -247,7 +247,7 @@ const tolr=o=>RC(o).tol+TL(o,'bio')*8+(hasAsc(o,'sintetica')?25:0)+(hasRelic(o,'
 const hab=(p,o)=>isGas(p)?0:Math.max(0,1-Math.abs(p.temp-RC(o).temp)/tolr(o));
 const maxPop=(p,o=p.owner)=>isGas(p)?0:Math.max(10,Math.round((20+380*hab(p,o))*pm(p,'pop')*B(o,'pop')*obsM(p,OBS_POP)*(hasAsc(o,'biologica')?1.2:1)));
 const cap=p=>Math.floor((10+p.pop*.4)*obsM(p,OBS_CAP));
-const capDef=p=>Math.floor((5+p.pop*.15)*pm(p,'defCap')*(hasDoc(p.owner,'sup3')?1.25:1));
+const capDef=p=>Math.floor((4+p.pop*.1)*pm(p,'defCap')*(hasDoc(p.owner,'sup3')?1.25:1));
 const income=p=>{const o=p.owner,lm=(hasLaw('librecom')?1.1:1)*(hasLaw('carrera')?.9:1)*(hasDoc(o,'pro2')?1.15:1)*(hasEdict(o,'fomento')?.85:1)*stabMult(p);
  const facM=(hasAsc(o,'sintetica')?1.2:1)*(hasEdict(o,'sobrecarga')?1.25:1);
  return (p.pop*p.tax*.008*B(o,'tax')*pm(p,'tax')+p.fac*.5*(1+.1*TL(o,'ind'))*pm(p,'fac')*facM)*lm+(p.megaDone==='recolector'?130:0)};
@@ -264,8 +264,8 @@ function st(type,o,lv){const t=T[type],pr=lv?lv.prop:TL(o,'prop'),ar=lv?lv.arm:T
  return{spd:Math.round(t.spd*B(o,'spd')*(1+.12*pr)*spdM),atk:Math.round(t.atk*B(o,'atk')*(1+.15*ar)*atkM),hp:Math.round(t.hp*(1+.15*df)*B(o,'hp')),scan:Math.round(t.scan*B(o,'scan')*scanM)}}
 const shSt=s=>T[s.type].fixed?staSt(s):st(s.type,s.owner,s.lv);
 /* ---------- estaciones orbitales: una «nave» fija con nivel (slv) y módulos (mods) ---------- */
-const STAMOD={bat:{n:'Baterías',d:'+120 % ataque y +50 % casco.'},mue:{n:'Muelle',d:'Repara un 25 % por turno a tus naves en órbita y amplía un 60 % el alcance de suministro.'},rad:{n:'Radar',d:'+150 de alcance de sensores.'},lon:{n:'Lonja',d:'Centro comercial: recoge el comercio de los planetas cercanos (lente Comercio).'}};
-const STA_UP=[null,{cr:180,ore:100},{cr:260,ore:130,req:['def',1]},{cr:400,ore:200,req:['def',3]}],STA_MOD={cr:120,ore:60};
+const STAMOD={bat:{n:'Baterías',d:'+120 % ataque y +50 % casco.'},mue:{n:'Muelle',d:'Repara un 25 % por turno a tus naves en órbita y amplía un 60 % el alcance de suministro.'},rad:{n:'Radar',d:'+150 de alcance de sensores.'},col:{n:'Colector',d:'Solo en gigantes gaseosos: extrae +5 de cristal por turno de la atmósfera.'},lon:{n:'Lonja',d:'Centro comercial: recoge el comercio de los planetas cercanos (lente Comercio).'}};
+const STA_UP=[null,{cr:180,ore:100},{cr:260,ore:130,req:['def',1]},{cr:400,ore:200,cry:40,req:['def',3]}],STA_MOD={cr:120,ore:60};
 function staSt(s){const b=st('est',s.owner,s.lv),L=s.slv||1,m=s.mods||[];
  return Object.assign({},b,{hp:Math.round(b.hp*L*(m.includes('bat')?1.5:1)),atk:Math.round(b.atk*L*(m.includes('bat')?2.2:1)),scan:b.scan+(m.includes('rad')?150:0),spd:0})}
 const isSta=s=>!!T[s.type].fixed;
@@ -273,20 +273,20 @@ const staAt=p=>G.ships.find(s=>s.at===p.id&&isSta(s));
 const staCount=o=>G.ships.filter(s=>s.owner===o&&isSta(s)).length;
 const maxSta=o=>2+Math.floor(G.planets.filter(p=>p.owner===o).length/4);
 // en un sistema sin colonizar no hay mineral: se paga todo en créditos
-const staPay=(p,o,c)=>p.owner===o?{cr:c.cr,ore:c.ore}:{cr:Math.round(c.cr+c.ore*1.5),ore:0};
-const payable=(p,o,c)=>G.f[o].cr>=c.cr&&(!c.ore||p.ore>=c.ore);
+const staPay=(p,o,c)=>p.owner===o?{cr:c.cr,ore:c.ore,cry:c.cry||0}:{cr:Math.round(c.cr+c.ore*1.5),ore:0,cry:c.cry||0};
+const payable=(p,o,c)=>G.f[o].cr>=c.cr&&(!c.ore||p.ore>=c.ore)&&(G.f[o].cry||0)>=(c.cry||0);
 function staWhy(p,o){if(staAt(p))return 'Ya hay una estación';if(p.owner>=0&&p.owner!==o)return 'Planeta ajeno';
  if(p.owner<0&&!G.ships.some(s=>s.at===p.id&&s.owner===o&&!isSta(s)))return 'Necesitas una nave en órbita';
  if(G.ships.some(s=>s.at===p.id&&T[s.type].atk>0&&hostile(o,s.owner)))return 'Hay enemigos en órbita';
  if(staCount(o)>=maxSta(o))return `Límite de estaciones (${maxSta(o)})`;
  if(!payable(p,o,staPay(p,o,STA_UP[1])))return 'Faltan recursos';return ''}
 const canSta=(p,o)=>!staWhy(p,o);
-function pay(p,o,c){G.f[o].cr-=c.cr;if(c.ore)p.ore-=c.ore}
+function pay(p,o,c){G.f[o].cr-=c.cr;if(c.ore)p.ore-=c.ore;if(c.cry)G.f[o].cry-=c.cry}
 function fitSta(s){const old=s.mhp,n=shSt(s).hp;s.mhp=n;s.hp=Math.min(n,s.hp+Math.max(0,n-old))}
 function buildSta(p,o){if(!canSta(p,o))return null;pay(p,o,staPay(p,o,STA_UP[1]));const s=addShip(o,'est',p);s.slv=1;s.mods=[];s.name='Estación '+p.name;s.mhp=s.hp=shSt(s).hp;return s}
 function staUpWhy(s){const L=s.slv||1,n=STA_UP[L+1],p=P(s.at);if(!n)return 'Nivel máximo';if(n.req&&TL(s.owner,n.req[0])<n.req[1])return `Requiere ${TECH[n.req[0]].n} ${n.req[1]}`;if(!payable(p,s.owner,staPay(p,s.owner,n)))return 'Faltan recursos';return ''}
 function upSta(s){if(staUpWhy(s))return false;const p=P(s.at);pay(p,s.owner,staPay(p,s.owner,STA_UP[s.slv+1]));s.slv++;fitSta(s);return true}
-function modWhy(s,k){const p=P(s.at);if(s.mods.includes(k))return 'Ya instalado';if(s.mods.length>=s.slv)return 'Sin huecos: mejora la estación';if(!payable(p,s.owner,staPay(p,s.owner,STA_MOD)))return 'Faltan recursos';return ''}
+function modWhy(s,k){const p=P(s.at);if(k==='col'&&!isGas(p))return 'Solo en gigantes gaseosos';if(s.mods.includes(k))return 'Ya instalado';if(s.mods.length>=s.slv)return 'Sin huecos: mejora la estación';if(!payable(p,s.owner,staPay(p,s.owner,STA_MOD)))return 'Faltan recursos';return ''}
 function addMod(s,k){if(!STAMOD[k]||modWhy(s,k))return false;const p=P(s.at);pay(p,s.owner,staPay(p,s.owner,STA_MOD));s.mods.push(k);fitSta(s);return true}
 // Posturas de flota, veteranía, almirantes y tropas
 const POSTS={agr:{n:'Agresiva',d:'Combate con normalidad.'},def:{n:'Defensiva',d:'−20 % de daño recibido y −10 % de ataque.'},eva:{n:'Evasiva',d:'Se retira a tu planeta más cercano si el enemigo es claramente más fuerte.'},ase:{n:'Asedio',d:'En órbita de un planeta enemigo sin naves que lo defiendan: −50 % de producción, la población baja y se pierden edificios.'}};
@@ -338,7 +338,7 @@ const SIZES={s:{n:'Pequeña',pl:30,w:1100,h:800},m:{n:'Media',pl:54,w:1400,h:100
 const SHAPES={disco:'Disco',espiral:'Espiral',anillo:'Anillo',cumulos:'Cúmulos'};
 const DIFF={facil:{n:'Fácil',d:'Los rivales ingresan e investigan un 25 % menos.',inc:.75,sci:.75,cr:300},
  normal:{n:'Normal',d:'Los rivales juegan con tus mismas reglas.',inc:1,sci:1,cr:450},
- dificil:{n:'Difícil',d:'Los rivales ingresan un 25 % más e investigan un 20 % más.',inc:1.25,sci:1.2,cr:600},
+ dificil:{n:'Difícil',d:'Los rivales ingresan un 18 % más e investigan un 15 % más.',inc:1.18,sci:1.15,cr:550},
  brutal:{n:'Brutal',d:'Los rivales ingresan un 50 % más, investigan un 45 % más y empiezan con más créditos.',inc:1.5,sci:1.45,cr:800}};
 const LANES_OPT={libre:'Espacio libre',rutas:'Rutas estelares'};
 const CRISIS_OPT={on:'Activa',off:'Desactivada'};
@@ -434,6 +434,16 @@ const FAIRGOOD=4;
 
 function names(n){const sy=['ka','ri','zon','te','vel','mar','os','ul','den','sa','tor','qui','lun','ax','be','ne','fi','ra','go','ish','dra','me','co','pha','yr'];const out=new Set();while(out.size<n){let s='';const k=2+(RNG()<.4);for(let i=0;i<k;i++)s+=sy[RNG()*sy.length|0];s=s[0].toUpperCase()+s.slice(1);if(RNG()<.16)s+=' '+['II','IV','Prime','Menor','VII'][RNG()*5|0];out.add(s)}return[...out]}
 
+// Galaxia guiada del tutorial: pequeña, sin amenazas y con tres mundos cercanos a medida; se guarda aparte de tus partidas
+function newTutorial(){
+ newGame(0,{size:'s',rivals:1,crisis:'off',diff:'facil',seed:'TUTORIAL',vic:Object.assign({},DEFVIC),limit:200,tuto:true});
+ const h=homeP();G.ships=G.ships.filter(s=>s.owner>=0);
+ const [a,b,c]=G.planets.filter(p=>p.owner<0).sort((x,y)=>dst(x,h)-dst(y,h));
+ Object.assign(a,{ptype:'continental',temp:52,feats:[],size:7,dOre:1400,ore:30,spec:null});
+ Object.assign(b,{ptype:'gaseoso',temp:60,feats:[],size:8,ore:0,dOre:0});
+ Object.assign(c,{ptype:'yermo',temp:30,feats:['anillos'],size:6,dOre:2000,ore:60,spec:null});
+ G.tuto={target:a.id,gas:b.id,rich:c.id};
+ G.f[1].cr=0;updVis();save()}
 function newGame(race,opt){
  opt=Object.assign({},DEFOPT,opt);opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;opt.rivals=Math.max(1,Math.min(RACES.length-1,+opt.rivals||3));if(!opt.seed)opt.seed=newSeed();
  const sz=SIZES[opt.size]||SIZES.m;W=sz.w;H=sz.h;RNG=seeded(opt.seed+'|'+opt.size+'|'+opt.shape+'|'+opt.rivals);
@@ -456,6 +466,7 @@ function newGame(race,opt){
   if(RNG()<.5){const f=RNG()<.07?'hogar':hFeats[RNG()*hFeats.length|0];p.feats.push(f);
    if(RNG()<.2){const f2=hFeats[RNG()*hFeats.length|0];if(f2!==f&&!(f==='hogar'&&f2==='toxica'))p.feats.push(f2)}}
  }
+ {const CR=seeded(opt.seed+'|cristal');for(const p of planets)p.dCry=isGas(p)?1500:homes.includes(p)?600:(CR()<.28?Math.round(250+CR()*650):0)}
  const lanes=opt.lanes==='rutas'?genLanes(planets):[];
  const nNeb=({s:2,m:3,l:4})[opt.size]||3,nebs=[];
  for(let i=0;i<nNeb;i++){const x=Math.round(rnd(160,W-160)),y=Math.round(rnd(160,H-160)),r=Math.round(rnd(105,155));if(homes.every(h=>Math.hypot(h.x-x,h.y-y)>r+70))nebs.push({x,y,r})}
@@ -464,7 +475,7 @@ function newGame(race,opt){
   const a=cands[RNG()*cands.length|0],far=cands.filter(p=>p.id!==a.id&&dst(a,p)>W*.5).sort((x,y)=>dst(a,y)-dst(a,x));
   const b=far[Math.min(far.length-1,RNG()*Math.min(4,far.length)|0)];if(b){worms.push([a.id,b.id]);usedW.add(a.id);usedW.add(b.id)}}
  RNG=Math.random;
- G={turn:1,W,H,opt,planets,lanes,nebs,worms,ships:[],f:rs.map((r,i)=>({id:i,race:r,cr:i?DIFF[opt.diff].cr:400,alive:true,tech:{prop:0,arm:0,def:0,ind:0,bio:0},res:i?null:'ind',rp:0,coh:0,doc:[],asc:null,edicts:[],relics:[],loadout:{w:['laser','cinetica','misil'][r%3],d:['escudo','blindaje','punto'][r%3]}})),known:{},visited:{},events:[],battles:[],log:[],nid:1,over:null};
+ G={turn:1,W,H,opt,planets,lanes,nebs,worms,ships:[],f:rs.map((r,i)=>({id:i,race:r,cr:i?DIFF[opt.diff].cr:400,alive:true,tech:{prop:0,arm:0,def:0,ind:0,bio:0},res:i?null:'ind',rp:0,cry:20,coh:0,doc:[],asc:null,edicts:[],relics:[],loadout:{w:['laser','cinetica','misil'][r%3],d:['escudo','blindaje','punto'][r%3]}})),known:{},visited:{},events:[],battles:[],log:[],nid:1,over:null};
  homes.forEach((b,i)=>{const ht=RACES[rs[i]].temp;
   Object.assign(b,{owner:i,temp:ht,ptype:ht>=40&&ht<=60?'continental':tempType(ht,b.id),feats:[],spec:null,terra:false,size:9,pop:260,mines:22,fac:22,labs:5,def:12,yard:true,tax:10,ore:320,fuel:300,dOre:2500,dFuel:1800});
   addShip(i,'exp',b);const c=addShip(i,'col',b);take(c,b,'pop',60);take(c,b,'ore',40)});
@@ -490,7 +501,7 @@ const inSup=(o,x,y)=>o<0||supSrc(o).some(q=>Math.hypot(q.x-x,q.y-y)<=q.r);
 const supplied=s=>s.owner<0||!!T[s.type].fixed||(s.at!=null&&isGas(P(s.at)))||inSup(s.owner,s.x,s.y);
 // mantenimiento: cada nave cuesta un 3 % de su precio por turno, pero las que caben en la capacidad naval (4 + 1 por planeta) no pagan;
 // las estaciones pagan siempre la mitad por nivel
-const UPK=.03;
+const UPK=.04;
 const upkOf=s=>{const t=T[s.type];return t.npc||s.owner<0?0:t.cr*UPK*(t.fixed?.5*(s.slv||1):1)*B(s.owner,'ship')};
 const navCap=o=>4+G.planets.filter(p=>p.owner===o).length;
 function upkeep(o){let st=0,tot=0,n=0;for(const s of G.ships){if(s.owner!==o)continue;if(isSta(s))st+=upkOf(s);else{tot+=upkOf(s);n++}}
@@ -499,13 +510,20 @@ function moment(m,c){if(!G.moments)G.moments=[];G.moments.push({t:G.turn,m,c:c||
 function log(m,c,p,b){G.log.unshift({t:G.turn,m,c:c||'',p:p==null?null:p,b:b==null?null:b});if(G.log.length>90)G.log.length=90}
 const room=s=>T[s.type].cargo-s.cargo.pop-s.cargo.ore;
 function take(s,p,k,n){n=Math.floor(Math.max(0,Math.min(n,room(s),k==='pop'?p.pop-5:p.ore)));if(n<=0)return 0;s.cargo[k]+=n;p[k]-=n;return n}
-function unload(s,p){
+const COL_MIN=10;
+// descarga parcial: np colonos y no mineral (sin indicar, toda la carga). Una colonia nueva exige COL_MIN colonos como mínimo
+function unload(s,p,np,no){
  if(isGas(p)||(p.owner>=0&&p.owner!==s.owner))return false;
- if(p.owner<0){if(s.cargo.pop<=0)return false;const sa=staAt(p);if(sa&&sa.owner!==s.owner){if(s.owner===0)log(`No puedes colonizar ${p.name}: la estación de ${empA(sa.owner)} reclama el sistema.`,'r',p.id);return false}p.owner=s.owner;p.tax=10;p.built=false;p.spec=null;p.terra=false;if(s.owner===0){log(`Has fundado una colonia en ${p.name} (habitabilidad ${Math.round(hab(p,0)*100)} %).`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,col(0));if(typeof playSfx==='function')playSfx('col')}}
- p.pop+=s.cargo.pop;p.ore+=s.cargo.ore;s.cargo.pop=0;s.cargo.ore=0;return true}
-const canAfford=(p,c)=>G.f[p.owner].cr>=c.cr&&p.ore>=c.ore;
+ const cl=(v,m)=>v==null?m:Math.min(m,Math.max(0,Math.floor(+v)||0));np=cl(np,s.cargo.pop);no=cl(no,s.cargo.ore);
+ if(np+no<=0)return false;
+ if(p.owner<0){if(np<=0||np<Math.min(COL_MIN,s.cargo.pop))return false;const sa=staAt(p);if(sa&&sa.owner!==s.owner){if(s.owner===0)log(`No puedes colonizar ${p.name}: la estación de ${empA(sa.owner)} reclama el sistema.`,'r',p.id);return false}p.owner=s.owner;p.tax=10;p.built=false;p.spec=null;p.terra=false;if(s.owner===0){log(`Has fundado una colonia en ${p.name} (habitabilidad ${Math.round(hab(p,0)*100)} %).`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,col(0));if(typeof playSfx==='function')playSfx('col')}}
+ p.pop+=np;p.ore+=no;s.cargo.pop-=np;s.cargo.ore-=no;return true}
+// ajusta la carga de la nave en un planeta propio hasta «to» unidades a bordo (carga o descarga)
+function setCargo(s,p,k,to){if(p.owner!==s.owner||isGas(p))return 0;const cur=s.cargo[k];to=Math.max(0,Math.floor(+to)||0);
+ if(to>cur)return take(s,p,k,to-cur);const g=Math.min(cur,cur-to);s.cargo[k]-=g;p[k]+=g;return -g}
+const canAfford=(p,c)=>G.f[p.owner].cr>=c.cr&&p.ore>=c.ore&&(G.f[p.owner].cry||0)>=(c.cry||0);
 function buildStr(p,k,n){const c=strCost(p.owner,k),f=G.f[p.owner];let d=0;for(let i=0;i<n;i++){const lim=k==='def'?capDef(p):cap(p),cur=k==='def'?Math.ceil(p.def):p[k];if(cur>=lim||!canAfford(p,c))break;f.cr-=c.cr;p.ore-=c.ore;p[k]++;d++}return d}
-function buildShip(p,type){const c=shipCost(p,type);if(!canBuildHere(p)||!unl(p.owner,type)||!canAfford(p,c))return null;G.f[p.owner].cr-=c.cr;p.ore-=c.ore;p.built=(p.built|0)+1;p.lastShip=type;return addShip(p.owner,type,p)}
+function buildShip(p,type){const c=shipCost(p,type);if(!canBuildHere(p)||!unl(p.owner,type)||!canAfford(p,c))return null;G.f[p.owner].cr-=c.cr;p.ore-=c.ore;if(c.cry)G.f[p.owner].cry-=c.cry;p.built=(p.built|0)+1;p.lastShip=type;return addShip(p.owner,type,p)}
 function queueShip(p,type){if(!p.yard||!unl(p.owner,type))return false;if(!p.queue)p.queue=[];if(p.queue.length>=8)return false;p.queue.push(type);p.lastShip=type;return true}
 function autoExplore(s,taken){
  if(!s.auto||s.owner!==0||s.dest!=null||s.at==null)return false;
@@ -519,6 +537,9 @@ function autoExplore(s,taken){
  s.dest=tg.id;s.goal=tg.id;s.cap=null;busy.add(tg.id);return true}
 // importar mineral a un planeta propio, a precio fijo
 const ORE_P=3,ORE_LOT=100;
+const CRY_P=10,CRY_COL=5,CRY_MINE=.05;
+function buyCry(o,n){const c=n*CRY_P;if(n<=0||G.f[o].cr<c)return false;G.f[o].cr-=c;G.f[o].cry=(G.f[o].cry||0)+n;return true}
+const cryRate=o=>G.planets.filter(p=>p.owner===o&&p.dCry>0).reduce((a,p)=>a+Math.min(p.dCry,mineRate(p)*CRY_MINE),0)+G.ships.filter(s=>s.owner===o&&isSta(s)&&(s.mods||[]).includes('col')).reduce((a,s)=>{const p=P(s.at);return a+(p&&p.dCry>0?Math.min(p.dCry,CRY_COL):0)},0);
 function buyOre(p,n){const c=n*ORE_P;if(p.owner<0||n<=0||G.f[p.owner].cr<c)return false;G.f[p.owner].cr-=c;p.ore+=n;return true}
 function buildYard(p){if(p.yard||!canAfford(p,COST.yard))return false;G.f[p.owner].cr-=COST.yard.cr;p.ore-=COST.yard.ore;p.yard=true;return true}
 function buildTerra(p){const c=terraCost(p.owner);if(!canTerra(p))return false;G.f[p.owner].cr-=c.cr;p.ore-=c.ore;p.terra=true;return true}
@@ -543,6 +564,7 @@ function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
  if(sg){p.pop*=.97;if(Math.random()<.3){const k=['mines','fac','labs'].sort((a,b)=>p[b]-p[a])[0];if(p[k]>0)p[k]--}}
  const mo=Math.min(p.dOre,m*.6);
  p.ore+=mo;p.dOre-=mo;
+ if(p.dCry>0){const cc=Math.min(p.dCry,m*CRY_MINE);p.dCry-=cc;f.cry=(f.cry||0)+cc}
  const inc=income(p)*(sg?.5:1);f.cr+=p.owner?inc*DF().inc:inc;
  stepSurface(p);
  if(p.terra){const trg=RC(p.owner).temp,df=trg-p.temp,rate=hasAsc(p.owner,'biologica')?10:5;if(df)p.temp+=Math.sign(df)*Math.min(rate,Math.abs(df));syncType(p);
@@ -674,6 +696,7 @@ function ai(o){
    else if(p.dOre>1200&&cnt('minero')<2)p.spec='minero';
    else if(p.fac>=12&&cnt('industrial')<2)p.spec='industrial'}}
  // si sobra dinero, compra mineral para sus astilleros (igual que el jugador)
+ if(f.cr>900&&(f.cry||0)<60)buyCry(o,Math.min(40,Math.floor((f.cr-800)/CRY_P)));
  if(f.cr>1200)for(const y of mine.filter(p=>p.yard&&p.ore<250)){const n=Math.min(250-y.ore,Math.floor((f.cr-1000)/ORE_P));if(n>0)buyOre(y,n)}
  const cols=myS.filter(s=>s.type==='col'),free=G.planets.filter(p=>p.owner<0&&!isGas(p)&&!(staAt(p)&&staAt(p).owner!==o));
  let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
@@ -683,7 +706,7 @@ function ai(o){
  for(const y of mine.filter(p=>p.yard&&(!wantGate||(p!==gp&&f.cr>GATE.cr+400)))){
   if(cols.length<Math.min(3,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
   else if(G.turn>12&&nWar>=3&&nTro<Math.min(3,1+Math.floor(nWar/5))&&f.cr>T.tro.cr+60){if(buildShip(y,'tro'))nTro++}
-  else if(G.turn>4){const best=['aco','des','cru','fra'].find(k=>unl(o,k)&&y.ore>=shipCost(y,k).ore)||'fra';if(!buildShip(y,best)&&G.turn%3===0&&f.cr>shipCost(y,'fra').cr*2)buildShip(y,'fra')}}
+  else if(G.turn>4){const best=['aco','des','cru','fra'].find(k=>unl(o,k)&&y.ore>=shipCost(y,k).ore&&(f.cry||0)>=shipCost(y,k).cry)||'fra';if(!buildShip(y,best)&&G.turn%3===0&&f.cr>shipCost(y,'fra').cr*2)buildShip(y,'fra')}}
  if(f.cr>700){const c=mine.find(p=>!p.yard&&p.pop>80&&p.ore>=150);if(c)buildYard(c)}
  // estaciones: una nueva en el planeta más expuesto y módulos o mejoras para las que hay
  if(f.cr>480&&staCount(o)<maxSta(o)){const foes=G.planets.filter(q=>q.owner>=0&&q.owner!==o);const cp=mine.filter(p=>!staAt(p)&&p.pop>60&&canSta(p,o)).sort((a,b)=>Math.min(...foes.map(q=>dst(a,q)),9e9)-Math.min(...foes.map(q=>dst(b,q)),9e9))[0];if(cp)buildSta(cp,o)}
@@ -754,11 +777,10 @@ function ai(o){
 
 function endTurn(){
  if(G.over)return;closeCtx();const mark=G.log[0];
- diplo();
- stepThreats();
+ if(!isTuto()){diplo();stepThreats()}
  {const taken=new Set(G.ships.filter(s=>s.owner===0&&s.auto&&s.dest!=null).map(s=>s.dest));
   for(const s of G.ships)if(s.owner===0&&s.auto&&s.dest==null&&s.at!=null)autoExplore(s,taken)}
- for(let i=1;i<G.f.length;i++)if(G.f[i].alive)ai(i);
+ if(!isTuto())for(let i=1;i<G.f.length;i++)if(G.f[i].alive)ai(i);
  move();
  for(const p of G.planets)battle(p);
  let inc=0;for(const p of G.planets)if(p.owner>=0){const r=econ(p);if(p.owner===0)inc+=r}
@@ -784,6 +806,7 @@ function endTurn(){
   if(s.owner===0&&!s.oos)log(`${s.name} está fuera de suministro: sufrirá desgaste hasta volver cerca de tus planetas o estaciones.`,'r',s.at??s.dest);
   s.oos=1;if(s.hp>s.mhp*SUP_MIN)s.hp=Math.max(s.mhp*SUP_MIN,s.hp-s.mhp*SUP_W)}
  // estaciones: se reparan solas y el Muelle repara a las naves propias en órbita
+ for(const a of G.ships.filter(s=>isSta(s)&&(s.mods||[]).includes('col'))){const gp=P(a.at);if(gp&&gp.dCry>0){const cc=Math.min(gp.dCry,CRY_COL);gp.dCry-=cc;G.f[a.owner].cry=(G.f[a.owner].cry||0)+cc}}
  for(const a of G.ships.filter(isSta)){a.hp=Math.min(a.mhp,a.hp+a.mhp*.1);if(a.mods.includes('mue'))for(const s of G.ships)if(s.owner===a.owner&&s.at===a.at&&!isSta(s)){s.hp=Math.min(s.mhp,s.hp+s.mhp*.25)}}
  for(const a of G.ships.filter(s=>s.adm&&s.adm.t==='log'))for(const s of G.ships)if(s.owner===a.owner&&(a.at!=null?s.at===a.at:s.at==null&&Math.abs(s.x-a.x)<1&&Math.abs(s.y-a.y)<1))s.hp=Math.min(s.mhp,s.hp+s.mhp*.1);
  const was=G.f.map(f=>f.alive);
@@ -791,7 +814,7 @@ function endTurn(){
  G.f.forEach((f,i)=>{if(i&&was[i]&&!f.alive){log(`${EmpA(i)} ${vb(i,'ha','han',1)} sido eliminad${ag(i)} de la galaxia.`,'g');moment(`${NameOf(i)} ${vb(i,'desaparece','desaparecen')} de la galaxia.`)}});
  {const np=G.planets.filter(p=>p.owner===0).length,mx=G.stats.maxPl||1;if(np>mx){for(const m of [2,5,10,20,30,50,75])if(mx<m&&np>=m)moment(m===2?'Fundas tu primera colonia.':`Tu imperio alcanza ${m} planetas.`,'g');G.stats.maxPl=np}}
  G.turn++;
- stepCouncil();stepChains();stepCrisis();empireEvent();checkMissions();
+ if(!isTuto()){stepCouncil();stepChains();stepCrisis();empireEvent()}checkMissions();
  log(`Turno ${G.turn}: ${inc<0?'−':'+'}${fmt(Math.abs(inc))} créditos (tras el mantenimiento) y +${fmt(rpOf(0))} de investigación.`);
  checkVictory();record();
  updVis();save();pruneSel();render();toasts(mark?G.log.slice(0,G.log.indexOf(mark)):G.log.slice());
@@ -800,11 +823,12 @@ function endTurn(){
 function showEnd(){const w=G.over==='win',k=endKind();$('#endt').textContent=w?(VIC[k]?VIC[k].v:'Victoria'):'Derrota';$('#endt').className=w?'good':'bad';$('#endp').textContent=endText();stFin=true;$('#ends').innerHTML=statsHTML();$('#bcont2').hidden=!(w&&k!=='conq');$('#endc').hidden=false;drawStat()}
 const SLOTK=i=>'imperios-vacio-slot-'+i;
 const validSave=d=>!!(d&&Array.isArray(d.planets)&&Array.isArray(d.ships)&&Array.isArray(d.f)&&d.f[0]&&d.f[0].tech);
-function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
+const isTuto=()=>!!(G&&G.opt&&G.opt.tuto);
+function save(){try{localStorage.setItem(isTuto()?KEY+'-tuto':KEY,JSON.stringify(G))}catch(e){}}
 function loadGame(){try{const d=JSON.parse(localStorage.getItem(KEY));if(validSave(d))return d}catch(e){}return null}
 function slotInfo(i){try{const raw=localStorage.getItem(SLOTK(i));if(!raw)return null;const w=JSON.parse(raw),g=w.g||w;if(!validSave(g))return null;
  return{t:g.turn,race:g.f[0].race,pl:g.planets.filter(p=>p.owner===0).length,over:g.over,at:w.at||null}}catch(e){return null}}
-function saveSlot(i){if(!G)return false;try{localStorage.setItem(SLOTK(i),JSON.stringify({at:Date.now(),g:G}));return true}catch(e){return false}}
+function saveSlot(i){if(!G||isTuto())return false;try{localStorage.setItem(SLOTK(i),JSON.stringify({at:Date.now(),g:G}));return true}catch(e){return false}}
 function loadSlot(i){try{const raw=localStorage.getItem(SLOTK(i));if(!raw)return null;const w=JSON.parse(raw),g=w.g||w;return validSave(g)?g:null}catch(e){return null}}
 function delSlot(i){try{localStorage.removeItem(SLOTK(i))}catch(e){}}
 function exportJson(){if(!G)return '';return JSON.stringify({juego:'Imperios del Vacío',version:2,fecha:new Date().toISOString(),estado:G})}

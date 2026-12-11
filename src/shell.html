@@ -126,6 +126,7 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .tech{background:var(--pan2);border:1px solid rgba(36,76,94,.55);border-radius:5px;padding:11px 12px;margin-bottom:8px}
 .tech.on{border-color:var(--ac);box-shadow:inset 0 0 14px color-mix(in srgb,var(--ac) 12%,transparent)}
 .th{display:flex;justify-content:space-between;align-items:center;gap:10px}.th span{color:var(--dim);font-size:12.5px;white-space:nowrap}
+.tech.tcl{border-left:4px solid var(--tc)}.tech.tcl.on{border-color:var(--tc);box-shadow:inset 0 0 14px color-mix(in srgb,var(--tc) 14%,transparent)}.tech.tcl .th b{display:flex;align-items:center;gap:7px;color:var(--tc)}.tech.tcl .th b .i{width:18px;height:18px}.tech.tcl .pips i.f{background:var(--tc);box-shadow:0 0 6px color-mix(in srgb,var(--tc) 45%,transparent)}.tech.tcl .meter i{background:var(--tc)}
 .pips{display:flex;gap:3px;margin:8px 0}.pips i{flex:1;height:5px;border-radius:2px;background:#183344}.pips i.f{background:var(--ac);box-shadow:0 0 6px color-mix(in srgb,var(--ac) 45%,transparent)}
 .bar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 2em;align-items:center;gap:10px;padding:3px 0;font-size:13.5px}
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
@@ -284,6 +285,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .ttr{display:flex;justify-content:space-between;gap:14px;padding:1px 0}.ttr span{color:var(--dim)}.ttr b{font-variant-numeric:tabular-nums}.ttr.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}.ttr.tot span{color:var(--ink)}
 .ttn{color:var(--dim);font-size:11.5px;line-height:1.35;margin-top:7px!important}
 .tile.bld .bc{margin:4px 0 7px}.tile.bld .meter{margin:5px 0 2px}.btns2{display:flex;gap:5px}
+.xfer{display:grid;gap:6px}.xr{display:flex;justify-content:space-between;gap:10px;font-size:13px}.xr span{color:var(--dim)}.xr span b{color:var(--ink)}.xp{display:flex;gap:4px}.xp button{flex:1;min-height:28px;padding:0;font-size:12px}
 .ptabs{position:sticky;top:-15px;z-index:3;background:var(--pan);margin:10px -15px 12px;padding:8px 15px;border-bottom:1px solid var(--line)}
 .shl{display:grid;gap:6px}
 .shc{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;text-align:left;padding:9px 10px;height:auto;font-weight:400;align-items:start}
@@ -346,6 +348,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <div class="tbtns">
    <button class="pri" id="tcont">Continuar<small id="tcontd"></small></button>
    <button id="tnew">Nueva partida</button>
+   <button id="ttut">Tutorial<small id="ttutd">Galaxia guiada · no afecta a tus partidas</small></button>
    <button id="tweek">Desafío semanal<small id="tweekd"></small></button>
    <button id="tsaves">Partidas guardadas</button>
    <button id="tach">Logros<small id="tachd"></small></button>
