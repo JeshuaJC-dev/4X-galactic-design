@@ -279,6 +279,12 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px}
 .og h3{margin:12px 0 6px}
 .cmps{display:flex;flex-wrap:wrap;gap:4px 10px;margin:-2px 0 10px}.cmp{display:flex;align-items:center;gap:4px;font-size:13px}.seg.post button{min-height:34px;font-size:13px}.lnk{background:none;border:0;padding:0;min-height:0;color:var(--ac);text-decoration:underline;font:inherit;cursor:pointer}
+.ptabs{position:sticky;top:-15px;z-index:3;background:var(--pan);margin:10px -15px 12px;padding:8px 15px;border-bottom:1px solid var(--line)}
+.shl{display:grid;gap:6px}
+.shc{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;text-align:left;padding:9px 10px;height:auto;font-weight:400;align-items:start}
+.shc.lock{opacity:.6}.shc .shb{display:grid;gap:4px;min-width:0}.shc b{font-size:14px}.shc small{color:var(--dim);font-size:12px;line-height:1.35}
+.shs{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12.5px}.shs b{color:var(--ink)}
+.shp{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-weight:700;font-size:13px;border-top:1px solid var(--line);padding-top:5px}.shp .bad{color:var(--bad)}.shp small{font-weight:400}.shp em{margin-left:auto;font-style:normal;color:var(--ac);font-size:12px}
 .tile.sta{display:flex;flex-direction:column;gap:6px}.tile.sta .kv{margin:0}.mods{display:flex;flex-wrap:wrap;gap:4px}
 .tile.bio,.tile.obs{margin-bottom:6px;display:flex;flex-direction:column;gap:3px}.tile.obs{border-color:rgba(255,123,107,.35)}
 .tile.adm b{color:#f4c14e}
@@ -1784,7 +1790,7 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
  const plBody=fold.pl?'':ps.map(pr_).join('');
  const flBody=fold.fl?'':(civ.map(sr).join('')+warRows.join('')||'<p class="note" style="padding:0 8px">Sin naves.</p>');
  $('#ol').innerHTML=`<button class="ofind" data-a="find"><span>Buscar planeta o flota…</span><kbd>Ctrl+F</kbd></button>`+oh('mis','Objetivos',(G.stats.mis||0)+' cumplidos')+misBody+oh('pl','Planetas',ps.length)+plBody+oh('fl','Flotas y naves',ss.length)+flBody}
-const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id):'');
+const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id)+(sel.k==='p'?plTab:''):'');
 function renderSide(){let h='';
  if(view==='sel'){if(sel&&sel.k==='p')h=planetHTML(P(sel.id));else{const ss=selShips();h=ss.length===1?shipHTML(ss[0]):ss.length?groupHTML(ss):''}if(!h)view=null}
  else if(view==='emp')h=empHTML();else if(view==='sci')h=sciHTML();else if(view==='doc')h=docHTML();else if(view==='log')h=logHTML();else if(view==='dip')h=dipHTML();else if(view==='vic')h=vicHTML();
@@ -1828,7 +1834,7 @@ function staHTML(p){const sa=staAt(p),cst=c=>`${c.cr} cr${c.ore?' + '+c.ore+' mi
   return h+'</div>'}
  if(!(p.owner===0||(p.owner<0&&G.ships.some(s=>s.at===p.id&&s.owner===0&&!isSta(s)))))return '';
  const w=staWhy(p,0),c=staPay(p,0,STA_UP[1]);
- return `<h3>Estación orbital</h3><div class="tile sta"><b>Construir estación orbital</b><small>${p.owner===0?'Defiende el planeta con su propio armamento y admite módulos: baterías, muelle, radar o lonja comercial.':'Puesto avanzado: reclama el sistema (nadie más podrá colonizarlo), amplía tus sensores y admite módulos. Sin mineral local, se paga en créditos.'} Tienes ${staCount(0)} de ${maxSta(0)} (una más por cada 4 planetas).</small><div class="btns"><button data-a="sta" ${w?'disabled':''}>${w&&w!=='Faltan recursos'?w:'Construir · '+cst(c)}</button></div></div>`}
+ return `<h3>Estación orbital</h3><div class="tile sta"><b>Construir estación orbital</b><small>${p.owner===0?'Es una base fija en órbita: dispara a los enemigos que ataquen el planeta (casco 180, ataque 10 en nivel 1), amplía tus sensores y tu zona de suministro, y admite módulos: Baterías (más daño y casco), Muelle (repara naves), Radar o Lonja (comercio). Paga mantenimiento cada turno y no puede moverse.':'Puesto avanzado: reclama el sistema (nadie más podrá colonizarlo), amplía tus sensores y admite módulos. Sin mineral local, se paga en créditos.'} Tienes ${staCount(0)} de ${maxSta(0)} (una más por cada 4 planetas).</small><div class="btns"><button data-a="sta" ${w?'disabled':''}>${w&&w!=='Faltan recursos'?w:'Construir · '+cst(c)}</button></div></div>`}
 function surfHTML(p){const f=G.f[0],bi=p.bio&&BIOS[p.bio];if(!bi&&!(p.obs||[]).length&&!(p.errT>G.turn))return '';
  const cst=c=>`${c.cr} cr${c.ore?' + '+c.ore+' min':''}`;let h='<h3>Superficie</h3>';
  if(bi){const st=p.bioSt,bt=(a,lbl,c,why)=>{const ok=canBio(p,a);return `<button data-a="bio" data-k="${a}" ${ok?'':'disabled'} title="${ok?'':why||'Faltan recursos'}">${lbl} · ${cst(c)}</button>`};
@@ -1876,6 +1882,13 @@ function orbitHTML(p){const ss=G.ships.filter(s=>s.at===p.id&&visS.has(s.id));if
  const canAny=upg.some(s=>canAfford(p,upgradeCost(s,p)));
  return `<h3>En órbita</h3>${mine.length>1||upg.length?`<div class="acts" style="margin:0 0 6px">${mine.length>1?`<button data-a="selall" data-id="${p.id}">Seleccionar mis ${mine.length} naves</button>`:''}${upg.length?`<button data-a="upgall" data-id="${p.id}" ${canAny?'':'disabled'}>Mejorar ${upg.length} nave${upg.length>1?'s':''} <small>${upgCost.cr} cr · ${upgCost.ore} min</small></button>`:''}</div>`:''}<div class="list">${ss.map(lrow).join('')}</div>`}
 function sendHTML(p){const mv=movers();if(!mv.length||mv.every(s=>s.at===p.id))return '';const tr=trip(mv,p);return `<div class="acts"><button class="pri" data-a="ctxmove" data-id="${p.id}">Enviar ${mv.length>1?'la flota':mv[0].name} aquí · ${tr.n} t</button></div>${!tr.ok?'<p class="note bad">Alguna nave no tiene ruta hasta aquí.</p>':!tr.sup?'<p class="note bad">Fuera de tu zona de suministro: las naves sufrirán desgaste.</p>':''}`}
+const SHIPD={exp:'Explora y revela planetas. Sin armas: huye del combate.',col:'Lleva colonos para fundar colonias en mundos libres.',car:'Transporta colonos o mineral entre planetas.',tro:'Ocupa planetas poblados enemigos (hacen falta varios). Sin armas.',fra:'Guerra ligera: barata y rápida. Escolta y caza piratas.',cru:'Guerra media: buen equilibrio de casco y ataque.',des:'Guerra pesada: mucho daño y bastante velocidad.',aco:'Buque insignia: casco y daño enormes, pero lento y muy caro.'};
+function shipCard(p,id,q,qFull){const t=T[id],s=st(id,0),c=shipCost(p,id),u=unl(0,id),f=G.f[0],upk=upkOf({type:id,owner:0});
+ const now=u&&canBuildHere(p)&&!q.length&&canAfford(p,c),canQ=u&&!now&&!qFull,why=!u?'Requiere '+reqTxt(id):!canBuildHere(p)?'Límite de naves de este turno: se pondrá en cola':f.cr<c.cr&&p.ore<c.ore?'Faltan créditos y mineral':f.cr<c.cr?'Faltan créditos':p.ore<c.ore?'Faltan minerales':'';
+ const act=now?'Construir ahora':canQ?(why||'Poner en cola'):'Cola llena';
+ return `<button class="shc${u?'':' lock'}" data-a="ship" data-id="${id}" ${now||canQ?'':'disabled'}><span class="shi">${shipSvg(id,u?col(0):'#56607a',34)}</span><span class="shb"><b>${t.n}</b><small>${SHIPD[id]||''}</small>`+
+  (u?`<span class="shs"><span title="Daño por ronda de combate (hasta 10 rondas por batalla)">${t.atk?'⚔ Daño <b>'+s.atk+'</b>':'⚔ Sin armas'}</span><span title="Puntos de casco">♥ Casco <b>${s.hp}</b></span><span title="Alcance por turno">➤ Vel. <b>${s.spd}</b></span>${t.cargo?`<span>▣ Bodega <b>${t.cargo}</b></span>`:`<span>◎ Sensores <b>${s.scan}</b></span>`}</span>
+  <span class="shp"><span class="${f.cr>=c.cr?'':'bad'}">${c.cr} cr</span><span class="${p.ore>=c.ore?'':'bad'}">${c.ore} min</span><small>mant. ${upk.toFixed(1)} cr/t</small><em>${act}</em></span>`:`<span class="shp"><small>Requiere ${reqTxt(id)}</small></span>`)+`</span></button>`}
 function planetHTML(p){
  const own=p.owner===0,k=G.known[p.id],o=own?0:k?k.o:null,pt=PTYPES[p.ptype]||PTYPES.continental;
  if(!own&&!k){
@@ -1886,22 +1899,26 @@ function planetHTML(p){
   <div class="kv" style="margin-top:12px"><div><small>Población máx. para ti</small><b>${maxPop(p,0)}k</b></div><div><small>Veta de mineral</small><b>${fmt(p.dOre)}</b></div>${k&&k.o>=0?`<div><small>Población</small><b>${k.pop}k</b></div><div><small>Defensas</small><b>${k.def}</b></div><div><small>Tropas para ocuparlo</small><b>${troopsNeed({pop:k.pop})?troopsNeed({pop:k.pop})+' transporte'+(troopsNeed({pop:k.pop})>1?'s':''):'ninguna'}</b></div>`:''}</div>${besieged(p)&&inR.has(p.id)?'<p class="note bad">Bajo asedio: produce la mitad y pierde población.</p>':''}
   <p class="note">${inR.has(p.id)?'Bajo la vigilancia de tus sensores.':'Datos del turno '+k.t+'.'}${!G.visited[p.id]&&k.o<0?' Sin visitar: puede esconder rasgos o anomalías.':''}${k.o<0?' Lleva un colonizador con colonos para fundar una colonia.':''}</p>`}${staHTML(p)}${orbitHTML(p)}`}
  const g=growth(p)*100,mp=maxPop(p),st_=stab(p),stLbl=st_>=75?'Próspero (+10 % prod.)':st_>=40?'Estable':st_>=25?'Inestable (−20 % prod.)':'¡Disturbios! (−20 % prod.)',stCls=st_>=75?'good':st_<40?'bad':'';
- let h=(besieged(p)?'<p class="note bad" style="margin:0 0 8px">⚠ Bajo asedio: produce la mitad, pierde población y edificios. Envía naves de guerra para romperlo.</p>':'')+`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard&&p.spec!=='astillero'?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sendHTML(p)}${yields(p)}${featBadges(p)}
+ const head=(besieged(p)?'<p class="note bad" style="margin:0 0 8px">⚠ Bajo asedio: produce la mitad, pierde población y edificios. Envía naves de guerra para romperlo.</p>':'')+`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard&&p.spec!=='astillero'?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sendHTML(p)}`;
+ const resumen=`${yields(p)}${featBadges(p)}
  <div class="ml"><span>Población ${fmt(p.pop)}k de ${mp}k</span><span>${g>0?'+':''}${g.toFixed(1)} % por turno</span></div><div class="meter"><i style="width:${Math.min(100,p.pop/mp*100)}%"></i></div>
  <div class="ml" style="margin-top:8px"><span>Estabilidad <b>${st_} %</b></span><span class="${stCls}">${stLbl}</span></div><div class="meter"><i style="width:${st_}%;background:${st_>=75?'var(--ok)':st_<40?'var(--bad)':'var(--warn)'}"></i></div>
  ${tempBar(p)}
  <h3 id="taxh">Impuestos ${p.tax} %</h3><input type="range" min="0" max="30" value="${p.tax}" data-a="tax" aria-label="Impuestos"><p class="note" id="taxn" style="margin-top:2px">${taxNote(p)}</p>
  <div class="kv" style="margin-top:12px"><div><small>Mineral</small><b>${fmt(p.ore)}</b></div><div><small>Veta restante</small><b>${fmt(p.dOre)}</b></div></div>
  <div class="acts imp" style="margin-top:6px"><button data-a="buyore" title="Importar: compra mineral a ${ORE_P} cr por unidad" ${G.f[0].cr>=ORE_LOT*ORE_P?'':'disabled'}>Importar ${ORE_LOT} min<small>${ORE_LOT*ORE_P} cr</small></button></div>
- ${tradeLine(p)}${specHTML(p)}${surfHTML(p)}${staHTML(p)}
- <h3>Construcción</h3><div class="tiles">${tile(p,'mines','Minas','Extraen mineral')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>
- <h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
- if(!p.yard)h+=`<div class="tile"><b>Construir astillero</b><small>Permite botar una nave por turno · ${COST.yard.cr} cr + ${COST.yard.ore} min</small><div class="btns"><button data-a="yard" ${canAfford(p,COST.yard)?'':'disabled'}>Construir</button></div></div>`;
- else{const q=p.queue||[],qFull=q.length>=8;
-  h+=`<div class="scards">${BUILDABLE.map(id=>{const t=T[id],s=st(id,0),c=shipCost(p,id),u=unl(0,id),now=u&&canBuildHere(p)&&!q.length&&canAfford(p,c),canQ=u&&!now&&!qFull;return `<button class="sc" data-a="ship" data-id="${id}" ${now||canQ?'':'disabled'}>${shipSvg(id,u?col(0):'#56607a',30)}<b>${t.n}</b><small>${u?`${c.cr} cr · ${c.ore} min${canQ?' · +cola':''}<br>${t.atk?'ataque '+s.atk:t.cargo?'bodega '+t.cargo:'sensores '+s.scan} · vel. ${s.spd}`:'Requiere '+reqTxt(id)}</small></button>`}).join('')}</div>`;
-  if(p.lastShip&&unl(0,p.lastShip))h+=`<div class="acts" style="margin-top:8px"><button data-a="qrep" ${qFull&&(!canBuildHere(p)||!canAfford(p,shipCost(p,p.lastShip)))?'disabled':''}>Repetir último (${T[p.lastShip].n})</button>${q.length>1?'<button data-a="qclr">Vaciar cola</button>':''}</div>`;
-  if(q.length)h+=`<h3>Cola de construcción (${q.length}/8)</h3><div class="qlist">${q.map((k,i)=>{const c=shipCost(p,k);return `<div class="qi"><span><small style="color:var(--dim)">#${i+1}</small>${shipSvg(k,col(0),18)}<b>${T[k].n}</b> <small style="color:var(--dim)">${c.cr} cr · ${c.ore} min</small></span><button data-a="qdel" data-i="${i}" aria-label="Quitar de la cola">×</button></div>`}).join('')}</div>`}
- return h+excHTML(p)+terraHTML(p)+megaHTML(p)+gateHTML(p)+orbitHTML(p)}
+ ${tradeLine(p)}${orbitHTML(p)}`;
+ const edif=`${specHTML(p)}<h3>Edificios</h3><div class="tiles">${tile(p,'mines','Minas','Extraen mineral')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>${staHTML(p)}`;
+ let ast=`<h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
+ if(!p.yard)ast+=`<div class="tile"><b>Construir astillero</b><small>Permite botar una nave por turno. Sin astillero no puedes construir ni mejorar naves aquí. · ${COST.yard.cr} cr + ${COST.yard.ore} min</small><div class="btns"><button data-a="yard" ${canAfford(p,COST.yard)?'':'disabled'}>Construir</button></div></div>`;
+ else{const q=p.queue||[],qFull=q.length>=8,fcr=G.f[0].cr;
+  ast+=`<p class="note" style="margin:0 0 8px">Tienes <b>${fmt(fcr)} cr</b> y <b>${fmt(p.ore)} min</b> en este planeta. El mantenimiento solo se paga por las naves que superen tu capacidad naval (${navCap(0)}); las estaciones pagan siempre.</p><div class="shl">${BUILDABLE.map(id=>shipCard(p,id,q,qFull)).join('')}</div>`;
+  if(p.lastShip&&unl(0,p.lastShip))ast+=`<div class="acts" style="margin-top:8px"><button data-a="qrep" ${qFull&&(!canBuildHere(p)||!canAfford(p,shipCost(p,p.lastShip)))?'disabled':''}>Repetir último (${T[p.lastShip].n})</button>${q.length>1?'<button data-a="qclr">Vaciar cola</button>':''}</div>`;
+  if(q.length)ast+=`<h3>Cola de construcción (${q.length}/8)</h3><div class="qlist">${q.map((k,i)=>{const c=shipCost(p,k);return `<div class="qi"><span><small style="color:var(--dim)">#${i+1}</small>${shipSvg(k,col(0),18)}<b>${T[k].n}</b> <small style="color:var(--dim)">${c.cr} cr · ${c.ore} min</small></span><button data-a="qdel" data-i="${i}" aria-label="Quitar de la cola">×</button></div>`}).join('')}</div>`}
+ const mas=surfHTML(p)+excHTML(p)+terraHTML(p)+megaHTML(p)+gateHTML(p);
+ const tabs=[['res','Resumen',resumen],['edi','Edificios',edif],['ast','Astillero'+(p.queue&&p.queue.length?' ('+p.queue.length+')':''),ast],['mas','Más'+(mas?'':''),mas||'<p class="note">Este planeta no tiene superficie especial, ruinas ni proyectos disponibles ahora mismo. Los megaproyectos aparecen cuando tienes astillero y suficiente ciencia.</p>']];
+ if(!tabs.some(t=>t[0]===plTab))plTab='res';
+ return head+`<div class="tabs ptabs">${tabs.map(([k,n])=>`<button data-ptab="${k}" aria-pressed="${plTab===k}">${n}</button>`).join('')}</div>`+tabs.find(t=>t[0]===plTab)[2]}
 function shipHead(type,c,title,sub){return `<div class="hd"><div style="width:56px;height:56px;display:grid;place-items:center;background:var(--pan2);border-radius:12px;flex:none">${shipSvg(type,c,44)}</div><div><h2>${title}</h2><p class="sub">${sub}</p></div></div>`}
 function upgGains(s){const x=shSt(s),nx=st(s.type,s.owner),g=[];
  if(nx.hp>s.mhp)g.push(`casco ${s.mhp}→${nx.hp}`);
@@ -2008,7 +2025,7 @@ function sciHTML(){const f=G.f[0],rp=rpOf(0);
  <div class="seg tac" style="margin:4px 0 6px">${Object.entries(LOAD_D).map(([k,v])=>`<button data-a="lod" data-k="${k}" aria-pressed="${lo.d===k}">${v.n}</button>`).join('')}</div>
  <p class="note" style="margin:0">${LOAD_D[lo.d].d}</p></div>`;
  return h+`<h3>Diseños de nave</h3><div class="list">${BUILDABLE.map(k=>{const t=T[k],s=st(k,0),u=unl(0,k);return `<div class="lr" style="border-bottom:1px solid var(--line)"><span style="display:flex;align-items:center;gap:8px">${shipSvg(k,u?col(0):'#56607a',22)}<b>${t.n}</b></span><small>${u?`vel. ${s.spd} · casco ${s.hp}${t.atk?' · ataque '+s.atk:''}`:'Requiere '+reqTxt(k)}</small></div>`}).join('')}</div>`}
-let confirmWar=0,dipTab='emp',logTab='sit',docTab='doc';
+let plTab='res',confirmWar=0,dipTab='emp',logTab='sit',docTab='doc';
 function docHTML(){const f=G.f[0],ds=f.doc||[],n=ds.length,cost=docCost(n),cr=cohRate(0),eds=f.edicts||[],rels=f.relics||[];
  let h=`<h2>Doctrinas y gobierno</h2><p class="sub">Cohesión: <b>${fmt(f.coh||0)}</b> (${cr>=0?'+':''}${cr.toFixed(1)}/t) · ${n}/12 rasgos</p>
  <div class="tabs"><button data-doctab="doc" aria-pressed="${docTab==='doc'}">Doctrinas</button><button data-doctab="ed" aria-pressed="${docTab==='ed'}">Edictos${eds.length?' ('+eds.length+')':''}</button><button data-doctab="rel" aria-pressed="${docTab==='rel'}">Reliquias${rels.length?' ('+rels.length+')':''}</button></div>`;
@@ -2787,12 +2804,13 @@ $('#findc').addEventListener('click',e=>{const g=e.target.closest('[data-fgo]');
  else{const sh=G.ships.find(x=>x.id===+id);if(sh){center(sh);sel={k:'s',id:sh.id};view='sel'}}
  playSfx('click');render()});
 document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&&e.target!==cv)closeCtx();
- const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ltab],[data-doctab]');if(!t||t.disabled||t.tagName==='INPUT'||t.closest('.ov'))return;const d=t.dataset;
+ const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ptab],[data-ltab],[data-doctab]');if(!t||t.disabled||t.tagName==='INPUT'||t.closest('.ov'))return;const d=t.dataset;
  if(d.sp!=null){closeCtx();sel={k:'p',id:+d.sp};view='sel';if(t.closest('#outl,.list'))center(P(+d.sp));if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.ss!=null){sel={k:'s',id:+d.ss};view='sel';const s=selShips()[0];if(s&&t.closest('#outl,.list'))center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.sg!=null){const gids=d.sg.split(',').map(Number).filter(id=>G.ships.some(x=>x.id===id));if(gids.length){sel=gids.length===1?{k:'s',id:gids[0]}:{k:'g',ids:gids};view='sel';const s=selShips()[0];if(s)center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}}
  else if(d.fold){fold[d.fold]=!fold[d.fold];playSfx('click');renderOutl()}
  else if(d.dtab){dipTab=d.dtab;playSfx('click');render()}
+ else if(d.ptab){plTab=d.ptab;playSfx('click');render()}
  else if(d.ltab){logTab=d.ltab;playSfx('click');render()}
  else if(d.doctab){docTab=d.doctab;playSfx('click');render()}
  else if(d.v||d.nav){const nv=d.v||d.nav;view=view===nv?null:nv;playSfx('click');render()}
