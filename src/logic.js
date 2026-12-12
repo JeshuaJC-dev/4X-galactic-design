@@ -37,12 +37,18 @@ const T={
  cru:{n:'Crucero',spd:62,hp:120,atk:22,cr:240,ore:140,cry:14,cargo:0,scan:110,req:{arm:1}},
  des:{n:'Destructor',spd:70,hp:160,atk:36,cr:340,ore:200,cry:32,cargo:0,scan:120,req:{arm:2,prop:1}},
  aco:{n:'Acorazado',spd:50,hp:380,atk:70,cr:600,ore:280,cry:85,cargo:0,scan:130,req:{arm:4,def:3}},
+ vil:{n:'Escuadra Viltrumita',special:true,spd:95,hp:320,atk:68,cr:420,ore:0,cargo:0,scan:130},
+ cyb:{n:'Escuadrón Ciberpunk',special:true,spd:72,hp:210,atk:42,cr:260,ore:0,cargo:0,scan:115,troop:true},
+ tit:{n:'Flota de Titanes',special:true,spd:58,hp:420,atk:62,cr:400,ore:0,cargo:0,scan:100,troop:true},
+ sai:{n:'Cápsula Saiyajin',special:true,spd:105,hp:240,atk:58,cr:300,ore:0,cargo:0,scan:120},
+ kyb:{n:'Estrella Kyber',special:true,spd:42,hp:850,atk:125,cr:900,ore:0,cargo:0,scan:150},
+ halo:{n:'Centinela del Anillo',special:true,spd:78,hp:290,atk:52,cr:340,ore:0,cargo:0,scan:160},
  pir:{n:'Corsario pirata',npc:true,spd:72,hp:65,atk:14,cr:0,ore:0,cargo:0,scan:90},
  pbase:{n:'Base pirata',npc:true,spd:0,hp:280,atk:24,cr:0,ore:0,cargo:0,scan:120},
  mon:{n:'Leviatán del vacío',npc:true,spd:52,hp:220,atk:28,cr:0,ore:0,cargo:0,scan:90},
  cri_s:{n:'Vanguardia abisal',npc:true,spd:66,hp:260,atk:48,cr:0,ore:0,cargo:0,scan:130},
  cri_q:{n:'Nexo de la Crisis',npc:true,spd:0,hp:950,atk:75,cr:0,ore:0,cargo:0,scan:160}};
-const BUILDABLE=Object.keys(T).filter(k=>!T[k].npc&&!T[k].fixed);
+const BUILDABLE=Object.keys(T).filter(k=>!T[k].npc&&!T[k].fixed&&!T[k].special);
 const COST={mines:{cr:4,ore:0},fac:{cr:6,ore:1},labs:{cr:8,ore:2},def:{cr:22,ore:8},yard:{cr:250,ore:150},terra:{cr:320,ore:180}};
 const TERRA_REQ=3;
 const PTYPES={
@@ -62,7 +68,15 @@ const PFEATS={
  geotermia:{n:'Geotermia activa',hid:true,b:{mine:1.2,fac:1.15},d:'+20 % minería · +15 % fábricas'},
  hogar:{n:'Mundo hogar abandonado',hid:true,rare:true,b:{tax:1.2,sci:1.2,pop:1.15},d:'+20 % ingresos · +20 % ciencia · +15 % pob. máx.'},
  toxica:{n:'Atmósfera tóxica',hid:true,bad:true,b:{pop:.8,grow:.85},d:'−20 % pob. máx. · −15 % crecimiento (se purifica al terraformar)'},
- fauna:{n:'Fauna peligrosa',hid:true,bad:true,b:{grow:.85,def:1.2},d:'−15 % crecimiento · +20 % defensas'}};
+ fauna:{n:'Fauna peligrosa',hid:true,bad:true,b:{grow:.85,def:1.2},d:'−15 % crecimiento · +20 % defensas'},
+ viltrum:{n:'Legado Viltrumita',rare:true,b:{def:1.35,ship:.85,grow:.85},d:'+35 % defensas · −15 % coste de naves · −15 % crecimiento'},
+ nightcity:{n:'Metrópoli Cyberpunk',rare:true,b:{fac:1.3,tax:1.25,pop:1.15},d:'+30 % fábricas · +25 % ingresos · +15 % pob. máx.'},
+ paradis:{n:'Murallas de Paradis',rare:true,b:{def:1.5,defCap:1.35},d:'+50 % defensas · +35 % límite de defensas'},
+ arrakis:{n:'Dunas de Especia',rare:true,b:{tax:1.35,mine:1.2,grow:.9},d:'+35 % ingresos · +20 % minería · −10 % crecimiento'},
+ vegeta:{n:'Gravedad ×10',rare:true,b:{ship:.82,fac:1.2,grow:.9},d:'−18 % coste de naves · +20 % fábricas · −10 % crecimiento'},
+ cadia:{n:'Bastión de Cadia',rare:true,b:{def:1.6,defCap:1.4,ship:.9},d:'+60 % defensas · +40 % límite de defensas · −10 % coste de naves'},
+ pandora:{n:'Red de Eywa',rare:true,b:{sci:1.25,grow:1.2,pop:1.15},d:'+25 % ciencia · +20 % crecimiento · +15 % pob. máx.'},
+ ciudadela:{n:'Enclave de la Ciudadela',rare:true,b:{tax:1.3,sci:1.2,scan:1.3},d:'+30 % ingresos · +20 % ciencia · +30 % sensores'}};
 const SPECS={
  minero:{n:'Minero',col:'#e8c37a',b:{mine:1.3,tax:.9},d:'+30 % minería · −10 % ingresos'},
  industrial:{n:'Industrial',col:'#f4a24e',b:{fac:1.3,mine:.9},d:'+30 % fábricas · −10 % minería'},
@@ -255,7 +269,7 @@ const research=p=>{const o=p.owner,m=(hasDoc(o,'dis2')?1.15:1)*(hasDoc(o,'dis3')
  return (p.pop*.04+p.labs)*B(o,'sci')*pm(p,'sci')*m};
 const mineRate=p=>p.mines*B(p.owner,'mine')*(1+.15*TL(p.owner,'ind'))*pm(p,'mine')*(hasDoc(p.owner,'pro1')?1.2:1)*(hasAsc(p.owner,'sintetica')?1.2:1)*(hasEdict(p.owner,'sobrecarga')?1.25:1)*stabMult(p);
 const growth=p=>{const o=p.owner,g=.06-p.tax*.004;return g>0?g*B(o,'grow')*(1+.1*TL(o,'bio'))*pm(p,'grow')*(hasDoc(o,'exp1')?1.15:1)*(hasAsc(o,'biologica')?1.25:1)*(hasLaw('ecologia')?1.1:1)*(hasEdict(o,'marcial')?.9:1)*(hasRelic(o,'corazon')?1.15:1):g};
-const unl=(o,k)=>!T[k].npc&&!T[k].fixed&&Object.entries(T[k].req||{}).every(([b,l])=>TL(o,b)>=l);
+const unl=(o,k)=>!T[k].npc&&!T[k].fixed&&!T[k].special&&Object.entries(T[k].req||{}).every(([b,l])=>TL(o,b)>=l);
 const reqTxt=k=>Object.entries(T[k].req||{}).map(([b,l])=>TECH[b].n+' '+l).join(' y ');
 function st(type,o,lv){const t=T[type],pr=lv?lv.prop:TL(o,'prop'),ar=lv?lv.arm:TL(o,'arm'),df=lv?lv.def:TL(o,'def');
  const spdM=(!t.atk&&hasDoc(o,'exp2')?1.25:1)*(hasAsc(o,'energetica')?1.2:1)*(hasRelic(o,'baliza')?1.15:1);
@@ -342,8 +356,9 @@ const DIFF={facil:{n:'Fácil',d:'Los rivales ingresan e investigan un 25 % menos
  brutal:{n:'Brutal',d:'Los rivales ingresan un 50 % más, investigan un 45 % más y empiezan con más créditos.',inc:1.5,sci:1.45,cr:800}};
 const LANES_OPT={libre:'Espacio libre',rutas:'Rutas estelares'};
 const CRISIS_OPT={on:'Activa',off:'Desactivada'};
+const LEGEND_OPT={on:'Activos',off:'Desactivados'};
 const DEFVIC={conq:true,dom:true,sci:true,dip:true,eco:true,score:true};
-const DEFOPT={size:'m',shape:'disco',lanes:'libre',crisis:'on',rivals:3,diff:'normal',seed:'',limit:200,vic:DEFVIC};
+const DEFOPT={size:'m',shape:'disco',lanes:'libre',crisis:'on',legend:'on',rivals:3,diff:'normal',seed:'',limit:200,vic:DEFVIC};
 const inNeb=(x,y)=>!!(G&&G.nebs&&G.nebs.some(n=>(x-n.x)**2+(y-n.y)**2<=n.r*n.r));
 const wormPair=pid=>{if(!G||!G.worms)return null;for(const [a,b] of G.worms){if(a===pid)return b;if(b===pid)return a}return null};
 const isLanes=()=>!!(G&&G.opt&&G.opt.lanes==='rutas'&&G.lanes&&G.lanes.length);
@@ -436,7 +451,7 @@ function names(n){const sy=['ka','ri','zon','te','vel','mar','os','ul','den','sa
 
 // Galaxia guiada del tutorial: pequeña, sin amenazas y con tres mundos cercanos a medida; se guarda aparte de tus partidas
 function newTutorial(){
- newGame(0,{size:'s',rivals:1,crisis:'off',diff:'facil',seed:'TUTORIAL',vic:Object.assign({},DEFVIC),limit:200,tuto:true});
+ newGame(0,{size:'s',rivals:1,crisis:'off',legend:'off',diff:'facil',seed:'TUTORIAL',vic:Object.assign({},DEFVIC),limit:200,tuto:true});
  const h=homeP();G.ships=G.ships.filter(s=>s.owner>=0);
  const [a,b,c]=G.planets.filter(p=>p.owner<0).sort((x,y)=>dst(x,h)-dst(y,h));
  Object.assign(a,{ptype:'continental',temp:52,feats:[],size:7,dOre:1400,ore:30,spec:null});

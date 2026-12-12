@@ -25,7 +25,7 @@ const ratio=o=>power(o)/Math.max(1,power(0));
 const opTxt=v=>v>=50?'Amistosa':v>=15?'Cordial':v>-15?'Neutral':v>-50?'Fría':'Hostil';
 function initMeta(){
  if(typeof clearCaches==='function')clearCaches();
- if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.opt.lanes)G.opt.lanes='libre';if(!G.opt.crisis)G.opt.crisis='on';if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;
+ if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.opt.lanes)G.opt.lanes='libre';if(!G.opt.crisis)G.opt.crisis='on';if(!G.opt.legend)G.opt.legend='on';if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;
  if(!Array.isArray(G.lanes))G.lanes=[];if(!Array.isArray(G.nebs))G.nebs=[];if(!Array.isArray(G.worms))G.worms=[];
  for(const f of G.f){if(f.cry==null)f.cry=0;if(f.coh==null)f.coh=0;if(!Array.isArray(f.doc))f.doc=[];if(f.asc===undefined)f.asc=null;if(!Array.isArray(f.edicts))f.edicts=[];if(!Array.isArray(f.relics))f.relics=[];if(!f.loadout)f.loadout={w:['laser','cinetica','misil'][f.race%3],d:['escudo','blindaje','punto'][f.race%3]}}
  if(!G.council)G.council={founded:false,laws:[],vote:null,next:20};
@@ -193,6 +193,8 @@ const homeP=()=>G.planets.filter(p=>p.owner===0).sort((a,b)=>b.pop-a.pop)[0];
 const metAI=()=>rivals().filter(i=>G.dip[i].met&&G.f[i].alive);
 const armed=c=>c.s&&T[c.s.type].atk>0;
 const anomRp=n=>{const v=Math.round(n*(hasDoc(0,'dis3')?1.35:1));G.f[0].rp+=v;return v};
+const addFeat=(p,k)=>{if(p&&PFEATS[k]&&!(p.feats||[]).includes(k)){if(!p.feats)p.feats=[];p.feats.push(k)}};
+function addLegendShip(type,p,name,admN,admT,xp=3){const tg=p||homeP();if(!tg)return null;const s=addShip(0,type,tg);if(name)s.name=name;if(admN)s.adm={n:admN,t:admT||'ofe',v:xp};s.xp=xp;return s}
 const EV={
  ruinas:{t:'Ruinas precursoras',d:c=>`Bajo el polvo de ${c.p.name} yacen las ruinas de una civilización extinta. En su centro, una cámara sellada emite un zumbido grave.`,o:[
   {l:'Estudiarlas con calma',h:'+50 de investigación',f:()=>{const v=anomRp(50);return `Tus arqueólogos catalogan cientos de inscripciones. +${v} de investigación.`}},
@@ -303,17 +305,89 @@ const EV={
    G.f[0].rp+=160;return 'Todas tus colonias ya son ideales: obtienes +160 de investigación.'}}]},
  crisis:{t:()=>`¡Crisis Galáctica: ${(CRISIS_TYPES[G.crisis&&G.crisis.k]||CRISIS_TYPES.enjambre).n}!`,d:c=>{const ct=CRISIS_TYPES[G.crisis&&G.crisis.k]||CRISIS_TYPES.enjambre;return `Una fuerza apocalíptica —${ct.n}— ha irrumpido en ${c.p.name} y purgará cualquier mundo a su paso hasta que caiga su Nexo. ${ct.tip} Todos los imperios aparcan sus rencillas (+25 opinión).`},o:[
   {l:'Llamamiento a la unión galáctica',h:'+100 cohesión y +15 opinión adicional con imperios conocidos',f:()=>{G.f[0].coh=(G.f[0].coh||0)+100;for(const i of metAI())G.dip[i].op=Math.min(100,G.dip[i].op+15);return 'La galaxia cierra filas ante la amenaza. +100 cohesión y +15 opinión.'}},
-  {l:'Protocolo de defensa de emergencia',h:'+200 créditos y +3 defensas en tu mundo natal',f:()=>{G.f[0].cr+=200;const h=homeP();if(h)h.def+=3;return 'Refuerzas tu capital y liberas fondos bélicos: +200 créditos y +3 defensas.'}}]}};
+  {l:'Protocolo de defensa de emergencia',h:'+200 créditos y +3 defensas en tu mundo natal',f:()=>{G.f[0].cr+=200;const h=homeP();if(h)h.def+=3;return 'Refuerzas tu capital y liberas fondos bélicos: +200 créditos y +3 defensas.'}}]},
+ /* mundos legendarios: anomalías únicas */
+ arrakis:{t:'Arrakis: el mundo de la Especia',d:c=>`Los sensores en ${c.p.name} detectan un desierto infinito recorrido por gusanos colosales y vetas de una especia que potencia la navegación y el comercio.`,o:[
+  {l:'Reclamar Arrakis',h:'Añade «Dunas de Especia» (+35 % ingresos, +20 % minería), +30 cristal y fauna peligrosa',f:c=>{addFeat(c.p,'arrakis');addFeat(c.p,'fauna');G.f[0].cry=(G.f[0].cry||0)+30;moment(`Descubres las Dunas de Especia en ${c.p.name}.`,'g');return `${c.p.name} queda marcado como mundo de Especia (+30 cristal). Los gusanos protegen el desierto.`}},
+  {l:'Comerciar con los Fremen',h:'+280 créditos y +120 de investigación',f:()=>{G.f[0].cr+=280;G.f[0].rp+=120;return 'Los habitantes del desierto intercambian especia y cartas estelares: +280 créditos y +120 ciencia.'}}]},
+ vegeta:{t:'Planeta Vegeta: gravedad ×10',d:c=>`En ${c.p.name} la gravedad multiplica por diez la estándar. Una casta de guerreros de élite entrena entre cráteres y ofrece unirse al imperio más fuerte.`,o:[
+  {l:'Reclutar una Cápsula Saiyajin',h:'Nave única «Cápsula Saiyajin» con Vegeta (Ofensivo) y rasgo «Gravedad ×10»',f:c=>{addFeat(c.p,'vegeta');addLegendShip('sai',homeP(),'Cápsula Saiyajin','Vegeta','ofe',4);moment(`Reclutas una Cápsula Saiyajin liderada por Vegeta en ${c.p.name}.`,'g');return 'Una Cápsula Saiyajin ultrarrápida bajo el mando de Vegeta se incorpora en tu mundo natal.'}},
+  {l:'Destruir su arsenal orbital',h:'+500 mineral en tu mundo natal y +220 créditos',f:()=>{G.f[0].cr+=220;const h=homeP();if(h)h.ore+=500;return 'Desmantelas sus plataformas antes de que se vuelvan una amenaza: +500 mineral y +220 créditos.'}}]},
+ cadia:{t:'Bastión de Cadia',d:c=>`Una fortaleza planetaria milenaria resiste en ${c.p.name} frente a las tormentas del vacío. Sus regimientos buscan un estandarte al que jurar lealtad.`,o:[
+  {l:'Mantener la línea en Cadia',h:'Rasgo «Bastión de Cadia» (+60 % defensas); si está libre, se une con 30k pob. y +8 defensas',f:c=>{addFeat(c.p,'cadia');if(c.p.owner<0&&!isGas(c.p)){Object.assign(c.p,{owner:0,pop:30,def:8,tax:10,spec:null,terra:false});moment(`Cadia (${c.p.name}) jura lealtad a tu imperio.`,'g');return `El planeta se rompió antes que la Guardia: ${c.p.name} se une a tu imperio con 8 defensas.`}const h=homeP();if(h)h.def+=6;return `Fortificas el sector con doctrina cadiana: +6 defensas en ${h?h.name:'tu capital'}.`}},
+  {l:'Evacuar a la Guardia',h:'+2 fragatas veteranas con Lord Castellan Creed en tu mundo natal',f:()=>{const h=homeP();if(h){addLegendShip('fra',h,'Guardia de Cadia I','Castellan Creed','ten',4);addLegendShip('fra',h,'Guardia de Cadia II',null,null,3)}return 'Dos fragatas veteranas al mando de Castellan Creed refuerzan tu capital.'}}]},
+ pandora:{t:'Pandora: la red de Eywa',d:c=>`La selva bioluminiscente de ${c.p.name} forma una red neuronal planetaria sobre un yacimiento colosal de cristal puro.`,o:[
+  {l:'Integrarse con Eywa',h:'Rasgo «Red de Eywa» (+25 % ciencia, +20 % crecimiento), +140 ciencia y +40 cohesión',f:c=>{addFeat(c.p,'pandora');G.f[0].rp+=140;G.f[0].coh=(G.f[0].coh||0)+40;moment(`Estableces vínculo con Eywa en ${c.p.name}.`,'g');return `${c.p.name} florece en simbiosis con tu imperio: +140 ciencia y +40 cohesión.`}},
+  {l:'Explotación minera total',h:'+75 cristal y +450 mineral en tu mundo natal',f:()=>{G.f[0].cry=(G.f[0].cry||0)+75;const h=homeP();if(h)h.ore+=450;return 'Arrasas el subsuelo y extraes un botín inmenso: +75 cristal y +450 mineral.'}}]},
+ ciudadela:{t:'La Ciudadela',d:c=>`En órbita de ${c.p.name} flota una estación ancestral diseñada para reunir a las grandes especies de la galaxia.`,o:[
+  {l:'Establecer la sede diplomática',h:'Rasgo «Enclave de la Ciudadela», +25 opinión con todos los rivales y +60 cohesión',f:c=>{addFeat(c.p,'ciudadela');G.f[0].coh=(G.f[0].coh||0)+60;for(const i of metAI())G.dip[i].op=Math.min(100,G.dip[i].op+25);moment(`Reabres la Ciudadela en ${c.p.name}.`,'g');return 'La galaxia reconoce tu liderazgo diplomático: +25 opinión general y +60 cohesión.'}},
+  {l:'Saquear las bóvedas protheanas',h:'+1 nivel de ciencia al azar y +300 créditos',f:()=>{G.f[0].cr+=300;return randTech('Extraes archivos secretos y +300 créditos.')}}]},
+ /* cadenas legendarias de 3 pasos */
+ ch_viltrum_1:{t:'Ecos de Viltrum (I/III)',d:c=>`Las comunicaciones de ${c.p.name} captan a guerreros capaces de surcar el vacío sin nave espacial. Dicen pertenecer al Imperio Viltrumita.`,o:[
+  {l:'Enviar una delegación oficial',h:'Inicia el contacto con Viltrum (continúa la cadena)',f:()=>{advChain(2,5);return 'Tus enviados acuerdan un encuentro orbital con el emisario viltrumita.'}},
+  {l:'Mantener silencio de radio',h:'+90 de investigación · cierra la cadena',f:()=>{G.f[0].rp+=90;endChain('viltrum');return 'Estudias sus lecturas desde la distancia sin llamar su atención: +90 ciencia.'}}]},
+ ch_viltrum_2:{t:'El emisario viltrumita (II/III)',d:c=>`Un único guerrero viltrumita desciende sobre ${c.p.name} sin escolta. Exige demostrar si tu imperio merece su alianza… o su conquista.`,o:[
+  {l:'Aceptar la prueba de fuerza',h:'Cuesta 100 créditos · continúa hacia la alianza militar',ok:()=>G.f[0].cr>=100,f:()=>{G.f[0].cr-=100;advChain(3,5);return 'Despliegas maniobras navales de fuego real. El emisario sonríe: volverá con los suyos.'}},
+  {l:'Recoger muestras biológicas en secreto',h:'+130 ciencia · cierra la cadena',f:()=>{G.f[0].rp+=130;endChain('viltrum');return 'Tus médicos analizan su fisiología antes de que parta: +130 de investigación.'}}]},
+ ch_viltrum_3:{t:'Legado de Viltrum (III/III)',d:c=>`La vanguardia viltrumita llega a ${c.p.name}. Reconocen el poder de tu imperio y te ofrecen un pacto definitivo.`,o:[
+  {l:'Incorporar la Escuadra Viltrumita',h:'Nave única «Escuadra Viltrumita» con Omni-Man (Ofensivo) y rasgo «Legado Viltrumita»',f:c=>{endChain('viltrum');addFeat(c.p,'viltrum');addLegendShip('vil',c.p,'Escuadra Viltrumita','Omni-Man','ofe',5);moment(`La Escuadra Viltrumita de Omni-Man se une a tu flota en ${c.p.name}.`,'g');return `Omni-Man y la Escuadra Viltrumita entran en servicio en ${c.p.name}.`}},
+  {l:'Secuenciar su genoma',h:'+2 niveles de ciencia al azar y +40k población',f:c=>{endChain('viltrum');if(c.p)c.p.pop+=40;return randTech('Primer avance:')+' '+randTech('Segundo avance:')}},
+  {l:'Sellar el pacto comercial',h:'+420 créditos y +80 cohesión',f:()=>{endChain('viltrum');G.f[0].cr+=420;G.f[0].coh=(G.f[0].coh||0)+80;return 'Aseguras la frontera sin ceder mando militar: +420 créditos y +80 cohesión.'}}]},
+ ch_cyber_1:{t:'Luces de Night City (I/III)',d:c=>`Megacorporaciones tecnológicas han levantado torres de neón y clínicas de ciberimplantes en ${c.p.name}. La productividad se dispara, pero las calles arden.`,o:[
+  {l:'Permitir la zona franca corporativa',h:'Rasgo «Metrópoli Cyberpunk» en el planeta (continúa la cadena)',f:c=>{addFeat(c.p,'nightcity');advChain(2,5);return `${c.p.name} se transforma en una metrópoli cyberpunk de neón y cromo.`}},
+  {l:'Imponer control estatal inmediato',h:'+120 créditos · cierra la cadena',f:()=>{G.f[0].cr+=120;endChain('cyber');return 'Frenas la expansión corporativa y recaudas 120 créditos en sanciones.'}}]},
+ ch_cyber_2:{t:'Guerra en la Red (II/III)',d:c=>`Las megacorporaciones de ${c.p.name} chocan con bandas de netrunners y mercenarios aumentados. Te ofrecen acceso a su proyecto militar más letal.`,o:[
+  {l:'Financiar el programa de mercenarios de élite',h:'Cuesta 140 créditos · desbloquea a Adam Smasher o Weak Kingsley',ok:()=>G.f[0].cr>=140,f:()=>{G.f[0].cr-=140;advChain(3,5);return 'Los laboratorios cibernéticos ensamblan implantes militares de grado orbital.'}},
+  {l:'Comprar los datos de los netrunners',h:'+150 ciencia · cierra la cadena',f:()=>{G.f[0].rp+=150;endChain('cyber');return 'Obtienes algoritmos robados de las megacorps: +150 ciencia.'}}]},
+ ch_cyber_3:{t:'Leyendas de Night City (III/III)',d:c=>`El escuadrón de asalto ciberpunk de ${c.p.name} está listo para desplegarse como tropa armada capaz de combatir y tomar planetas. Elige quién lo lidera.`,o:[
+  {l:'Contratar a Adam Smasher',h:'«Escuadrón Ciberpunk» (tropa armada) liderado por Adam Smasher (Ofensivo, Élite)',f:c=>{endChain('cyber');addLegendShip('cyb',c.p,'Escuadrón Adam Smasher','Adam Smasher','ofe',8);moment(`Adam Smasher lidera tu Escuadrón Ciberpunk desde ${c.p.name}.`,'g');return `Adam Smasher entra en servicio en ${c.p.name}: combate en órbita y asalta planetas.`}},
+  {l:'Reclutar a Weak Kingsley',h:'«Escuadrón Ciberpunk» (tropa armada) con Weak Kingsley (Tenaz) y +150 ciencia',f:c=>{endChain('cyber');G.f[0].rp+=150;addLegendShip('cyb',c.p,'Escuadrón Weak Kingsley','Weak Kingsley','ten',8);moment(`Weak Kingsley se une a tu flota ciberpunk en ${c.p.name}.`,'g');return `Weak Kingsley toma el mando del escuadrón en ${c.p.name} y aporta +150 ciencia.`}},
+  {l:'Nacionalizar las megacorps',h:'+650 créditos y +8 fábricas en el planeta',f:c=>{endChain('cyber');G.f[0].cr+=650;if(c.p)c.p.fac+=8;return `Incautas las corporaciones de ${c.p.name}: +650 créditos y +8 fábricas.`}}]},
+ ch_aot_1:{t:'Las Murallas de Paradis (I/III)',d:c=>`En ${c.p.name} conviven una isla rodeada de murallas colosales y el imperio militar de Marley. Ambos bandos observan tus naves en el cielo.`,o:[
+  {l:'Establecer contacto con la isla y Marley',h:'Rasgo «Murallas de Paradis» (+50 % defensas) · continúa la cadena',f:c=>{addFeat(c.p,'paradis');advChain(2,5);return `Las murallas de ${c.p.name} refuerzan el planeta mientras negocian contigo.`}},
+  {l:'Mantener solo una base de observación',h:'+100 ciencia · cierra la cadena',f:()=>{G.f[0].rp+=100;endChain('aot');return 'Catalogas su historia desde órbita sin intervenir: +100 ciencia.'}}]},
+ ch_aot_2:{t:'El dilema de Marley (II/III)',d:c=>`Los generales marleyanos de ${c.p.name} ofrecen sus divisiones de choque si les entregas armamento orbital, mientras bajo las murallas despierta un poder titánico.`,o:[
+  {l:'Intervenir en el conflicto',h:'Cuesta 120 créditos · decide el destino de Paradis y Marley',ok:()=>G.f[0].cr>=120,f:()=>{G.f[0].cr-=120;advChain(3,5);return 'Tus asesores bajan a la superficie. El equilibrio del planeta está en tus manos.'}},
+  {l:'Vender suministros a ambos bandos',h:'+240 créditos · cierra la cadena',f:()=>{G.f[0].cr+=240;endChain('aot');return 'Sacas beneficio comercial de la tregua armada: +240 créditos.'}}]},
+ ch_aot_3:{t:'El Retumbar (III/III)',d:c=>`Llega la hora decisiva en ${c.p.name}. Puedes liberar la fuerza de los Titanes hacia las estrellas, aliarte con la élite táctica o sellar la paz.`,o:[
+  {l:'Despertar el Retumbar',h:'«Flota de Titanes» (tropa armada colosal) con Eren Jaeger · −15 opinión con rivales',f:c=>{endChain('aot');addLegendShip('tit',c.p,'Flota de Titanes','Eren Jaeger','ofe',8);for(const i of metAI())G.dip[i].op=Math.max(-100,G.dip[i].op-15);moment(`Despiertas la Flota de Titanes en ${c.p.name}.`,'g');return `La Flota de Titanes marcha bajo tus órdenes desde ${c.p.name}. La galaxia tiembla (−15 opinión).`}},
+  {l:'Alianza táctica con Marley y la Legión',h:'Crucero de élite con Capitán Levi, +2 transportes de tropas y +250 mineral',f:c=>{endChain('aot');addLegendShip('cru',c.p,'Cuerpo de Exploración','Capitán Levi','ofe',8);addShip(0,'tro',c.p);addShip(0,'tro',c.p);c.p.ore+=250;moment(`El Capitán Levi y las tropas de Marley se suman a tu armada en ${c.p.name}.`,'g');return `El Capitán Levi lidera tu nuevo crucero junto a 2 transportes de tropas y +250 mineral.`}},
+  {l:'Pacto de paz tras las murallas',h:'+140 cohesión y +180 ciencia',f:()=>{endChain('aot');G.f[0].coh=(G.f[0].coh||0)+140;G.f[0].rp+=180;return 'Pones fin a siglos de guerra en el planeta: +140 cohesión y +180 ciencia.'}}]},
+ ch_kyber_1:{t:'Proyecto Estrella Kyber (I/III)',d:c=>`Tus ingenieros en ${c.p.name} hallan planos antiguos de una superarma esférica alimentada por una matriz de cristales resonantes.`,o:[
+  {l:'Autorizar el proyecto secreto',h:'Inicia el desarrollo del reactor Kyber (continúa la cadena)',f:()=>{advChain(2,6);return 'Un astillero oculto comienza a calibrar las lentes de cristal.'}},
+  {l:'Destruir los planos',h:'+120 cohesión · cierra la cadena',f:()=>{G.f[0].coh=(G.f[0].coh||0)+120;endChain('kyber');return 'Descartas un arma demasiado peligrosa y refuerzas la unidad imperial: +120 cohesión.'}}]},
+ ch_kyber_2:{t:'Núcleo de Cristal (II/III)',d:c=>`La lente de cristal en ${c.p.name} supera las pruebas de potencia. Falta ensamblar el casco orbital definitivo.`,o:[
+  {l:'Aprobar la fase final',h:'Cuesta 150 créditos y 20 cristal · prepara la botadura',ok:()=>G.f[0].cr>=150&&(G.f[0].cry||0)>=20,f:()=>{G.f[0].cr-=150;G.f[0].cry-=20;advChain(3,6);return 'El casco esférico toma forma sobre el planeta.'}},
+  {l:'Aprovechar la investigación civil',h:'+180 ciencia · cierra la cadena',f:()=>{G.f[0].rp+=180;endChain('kyber');return 'Conviertes las lentes en telescopios y reactores: +180 ciencia.'}}]},
+ ch_kyber_3:{t:'La Estrella Kyber está operativa (III/III)',d:c=>`La estación de combate más colosal jamás construida orbita ${c.p.name}. Solo falta la orden de activación.`,o:[
+  {l:'Botar la Estrella Kyber',h:'Cuesta 400 cr y 35 cristal · nave colosal «Estrella Kyber» (850 casco, 125 ataque)',ok:()=>G.f[0].cr>=400&&(G.f[0].cry||0)>=35,f:c=>{endChain('kyber');G.f[0].cr-=400;G.f[0].cry-=35;addLegendShip('kyb',c.p,'Estrella Kyber','Gran Moff Tarkin','ofe',8);moment(`Botas la Estrella Kyber en ${c.p.name}.`,'g');return `La Estrella Kyber entra en servicio en ${c.p.name}. Ninguna defensa planetaria está a salvo.`}},
+  {l:'Reconvertirla en generador estelar',h:'+600 créditos, +8 fábricas y +60 cristal',f:c=>{endChain('kyber');G.f[0].cr+=600;G.f[0].cry=(G.f[0].cry||0)+60;if(c.p)c.p.fac+=8;return 'Desmontas el superláser y multiplicas tu industria: +600 cr, +8 fábricas y +60 cristal.'}}]},
+ ch_halo_1:{t:'El Anillo Sagrado (I/III)',d:c=>`Un anillo artificial de miles de kilómetros gira en silencio junto a ${c.p.name}, con atmósfera propia y torres de contención.`,o:[
+  {l:'Enviar equipo de reconocimiento',h:'Explora la sala de control del Anillo (continúa la cadena)',f:()=>{advChain(2,5);return 'Tus sondas aterrizan en la cara interior del Anillo.'}},
+  {l:'Declararlo zona prohibida',h:'+90 ciencia y +40 cohesión · cierra la cadena',f:()=>{G.f[0].rp+=90;G.f[0].coh=(G.f[0].coh||0)+40;endChain('halo');return 'Analizas el Anillo desde fuera sin correr riesgos: +90 ciencia y +40 cohesión.'}}]},
+ ch_halo_2:{t:'Contención del Anillo (II/III)',d:c=>`El monitor del Anillo en ${c.p.name} advierte de una brecha en una cámara biológica sellada hace milenios.`,o:[
+  {l:'Reforzar el sellado y tomar el control',h:'Cuesta 110 créditos · accede a la armería del Anillo',ok:()=>G.f[0].cr>=110,f:()=>{G.f[0].cr-=110;advChain(3,5);return 'Tus tropas contienen la brecha y obtienen credenciales del Monitor.'}},
+  {l:'Volar la cámara desde órbita',h:'+140 ciencia · cierra la cadena',f:()=>{G.f[0].rp+=140;endChain('halo');return 'Aseguras la zona y recuperas registros parciales: +140 ciencia.'}}]},
+ ch_halo_3:{t:'Herencia del Anillo (III/III)',d:c=>`La sala de control del Anillo sobre ${c.p.name} responde por fin a tus comandos.`,o:[
+  {l:'Activar al Centinela del Anillo',h:'Nave única «Centinela del Anillo» con Jefe Maestro (Ofensivo) y +150 ciencia',f:c=>{endChain('halo');G.f[0].rp+=150;addLegendShip('halo',c.p,'Centinela del Anillo','Jefe Maestro','ofe',8);moment(`Activas al Centinela del Anillo en ${c.p.name}.`,'g');return `El Centinela del Anillo al mando del Jefe Maestro se une a tu flota en ${c.p.name} (+150 ciencia).`}},
+  {l:'Descargar el Archivo Forerunner',h:'+2 niveles de ciencia al azar',f:()=>{endChain('halo');return randTech('Archivo I:')+' '+randTech('Archivo II:')}},
+  {l:'Desmantelar sus reactores',h:'+450 créditos y +40 cristal',f:()=>{endChain('halo');G.f[0].cr+=450;G.f[0].cry=(G.f[0].cry||0)+40;return 'Recuperas materiales exóticos del Anillo: +450 créditos y +40 cristal.'}}]}};
 const ANOMK=['ruinas','pecio','veta','deuterio','biosfera','baliza','cristales','criatura','colonia','jardin','socorro'];
+const LEG_ANOMK=['arrakis','vegeta','cadia','pandora','ciudadela'];
 const EMPK=['huelga','academia','refugiados','meteorito','boom','contrabando'];
 function arrive(p,s){if(G.visited[p.id])return;
  const rev=(p.feats||[]).filter(k=>PFEATS[k]&&PFEATS[k].hid);
  G.visited[p.id]=1;
  if(s.owner===0&&rev.length)log(`Rasgo descubierto en ${p.name}: ${rev.map(k=>PFEATS[k].n).join(', ')}.`,rev.every(k=>PFEATS[k].bad)?'r':'g',p.id);
  if(p.owner>=0||Math.random()>.45||isTuto())return;
- const pool=isGas(p)?ANOMK.filter(k=>k!=='colonia'&&k!=='jardin'&&k!=='veta'):ANOMK;
- const k=pool[Math.random()*pool.length|0];G.events.push({k,p:p.id,s:s.id});log(`Anomalía en ${p.name}: ${EV[k].t}.`,'g',p.id)}
+ const legOn=G.opt.legend!=='off',done=(G.chains&&G.chains.done)||{};
+ const legPool=legOn&&!isGas(p)?LEG_ANOMK.filter(k=>!done[k]):[];
+ const basePool=isGas(p)?ANOMK.filter(k=>k!=='colonia'&&k!=='jardin'&&k!=='veta'):ANOMK;
+ const k=legPool.length&&Math.random()<.35?legPool[Math.random()*legPool.length|0]:basePool[Math.random()*basePool.length|0];
+ if(LEG_ANOMK.includes(k)){if(!G.chains)G.chains={active:null,done:{}};G.chains.done[k]=1}
+ G.events.push({k,p:p.id,s:s.id});log(`Anomalía en ${p.name}: ${EV[k].t}.`,'g',p.id)}
 const CHAINS=[['prec',8],['merc',12],['eco',18]];
+const LEG_CHAINS=[['viltrum',10],['cyber',14],['aot',18],['halo',24],['kyber',30]];
 function advChain(step,delay,pId){if(!G.chains.active)return;G.chains.active.step=step;G.chains.active.nextTurn=G.turn+delay;G.chains.active.queued=false;if(pId!=null)G.chains.active.p=pId}
 function endChain(k){if(!G.chains)G.chains={active:null,done:{}};G.chains.done[k]=1;G.chains.active=null}
 function stepChains(){const ch=G.chains&&G.chains.active;if(!ch||ch.queued||G.turn<ch.nextTurn)return;
@@ -324,7 +398,8 @@ function stepChains(){const ch=G.chains&&G.chains.active;if(!ch||ch.queued||G.tu
  ch.queued=true;G.events.push({k:`ch_${ch.k}_${ch.step}`,p:pid})}
 function empireEvent(){if(G.turn<6)return;const mp=G.planets.filter(p=>p.owner===0);if(!mp.length)return;
  if(G.chains&&!G.chains.active&&Math.random()<.16){
-  const avail=CHAINS.filter(([k,t])=>G.turn>=t&&!G.chains.done[k]);
+  const allCh=G.opt.legend==='off'?CHAINS:[...CHAINS,...LEG_CHAINS];
+  const avail=allCh.filter(([k,t])=>G.turn>=t&&!G.chains.done[k]);
   if(avail.length){const [k]=avail[Math.random()*avail.length|0];G.chains.active={k,step:1,nextTurn:G.turn,p:mp[Math.random()*mp.length|0].id,queued:false};stepChains();return}}
  if(Math.random()>.08)return;
  G.events.push({k:EMPK[Math.random()*EMPK.length|0],p:mp[Math.random()*mp.length|0].id})}

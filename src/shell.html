@@ -218,7 +218,18 @@ kbd{font:600 11.5px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px
 .rc .port,.rc>svg{grid-row:span 3}.rc b{font:700 18px/1.1 Oxanium,sans-serif}.rc small{color:var(--dim);font-size:12.5px;line-height:1.38}
 .rc[aria-pressed=true]{background:linear-gradient(180deg,#163245,#0d202d);box-shadow:0 0 18px rgba(79,216,239,.18)}
 .opt{display:block;width:100%;text-align:left;padding:10px 14px;margin-bottom:7px;height:auto;min-height:50px;border-left:3px solid var(--line2)}.opt b{display:block;font-size:14.5px}.opt small{display:block;color:var(--dim);font-weight:400;font-size:12.5px;margin-top:2px}.opt:not(:disabled):hover{border-color:var(--ac);border-left-color:var(--ac)}
-.evban{position:relative;margin:-22px -24px 16px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--gold);background:#050c12}
+.evbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-8px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.evbar .evtag{font:600 11.5px 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.evbar .evacts{display:flex;gap:6px;flex-wrap:wrap}
+.evbar button{min-height:30px;padding:0 10px;font-size:12.5px}
+.evban{position:relative;margin:-12px -24px 16px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--gold);background:#050c12}
+#evdock{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border-radius:8px;border:1px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 0 1px rgba(216,178,92,.25) inset;max-width:min(560px,calc(100% - 24px))}
+#evdock[hidden]{display:none}
+#evdock .evdt{min-width:0;flex:1;cursor:pointer}
+#evdock .evdt b{display:block;font:700 14px/1.15 Oxanium,sans-serif;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#evdock .evdt small{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#evdock .evda{display:flex;gap:6px;flex-shrink:0}
+#evdock button{min-height:30px;padding:0 10px;font-size:12.5px}
 .evban img{width:100%;height:100%;object-fit:cover;display:block}
 .evban::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,21,0) 48%,rgba(8,19,28,.95) 100%)}
 .evdip{display:flex;gap:16px;align-items:center;padding:14px;margin:-6px 0 14px;border-radius:6px;background:linear-gradient(135deg,rgba(15,36,50,.92),rgba(7,16,24,.95));border:1px solid var(--c,var(--line2));border-left:3px solid var(--c,var(--ac))}
@@ -318,6 +329,8 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  #al{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;flex:1}.al{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:30px;font-size:12.5px;padding:0 9px;display:block;text-align:left}.al .i{margin-right:6px}
  #endb{min-width:0;min-height:52px;padding:4px 16px}#tuto{top:154px;bottom:auto;font-size:13px;padding:10px 12px;max-height:190px;overflow:auto}#tuto b{font-size:15px}#tuto p{margin-bottom:6px}#tuto .note{display:none}#endw{gap:4px}#autow{gap:4px}#autow button{min-height:30px;padding:0 7px;font-size:12px}#autob span{display:none}
  #toasts{top:52px;width:calc(100% - 16px)}
+ #evdock{top:52px;left:8px;right:8px;transform:none;max-width:none;padding:6px 8px 6px 10px;gap:6px}
+ #evdock button{padding:0 8px;font-size:12px}
 }
 @media(min-width:761px){#al{display:flex;flex-direction:column;align-items:flex-end;gap:6px}}
 </style></head><body>
@@ -338,6 +351,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <div id="tip" class="glass" hidden></div>
  <div id="tt" class="glass" hidden></div>
  <div id="ctx" class="glass" hidden></div>
+ <div id="evdock" class="glass" hidden><div class="evdt" id="evdt" title="Desplegar suceso"><b id="evdk-t"></b><small id="evdk-s"></small></div><div class="evda"><button id="evdk-go" hidden>Planeta</button><button class="pri" id="evdk-open">Desplegar ▾</button></div></div>
 </div>
 <div class="ov title" id="titlec" hidden>
  <div id="tart" aria-hidden="true"></div><div class="tshade" aria-hidden="true"></div>
@@ -411,7 +425,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <p><kbd>Intro</kbd> fin del turno · <kbd>Espacio</kbd> avance automático · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>T</kbd> doctrinas · <kbd>P</kbd> diplomacia/consejo · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> diario/registro · <kbd>V</kbd> victoria · <kbd>1</kbd>–<kbd>6</kbd> vistas del mapa</p>
  <div class="btns"><button class="pri" data-close>Al mando</button><button id="ttuto">Repetir el tutorial</button></div>
 </div></div>
-<div class="ov" id="evc" hidden><div class="card"><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
+<div class="ov" id="evc" hidden><div class="card"><div class="evbar"><span class="evtag" id="evtag">Suceso</span><div class="evacts"><button id="evgo" hidden>Ir al planeta</button><button id="evmin" title="Plegar para ver el mapa (Esc)">Plegar ▴</button></div></div><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
 <div class="ov" id="batc" hidden><div class="card wide" id="batb"></div></div>
 <div class="ov" id="savec" hidden><div class="card" id="saveb"></div></div>
 <div class="ov" id="findc" hidden><div class="card"><h2>Buscador galáctico</h2><input id="findi" class="findi" type="search" placeholder="Nombre de planeta, rasgo, enfoque o nave…" autocomplete="off" spellcheck="false"><div id="findl" class="findl"></div><div class="btns" style="margin-top:12px"><button data-close>Cerrar</button></div></div></div>

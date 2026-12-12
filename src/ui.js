@@ -1,10 +1,10 @@
 /* ---------- UI helpers ---------- */
 const ICON={prop:'<path d="M3 3l5 5-5 5M8.5 3l5 5-5 5"/>',arm:'<circle cx="8" cy="8" r="4.5"/><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3"/>',def:'<path d="M8 1.8l5 2v4c0 3-2.2 5-5 6.4C5.2 13.3 3 11.3 3 8.3v-4z"/>',ind:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6L5 5M11 11l1.4 1.4M12.4 3.6L11 5M5 11l-1.4 1.4"/>',bio:'<path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10z"/><path d="M3 13l6-6"/>',cry:'<path d="M8 1.6l4 4.4-4 8.4L4 6z"/><path d="M4 6h8"/>',play:'<path d="M5 3.2v9.6L12.6 8z"/>',pause:'<path d="M5.5 3.5v9M10.5 3.5v9"/>',tune:'<path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/>',volOn:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 5.4a3.8 3.8 0 0 1 0 5.2M12.8 3.6a6.4 6.4 0 0 1 0 8.8"/>',volOff:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 6l3.2 4M14.2 6L11 10"/>',doc:'<path d="M3 4.5h10M3 8h10M3 11.5h6M11 10l1.5 1.5L15 9"/>',cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>',find:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>'};
 const RESART={cr:'recurso-creditos',sci:'recurso-ciencia',pop:'recurso-poblacion',ore:'recurso-mineral',fuel:'recurso-combustible'};
-const SHIPART={exp:'nave-explorador',col:'nave-colonizador',car:'nave-carguero',tro:'nave-transporte',fra:'nave-fragata',cru:'nave-crucero',des:'nave-destructor',aco:'nave-acorazado'};
+const SHIPART={exp:'nave-explorador',col:'nave-colonizador',car:'nave-carguero',tro:'nave-transporte',fra:'nave-fragata',cru:'nave-crucero',des:'nave-destructor',aco:'nave-acorazado',vil:'nave-viltrumita',cyb:'nave-ciberpunk',tit:'nave-titan',sai:'nave-saiyajin',kyb:'nave-kyber',halo:'nave-centinela'};
 const RACEART=['especie-humanos','especie-kessari','especie-vey','especie-solanos','especie-lumini','especie-tharn','especie-jesuitas','especie-ondari','especie-grakk','especie-syllar','especie-varuun','especie-myrr'];
-const EVART={ruinas:'evento-ruinas',pecio:'evento-pecio',veta:'evento-veta-colosal',deuterio:'evento-oceano-deuterio',biosfera:'evento-biosfera',baliza:'evento-baliza',cristales:'evento-cristales',criatura:'evento-criatura',colonia:'evento-colonia',jardin:'evento-jardin',socorro:'evento-socorro',ch_prec_1:'evento-baliza',ch_prec_2:'evento-ruinas',ch_prec_3:'evento-ruinas',ch_eco_1:'evento-biosfera',ch_eco_2:'evento-biosfera',ch_eco_3:'evento-jardin',piratas:'evento-pecio',crisis:'evento-cristales'};
-const SHIPSZ={exp:25,col:29,car:29,tro:29,fra:27,cru:33,des:37,aco:43};
+const EVART={ruinas:'evento-ruinas',pecio:'evento-pecio',veta:'evento-veta-colosal',deuterio:'evento-oceano-deuterio',biosfera:'evento-biosfera',baliza:'evento-baliza',cristales:'evento-cristales',criatura:'evento-criatura',colonia:'evento-colonia',jardin:'evento-jardin',socorro:'evento-socorro',ch_prec_1:'evento-baliza',ch_prec_2:'evento-ruinas',ch_prec_3:'evento-ruinas',ch_eco_1:'evento-biosfera',ch_eco_2:'evento-biosfera',ch_eco_3:'evento-jardin',piratas:'evento-pecio',crisis:'evento-cristales',arrakis:'evento-arrakis',vegeta:'evento-vegeta',cadia:'evento-cadia',pandora:'evento-pandora',ciudadela:'evento-ciudadela',ch_viltrum_1:'evento-viltrum',ch_viltrum_2:'evento-viltrum',ch_viltrum_3:'evento-viltrum',ch_cyber_1:'evento-cyberpunk',ch_cyber_2:'evento-cyberpunk',ch_cyber_3:'evento-cyberpunk',ch_aot_1:'evento-paradis',ch_aot_2:'evento-paradis',ch_aot_3:'evento-paradis',ch_kyber_1:'evento-kyber',ch_kyber_2:'evento-kyber',ch_kyber_3:'evento-kyber',ch_halo_1:'evento-halo',ch_halo_2:'evento-halo',ch_halo_3:'evento-halo'};
+const SHIPSZ={exp:25,col:29,car:29,tro:29,fra:27,cru:33,des:37,aco:43,vil:35,cyb:33,tit:41,sai:31,kyb:48,halo:37};
 const IMG={},SHIPC={};
 if(typeof ART!=='undefined')for(const [k,u] of Object.entries(ART)){const im=new Image();im.onload=()=>{for(const ck in SHIPC)delete SHIPC[ck];if(G)draw()};im.src=u;IMG[k]=im}
 const hasArt=k=>typeof ART!=='undefined'&&!!ART[k];
@@ -13,7 +13,7 @@ const ico=k=>RESART[k]&&hasArt(RESART[k])?`<img class="i ri" src="${ART[RESART[k
 function portrait(i,sz=64,cls=''){const ak=RACEART[i],c=(RACES[i]&&RACES[i].col)||'#56607a';
  if(ak&&hasArt(ak))return `<div class="port${cls?' '+cls:''}" style="width:${sz}px;height:${sz}px;--c:${c}"><img src="${ART[ak]}" alt=""><span class="pemb">${emblem(i,Math.max(14,Math.min(20,Math.round(sz*.26))))}</span></div>`;
  return `<div class="port${cls?' '+cls:''}" style="width:${sz}px;height:${sz}px;--c:${c};display:grid;place-items:center">${emblem(i,Math.round(sz*.78))}</div>`}
-const SHIP={exp:'M10 0L-6 4-3 0-6-4Z',col:'M9 0C9 5-5 6-8 3L-6 0-8-3C-5-6 9-5 9 0Z',car:'M10 0L7 5H-8V-5H7Z',tro:'M9 0L6 4H-3L-5 6H-9V-6H-5L-3-4H6Z',est:'M8 0L4 7H-4L-8 0-4-7H4Z',fra:'M10 0L-7 6-4 0-7-6Z',cru:'M11 0L2 3-2 8H-8L-6 0-8-8H-2L2-3Z',des:'M12 0L4 2 0 7H-9L-6 2-10 0-6-2-9-7H0L4-2Z',aco:'M12-3V3L5 5 2 10H-10L-8 4-12 0-8-4-10-10H2L5-5Z',pir:'M11 0L-4 8-1 2-9 5-5 0-9-5-1-2-4-8Z',pbase:'M10 0L6 4 8 9 2 7 0 11-2 7-8 9-6 4-10 0-6-4-8-9-2-7 0-11 2-7 8-9 6-4Z',mon:'M11 0C8 5 2 6-1 3L-10 8-6 2-11 0-6-2-10-8-1-3C2-6 8-5 11 0Z',cri_s:'M12 0L2 5-3 9-6 3-11 0-6-3-3-9 2-5Z',cri_q:'M0-12L3-4 11-6 5 0 11 6 3 4 0 12-3 4-11 6-5 0-11-6-3-4Z'};
+const SHIP={exp:'M10 0L-6 4-3 0-6-4Z',col:'M9 0C9 5-5 6-8 3L-6 0-8-3C-5-6 9-5 9 0Z',car:'M10 0L7 5H-8V-5H7Z',tro:'M9 0L6 4H-3L-5 6H-9V-6H-5L-3-4H6Z',est:'M8 0L4 7H-4L-8 0-4-7H4Z',fra:'M10 0L-7 6-4 0-7-6Z',cru:'M11 0L2 3-2 8H-8L-6 0-8-8H-2L2-3Z',des:'M12 0L4 2 0 7H-9L-6 2-10 0-6-2-9-7H0L4-2Z',aco:'M12-3V3L5 5 2 10H-10L-8 4-12 0-8-4-10-10H2L5-5Z',vil:'M12 0L-2 4-10 9-5 0-10-9-2-4Z',cyb:'M11 0L5 6H-4L-10 4-7 0-10-4-4-6H5Z',tit:'M11-5V5L4 9H-8L-11 4V-4L-8-9H4Z',sai:'M9 0C9 6 2 8-5 6L-9 0-5-6C2-8 9-6 9 0Z',kyb:'M0-11A11 11 0 1 0 0 11A11 11 0 1 0 0-11ZM4-3A3 3 0 1 0 4 3A3 3 0 1 0 4-3Z',halo:'M0-11A11 11 0 1 0 0 11A11 11 0 1 0 0-11ZM0-6A6 6 0 1 1 0 6A6 6 0 1 1 0-6Z',pir:'M11 0L-4 8-1 2-9 5-5 0-9-5-1-2-4-8Z',pbase:'M10 0L6 4 8 9 2 7 0 11-2 7-8 9-6 4-10 0-6-4-8-9-2-7 0-11 2-7 8-9 6-4Z',mon:'M11 0C8 5 2 6-1 3L-10 8-6 2-11 0-6-2-10-8-1-3C2-6 8-5 11 0Z',cri_s:'M12 0L2 5-3 9-6 3-11 0-6-3-3-9 2-5Z',cri_q:'M0-12L3-4 11-6 5 0 11 6 3 4 0 12-3 4-11 6-5 0-11-6-3-4Z'};
 function shipSvg(t,c,s=30){const ak=SHIPART[t];
  if(ak&&hasArt(ak)){const lock=c==='#56607a',sz=Math.round(s*1.25),fl=lock?'grayscale(1) brightness(.5) opacity(.75)':`drop-shadow(0 0 ${s>28?4:2}px ${c})`;
   return `<span class="shipi" style="width:${sz}px;height:${sz}px"><img src="${ART[ak]}" alt="" aria-hidden="true" style="filter:${fl}"></span>`}
@@ -915,6 +915,7 @@ const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[
  ['shape','Forma',Object.entries(SHAPES).map(([k,v])=>[k,v])],
  ['lanes','Navegación',Object.entries(LANES_OPT).map(([k,v])=>[k,v])],
  ['crisis','Crisis final',Object.entries(CRISIS_OPT).map(([k,v])=>[k,v])],
+ ['legend','Mundos legendarios',Object.entries(LEGEND_OPT).map(([k,v])=>[k,v])],
  ['rivals','Imperios rivales',[1,2,3,4,5].map(n=>[n,String(n)])],
  ['diff','Dificultad',Object.entries(DIFF).map(([k,v])=>[k,v.n])]];
 opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;
@@ -952,7 +953,7 @@ function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;
  <path d="M870 300a420 70 0 0 0 840 0" fill="none" stroke="#bcd7e6" stroke-opacity=".32" stroke-width="16" transform="rotate(-14 1290 300)"/>
  <circle cx="880" cy="150" r="26" fill="#6d7690"/><circle cx="888" cy="158" r="26" fill="#03050c" opacity=".55"/>
  <g class="tfleet">${fl}</g></svg>`}
-function showTitle(){setAuto(false);document.querySelectorAll('.ov').forEach(o=>o.hidden=true);titleArt();$('#tcont').hidden=!G;
+function showTitle(){setAuto(false);evActive=false;evFold=false;$('#evdock').hidden=true;document.querySelectorAll('.ov').forEach(o=>o.hidden=true);titleArt();$('#tcont').hidden=!G;
  if(G)$('#tcontd').textContent=`${emp(0)} · turno ${G.turn}${G.over?' · partida terminada':''}`;const wk=weekly(),got=achGot();$('#tweekd').textContent=wk.r.n+(wk.rec&&wk.rec.best?` · tu mejor: ${wk.rec.best} pts`:'');$('#tachd').textContent=`${ACH.filter(a=>got[a.k]).length} de ${ACH.length}`;$('#titlec').hidden=false;(G?$('#tcont'):$('#tnew')).focus()}
 function openHelp(){const V=G?G.opt.vic:opt.vic;$('#helpi').textContent=(G?`${G.f.length>2?(G.f.length-1)+' imperios rivales compiten':'Un imperio rival compite'} contigo por ${G.planets.length} planetas.`:'Varios imperios rivales compiten contigo por los planetas de la galaxia.')+` Formas de ganar: ${Object.keys(VIC).filter(k=>V[k]).map(k=>VIC[k].n.toLowerCase()).join(', ')}. Consulta tu progreso en la puntuación de la barra superior.`;$('#help').hidden=false}
 $('#tcont').onclick=()=>{$('#titlec').hidden=true;render();if(G.over)showEnd();else showEvent()};
@@ -960,7 +961,7 @@ $('#tnew').onclick=openSetup;$('#tweek').onclick=startWeekly;$('#tach').onclick=
 $('#bsave').onclick=()=>openSaves();
 function applyLoaded(g){G=g;initMeta();for(const s of G.ships)if(s.cap===undefined)s.cap=null;
  save();genBg();const h=home();center(h);cam.z=.9;sel={k:'p',id:h.id};view='sel';outl=!mobile();
- document.querySelectorAll('.ov').forEach(o=>o.hidden=true);$('#toasts').innerHTML='';updVis();render();if(G.over)showEnd();else showEvent()}
+ document.querySelectorAll('.ov').forEach(o=>o.hidden=true);evActive=false;evFold=false;$('#evdock').hidden=true;$('#toasts').innerHTML='';updVis();render();if(G.over)showEnd();else showEvent()}
 function openSaves(msg,cls){setAuto(false);
  const fmtD=ts=>ts?new Date(ts).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
  const slots=[1,2,3].map(i=>{const info=slotInfo(i),r=info&&RACES[info.race];
@@ -1135,13 +1136,14 @@ function setAuto(on,why,hot){auto.on=!!on&&!!G&&!G.over;clearTimeout(autoT);auto
 const schedule=()=>{clearTimeout(autoT);autoT=setTimeout(autoTick,ASPD[auto.spd][0])};
 function autoTick(){if(!auto.on)return;
  if(!G||G.over||!$('#titlec').hidden||!$('#racec').hidden||!$('#endc').hidden){setAuto(false);return}
+ if(evActive){setAuto(false,'un suceso espera tu decisión');return}
  // con otra ventana abierta, el menú contextual o la pestaña oculta, espera sin avanzar
  if([...document.querySelectorAll('.ov')].some(o=>!o.hidden)||!$('#ctx').hidden||document.hidden){schedule();return}
  nextTurn()}
-function nextTurn(){if(!G||G.over)return;const from=new Map(lastPos),mark=G.log[0];
+function nextTurn(){if(!G||G.over)return;if(evActive){setEvFold(false);return}const from=new Map(lastPos),mark=G.log[0];
  playSfx('turn');endTurn();startGlide(from);if(!auto.on)return;
  if(G.over){setAuto(false);return}
- if(!$('#evc').hidden){setAuto(false,'un suceso espera tu decisión');return}
+ if(evActive||!$('#evc').hidden){setAuto(false,'un suceso espera tu decisión');return}
  const mi=mark?G.log.indexOf(mark):-1,fresh=mi<0?G.log:G.log.slice(0,mi);
  const fight=auto.p.comb&&fresh.find(l=>/^Batalla en /.test(l.m));
  if(fight){setAuto(false,fight.m.replace(/\.$/,''));return}
@@ -1167,16 +1169,33 @@ $('#bhelp').onclick=openHelp;$('#bmenu').onclick=showTitle;$('#bnew2').onclick=o
 $('#mtog').onclick=()=>{outl=!outl;render()};
 const ANOMART=`<svg class="evart" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="eg" cx=".35" cy=".35"><stop offset="0" stop-color="#cfe9ff"/><stop offset="1" stop-color="#26304e"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="none" stroke="var(--ac)" stroke-dasharray="3 6" opacity=".6"/><circle cx="60" cy="60" r="32" fill="url(#eg)"/><ellipse cx="60" cy="60" rx="50" ry="12" fill="none" stroke="var(--ac)" stroke-width="2" transform="rotate(-18 60 60)"/><circle cx="102" cy="44" r="4" fill="var(--ac)"/></svg>`;
 const evCtx=e=>({e,o:e.o,p:e.p!=null?P(e.p):null,s:e.s!=null?G.ships.find(x=>x.id===e.s)||null:null});
+let evActive=false,evFold=false,evPid=null;
+function setEvFold(on){if(!evActive){$('#evc').hidden=true;$('#evdock').hidden=true;evFold=false;return}
+ evFold=!!on;$('#evc').hidden=evFold;$('#evdock').hidden=!evFold;
+ if(!evFold)$('#evo button:not(:disabled)')?.focus()}
+function focusEvPlanet(){if(evPid==null)return;const pl=P(evPid);if(!pl)return;setEvFold(true);center(pl);sel={k:'p',id:pl.id};view='sel';playSfx('click');render()}
+function syncEvBar(title,p,isDip){evPid=p?p.id:null;
+ $('#evtag').textContent=p?`Suceso · ${p.name}`:isDip?'Comunicación':'Suceso';
+ const bGo=$('#evgo'),dGo=$('#evdk-go');bGo.hidden=!p;dGo.hidden=!p;
+ if(p){bGo.textContent=`Ir a ${p.name}`;dGo.textContent=p.name}
+ $('#evdk-t').textContent=title;$('#evdk-s').textContent=p?`Planeta ${p.name} · haz clic para responder`:'Suceso pendiente · haz clic para responder'}
 function showEvent(){const box=$('#evc');let e=G.events[0];
  while(e&&e.k&&(!EV[e.k]||(e.o!=null&&!G.f[e.o].alive))){G.events.shift();e=G.events[0]}
- if(!e){box.hidden=true;return}
- if(!e.k){$('#evart').innerHTML=ANOMART;$('#evt').textContent=e.t;$('#evd').textContent=e.d;$('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="old">Continuar</button>`;$('#evo .res').textContent=e.r;box.hidden=false;return}
- const E=EV[e.k],c=evCtx(e),eak=EVART[e.k];
+ if(!e){evActive=false;evFold=false;evPid=null;box.hidden=true;$('#evdock').hidden=true;return}
+ const wasOpen=evActive;evActive=true;evFold=false;$('#evdock').hidden=true;
+ if(!e.k){$('#evart').innerHTML=ANOMART;$('#evt').textContent=e.t;$('#evd').textContent=e.d;$('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="old">Continuar</button>`;$('#evo .res').textContent=e.r;syncEvBar(e.t,e.p!=null?P(e.p):null,false);box.hidden=false;return}
+ const E=EV[e.k],c=evCtx(e),eak=EVART[e.k],title=typeof E.t==='function'?E.t(c):E.t;
  $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
- $('#evt').textContent=typeof E.t==='function'?E.t(c):E.t;$('#evd').textContent=E.d(c);
+ $('#evt').textContent=title;$('#evd').textContent=E.d(c);
+ syncEvBar(title,c.p,E.art==='dip');
  $('#evo').innerHTML=E.o.map((o,i)=>{const ok=!o.ok||o.ok(c),h=typeof o.h==='function'?o.h(c):o.h;return `<button class="opt" data-ev="${i}" ${ok?'':'disabled'}><b>${o.l}</b>${h?`<small>${h}</small>`:''}</button>`}).join('');
- if(box.hidden)playSfx('alert');
+ if(!wasOpen)playSfx('alert');
  box.hidden=false;$('#evo button:not(:disabled)')?.focus()}
+$('#evmin').onclick=()=>{playSfx('click');setEvFold(true)};
+$('#evgo').onclick=focusEvPlanet;
+$('#evdk-go').onclick=focusEvPlanet;
+$('#evdk-open').onclick=()=>{playSfx('click');setEvFold(false)};
+$('#evdt').onclick=()=>{playSfx('click');setEvFold(false)};
 $('#evo').addEventListener('click',ev=>{const b=ev.target.closest('[data-ev]');if(!b||b.disabled)return;const v=b.dataset.ev;
  if(v==='old'){G.events.shift();save();showEvent();render();return}
  if(v==='next'){showEvent();render();return}
@@ -1223,7 +1242,7 @@ pane.addEventListener('input',e=>{const k=e.target.dataset.xf;if(k){const ss=sel
 pane.addEventListener('change',e=>{if(e.target.dataset.a==='tax'){save();render()}});
 document.addEventListener('keydown',e=>{if(!G)return;const open=[...document.querySelectorAll('.ov')].filter(o=>!o.hidden);
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){if(!open.length||open[0].id==='findc'){e.preventDefault();openFind()}return}
- if(e.key==='Escape'){if(open.length){open.forEach(o=>{if(o.id!=='evc'&&o.id!=='racec'&&o.id!=='titlec')o.hidden=true})}else{closeCtx();sel=null;view=null;render()}return}
+ if(e.key==='Escape'){if(open.length){if(open.some(o=>o.id==='evc')){setEvFold(true);return}open.forEach(o=>{if(o.id!=='racec'&&o.id!=='titlec')o.hidden=true})}else{closeCtx();sel=null;view=null;render()}return}
  if(open.length||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
  const k=e.key.toLowerCase(),step=80/cam.z,ae=document.activeElement;
  if(k==='/'){e.preventDefault();openFind();return}
