@@ -1,5 +1,5 @@
 /* ---------- UI helpers ---------- */
-const ICON={prop:'<path d="M3 3l5 5-5 5M8.5 3l5 5-5 5"/>',arm:'<circle cx="8" cy="8" r="4.5"/><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3"/>',def:'<path d="M8 1.8l5 2v4c0 3-2.2 5-5 6.4C5.2 13.3 3 11.3 3 8.3v-4z"/>',ind:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6L5 5M11 11l1.4 1.4M12.4 3.6L11 5M5 11l-1.4 1.4"/>',bio:'<path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10z"/><path d="M3 13l6-6"/>',cry:'<path d="M8 1.6l4 4.4-4 8.4L4 6z"/><path d="M4 6h8"/>',play:'<path d="M5 3.2v9.6L12.6 8z"/>',pause:'<path d="M5.5 3.5v9M10.5 3.5v9"/>',tune:'<path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/>',volOn:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 5.4a3.8 3.8 0 0 1 0 5.2M12.8 3.6a6.4 6.4 0 0 1 0 8.8"/>',volOff:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 6l3.2 4M14.2 6L11 10"/>',doc:'<path d="M3 4.5h10M3 8h10M3 11.5h6M11 10l1.5 1.5L15 9"/>',cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>',find:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>'};
+const ICON={fis:'<ellipse cx="8" cy="8" rx="6.5" ry="2.5"/><ellipse cx="8" cy="8" rx="6.5" ry="2.5" transform="rotate(60 8 8)"/><circle cx="8" cy="8" r="1.6"/>',ing:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6L5 5M11 11l1.4 1.4M12.4 3.6L11 5M5 11l-1.4 1.4"/>',bio:'<path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10z"/><path d="M3 13l6-6"/>',cry:'<path d="M8 1.6l4 4.4-4 8.4L4 6z"/><path d="M4 6h8"/>',play:'<path d="M5 3.2v9.6L12.6 8z"/>',pause:'<path d="M5.5 3.5v9M10.5 3.5v9"/>',tune:'<path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/>',volOn:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 5.4a3.8 3.8 0 0 1 0 5.2M12.8 3.6a6.4 6.4 0 0 1 0 8.8"/>',volOff:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 6l3.2 4M14.2 6L11 10"/>',mus:'<path d="M6 12.2V4.5l7-1.5v7.7"/><circle cx="4.5" cy="12.2" r="1.7"/><circle cx="11.5" cy="10.7" r="1.7"/>',doc:'<path d="M3 4.5h10M3 8h10M3 11.5h6M11 10l1.5 1.5L15 9"/>',cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>',find:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>'};
 const RESART={cr:'recurso-creditos',sci:'recurso-ciencia',pop:'recurso-poblacion',ore:'recurso-mineral',fuel:'recurso-combustible'};
 const SHIPART={exp:'nave-explorador',col:'nave-colonizador',car:'nave-carguero',tro:'nave-transporte',fra:'nave-fragata',cru:'nave-crucero',des:'nave-destructor',aco:'nave-acorazado',vil:'nave-viltrumita',cyb:'nave-ciberpunk',tit:'nave-titan',sai:'nave-saiyajin',kyb:'nave-kyber',halo:'nave-centinela'};
 const RACEART=['especie-humanos','especie-kessari','especie-vey','especie-solanos','especie-lumini','especie-tharn','especie-jesuitas','especie-ondari','especie-grakk','especie-syllar','especie-varuun','especie-myrr'];
@@ -89,6 +89,22 @@ function playSfx(k){if(!sfxOn)return;try{
 function renderSfx(){const b=$('#bsfx');if(!b)return;b.innerHTML=ico(sfxOn?'volOn':'volOff');b.setAttribute('aria-pressed',sfxOn);b.title=sfxOn?'Silenciar sonidos':'Activar sonidos'}
 $('#bsfx').onclick=()=>{sfxOn=!sfxOn;try{localStorage.setItem(SFXKEY,JSON.stringify({on:sfxOn}))}catch(e){}renderSfx();if(sfxOn)playSfx('click')};
 renderSfx();
+let musOn=false,musNodes=null,musTimer=0;
+function stopMusic(){clearInterval(musTimer);musTimer=0;if(musNodes){try{const t=actx.currentTime;musNodes.g.gain.cancelScheduledValues(t);musNodes.g.gain.linearRampToValueAtTime(.0001,t+.5);const n=musNodes;setTimeout(()=>{try{n.o1.stop();n.o2.stop();n.lfo.stop()}catch(e){}},600)}catch(e){}musNodes=null}}
+function startMusic(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume().catch(()=>{});stopMusic();
+ const t=actx.currentTime,g=actx.createGain(),flt=actx.createBiquadFilter(),o1=actx.createOscillator(),o2=actx.createOscillator(),lfo=actx.createOscillator(),lg=actx.createGain();
+ flt.type='lowpass';flt.frequency.setValueAtTime(340,t);lfo.frequency.setValueAtTime(.07,t);lg.gain.setValueAtTime(140,t);lfo.connect(lg);lg.connect(flt.frequency);
+ o1.type='sine';o1.frequency.setValueAtTime(65.41,t);o2.type='triangle';o2.frequency.setValueAtTime(98.0,t);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+1.4);
+ o1.connect(flt);o2.connect(flt);flt.connect(g);g.connect(actx.destination);o1.start(t);o2.start(t);lfo.start(t);
+ musNodes={o1,o2,lfo,g};
+ const notes=[261.63,293.66,329.63,392,440,523.25];
+ musTimer=setInterval(()=>{if(!musOn||!actx||document.hidden)return;try{const nt=actx.currentTime,o=actx.createOscillator(),ng=actx.createGain(),f=notes[Math.random()*notes.length|0];
+  o.type='sine';o.frequency.setValueAtTime(f,nt);ng.gain.setValueAtTime(.0001,nt);ng.gain.linearRampToValueAtTime(.022,nt+.6);ng.gain.exponentialRampToValueAtTime(.0001,nt+3.6);
+  o.connect(ng);ng.connect(actx.destination);o.start(nt);o.stop(nt+3.7)}catch(e){}},4800)}catch(e){}}
+function renderMus(){const b=$('#bmus');if(!b)return;b.innerHTML=ico('mus');b.setAttribute('aria-pressed',musOn);b.title=musOn?'Pausar música ambiental':'Activar música ambiental espacial'}
+$('#bmus').onclick=()=>{musOn=!musOn;renderMus();if(musOn)startMusic();else stopMusic()};
+renderMus();
 
 /* ---------- render ---------- */
 function render(){
@@ -201,7 +217,7 @@ function surfHTML(p){const f=G.f[0],bi=p.bio&&BIOS[p.bio];if(!bi&&!(p.obs||[]).l
  if(bi){const st=p.bioSt,bt=(a,lbl,c,why)=>{const ok=canBio(p,a);return `<button data-a="bio" data-k="${a}" ${ok?'':'disabled'} title="${ok?'':why||'Faltan recursos'}">${lbl} · ${cst(c)}</button>`};
   h+=`<div class="tile bio" style="border-color:${bi.col}66"><b style="color:${bi.col}">${bi.n}<span style="color:var(--dim);font-weight:400;font-size:13px"> · ${BIO_ST[st]}</span></b><small>${bi.d}</small><small><b style="color:var(--tx)">${bioFx(p)}</b>${st==='con'?` · si la aprovechas: ${bioFx(p,p.bio,'apr')}`:''}</small>`+
    (st==='est'?`<p class="note" style="margin:4px 0 0">Estudio en curso: faltan ${p.bioT} turno${p.bioT>1?'s':''}.</p>`:
-   `<div class="btns">${st==='nat'?bt('est',`Estudiar (${BIO_COST.est.t} t)`,BIO_COST.est):''}${st==='con'?bt('apr','Aprovechar',BIO_COST.apr):''}${st!=='apr'?bt('err','Erradicar',BIO_COST.err,TL(0,'bio')<1?'Requiere Biología 1':''):''}</div>`)+
+   `<div class="btns">${st==='nat'?bt('est',`Estudiar (${BIO_COST.est.t} t)`,BIO_COST.est):''}${st==='con'?bt('apr','Aprovechar',BIO_COST.apr):''}${st!=='apr'?bt('err','Erradicar',BIO_COST.err,TL(0,'bio')<1?'Requiere Sociedad 1':''):''}</div>`)+
    `<small class="note">Estudiarla da ciencia y permite aprovecharla (dobla sus ventajas). Erradicarla quita todo su efecto y baja la estabilidad 15 puntos durante 10 turnos.</small></div>`}
  if(p.errT>G.turn)h+=`<p class="note bad">Pesar por la vida erradicada: −15 estabilidad durante ${p.errT-G.turn} turno${p.errT-G.turn>1?'s':''} más.</p>`;
  for(const k of p.obs||[]){const o=OBST[k],rq=TL(0,o.req[0])>=o.req[1],run=p.clr&&p.clr.k===k,ok=canClear(p,k);
@@ -263,14 +279,14 @@ function planetHTML(p){
   <div class="kv" style="margin-top:12px"><div><small>Población máx. para ti</small><b>${maxPop(p,0)}k</b></div><div><small>Veta de mineral</small><b>${fmt(p.dOre)}</b></div>${G.visited[p.id]&&p.dCry>0?`<div><small>Veta de cristal</small><b>${fmt(p.dCry)}</b></div>`:''}${k&&k.o>=0?`<div><small>Población</small><b>${k.pop}k</b></div><div><small>Defensas</small><b>${k.def}</b></div><div><small>Tropas para ocuparlo</small><b>${troopsNeed({pop:k.pop})?troopsNeed({pop:k.pop})+' transporte'+(troopsNeed({pop:k.pop})>1?'s':''):'ninguna'}</b></div>`:''}</div>${besieged(p)&&inR.has(p.id)?'<p class="note bad">Bajo asedio: produce la mitad y pierde población.</p>':''}
   <p class="note">${inR.has(p.id)?'Bajo la vigilancia de tus sensores.':'Datos del turno '+k.t+'.'}${!G.visited[p.id]&&k.o<0?' Sin visitar: puede esconder rasgos o anomalías.':''}${k.o<0?' Lleva un colonizador con colonos para fundar una colonia.':''}</p>`}${staHTML(p)}${orbitHTML(p)}`}
  const g=growth(p)*100,mp=maxPop(p),st_=stab(p),stLbl=st_>=75?'Próspero (+10 % prod.)':st_>=40?'Estable':st_>=25?'Inestable (−20 % prod.)':'¡Disturbios! (−20 % prod.)',stCls=st_>=75?'good':st_<40?'bad':'';
- const head=(besieged(p)?'<p class="note bad" style="margin:0 0 8px">⚠ Bajo asedio: produce la mitad, pierde población y edificios. Envía naves de guerra para romperlo.</p>':'')+`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard&&p.spec!=='astillero'?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sendHTML(p)}`;
+ const head=(besieged(p)?'<p class="note bad" style="margin:0 0 8px">⚠ Bajo asedio: produce la mitad, pierde población y edificios. Envía naves de guerra para romperlo.</p>':'')+`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}<button class="renb" data-a="renp" data-id="${p.id}" title="Renombrar planeta">✎</button></h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard&&p.spec!=='astillero'?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sendHTML(p)}`;
  const resumen=`${yields(p)}${featBadges(p)}
  <div class="ml"><span>Población ${fmt(p.pop)}k de ${mp}k</span><span>${g>0?'+':''}${g.toFixed(1)} % por turno</span></div><div class="meter"><i style="width:${Math.min(100,p.pop/mp*100)}%"></i></div>
  <div class="ml" style="margin-top:8px"><span>Estabilidad <b>${st_} %</b></span><span class="${stCls}">${stLbl}</span></div><div class="meter"><i style="width:${st_}%;background:${st_>=75?'var(--ok)':st_<40?'var(--bad)':'var(--warn)'}"></i></div>
  ${tempBar(p)}
  <h3 id="taxh">Impuestos ${p.tax} %</h3><input type="range" min="0" max="30" value="${p.tax}" data-a="tax" aria-label="Impuestos"><p class="note" id="taxn" style="margin-top:2px">${taxNote(p)}</p>
  <div class="kv" style="margin-top:12px"><div><small>Mineral</small><b>${fmt(p.ore)}</b></div><div><small>Veta restante</small><b>${fmt(p.dOre)}</b></div></div>
- <div class="acts imp" style="margin-top:6px"><button data-a="buyore" title="Importar: compra mineral a ${ORE_P} cr por unidad" ${G.f[0].cr>=ORE_LOT*ORE_P?'':'disabled'}>Importar ${ORE_LOT} min<small>${ORE_LOT*ORE_P} cr</small></button><button data-a="buycry" title="Importar cristal: ${CRY_P} cr por unidad. El cristal es global del imperio." ${G.f[0].cr>=10*CRY_P?'':'disabled'}>Importar 10 cristal<small>${10*CRY_P} cr</small></button></div>${p.dCry>0?`<p class="note" style="margin:6px 0 0">Veta de cristal: <b>${fmt(p.dCry)}</b>. Tus minas extraen un 14 % de su producción en cristal.</p>`:''}
+ <div class="acts imp" style="margin-top:6px"><button data-a="buyore" title="Importar: compra mineral a ${ORE_P} cr por unidad" ${G.f[0].cr>=ORE_LOT*ORE_P?'':'disabled'}>Importar ${ORE_LOT} min<small>${ORE_LOT*ORE_P} cr</small></button><button data-a="buycry" title="Importar cristal: ${CRY_P} cr por unidad. El cristal es global del imperio." ${G.f[0].cr>=10*CRY_P?'':'disabled'}>Importar 10 cristal<small>${10*CRY_P} cr</small></button></div>${p.dCry>0?`<p class="note" style="margin:6px 0 0">Veta de cristal: <b>${fmt(p.dCry)}</b>. Tus minas extraen un ${Math.round(CRY_MINE*100)} % de su producción en cristal.</p>`:''}
  ${tradeLine(p)}${orbitHTML(p)}`;
  const edif=`${specHTML(p)}<h3>Edificios</h3><div class="tiles">${tile(p,'mines','Minas','Extraen mineral')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>${staHTML(p)}`;
  let ast=`<h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
@@ -313,7 +329,7 @@ function xferHTML(s,p){const c=s.cargo,x=xf(s),pre=(k,lbl)=>`<div class="xp">${[
 function shipHTML(s){
  const t=T[s.type],x=shSt(s),here=s.at!=null?P(s.at):null,where=here?'en órbita de '+here.name:'en el espacio profundo';
  if(s.owner!==0)return shipHead(s.type,col(s.owner),t.n,`${emp(s.owner)} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Ataque</small><b>${x.atk}</b></div><div><small>Velocidad</small><b>${x.spd}</b></div></div>`;
- let h=shipHead(s.type,col(0),s.name,`${t.n}${t.atk?' · '+RANKS[rankOf(s)].n.toLowerCase():''} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Suministro</small><b class="${supplied(s)?'good':'bad'}">${supplied(s)?'Abastecida':'Desgaste −5 %/t'}</b></div><div><small>Velocidad</small><b>${x.spd} al/turno</b></div><div><small>${t.atk?'Ataque':'Sensores'}</small><b>${t.atk?x.atk:x.scan}</b></div></div>`;
+ let h=shipHead(s.type,col(0),`${s.name}<button class="renb" data-a="rens" data-id="${s.id}" title="Renombrar nave">✎</button>`,`${t.n}${t.atk?' · '+RANKS[rankOf(s)].n.toLowerCase():''} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Suministro</small><b class="${supplied(s)?'good':'bad'}">${supplied(s)?'Abastecida':'Desgaste −5 %/t'}</b></div><div><small>Velocidad</small><b>${x.spd} al/turno</b></div><div><small>${t.atk?'Ataque':'Sensores'}</small><b>${t.atk?x.atk:x.scan}</b></div></div>`;
  if(s.dest!=null){const d=P(s.dest);h+=`<p class="res" style="margin-top:12px">${s.auto?'Exploración automática · ':''}Rumbo a ${d.name} · llega en ${etaS(s)} turno(s)${!(isGas(d)||inSup(0,d.x,d.y))?' · <span class="bad">destino sin suministro</span>':''}</p>`}
  else h+=`<p class="note">${s.auto?'Exploración automática activa: busca planetas sin visitar de forma autónoma.':s.hold?'En guardia: no aparece en los avisos. ':'Toca un planeta en el mapa para enviarla'+(matchMedia('(pointer:fine)').matches?' o haz clic derecho sobre él':'')+'.'}</p>`;
  if(t.atk)h+=fleetCtl([s]);
@@ -368,8 +384,8 @@ function empHTML(){const mine=myP(),tot=k=>mine.reduce((a,p)=>a+p[k],0),r=RC(0),
  <div class="list">${sorted.map(p=>{const hb=Math.round(hab(p,0)*100);return `<button class="plrow" data-sp="${p.id}"><span class="pn">${p.spec?`<span class="sdot" style="background:${SPECS[p.spec].col}" title="${SPECS[p.spec].n}"></span>`:''}<b>${p.name}</b><small style="color:var(--dim)">${PTYPES[p.ptype].n}${p.yard?' · ast.':''}${p.terra?' · terr.':''}</small></span><small class="${hb>=60?'good':hb<25?'bad':'warn'}">${hb}%</small><span class="ps"><span>${fmt(p.pop)}/${maxPop(p)}k</span><span>+${income(p).toFixed(0)} cr</span><span>+${research(p).toFixed(0)} sci</span><span>+${mineRate(p).toFixed(0)} min</span></span></button>`}).join('')}</div>`}
 function gateHTML(p){if(!G.opt.vic.sci||!p.yard)return '';const f=G.f[0];
  if(f.gate)return f.gate.p===p.id?`<h3>Puerta Estelar</h3><p class="res">En construcción: se abrirá en ${f.gate.left} turno${f.gate.left>1?'s':''}. Si pierdes ${p.name}, se pierde el proyecto.</p>`:'';
- const lv=techSum(0),ok=lv>=5*MAXL;
- return `<h3>Puerta Estelar · victoria científica</h3><div class="tile"><b>Megaproyecto: Puerta Estelar</b><small>${ok?`${fmt(GATE.cr)} cr + ${GATE.ore} min · ${GATE.t} turnos. Al terminarla ganas la partida, pero los rivales lo sabrán.`:`Requiere completar las cinco ramas de ciencia (${lv}/${5*MAXL} niveles).`}</small><div class="btns"><button data-a="gate" ${ok&&canAfford(p,GATE)?'':'disabled'}>Iniciar la construcción</button></div></div>`}
+ const lv=techSum(0),ok=lv>=TECH_MAX();
+ return `<h3>Puerta Estelar · victoria científica</h3><div class="tile"><b>Megaproyecto: Puerta Estelar</b><small>${ok?`${fmt(GATE.cr)} cr + ${GATE.ore} min · ${GATE.t} turnos. Al terminarla ganas la partida, pero los rivales lo sabrán.`:`Requiere completar las tres ramas de ciencia (${lv}/${TECH_MAX()} niveles).`}</small><div class="btns"><button data-a="gate" ${ok&&canAfford(p,GATE)?'':'disabled'}>Iniciar la construcción</button></div></div>`}
 function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)),me=score(0),riv=rivals().filter(i=>G.f[i].alive);
  const meter=(v,g)=>`<div class="meter"><i style="width:${Math.min(100,v/g*100)}%"></i></div>`;
  const bestBy=fn=>riv.map(i=>({i,v:fn(i)})).sort((a,b)=>b.v-a.v)[0];
@@ -377,13 +393,13 @@ function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)
  <div class="acts" style="margin:8px 0 2px"><button data-a="stats">Gráficas de la partida</button></div>
  <h3>Puntuación de la galaxia</h3>${r.map(x=>`<div class="bar scb"><span>${dot(x.o===0||G.dip[x.o].met?x.o:-1)}${x.o===0?'<b>Tú</b>':G.dip[x.o].met?RC(x.o).emp:'Imperio desconocido'}</span><span class="track"><i style="width:${x.s/max*100}%;background:${x.o===0||G.dip[x.o].met?col(x.o):'#56607a'}"></i></span><b>${fmt(x.s)}</b></div>`).join('')}
  <div class="kv" style="margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))">${[['Planetas',me.pl],['Población',me.pop],['Ciencia',me.sci],['Flota',me.fl],['Economía',me.eco],['Reliquias',me.rel],['Amenazas',me.thr],['Socios',me.soc],['Objetivos',me.mis]].map(([n,v])=>`<div><small>${n}</small><b>${fmt(v)}</b></div>`).join('')}</div>
- <p class="note">10 por planeta, 1 por cada 10k habitantes, 15 por nivel de ciencia, la fuerza de tu flota, la mitad de tus ingresos por turno, 40 por reliquia, 10 por nave de la Crisis o leviatán abatido, el 10 % de la puntuación de tus socios (acuerdos comerciales en paz) y 5 por objetivo cumplido.</p>
+ <p class="note">10 por planeta, 1 por cada 10k habitantes, 18 por nivel de ciencia, la fuerza de tu flota, la mitad de tus ingresos por turno, 40 por reliquia, 10 por nave de la Crisis o leviatán abatido, el 10 % de la puntuación de tus socios (acuerdos comerciales en paz) y 5 por objetivo cumplido.</p>
  <h3>Formas de ganar activas</h3>`;
  const card=(k,body)=>`<div class="tech"><div class="th"><b>${VIC[k].n}</b></div><p class="note" style="margin:2px 0 8px">${VIC[k].d}</p>${body}</div>`;
  if(V.conq){const n=G.f.length-1,el=n-riv.length;h+=card('conq',`<div class="ml"><span>Rivales eliminados</span><span>${el} de ${n}</span></div>${meter(el,n)}`)}
  if(V.dom){const need=domNeed(),pc=o=>G.planets.filter(p=>p.owner===o).length,mine=pc(0),b=bestBy(pc);h+=card('dom',`<div class="ml"><span>Tus planetas</span><span>${mine} de ${need}</span></div>${meter(mine,need)}${b?`<p class="note${b.v>=need*.75?' bad':''}">Rival más extendido: ${nameOf(b.i)}, con ${b.v} planetas.</p>`:''}`)}
  if(V.sci){const f=G.f[0],lv=techSum(0),b=bestBy(techSum),rg=riv.filter(i=>G.f[i].gate);
-  h+=card('sci',`${f.gate?`<p class="res">Tu Puerta Estelar en ${P(f.gate.p).name} se abrirá en ${f.gate.left} turno${f.gate.left>1?'s':''}.</p>`:`<div class="ml"><span>Niveles de ciencia</span><span>${lv} de ${5*MAXL}</span></div>${meter(lv,5*MAXL)}${lv>=5*MAXL?'<p class="note good">Ya puedes iniciar la Puerta Estelar en cualquiera de tus astilleros.</p>':''}`}
+  h+=card('sci',`${f.gate?`<p class="res">Tu Puerta Estelar en ${P(f.gate.p).name} se abrirá en ${f.gate.left} turno${f.gate.left>1?'s':''}.</p>`:`<div class="ml"><span>Niveles de ciencia</span><span>${lv} de ${TECH_MAX()}</span></div>${meter(lv,TECH_MAX())}${lv>=TECH_MAX()?'<p class="note good">Ya puedes iniciar la Puerta Estelar en cualquiera de tus astilleros.</p>':''}`}
   ${rg.map(i=>`<p class="note bad">${NameOf(i)} construye una Puerta Estelar en ${P(G.f[i].gate.p).name}: se abrirá en ${G.f[i].gate.left} turnos.</p>`).join('')}${b&&!rg.length?`<p class="note">Rival más avanzado: ${nameOf(b.i)}, con ${b.v} niveles.</p>`:''}`)}
  if(V.dip){const yes=(c,t)=>`<span class="${c?'good':'bad'}">${c?'✓':'✗'} ${t}</span>`;
   h+=card('dip',`<div class="ml"><span>Turnos de armonía</span><span>${G.vic.dip} de ${DIPT}</span></div>${meter(G.vic.dip,DIPT)}<p class="note">La opinión tiende a volver a su nivel natural: el comercio y los regalos la mantienen alta.</p><div class="list" style="margin-top:8px">${riv.map(i=>{const c=dipCond(i);return `<div class="dipc"><b>${G.dip[i].met?RC(i).emp:'Imperio desconocido'}</b><small>${yes(c.met,'contacto')} ${yes(c.paz,'paz')} ${yes(c.trade,'comercio')} ${yes(c.op,'opinión amistosa')}</small></div>`}).join('')}</div>`)}
@@ -403,7 +419,7 @@ function sciHTML(){const f=G.f[0],rp=rpOf(0);
  <div class="seg tac" style="margin:4px 0 6px">${Object.entries(LOAD_D).map(([k,v])=>`<button data-a="lod" data-k="${k}" aria-pressed="${lo.d===k}">${v.n}</button>`).join('')}</div>
  <p class="note" style="margin:0">${LOAD_D[lo.d].d}</p></div>`;
  return h+`<h3>Diseños de nave</h3><div class="list">${BUILDABLE.map(k=>{const t=T[k],s=st(k,0),u=unl(0,k);return `<div class="lr" style="border-bottom:1px solid var(--line)"><span style="display:flex;align-items:center;gap:8px">${shipSvg(k,u?col(0):'#56607a',22)}<b>${t.n}</b></span><small>${u?`vel. ${s.spd} · casco ${s.hp}${t.atk?' · ataque '+s.atk:''}`:'Requiere '+reqTxt(k)}</small></div>`}).join('')}</div>`}
-const TC={prop:'#4fb8ff',arm:'#ff6b5b',def:'#f4c14e',ind:'#ff9340',bio:'#7be08f'};
+const TC={fis:'#4fb8ff',ing:'#ff9340',bio:'#7be08f'};
 let plTab='res',confirmWar=0,dipTab='emp',logTab='sit',docTab='doc';
 function docHTML(){const f=G.f[0],ds=f.doc||[],n=ds.length,cost=docCost(n),cr=cohRate(0),eds=f.edicts||[],rels=f.relics||[];
  let h=`<h2>Doctrinas y gobierno</h2><p class="sub">Cohesión: <b>${fmt(f.coh||0)}</b> (${cr>=0?'+':''}${cr.toFixed(1)}/t) · ${n}/12 rasgos</p>
@@ -435,10 +451,14 @@ function councilHTML(){const c=G.council||{founded:false,laws:[],vote:null,next:
  h+=`<h3>Leyes galácticas activas</h3>`+(c.laws.length?c.laws.map(k=>`<div class="tech"><div class="th"><b>${LAWS[k].n}</b><span class="good">Vigente</span></div><p class="note" style="margin:4px 0 0">${LAWS[k].d}</p></div>`).join(''):'<p class="note">Ninguna ley aprobada todavía.</p>');
  h+=`<h3>Peso diplomático</h3>`+ws.map(x=>`<div class="bar scb"><span>${dot(x.o===0||G.dip[x.o].met?x.o:-1)}${x.o===0?'<b>Tú</b>':G.dip[x.o].met?RC(x.o).emp:'Desconocido'}</span><span class="track"><i style="width:${x.w/mx*100}%;background:${x.o===0||G.dip[x.o].met?col(x.o):'#56607a'}"></i></span><b>${fmt(x.w)}</b></div>`).join('');
  return h}
-function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]==null;
- let h=`<h2>Diplomacia</h2><div class="tabs"><button data-dtab="emp" aria-pressed="${dipTab==='emp'}">Imperios</button><button data-dtab="con" aria-pressed="${dipTab==='con'}">Consejo${hasV?' · ●':''}</button></div>`;
+function marketHTML(){const m=G.market||{offer:null,next:18},o=m.offer;
+ if(!o)return `<div class="tech"><b>Mercado galáctico en calma</b><p class="note" style="margin:4px 0 0">No hay subastas ni mercenarios disponibles ahora mismo. Próxima oportunidad en unos ${Math.max(1,m.next-G.turn)} turno(s).</p></div>`;
+ return `<div class="tech on"><div class="th"><b>${o.n}</b><span class="warn">${o.left} t</span></div><p class="note" style="margin:4px 0 10px">${o.d}</p><div class="acts"><button class="pri" data-a="buymkt" ${G.f[0].cr>=o.cr?'':'disabled'}>Adquirir <small>${o.cr} cr</small></button></div></div><p class="note">Las ofertas del mercado galáctico caducan rápido y son únicas cada vez que aparecen.</p>`}
+function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]==null,hasM=!!(G.market&&G.market.offer);
+ let h=`<h2>Diplomacia</h2><div class="tabs"><button data-dtab="emp" aria-pressed="${dipTab==='emp'}">Imperios</button><button data-dtab="con" aria-pressed="${dipTab==='con'}">Consejo${hasV?' · ●':''}</button><button data-dtab="mkt" aria-pressed="${dipTab==='mkt'}">Mercado${hasM?' · ●':''}</button></div>`;
  if(dipTab==='con')return h+councilHTML();
- h+=`<p class="sub" style="margin-bottom:12px">Con quien estés en paz no habrá combates. Los imperios rivales también firman alianzas, paces y guerras entre sí.</p>`;
+ if(dipTab==='mkt')return h+marketHTML();
+ h+=`<p class="sub" style="margin-bottom:12px">Firma comercio o alianzas militares, coordina guerras conjuntas o lanza operaciones de espionaje con cohesión y créditos.</p>`;
  for(let i=1;i<G.f.length;i++){const d=G.dip[i],r=RC(i),f=G.f[i];
   if(!d.met){h+=`<div class="tech"><div class="th"><b>Imperio desconocido</b><span>sin contacto</span></div><p class="note">Encuentra sus naves o planetas para establecer contacto.</p></div>`;continue}
   const op=Math.round(d.op),rt=ratio(i),pw=rt>1.3?'<span class="bad">Más fuerte que tú</span>':rt<.77?'<span class="good">Más débil que tú</span>':'Parecido al tuyo',wait=d.ask>G.turn;
@@ -448,20 +468,24 @@ function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]
   for(let j=1;j<G.f.length;j++){if(j===i||!G.f[j].alive||!G.dip[j].met)continue;const ad=getAid(i,j);if(!ad)continue;
    if(ad.state==='war')rels.push(`<span class="bad">En guerra con ${RC(j).n}</span>`);
    else if(ad.state==='ali')rels.push(`<span class="good">Aliado con ${RC(j).n}</span>`)}
-  const lo=loadoutOf(i);
-  h+=`<div class="kv"><div><small>Estado</small><b class="${d.state==='war'?'bad':'good'}">${d.state==='war'?'En guerra':'En paz'}${d.trade?' · comercio':''}</b></div><div><small>Poder militar</small><b>${pw}</b></div></div>
-  <p class="note" style="margin:6px 0 0">Doctrina táctica: <b>${LOAD_W[lo.w].n}</b> · <b>${LOAD_D[lo.d].n}</b></p>
+  const lo=loadoutOf(i),spyL=(d.spy||0)>G.turn?d.spy-G.turn:0,spyCd=(d.spyCd||0)>G.turn?d.spyCd-G.turn:0;
+  h+=`<div class="kv"><div><small>Estado</small><b class="${d.state==='war'?'bad':'good'}">${d.state==='war'?'En guerra':d.ally?'Aliado':'En paz'}${d.trade&&!d.ally?' · comercio':''}</b></div><div><small>Poder militar</small><b>${pw}</b></div></div>
+  <p class="note" style="margin:6px 0 0">Doctrina táctica: <b>${LOAD_W[lo.w].n}</b> · <b>${LOAD_D[lo.d].n}</b>${spyL?` · <span class="good">Espías activos (${spyL} t)</span>`:''}</p>
   ${rels.length?`<p class="note" style="margin:6px 0 0">${rels.join(' · ')}</p>`:''}
   <div class="ml" style="margin-top:10px"><span>Opinión sobre ti</span><span>${opTxt(op)} (${op>0?'+':''}${op})</span></div><div class="opbar"><i style="left:${(op+100)/2}%"></i></div>
   ${d.truce>G.turn&&d.state==='paz'?`<p class="note">Tregua: ${d.truce-G.turn} turnos.</p>`:''}<div class="acts">`;
   if(d.state==='paz'){
    h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
    h+=d.trade?`<button data-a="dcancel" data-id="${i}">Cancelar comercio</button>`:`<button data-a="dtrade" data-id="${i}">Proponer comercio <small>${tradeOk(i)?'· aceptarían':'· rechazarían'}</small></button>`;
+   if(!d.ally)h+=`<button data-a="dally" data-id="${i}" class="${allyOk(i)?'pri':''}" ${allyOk(i)?'':'disabled'} title="Requiere opinión ≥ 60. Comparte sensores, +15 cr/t y permite pedir ayuda en guerras.">Alianza militar <small>${allyOk(i)?'· disponible':'· op. ≥ 60'}</small></button>`;
+   else{const foes=rivals().filter(j=>j!==i&&G.f[j].alive&&G.dip[j].state==='war'&&getAid(i,j)&&getAid(i,j).state!=='war');
+    for(const fj of foes)h+=`<button data-a="dcall" data-id="${i}" data-k="${fj}" class="pri" ${(G.f[0].coh||0)>=30?'':'disabled'}>Llamar vs ${RC(fj).n} <small>30 coh</small></button>`}
    h+=`<button data-a="dtrib" data-id="${i}" ${wait?'disabled':''}>Exigir tributo <small>${tribOk(i)?'· pagarían':'· se negarían'}</small></button>`;
    h+=`<button data-a="dwar" data-id="${i}" class="${confirmWar===i?'danger':''}">${confirmWar===i?'¿Seguro? Confirmar guerra':'Declarar la guerra'}</button>`;
   }else{
    h+=`<button data-a="dpeace" data-id="${i}" class="pri" ${wait?'disabled':''}>Proponer la paz <small>${peaceOk(i)?'· aceptarían':'· rechazarían'}</small></button><button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`}
-  h+=`</div>${wait?'<p class="note">Esperan unos turnos antes de volver a negociar.</p>':''}</div>`}
+  h+=`</div>${wait?'<p class="note">Esperan unos turnos antes de volver a negociar.</p>':''}
+  <div class="spybox"><h4>Espionaje${spyCd?` · espera ${spyCd} t`:''}</h4><div class="acts">${Object.entries(SPY_OPS).map(([sk,so])=>`<button data-a="spy" data-id="${i}" data-k="${sk}" ${canSpy(i,sk)?'':'disabled'} title="${so.d}">${so.n} <small>${so.cr} cr · ${so.coh} coh</small></button>`).join('')}</div></div></div>`}
  const pbase=G.ships.find(s=>s.type==='pbase');
  if(pbase&&pbase.at!=null){const bp=P(pbase.at),tr=G.pirates&&G.pirates.truce>G.turn?G.pirates.truce-G.turn:0;
   h+=`<div class="tech warb"><div class="th"><b style="color:${col(PIR)}">Piratas del Vacío</b><span>${tr?`tregua ${tr} t`:'hostiles'}</span></div><p class="note" style="margin:4px 0 8px">Base activa en <b>${bp.name}</b>. Destruirla otorga 400 cr y 100 ciencia.</p><div class="acts"><button data-p="${bp.id}">Ver ${bp.name}</button>${!tr?`<button data-a="ptruce" ${G.f[0].cr>=120?'':'disabled'}>Pagar peaje (120 cr · 15 t)</button>`:''}</div></div>`}
@@ -475,7 +499,7 @@ function logHTML(){const bs=(G.battles||[]).slice(0,6);
   if(G.crisis&&G.crisis.active&&G.crisis.p!=null){const ct=CRISIS_TYPES[G.crisis.k]||CRISIS_TYPES.enjambre;
    sits.push(`<div class="sit" style="border-color:${col(CRI)}"><div><b style="color:${col(CRI)}">CRISIS: ${ct.n}</b><small>Nexo en ${P(G.crisis.p).name} · ${ct.tip}</small></div><button class="pri" data-p="${G.crisis.p}">Ver</button></div>`)}
   const ch=G.chains&&G.chains.active;
-  if(ch){const cn={prec:'Señal precursora',merc:'Flotilla errante',eco:'Ecos de la colmena'}[ch.k]||ch.k;
+  if(ch){const cn={prec:'Señal precursora',merc:'Flotilla errante',eco:'Ecos de la colmena',viltrum:'Legado de Viltrum',cyber:'Night City',aot:'Paradis y Marley',kyber:'Estrella Kyber',halo:'El Anillo Sagrado'}[ch.k]||ch.k;
    sits.push(`<div class="sit"><div><b>Cadena: ${cn} (${ch.step}/3)</b><small>${ch.queued?'Suceso pendiente':'Siguiente fase en '+Math.max(1,ch.nextTurn-G.turn)+' t'}</small></div>${ch.p!=null?`<button data-p="${ch.p}">Ver</button>`:''}</div>`)}
   if(G.council&&G.council.vote){const v=G.council.vote;sits.push(`<div class="sit"><div><b>Consejo: ${v.repeal?'Derogar':'Aprobar'} ${LAWS[v.law].n}</b><small>Quedan ${v.left} t · tu voto: ${v.votes[0]?({yes:'a favor',no:'en contra',abs:'abstención'}[v.votes[0]]):'pendiente'}</small></div><button data-a="gocon">Votar</button></div>`)}
   for(const p of myP().filter(x=>x.exc))sits.push(`<div class="sit"><div><b style="color:#f4c14e">Excavación en ${p.name}</b><small>Faltan ${p.exc.left} t para descubrir una Reliquia</small></div><button data-sp="${p.id}">Ver</button></div>`);
@@ -519,6 +543,7 @@ function getAlerts(){const f=G.f[0],a=[];
  if(canAscend(0))a.push({k:'doc',t:'Elige tu Senda de Ascensión',c:'r',i:'doc'});
  else if(canUnlockDoc(0))a.push({k:'doc',t:'Doctrina disponible',c:'r',i:'doc'});
  if(G.council&&G.council.vote&&G.council.vote.votes[0]==null)a.push({k:'con',t:`Votación del Consejo (${G.council.vote.left} t)`,c:'r',i:'flag'});
+ if(G.market&&G.market.offer)a.push({k:'mkt',t:`Mercado: ${G.market.offer.n} (${G.market.offer.left} t)`,c:'r',i:'star'});
  const col_=myS().filter(s=>s.at!=null&&s.cargo.pop>0&&P(s.at).owner<0&&!isGas(P(s.at)));if(col_.length)a.push({k:'col',t:`Puedes colonizar ${P(col_[0].at).name}`,c:'r',i:'pl',list:col_});
  const id=idleList();if(id.length)a.push({k:'idle',t:`${id.length} nave${id.length>1?'s':''} sin órdenes`,i:'ship',list:id});
  const rg=G.f.filter(x=>x.id&&x.alive&&x.gate);if(rg.length)a.unshift({k:'gate',t:`Puerta Estelar rival: se abre en ${Math.min(...rg.map(x=>x.gate.left))} t`,c:'b',i:'gate',list:rg.map(x=>P(x.gate.p))});
@@ -535,6 +560,7 @@ function alertAct(k){if(autoHot===k)autoHot=null;const a=getAlerts().find(x=>x.k
  if(k==='trade'){lens='trade';render();return}
  if(k==='doc'){view='doc';render();return}
  if(k==='con'){view='dip';dipTab='con';render();return}
+ if(k==='mkt'){view='dip';dipTab='mkt';render();return}
  const i=alIdx[k]=((alIdx[k]??-1)+1)%a.list.length,o=a.list[i];
  sel=k==='idle'||k==='col'?{k:'s',id:o.id}:{k:'p',id:o.id};view='sel';center(o);render()}
 let toastT=[];
@@ -614,8 +640,14 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'dtrade':{const i=+d.id;if(tradeOk(i)){G.dip[i].trade=true;G.dip[i].op+=5;G.stats.trades=(G.stats.trades||0)+1;log(`Acuerdo comercial con ${emp(i)}: +15 cr por turno.`,'g')}else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza el acuerdo comercial.`,'r')}break}
   case 'dcancel':{const i=+d.id;G.dip[i].trade=false;G.dip[i].op-=10;log(`Cancelas el comercio con ${emp(i)}.`);break}
   case 'dtrib':{const i=+d.id,dd=G.dip[i];dd.ask=G.turn+5;if(tribOk(i)){const n=100+G.turn*2,pay=Math.min(n,Math.floor(G.f[i].cr));G.f[i].cr-=pay;G.f[0].cr+=pay;dd.op-=20;log(`${emp(i)} paga un tributo de ${pay} créditos.`,'g')}else{dd.op-=15;log(`${emp(i)} se niega a pagar tributo.`,'r')}break}
-  case 'dwar':{const i=+d.id;if(confirmWar!==i){confirmWar=i;render();return}confirmWar=0;const dd=G.dip[i];dd.state='war';dd.trade=false;dd.since=G.turn;dd.op-=30;for(let j=1;j<G.f.length;j++)if(j!==i&&G.dip[j].met)G.dip[j].op-=5;log(`Declaras la guerra a ${emp(i)}.`,'r');moment(`Declaras la guerra a ${empA(i)}.`,'r');fillMissions();break}
+  case 'dwar':{const i=+d.id;if(confirmWar!==i){confirmWar=i;render();return}confirmWar=0;const dd=G.dip[i];dd.state='war';dd.trade=false;dd.ally=false;dd.since=G.turn;dd.op-=30;for(let j=1;j<G.f.length;j++)if(j!==i&&G.dip[j].met)G.dip[j].op-=5;log(`Declaras la guerra a ${emp(i)}.`,'r');moment(`Declaras la guerra a ${empA(i)}.`,'r');fillMissions();break}
   case 'dpeace':{const i=+d.id;if(peaceOk(i))makePeace(i);else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza la paz.`,'r')}break}
+  case 'dally':{const i=+d.id;if(makeAlly(i))playSfx('col');break}
+  case 'dcall':{if(callAlly(+d.id,+d.k))playSfx('alert');break}
+  case 'spy':{if(runSpyOp(+d.id,d.k))playSfx('click');break}
+  case 'buymkt':{if(buyMarket())playSfx('col');break}
+  case 'renp':{const pl=P(+d.id);if(pl&&pl.owner===0){const n=prompt('Nuevo nombre del planeta:',pl.name);if(n&&n.trim())pl.name=n.trim().slice(0,24)}break}
+  case 'rens':{const sh=G.ships.find(x=>x.id===+d.id);if(sh&&sh.owner===0){const n=prompt('Nuevo nombre de la nave:',sh.name);if(n&&n.trim())sh.name=n.trim().slice(0,24)}break}
   case 'ptruce':if(G.f[0].cr>=120&&G.pirates){G.f[0].cr-=120;G.pirates.truce=G.turn+15;log('Pagas 120 créditos de peaje a los piratas: tregua de 15 turnos.','g')}break;
   default:return}
  if(!String(d.a).startsWith('dwar'))confirmWar=0;checkMissions();
@@ -776,6 +808,7 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
   if(G.crisis&&G.crisis.active&&G.crisis.p===p.id){ctx.strokeStyle=col(CRI);ctx.lineWidth=2.5;ctx.setLineDash([6,3]);ctx.beginPath();ctx.arc(x,y,r+16,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11.5px "IBM Plex Sans",sans-serif';label('Nexo de la Crisis',x,y-r-21,col(CRI))}
   if(o>=0&&(o===0||inR.has(p.id))&&besieged(p)){ctx.strokeStyle='#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([2,4]);ctx.beginPath();ctx.arc(x,y,r+8,0,7);ctx.stroke();ctx.setLineDash([])}
   if(p.megaDone&&o===0){ctx.strokeStyle=MEGAS[p.megaDone].col;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r+11,0,7);ctx.stroke()}
+  if(typeof LEG_FEATS!=='undefined'&&(p.feats||[]).some(fk=>LEG_FEATS.has(fk))){ctx.save();ctx.strokeStyle='#f4c14e';ctx.lineWidth=2;ctx.shadowColor='#f4c14e';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,r+8.5,0,7);ctx.stroke();ctx.fillStyle='#f4c14e';ctx.font='700 11px Oxanium,sans-serif';ctx.fillText('★',x+r+8,y-r-4);ctx.restore()}
   if(isSel||isHov){ctx.strokeStyle=isSel?'#fff':'rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,r+10,0,7);ctx.stroke();ctx.setLineDash([])}
   if(cam.z>.5||o===0||isSel||isHov||lens!=='pol'){ctx.font=(isSel?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(lt,x,y+r+18,lc);if(lens==='res'&&!gas)resRow(x,y+r+33,[['ore',p.dOre]])}}
  // fleets as stacks
@@ -919,19 +952,56 @@ const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[
  ['rivals','Imperios rivales',[1,2,3,4,5].map(n=>[n,String(n)])],
  ['diff','Dificultad',Object.entries(DIFF).map(([k,v])=>[k,v.n])]];
 opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;
-function renderRaces(){$('#races').innerHTML=RACES.map((r,i)=>`<button class="rc" data-r="${i}" aria-pressed="${i===pickRace}" style="border-color:${i===pickRace?r.col:'var(--line)'}">${portrait(i,68)}<b style="color:${r.col}">${r.n}${r.lvl?' <span class="good" style="font-size:11px;font-weight:600">★ Sencilla</span>':''}</b><small>${r.emp} · clima ideal ${r.temp}° (±${r.tol}°)</small><small>${r.d}<br><span style="color:var(--ink)">${traits(r)}</span></small></button>`).join('')}
+const CUST_COLS=['#4fd8ef','#ff6b5b','#f4c14e','#7be08f','#a68bff','#ff8fd0','#ff9340','#efe6cf'];
+const CUST_TRAITS=[
+ {id:'atk+',k:'atk',v:1.18,c:2,l:'+18 % ataque (2 pts)'},
+ {id:'hp+',k:'hp',v:1.18,c:2,l:'+18 % casco (2 pts)'},
+ {id:'sci+',k:'sci',v:1.2,c:2,l:'+20 % ciencia (2 pts)'},
+ {id:'mine+',k:'mine',v:1.2,c:1,l:'+20 % minería (1 pt)'},
+ {id:'tax+',k:'tax',v:1.15,c:1,l:'+15 % ingresos (1 pt)'},
+ {id:'grow+',k:'grow',v:1.2,c:1,l:'+20 % crecimiento (1 pt)'},
+ {id:'spd+',k:'spd',v:1.2,c:1,l:'+20 % velocidad (1 pt)'},
+ {id:'def+',k:'def',v:1.25,c:1,l:'+25 % defensas (1 pt)'},
+ {id:'ship+',k:'ship',v:.9,c:2,l:'−10 % coste naves (2 pts)'},
+ {id:'atk-',k:'atk',v:.85,c:-1,l:'−15 % ataque (+1 pt)'},
+ {id:'sci-',k:'sci',v:.88,c:-1,l:'−12 % ciencia (+1 pt)'},
+ {id:'tax-',k:'tax',v:.88,c:-1,l:'−12 % ingresos (+1 pt)'},
+ {id:'grow-',k:'grow',v:.88,c:-1,l:'−12 % crecimiento (+1 pt)'},
+ {id:'def-',k:'def',v:.85,c:-1,l:'−15 % defensas (+1 pt)'}];
+let cust={n:'Viltrumitas',emp:'Imperio Viltrumita',col:'#4fd8ef',temp:50,tol:40,ts:['atk+','spd+','grow-']};
+const custPts=()=>2-cust.ts.reduce((a,id)=>{const t=CUST_TRAITS.find(x=>x.id===id);return a+(t?t.c:0)},0);
+function buildCustomRace(){const b={};for(const id of cust.ts){const t=CUST_TRAITS.find(x=>x.id===id);if(t)b[t.k]=t.v}
+ return{n:(cust.n||'Personalizada').trim().slice(0,20),emp:(cust.emp||'Imperio Estelar').trim().slice(0,28),col:cust.col,temp:cust.temp,tol:cust.tol,b,d:'Especie personalizada.',art:'el',lead:'Comandante Supremo',pers:'diplomatico'}}
+function renderCustom(){const box=$('#customb');box.hidden=pickRace!=='custom';if(box.hidden)return;
+ const pts=custPts();
+ box.innerHTML=`<div class="th" style="margin-bottom:10px"><b style="color:var(--gold)">Creador de imperio propio</b><span class="${pts<0?'bad':'good'}">Puntos disponibles: <b>${pts}</b></span></div>
+ <div class="cgrid"><div><label>Nombre de la especie</label><input id="cn" type="text" maxlength="20" value="${cust.n}"></div>
+ <div><label>Nombre del imperio</label><input id="ce" type="text" maxlength="28" value="${cust.emp}"></div>
+ <div><label>Color del imperio</label><div class="sws">${CUST_COLS.map(c=>`<button data-cc="${c}" style="background:${c}" aria-pressed="${cust.col===c}" aria-label="${c}"></button>`).join('')}</div></div>
+ <div><label>Clima ideal: <b>${cust.temp}° (${climate(cust.temp)})</b> · Tolerancia ±${cust.tol}°</label><input id="ctemp" type="range" min="10" max="90" step="5" value="${cust.temp}"><div class="seg" style="margin-top:6px">${[30,40,50].map(v=>`<button data-ctol="${v}" aria-pressed="${cust.tol===v}">±${v}°</button>`).join('')}</div></div></div>
+ <label>Rasgos (elige ventajas y compénsalas con debilidades si quieres más puntos)</label>
+ <div class="ctraits">${CUST_TRAITS.map(t=>{const on=cust.ts.includes(t.id),bad=t.c<0;return `<button data-ct="${t.id}" aria-pressed="${on}" class="${on?(bad?'danger':'pri'):''}">${t.l}</button>`}).join('')}</div>`;
+ $('#bfound').disabled=pts<0}
+function renderRaces(){$('#races').innerHTML=RACES.map((r,i)=>`<button class="rc" data-r="${i}" aria-pressed="${i===pickRace}" style="border-color:${i===pickRace?r.col:'var(--line)'}">${portrait(i,68)}<b style="color:${r.col}">${r.n}${r.lvl?' <span class="good" style="font-size:11px;font-weight:600">★ Sencilla</span>':''}</b><small>${r.emp} · clima ideal ${r.temp}° (±${r.tol}°)</small><small>${r.d}<br><span style="color:var(--ink)">${traits(r)}</span></small></button>`).join('')+
+ `<button class="rc" data-r="custom" aria-pressed="${pickRace==='custom'}" style="border-color:${pickRace==='custom'?'var(--gold)':'var(--line)'}"><div class="port" style="width:68px;height:68px;--c:var(--gold);display:grid;place-items:center;font:700 28px Oxanium,sans-serif;color:var(--gold)">✦</div><b style="color:var(--gold)">Imperio propio</b><small>Crea tu propia especie y elige sus rasgos</small><small>Nombre, color, clima ideal y sistema de puntos equilibrado.</small></button>`;
+ if(pickRace!=='custom')$('#bfound').disabled=false;renderCustom()}
 function renderSetup(){renderRaces();
  $('#opts').innerHTML=OPTS.map(([k,n,vs])=>`<div class="og"><h3>${n}</h3><div class="seg" role="group" aria-label="${n}">${vs.map(([v,l,sub])=>`<button data-o="${k}" data-v="${v}" aria-pressed="${String(opt[k])===String(v)}">${l}${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>${k==='diff'?`<p class="note">${DIFF[opt.diff].d}</p>`:''}</div>`).join('');
  $('#vics').innerHTML=Object.entries(VIC).map(([k,v])=>`<button class="vt" data-vic="${k}" aria-pressed="${!!opt.vic[k]}" ${k==='conq'?'disabled':''}><b>${v.n}</b><small>${k==='eco'?`Acumula ${fmt(({s:8000,m:12000,l:16000})[opt.size])} créditos (según el tamaño de la galaxia).`:v.d}</small></button>`).join('')+
   (opt.vic.score?`<div class="og"><h3>Límite de turnos</h3><div class="seg" role="group" aria-label="Límite de turnos">${[100,200,300].map(n=>`<button data-o="limit" data-v="${n}" aria-pressed="${opt.limit===n}">${n} turnos</button>`).join('')}</div></div>`:'');
  $('#setwarn').hidden=!(G&&!G.over)}
 function openSetup(){$('#seedi').value='';renderSetup();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);$('#racec').hidden=false;$('#racec .card').scrollTop=0;$('#bfound').focus({preventScroll:true})}
-$('#races').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)return;pickRace=+b.dataset.r;renderRaces()});
+$('#races').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)return;pickRace=b.dataset.r==='custom'?'custom':+b.dataset.r;renderRaces()});
+$('#customb').addEventListener('click',e=>{const cc=e.target.closest('[data-cc]');if(cc){cust.col=cc.dataset.cc;renderCustom();return}
+ const tl=e.target.closest('[data-ctol]');if(tl){cust.tol=+tl.dataset.ctol;renderCustom();return}
+ const ct=e.target.closest('[data-ct]');if(ct){const id=ct.dataset.ct,tr=CUST_TRAITS.find(x=>x.id===id);if(cust.ts.includes(id))cust.ts=cust.ts.filter(x=>x!==id);else{cust.ts=cust.ts.filter(x=>CUST_TRAITS.find(y=>y.id===x)?.k!==tr.k);cust.ts.push(id)}renderCustom()}});
+$('#customb').addEventListener('input',e=>{if(e.target.id==='cn')cust.n=e.target.value;else if(e.target.id==='ce')cust.emp=e.target.value;else if(e.target.id==='ctemp'){cust.temp=+e.target.value;renderCustom()}});
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;opt[k]=k==='rivals'?+b.dataset.v:b.dataset.v;renderSetup()});
 $('#vics').addEventListener('click',e=>{const b=e.target.closest('[data-vic]');if(b){opt.vic[b.dataset.vic]=!opt.vic[b.dataset.vic];renderSetup();return}const l=e.target.closest('[data-o=limit]');if(l){opt.limit=+l.dataset.v;renderSetup()}});
 $('#seedr').onclick=()=>{$('#seedi').value=newSeed()};
-$('#bfound').onclick=()=>{const first=!G;opt.seed=$('#seedi').value.trim().toUpperCase().slice(0,16);try{localStorage.setItem(OPTKEY,JSON.stringify(Object.assign({},opt,{seed:''})))}catch(e){}
- newGame(pickRace,opt);opt.seed='';genBg();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);outl=!mobile();$('#toasts').innerHTML='';render();if(first)openHelp()};
+$('#bfound').onclick=()=>{const first=!G;if(pickRace==='custom'&&custPts()<0)return;opt.seed=$('#seedi').value.trim().toUpperCase().slice(0,16);try{localStorage.setItem(OPTKEY,JSON.stringify(Object.assign({},opt,{seed:''})))}catch(e){}
+ const runOpt=pickRace==='custom'?Object.assign({},opt,{custom:buildCustomRace()}):opt;
+ newGame(pickRace==='custom'?0:pickRace,runOpt);opt.seed='';genBg();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);outl=!mobile();$('#toasts').innerHTML='';render();if(first)openHelp()};
 $('#rcancel').onclick=showTitle;
 function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;
  if(hasArt('portada')){b.innerHTML=`<img class="tcover" src="${ART.portada}" alt="">`;return}
@@ -1204,18 +1274,26 @@ $('#evo').addEventListener('click',ev=>{const b=ev.target.closest('[data-ev]');i
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.ov').hidden=true});
 $('#batc').addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){$('#batc').hidden=true;return}
  const g=e.target.closest('[data-batgo]');if(g){$('#batc').hidden=true;const pl=P(+g.dataset.batgo);center(pl);sel={k:'p',id:pl.id};view='sel';render()}});
-function openFind(){if(!G)return;setAuto(false);$('#findc').hidden=false;const inp=$('#findi');inp.value='';renderFind('');inp.focus()}
+let findFilter='all';
+function openFind(){if(!G)return;setAuto(false);findFilter='all';$('#findc').hidden=false;const inp=$('#findi');inp.value='';
+ document.querySelectorAll('#findf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ff==='all'));renderFind('');inp.focus()}
 function renderFind(q){const s=String(q||'').trim().toLowerCase(),res=[];
- for(const p of G.planets){const kn=p.owner===0||!!G.known[p.id];
-  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:''].join(' ').toLowerCase();
-  if(!s||tags.includes(s)){const sub=!kn?'Sin explorar':p.owner===0?`${PTYPES[p.ptype].n} · tuyo · ${fmt(p.pop)}k`:p.owner>0?`${PTYPES[p.ptype].n} · ${emp(p.owner)}`:`${PTYPES[p.ptype].n} · ${isGas(p)?'gas':Math.round(hab(p,0)*100)+'% hab.'}`;
-   res.push({k:'p',id:p.id,o:kn?p.owner:-1,name:p.name,sub,pri:p.owner===0?0:kn?1:2})}}
- for(const sh of myS()){const tags=(sh.name+' '+T[sh.type].n+(sh.at!=null?' '+P(sh.at).name:'')).toLowerCase();
+ if(findFilter!=='ship')for(const p of G.planets){const kn=p.owner===0||!!G.known[p.id];
+  const isLeg=kn&&typeof LEG_FEATS!=='undefined'&&(p.feats||[]).some(fk=>LEG_FEATS.has(fk));
+  const hasGate=kn&&G.f.some(f=>f.alive&&f.gate&&f.gate.p===p.id);
+  if(findFilter==='leg'&&!isLeg)continue;
+  if(findFilter==='gate'&&!hasGate)continue;
+  if(findFilter==='my'&&p.owner!==0)continue;
+  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',isLeg?'legendario':'',hasGate?'puerta estelar':'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:''].join(' ').toLowerCase();
+  if(!s||tags.includes(s)){const sub=(isLeg?'★ Legendario · ':'')+(hasGate?'Puerta Estelar · ':'')+(!kn?'Sin explorar':p.owner===0?`${PTYPES[p.ptype].n} · tuyo · ${fmt(p.pop)}k`:p.owner>0?`${PTYPES[p.ptype].n} · ${emp(p.owner)}`:`${PTYPES[p.ptype].n} · ${isGas(p)?'gas':Math.round(hab(p,0)*100)+'% hab.'}`);
+   res.push({k:'p',id:p.id,o:kn?p.owner:-1,name:p.name,sub,pri:hasGate?-1:isLeg?-.5:p.owner===0?0:kn?1:2})}}
+ if(findFilter==='all'||findFilter==='ship')for(const sh of myS()){const tags=(sh.name+' '+T[sh.type].n+(sh.at!=null?' '+P(sh.at).name:'')).toLowerCase();
   if(!s||tags.includes(s))res.push({k:'s',id:sh.id,o:0,type:sh.type,name:sh.name,sub:`${T[sh.type].n} · ${sh.at!=null?P(sh.at).name:'en vuelo'}`,pri:0.5})}
  res.sort((a,b)=>a.pri-b.pri||a.name.localeCompare(b.name,'es'));
  $('#findl').innerHTML=res.slice(0,24).map(x=>`<button class="lr" data-fgo="${x.k}:${x.id}"><span style="display:flex;align-items:center;gap:8px">${x.k==='s'?shipSvg(x.type,col(0),18):dot(x.o)}<b>${x.name}</b></span><small>${x.sub}</small></button>`).join('')||'<p class="note">Sin resultados.</p>'}
 $('#findi').addEventListener('input',e=>renderFind(e.target.value));
-$('#findc').addEventListener('click',e=>{const g=e.target.closest('[data-fgo]');if(!g)return;
+$('#findc').addEventListener('click',e=>{const ff=e.target.closest('[data-ff]');if(ff){findFilter=ff.dataset.ff;document.querySelectorAll('#findf button').forEach(b=>b.setAttribute('aria-pressed',b===ff));renderFind($('#findi').value);return}
+ const g=e.target.closest('[data-fgo]');if(!g)return;
  const [k,id]=g.dataset.fgo.split(':');$('#findc').hidden=true;
  if(k==='p'){const pl=P(+id);center(pl);sel={k:'p',id:pl.id};view='sel'}
  else{const sh=G.ships.find(x=>x.id===+id);if(sh){center(sh);sel={k:'s',id:sh.id};view='sel'}}

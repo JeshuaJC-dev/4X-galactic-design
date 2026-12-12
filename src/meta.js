@@ -27,10 +27,13 @@ function initMeta(){
  if(typeof clearCaches==='function')clearCaches();
  if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.opt.lanes)G.opt.lanes='libre';if(!G.opt.crisis)G.opt.crisis='on';if(!G.opt.legend)G.opt.legend='on';if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;
  if(!Array.isArray(G.lanes))G.lanes=[];if(!Array.isArray(G.nebs))G.nebs=[];if(!Array.isArray(G.worms))G.worms=[];
- for(const f of G.f){if(f.cry==null)f.cry=0;if(f.coh==null)f.coh=0;if(!Array.isArray(f.doc))f.doc=[];if(f.asc===undefined)f.asc=null;if(!Array.isArray(f.edicts))f.edicts=[];if(!Array.isArray(f.relics))f.relics=[];if(!f.loadout)f.loadout={w:['laser','cinetica','misil'][f.race%3],d:['escudo','blindaje','punto'][f.race%3]}}
+ for(const f of G.f){if(f.cry==null)f.cry=0;if(f.coh==null)f.coh=0;if(!Array.isArray(f.doc))f.doc=[];if(f.asc===undefined)f.asc=null;if(!Array.isArray(f.edicts))f.edicts=[];if(!Array.isArray(f.relics))f.relics=[];if(!f.loadout)f.loadout={w:['laser','cinetica','misil'][f.race%3],d:['escudo','blindaje','punto'][f.race%3]};
+  if(f.tech&&(f.tech.fis==null||f.tech.ing==null)){const t=f.tech,mp={prop:'fis',arm:'fis',def:'ing',ind:'ing',bio:'bio'};f.tech={fis:Math.min(MAXL,Math.round(((t.arm||0)+(t.prop||0))*.65)),ing:Math.min(MAXL,Math.round(((t.ind||0)+(t.def||0))*.65)),bio:Math.min(MAXL,Math.round((t.bio||0)*1.3))};if(f.res&&!TECH[f.res])f.res=mp[f.res]||'ing';if(Array.isArray(f.rq))f.rq=[...new Set(f.rq.map(k=>mp[k]).filter(Boolean))]}}
  if(!G.council)G.council={founded:false,laws:[],vote:null,next:20};
  if(!G.crisis)G.crisis={active:false,defeated:false,k:null,p:null,nextWave:0};
- if(!G.dip)G.dip=[null,...rivals().map(i=>({met:false,state:'paz',op:PERS[RC(i).pers].base,trade:false,since:0,truce:0,fear:0,ask:0}))];
+ if(!G.dip)G.dip=[null,...rivals().map(i=>({met:false,state:'paz',op:PERS[RC(i).pers].base,trade:false,ally:false,spy:0,spyCd:0,since:0,truce:0,fear:0,ask:0}))];
+ for(let i=1;i<G.dip.length;i++)if(G.dip[i]){if(G.dip[i].ally===undefined)G.dip[i].ally=false;if(G.dip[i].spy===undefined)G.dip[i].spy=0;if(G.dip[i].spyCd===undefined)G.dip[i].spyCd=0}
+ if(!G.market)G.market={offer:null,next:18};
  if(!G.aidip)G.aidip={};
  for(let i=1;i<G.f.length;i++)for(let j=i+1;j<G.f.length;j++){const k=aidKey(i,j);if(!G.aidip[k])G.aidip[k]={state:'paz',op:Math.round((PERS[RC(i).pers].base+PERS[RC(j).pers].base)/2),since:G.turn,truce:0}}
  if(!G.pirates)G.pirates={base:null,nextRaid:0,truce:0,slain:0,spawned:false};
@@ -42,15 +45,16 @@ function initMeta(){
  if(!G.moments)G.moments=[];if(G.stats.maxPl==null)G.stats.maxPl=Math.max(1,G.planets.filter(p=>p.owner===0).length);
  if(!G.battles)G.battles=[];
  for(const p of G.planets){if(!p.ptype)p.ptype=tempType(p.temp,p.id);if(p.dCry===undefined){const h=((p.id+1)*2654435761>>>0)%100;p.dCry=isGas(p)?1500:h<28?300+(h*17%600):0}if(!Array.isArray(p.feats))p.feats=[];if(p.spec===undefined)p.spec=null;if(p.terra===undefined)p.terra=false;if(p.exc===undefined)p.exc=null;if(p.excDone===undefined)p.excDone=false;if(p.mega===undefined)p.mega=null;if(p.megaDone===undefined)p.megaDone=null;if(!Array.isArray(p.queue))p.queue=[];if(p.lastShip===undefined)p.lastShip=null;if(p.bio===undefined)genSurface(p,p.owner>=0?()=>1:seeded(G.opt.seed+'|sup|'+p.id))}
- for(const s of G.ships)if(!s.lv)s.lv={prop:TL(s.owner,'prop'),arm:TL(s.owner,'arm'),def:TL(s.owner,'def')};
+ for(const s of G.ships)if(!s.lv||s.lv.fis==null)s.lv={fis:s.lv?Math.max(s.lv.arm||0,s.lv.prop||0):TL(s.owner,'fis'),ing:s.lv?(s.lv.def||0):TL(s.owner,'ing')};
  if(!G.hist||G.hist.d.length!==G.f.length){G.hist={t:[],d:G.f.map(()=>({sc:[],pl:[],pop:[],fl:[],sci:[]}))};record()}}
 function record(){const h=G.hist;if(h.t[h.t.length-1]===G.turn)return;h.t.push(G.turn);
  G.f.forEach((f,o)=>{const d=h.d[o];if(!f.alive){for(const k in d)d[k].push(null);return}const ps=G.planets.filter(p=>p.owner===o);
   d.sc.push(score(o).tot);d.pl.push(ps.length);d.pop.push(Math.round(ps.reduce((a,p)=>a+p.pop,0)));d.fl.push(Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk+s.mhp*.1,0)));d.sci.push(techSum(o))})}
 function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.alive||!d.met)continue;const pe=PERS[RC(i).pers];
  const border=G.planets.some(p=>p.owner===0&&G.planets.some(q=>q.owner===i&&dst(p,q)<220));
- d.op+=(pe.base-d.op)*.05+(d.trade&&d.state==='paz'?1.5:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
+ d.op+=(pe.base-d.op)*.05+(d.trade&&d.state==='paz'?1.5:0)+(d.ally&&d.state==='paz'?1.5:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
  if(d.trade&&d.state==='paz'){const tc=hasLaw('librecom')?25:15;G.f[0].cr+=tc;f.cr+=tc}
+ if(d.ally&&d.state==='paz'){G.f[0].cr+=15;f.cr+=15;if(d.op<20){d.ally=false;log(`Se disuelve tu alianza con ${emp(i)} por pérdida de confianza.`,'r')}}
  const r=ratio(i);
  if(d.state==='paz'){
   if(G.turn>d.truce&&G.turn-d.since>=5&&d.op<pe.war&&r>pe.ratio){declare(i);continue}
@@ -83,7 +87,7 @@ function stepThreats(){
  if(!G.pirates.spawned&&G.turn>=24&&Math.random()<.22){
   const cands=G.planets.filter(p=>p.owner<0&&!isGas(p)&&!G.ships.some(s=>s.at===p.id)).sort((a,b)=>Math.min(...G.planets.filter(q=>q.owner>=0).map(q=>dst(b,q)))-Math.min(...G.planets.filter(q=>q.owner>=0).map(q=>dst(a,q))));
   const bp=cands[0];
-  if(bp){const lv={prop:Math.min(3,G.turn/28|0),arm:Math.min(3,G.turn/28|0),def:Math.min(3,G.turn/28|0)};
+  if(bp){const lv={fis:Math.min(4,G.turn/22|0),ing:Math.min(4,G.turn/22|0)};
    addNeut(PIR,'pbase',bp,lv);addNeut(PIR,'pir',bp,lv);addNeut(PIR,'pir',bp,lv);
    G.pirates.spawned=true;G.pirates.base=bp.id;G.pirates.nextRaid=G.turn+6;
    seen(bp);G.events.push({k:'piratas',p:bp.id});
@@ -93,7 +97,7 @@ function stepThreats(){
  if(baseShip&&baseShip.at!=null){
   const bp=P(baseShip.at),pirs=G.ships.filter(s=>s.type==='pir');
   if(G.turn>=G.pirates.nextRaid){G.pirates.nextRaid=G.turn+7;
-   const lv={prop:Math.min(4,G.turn/28|0),arm:Math.min(4,G.turn/28|0),def:Math.min(4,G.turn/28|0)};
+   const lv={fis:Math.min(5,G.turn/22|0),ing:Math.min(5,G.turn/22|0)};
    for(let k=0;k<2&&pirs.length+k<4;k++)addNeut(PIR,'pir',bp,lv)}
  }
  for(const s of G.ships){
@@ -124,7 +128,7 @@ function stepCrisis(){
    const cands=G.planets.filter(p=>!isGas(p)&&p.owner!==0).sort((a,b)=>(a.owner<0?-200:0)-(b.owner<0?-200:0)+dst(b,hp)-dst(a,hp));
    const bp=cands[0];if(!bp)return;
    if(bp.owner>=0){bp.owner=-1;bp.pop=0;bp.def=0;bp.spec=null;bp.terra=false;bp.exc=null;bp.mega=null;bp.queue=[]}
-   const lv={prop:3,arm:3,def:3};
+   const lv={fis:4,ing:4};
    addNeut(CRI,'cri_q',bp,lv);for(let i=0;i<3;i++)addNeut(CRI,'cri_s',bp,lv);
    G.crisis={active:true,defeated:false,k,p:bp.id,nextWave:G.turn+5};
    seen(bp);
@@ -138,7 +142,7 @@ function stepCrisis(){
  const bp=P(nex.at);G.crisis.p=bp.id;
  const vangs=G.ships.filter(s=>s.type==='cri_s');
  if(G.turn>=G.crisis.nextWave){G.crisis.nextWave=G.turn+5;
-  const lv={prop:3,arm:4,def:3};
+  const lv={fis:5,ing:4};
   for(let i=0;i<2&&vangs.length+i<6;i++)addNeut(CRI,'cri_s',bp,lv)}
  for(const s of G.ships)if(s.type==='cri_s'&&s.dest==null&&s.at!=null){
   const tgs=G.planets.filter(q=>q.owner>=0&&q.id!==s.at);
@@ -180,11 +184,66 @@ function stepCouncil(){if(!G.council)G.council={founded:false,laws:[],vote:null,
    if(repeal)ch=ch==='yes'?'no':ch==='no'?'yes':'abs';votes[i]=ch}
   c.vote={law,repeal,left:4,votes};
   log(`Consejo Galáctico: se vota ${repeal?'derogar ':''}«${L.n}» (${c.vote.left} turnos para votar).`,'g')}}
-function declare(i){const d=G.dip[i];d.state='war';d.trade=false;d.since=G.turn;G.events.push({k:'war',o:i});log(`${emp(i)} te ha declarado la guerra.`,'r');moment(`${EmpA(i)} te declara la guerra.`,'r')}
+function declare(i){const d=G.dip[i];d.state='war';d.trade=false;d.ally=false;d.since=G.turn;G.events.push({k:'war',o:i});log(`${emp(i)} te ha declarado la guerra.`,'r');moment(`${EmpA(i)} te declara la guerra.`,'r')}
 function makePeace(i){const d=G.dip[i];d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-20);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
 const peaceOk=i=>{const d=G.dip[i];return G.turn-d.since>=8&&(d.op>-30||ratio(i)<.8)};
 const tradeOk=i=>G.dip[i].op>=15;
 const tribOk=i=>ratio(i)<=.66;
+const allyOk=i=>{const d=G.dip[i];return d&&d.met&&d.state==='paz'&&!d.ally&&d.op>=60};
+function makeAlly(i){if(!allyOk(i))return false;const d=G.dip[i];d.ally=true;d.trade=true;d.op=Math.min(100,d.op+10);log(`Alianza militar firmada con ${emp(i)}: compartís sensores (+15 cr/t) y podéis coordinar guerras.`,'g');moment(`Formas una alianza militar con ${empA(i)}.`,'g');return true}
+function callAlly(i,foe){const d=G.dip[i],ad=getAid(i,foe);if(!d||!d.ally||!ad||ad.state==='war'||(G.f[0].coh||0)<30)return false;
+ G.f[0].coh-=30;ad.state='war';ad.since=G.turn;ad.op=-50;
+ log(`${EmpA(i)} ${vb(i,'responde','responden')} a tu llamada y ${vb(i,'declara','declaran')} la guerra a ${emp(foe)}.`,'g');
+ moment(`${EmpA(i)} ${vb(i,'entra','entran')} en guerra contra ${empA(foe)} a tu lado.`,'g');return true}
+/* ---------- espionaje e inteligencia ---------- */
+const SPY_OPS={
+ red:{n:'Red de espías',cr:120,coh:25,d:'Revela todos sus planetas y flotas durante 12 turnos.'},
+ robo:{n:'Robar ciencia',cr:160,coh:35,d:'Obtiene 120–240 de investigación (más si va por delante). 25 % riesgo de ser descubierto.'},
+ sabo:{n:'Sabotear defensas',cr:180,coh:40,d:'Destruye el 40 % de las defensas de su planeta más fortificado (o su Puerta Estelar). 35 % riesgo.'},
+ disc:{n:'Sembrar discordia',cr:150,coh:35,d:'Resta 35 de opinión entre este rival y otro imperio (puede romper alianzas o provocar guerras).'}};
+function canSpy(i,k){const op=SPY_OPS[k],d=G.dip[i];return !!(op&&d&&d.met&&G.f[i].alive&&G.f[0].cr>=op.cr&&(G.f[0].coh||0)>=op.coh&&(d.spyCd||0)<=G.turn)}
+function runSpyOp(i,k){if(!canSpy(i,k))return null;const op=SPY_OPS[k],d=G.dip[i];
+ G.f[0].cr-=op.cr;G.f[0].coh-=op.coh;d.spyCd=G.turn+5;
+ if(k==='red'){d.spy=Math.max(d.spy||0,G.turn+12);updVis();const msg=`Red de espías activa sobre ${emp(i)} durante 12 turnos.`;log(msg,'g');return msg}
+ if(k==='robo'){const diff=Math.max(0,techSum(i)-techSum(0)),gain=120+Math.min(120,diff*25);G.f[0].rp+=gain;
+  const caught=Math.random()<.25;if(caught)d.op=Math.max(-100,d.op-20);
+  const msg=`Espías roban +${gain} de investigación a ${emp(i)}${caught?' (descubiertos: −20 opinión)':''}.`;log(msg,caught?'r':'g');return msg}
+ if(k==='sabo'){const ps=G.planets.filter(p=>p.owner===i);const gp=G.f[i].gate&&P(G.f[i].gate.p);
+  const tg=gp||ps.sort((a,b)=>b.def-a.def)[0];
+  if(!tg){const msg=`Sin objetivos que sabotear en ${emp(i)}.`;log(msg);return msg}
+  const lost=Math.max(1,Math.ceil(tg.def*.4));tg.def=Math.max(0,tg.def-lost);
+  const caught=Math.random()<.35;if(caught)d.op=Math.max(-100,d.op-25);
+  const msg=`Sabotaje en ${tg.name}: −${lost} defensas${caught?' (descubiertos: −25 opinión)':''}.`;log(msg,caught?'r':'g',tg.id);return msg}
+ if(k==='disc'){const others=rivals().filter(j=>j!==i&&G.f[j].alive);
+  if(!others.length){const msg='No hay otros imperios rivales entre los que sembrar discordia.';log(msg);return msg}
+  const j=others.sort((a,b)=>((getAid(i,b)?.op)||0)-((getAid(i,a)?.op)||0))[0],ad=getAid(i,j);
+  if(ad){ad.op=Math.max(-100,ad.op-35);if(ad.state==='ali'&&ad.op<20){ad.state='paz';ad.since=G.turn}}
+  const msg=`Agentes siembran discordia entre ${emp(i)} y ${emp(j)} (−35 opinión).`;log(msg,'g');return msg}
+ return null}
+/* ---------- mercado galáctico y mercenarios ---------- */
+function stepMarket(){if(!G.market)G.market={offer:null,next:18};
+ const m=G.market;
+ if(m.offer){if(--m.offer.left<=0){m.offer=null;m.next=G.turn+18}return}
+ if(G.turn<m.next)return;
+ const pool=['merc','cry','adm'];
+ if(['orbe','forja','corazon','baliza','corona'].some(k=>!(G.f[0].relics||[]).includes(k)))pool.push('rel');
+ const k=pool[Math.random()*pool.length|0];
+ const defs={
+  merc:{k:'merc',n:'Flota mercenaria',cr:480,left:6,d:'Contrata 2 cruceros veteranos y 1 destructor en tu mundo natal al instante.'},
+  cry:{k:'cry',n:'Subasta de cristal exótico',cr:480,left:6,d:'Compra 80 unidades de cristal a precio reducido (6 cr/u en lugar de 10).'},
+  rel:{k:'rel',n:'Reliquia en subasta',cr:650,left:6,d:'Adquiere una Reliquia ancestral que aún no posees.'},
+  adm:{k:'adm',n:'Comandante mercenario',cr:420,left:6,d:'Contrata un Destructor de élite capitaneado por un almirante veterano.'}};
+ m.offer=Object.assign({},defs[k]);
+ const h0=homeP();if(h0&&typeof addFx==='function')addFx('pulse',h0.x,h0.y,'#f4c14e');
+ log(`Mercado galáctico: nueva oferta disponible — ${m.offer.n} (${m.offer.cr} cr · ${m.offer.left} t).`,'g')}
+function buyMarket(){const o=G.market&&G.market.offer;if(!o||G.f[0].cr<o.cr)return false;
+ const h=homeP();if(!h)return false;
+ G.f[0].cr-=o.cr;G.market.offer=null;G.market.next=G.turn+20;
+ if(o.k==='merc'){addLegendShip('cru',h,'Corsario Mercenario I',null,null,4);addLegendShip('cru',h,'Corsario Mercenario II',null,null,4);addLegendShip('des',h,'Destructor Mercenario',null,null,4);log(`Flota mercenaria desplegada en ${h.name} (2 cruceros y 1 destructor).`,'g',h.id)}
+ else if(o.k==='cry'){G.f[0].cry=(G.f[0].cry||0)+80;log('Subasta ganada: +80 de cristal añadidos a tu reserva.','g')}
+ else if(o.k==='rel'){const rk=grantRelic(0);if(rk){log(`Subasta ganada: obtienes la Reliquia «${RELICS[rk].n}».`,'g');moment(`Adquieres la reliquia ${RELICS[rk].n} en el mercado galáctico.`,'g')}else{G.f[0].rp+=250;log('Ya tenías todas las reliquias: obtienes +250 ciencia.','g')}}
+ else if(o.k==='adm'){const ns=['Vex Korr','Sable Norn','Jarek Voss','Lyra Thane'];const nm=ns[Math.random()*ns.length|0];addLegendShip('des',h,'Buque de '+nm,nm,Math.random()<.5?'ofe':'ten',8);log(`${nm} se incorpora con su Destructor de élite en ${h.name}.`,'g',h.id)}
+ return true}
 
 /* ---------- events with decisions ---------- */
 const randTech=pre=>{const ks=Object.keys(TECH).filter(k=>TL(0,k)<MAXL);if(!ks.length){G.f[0].rp+=100;return pre+' +100 de investigación.'}const k=ks[Math.random()*ks.length|0];G.f[0].tech[k]++;return `${pre} ${TECH[k].n} sube al nivel ${TL(0,k)}.`};
@@ -194,6 +253,8 @@ const metAI=()=>rivals().filter(i=>G.dip[i].met&&G.f[i].alive);
 const armed=c=>c.s&&T[c.s.type].atk>0;
 const anomRp=n=>{const v=Math.round(n*(hasDoc(0,'dis3')?1.35:1));G.f[0].rp+=v;return v};
 const addFeat=(p,k)=>{if(p&&PFEATS[k]&&!(p.feats||[]).includes(k)){if(!p.feats)p.feats=[];p.feats.push(k)}};
+const LEG_FEATS=new Set(['viltrum','nightcity','paradis','arrakis','vegeta','cadia','pandora','ciudadela']);
+const renameLeg=(p,n)=>{if(p&&n&&!G.planets.some(q=>q!==p&&q.name===n))p.name=n;if(p&&typeof addFx==='function')addFx('pulse',p.x,p.y,'#f4c14e')};
 function addLegendShip(type,p,name,admN,admT,xp=3){const tg=p||homeP();if(!tg)return null;const s=addShip(0,type,tg);if(name)s.name=name;if(admN)s.adm={n:admN,t:admT||'ofe',v:xp};s.xp=xp;return s}
 const EV={
  ruinas:{t:'Ruinas precursoras',d:c=>`Bajo el polvo de ${c.p.name} yacen las ruinas de una civilización extinta. En su centro, una cámara sellada emite un zumbido grave.`,o:[
@@ -249,6 +310,17 @@ const EV={
  contrabando:{t:'Red de contrabando',d:c=>`Descubres contrabandistas operando desde ${c.p.name}.`,o:[
   {l:'Cobrarles un impuesto',h:'+120 créditos',f:()=>{G.f[0].cr+=120;return 'Los contrabandistas pagan y siguen a lo suyo.'}},
   {l:'Desmantelar la red',h:'Cuesta 30 créditos · +40 de investigación',ok:()=>G.f[0].cr>=30,f:()=>{G.f[0].cr-=30;G.f[0].rp+=40;return 'Requisas su tecnología. +40 de investigación.'}}]},
+ revuelta:{t:'Revuelta colonial',d:c=>`La inestabilidad en ${c.p.name} estalla en protestas masivas. Los líderes locales exigen bajar los impuestos y concesiones inmediatas.`,o:[
+  {l:'Conceder reformas y bajar impuestos',h:'Cuesta 80 cr · impuestos al 6 % en el planeta y +25 cohesión',ok:()=>G.f[0].cr>=80,f:c=>{G.f[0].cr-=80;c.p.tax=6;G.f[0].coh=(G.f[0].coh||0)+25;return `Bajas los impuestos de ${c.p.name} al 6 % y recuperas la calma (+25 cohesión).`}},
+  {l:'Reprimir la revuelta',h:'−18 % población y −2 defensas · +100 cr en requisas',f:c=>{c.p.pop=Math.max(10,c.p.pop*.82);c.p.def=Math.max(0,c.p.def-2);G.f[0].cr+=100;return `El orden se impone por la fuerza en ${c.p.name}, pero con duras pérdidas.`}}]},
+ heroe:{t:'Héroe de guerra',d:c=>`Tras la gran victoria en ${c.p.name}, una oficial destacada se gana la admiración de toda la flota.`,o:[
+  {l:'Ascenderla a almirante',h:'Asigna gratis un almirante Ofensivo/Tenaz a una nave de guerra sin mando (o +100 cohesión)',f:c=>{const sh=G.ships.filter(s=>s.owner===0&&T[s.type].atk>0&&!T[s.type].fixed&&!s.adm).sort((a,b)=>(b.at===c.p.id?1:0)-(a.at===c.p.id?1:0)||T[b.type].hp-T[a.type].hp)[0];
+   if(sh){const used=new Set(G.ships.filter(x=>x.adm).map(x=>x.adm.n)),nm=ADMN.find(x=>!used.has(x))||'Comandante '+G.nid,tr=Math.random()<.5?'ofe':'ten';sh.adm={n:nm,t:tr,v:3};sh.xp=Math.max(sh.xp||0,3);moment(`${nm} asciende a almirante tras la batalla de ${c.p.name}.`,'g');return `${nm} (${ADMT[tr].n}) toma el mando a bordo de ${sh.name}.`}
+   G.f[0].coh=(G.f[0].coh||0)+100;return 'Toda tu flota ya tiene almirantes: su ejemplo suma +100 cohesión.'}},
+  {l:'Celebrar un desfile imperial',h:'+80 cohesión y +120 créditos',f:()=>{G.f[0].coh=(G.f[0].coh||0)+80;G.f[0].cr+=120;return 'La moral del imperio se dispara: +80 cohesión y +120 créditos.'}}]},
+ desertores:{art:'dip',t:c=>`Desertores de ${emp(c.o)}`,d:c=>`Un grupo de oficiales disidentes de ${emp(c.o)} ofrece entregarte sus claves de sensores y rutas de flota a cambio de asilo.`,o:[
+  {l:'Aceptar las claves',h:'Cuesta 90 cr · revela sus planetas y flotas durante 10 turnos',ok:()=>G.f[0].cr>=90,f:c=>{G.f[0].cr-=90;G.dip[c.o].spy=Math.max(G.dip[c.o].spy||0,G.turn+10);updVis();return `Consigues acceso a las redes de ${emp(c.o)} durante 10 turnos.`}},
+  {l:'Rechazar la oferta',h:'+35 cohesión',f:()=>{G.f[0].coh=(G.f[0].coh||0)+35;return 'No confías en traidores: refuerzas tu contrainteligencia (+35 cohesión).'}}]},
  /* diplomacy events */
  contact:{art:'dip',t:c=>`Primer contacto: ${emp(c.o)}`,d:c=>`${RC(c.o).lead} (${RC(c.o).n}, ${PERS[RC(c.o).pers].n.toLowerCase()}) aparece en tus pantallas: «${RC(c.o).hi}»`,o:[
   {l:'Saludo cordial',h:'Mejora su opinión de ti',f:c=>{G.dip[c.o].op+=15;return 'El primer contacto es amistoso.'}},
@@ -281,7 +353,7 @@ const EV={
   {l:'Recoger solo datos orbitales',h:'+90 de investigación · cierra la cadena',f:()=>{G.f[0].rp+=90;endChain('prec');return 'Obtienes 90 de investigación sin arriesgar recursos.'}}]},
  ch_prec_3:{t:'La bóveda precursora (III/III)',d:c=>`Las puertas cuánticas de ${c.p.name} ceden al fin. Dentro aguardan tres reliquias intactas, pero el núcleo solo mantendrá energía para recuperar una.`,o:[
   {l:'Archivo tecnológico',h:'+2 niveles de ciencia al azar',f:()=>{endChain('prec');moment('Abres la bóveda precursora y recuperas su archivo científico.','g');return randTech('Primer hallazgo:')+' '+randTech('Segundo hallazgo:')}},
-  {l:'Astillero oculto',h:'Ganas un Crucero precursor en tu mundo natal',f:()=>{endChain('prec');const h=homeP();if(h){const lv={prop:Math.min(MAXL,TL(0,'prop')+2),arm:Math.min(MAXL,TL(0,'arm')+2),def:Math.min(MAXL,TL(0,'def')+2)},m=st('cru',0,lv).hp;const s={id:G.nid++,owner:0,type:'cru',lv,x:h.x,y:h.y,at:h.id,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:'Crucero precursor'};G.ships.push(s)}moment('Reactivas un Crucero precursor de la bóveda.','g');return 'Un Crucero de tecnología avanzada se incorpora a tu flota en tu mundo natal.'}},
+  {l:'Astillero oculto',h:'Ganas un Crucero precursor en tu mundo natal',f:()=>{endChain('prec');const h=homeP();if(h){const lv={fis:Math.min(MAXL,TL(0,'fis')+2),ing:Math.min(MAXL,TL(0,'ing')+2)},m=st('cru',0,lv).hp;const s={id:G.nid++,owner:0,type:'cru',lv,x:h.x,y:h.y,at:h.id,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:'Crucero precursor'};G.ships.push(s)}moment('Reactivas un Crucero precursor de la bóveda.','g');return 'Un Crucero de tecnología avanzada se incorpora a tu flota en tu mundo natal.'}},
   {l:'Núcleo de riqueza',h:'+500 créditos y +500 mineral en tu mundo natal',f:()=>{endChain('prec');G.f[0].cr+=500;const h=homeP();if(h)h.ore+=500;moment('Recuperas el tesoro mineral de la bóveda precursora.','g');return '+500 créditos y +500 de mineral almacenados en tu mundo natal.'}}]},
  ch_merc_1:{t:'Flotilla errante (I/III)',d:c=>`Mercaderes nómadas sin bandera piden permiso para atracar en ${c.p.name} y abrir un mercado temporal.`,o:[
   {l:'Conceder puerto franco',h:'Podría abrir una gran ruta comercial (continúa la cadena)',f:()=>{advChain(2,6);return 'La flotilla atraca y promete regresar con una propuesta mayor.'}},
@@ -308,19 +380,19 @@ const EV={
   {l:'Protocolo de defensa de emergencia',h:'+200 créditos y +3 defensas en tu mundo natal',f:()=>{G.f[0].cr+=200;const h=homeP();if(h)h.def+=3;return 'Refuerzas tu capital y liberas fondos bélicos: +200 créditos y +3 defensas.'}}]},
  /* mundos legendarios: anomalías únicas */
  arrakis:{t:'Arrakis: el mundo de la Especia',d:c=>`Los sensores en ${c.p.name} detectan un desierto infinito recorrido por gusanos colosales y vetas de una especia que potencia la navegación y el comercio.`,o:[
-  {l:'Reclamar Arrakis',h:'Añade «Dunas de Especia» (+35 % ingresos, +20 % minería), +30 cristal y fauna peligrosa',f:c=>{addFeat(c.p,'arrakis');addFeat(c.p,'fauna');G.f[0].cry=(G.f[0].cry||0)+30;moment(`Descubres las Dunas de Especia en ${c.p.name}.`,'g');return `${c.p.name} queda marcado como mundo de Especia (+30 cristal). Los gusanos protegen el desierto.`}},
+  {l:'Reclamar Arrakis',h:'Añade «Dunas de Especia» (+35 % ingresos, +20 % minería), +30 cristal y fauna peligrosa',f:c=>{addFeat(c.p,'arrakis');addFeat(c.p,'fauna');renameLeg(c.p,'Arrakis');G.f[0].cry=(G.f[0].cry||0)+30;moment(`Descubres las Dunas de Especia en ${c.p.name}.`,'g');return `${c.p.name} queda marcado como mundo de Especia (+30 cristal). Los gusanos protegen el desierto.`}},
   {l:'Comerciar con los Fremen',h:'+280 créditos y +120 de investigación',f:()=>{G.f[0].cr+=280;G.f[0].rp+=120;return 'Los habitantes del desierto intercambian especia y cartas estelares: +280 créditos y +120 ciencia.'}}]},
  vegeta:{t:'Planeta Vegeta: gravedad ×10',d:c=>`En ${c.p.name} la gravedad multiplica por diez la estándar. Una casta de guerreros de élite entrena entre cráteres y ofrece unirse al imperio más fuerte.`,o:[
-  {l:'Reclutar una Cápsula Saiyajin',h:'Nave única «Cápsula Saiyajin» con Vegeta (Ofensivo) y rasgo «Gravedad ×10»',f:c=>{addFeat(c.p,'vegeta');addLegendShip('sai',homeP(),'Cápsula Saiyajin','Vegeta','ofe',4);moment(`Reclutas una Cápsula Saiyajin liderada por Vegeta en ${c.p.name}.`,'g');return 'Una Cápsula Saiyajin ultrarrápida bajo el mando de Vegeta se incorpora en tu mundo natal.'}},
+  {l:'Reclutar una Cápsula Saiyajin',h:'Nave única «Cápsula Saiyajin» con Vegeta (Ofensivo) y rasgo «Gravedad ×10»',f:c=>{addFeat(c.p,'vegeta');renameLeg(c.p,'Vegeta');addLegendShip('sai',homeP(),'Cápsula Saiyajin','Vegeta','ofe',4);moment(`Reclutas una Cápsula Saiyajin liderada por Vegeta en ${c.p.name}.`,'g');return 'Una Cápsula Saiyajin ultrarrápida bajo el mando de Vegeta se incorpora en tu mundo natal.'}},
   {l:'Destruir su arsenal orbital',h:'+500 mineral en tu mundo natal y +220 créditos',f:()=>{G.f[0].cr+=220;const h=homeP();if(h)h.ore+=500;return 'Desmantelas sus plataformas antes de que se vuelvan una amenaza: +500 mineral y +220 créditos.'}}]},
  cadia:{t:'Bastión de Cadia',d:c=>`Una fortaleza planetaria milenaria resiste en ${c.p.name} frente a las tormentas del vacío. Sus regimientos buscan un estandarte al que jurar lealtad.`,o:[
-  {l:'Mantener la línea en Cadia',h:'Rasgo «Bastión de Cadia» (+60 % defensas); si está libre, se une con 30k pob. y +8 defensas',f:c=>{addFeat(c.p,'cadia');if(c.p.owner<0&&!isGas(c.p)){Object.assign(c.p,{owner:0,pop:30,def:8,tax:10,spec:null,terra:false});moment(`Cadia (${c.p.name}) jura lealtad a tu imperio.`,'g');return `El planeta se rompió antes que la Guardia: ${c.p.name} se une a tu imperio con 8 defensas.`}const h=homeP();if(h)h.def+=6;return `Fortificas el sector con doctrina cadiana: +6 defensas en ${h?h.name:'tu capital'}.`}},
+  {l:'Mantener la línea en Cadia',h:'Rasgo «Bastión de Cadia» (+60 % defensas); si está libre, se une con 30k pob. y +8 defensas',f:c=>{addFeat(c.p,'cadia');renameLeg(c.p,'Cadia');if(c.p.owner<0&&!isGas(c.p)){Object.assign(c.p,{owner:0,pop:30,def:8,tax:10,spec:null,terra:false});moment(`Cadia (${c.p.name}) jura lealtad a tu imperio.`,'g');return `El planeta se rompió antes que la Guardia: ${c.p.name} se une a tu imperio con 8 defensas.`}const h=homeP();if(h)h.def+=6;return `Fortificas el sector con doctrina cadiana: +6 defensas en ${h?h.name:'tu capital'}.`}},
   {l:'Evacuar a la Guardia',h:'+2 fragatas veteranas con Lord Castellan Creed en tu mundo natal',f:()=>{const h=homeP();if(h){addLegendShip('fra',h,'Guardia de Cadia I','Castellan Creed','ten',4);addLegendShip('fra',h,'Guardia de Cadia II',null,null,3)}return 'Dos fragatas veteranas al mando de Castellan Creed refuerzan tu capital.'}}]},
  pandora:{t:'Pandora: la red de Eywa',d:c=>`La selva bioluminiscente de ${c.p.name} forma una red neuronal planetaria sobre un yacimiento colosal de cristal puro.`,o:[
-  {l:'Integrarse con Eywa',h:'Rasgo «Red de Eywa» (+25 % ciencia, +20 % crecimiento), +140 ciencia y +40 cohesión',f:c=>{addFeat(c.p,'pandora');G.f[0].rp+=140;G.f[0].coh=(G.f[0].coh||0)+40;moment(`Estableces vínculo con Eywa en ${c.p.name}.`,'g');return `${c.p.name} florece en simbiosis con tu imperio: +140 ciencia y +40 cohesión.`}},
+  {l:'Integrarse con Eywa',h:'Rasgo «Red de Eywa» (+25 % ciencia, +20 % crecimiento), +140 ciencia y +40 cohesión',f:c=>{addFeat(c.p,'pandora');renameLeg(c.p,'Pandora');G.f[0].rp+=140;G.f[0].coh=(G.f[0].coh||0)+40;moment(`Estableces vínculo con Eywa en ${c.p.name}.`,'g');return `${c.p.name} florece en simbiosis con tu imperio: +140 ciencia y +40 cohesión.`}},
   {l:'Explotación minera total',h:'+75 cristal y +450 mineral en tu mundo natal',f:()=>{G.f[0].cry=(G.f[0].cry||0)+75;const h=homeP();if(h)h.ore+=450;return 'Arrasas el subsuelo y extraes un botín inmenso: +75 cristal y +450 mineral.'}}]},
  ciudadela:{t:'La Ciudadela',d:c=>`En órbita de ${c.p.name} flota una estación ancestral diseñada para reunir a las grandes especies de la galaxia.`,o:[
-  {l:'Establecer la sede diplomática',h:'Rasgo «Enclave de la Ciudadela», +25 opinión con todos los rivales y +60 cohesión',f:c=>{addFeat(c.p,'ciudadela');G.f[0].coh=(G.f[0].coh||0)+60;for(const i of metAI())G.dip[i].op=Math.min(100,G.dip[i].op+25);moment(`Reabres la Ciudadela en ${c.p.name}.`,'g');return 'La galaxia reconoce tu liderazgo diplomático: +25 opinión general y +60 cohesión.'}},
+  {l:'Establecer la sede diplomática',h:'Rasgo «Enclave de la Ciudadela», +25 opinión con todos los rivales y +60 cohesión',f:c=>{addFeat(c.p,'ciudadela');renameLeg(c.p,'La Ciudadela');G.f[0].coh=(G.f[0].coh||0)+60;for(const i of metAI())G.dip[i].op=Math.min(100,G.dip[i].op+25);moment(`Reabres la Ciudadela en ${c.p.name}.`,'g');return 'La galaxia reconoce tu liderazgo diplomático: +25 opinión general y +60 cohesión.'}},
   {l:'Saquear las bóvedas protheanas',h:'+1 nivel de ciencia al azar y +300 créditos',f:()=>{G.f[0].cr+=300;return randTech('Extraes archivos secretos y +300 créditos.')}}]},
  /* cadenas legendarias de 3 pasos */
  ch_viltrum_1:{t:'Ecos de Viltrum (I/III)',d:c=>`Las comunicaciones de ${c.p.name} captan a guerreros capaces de surcar el vacío sin nave espacial. Dicen pertenecer al Imperio Viltrumita.`,o:[
@@ -330,11 +402,11 @@ const EV={
   {l:'Aceptar la prueba de fuerza',h:'Cuesta 100 créditos · continúa hacia la alianza militar',ok:()=>G.f[0].cr>=100,f:()=>{G.f[0].cr-=100;advChain(3,5);return 'Despliegas maniobras navales de fuego real. El emisario sonríe: volverá con los suyos.'}},
   {l:'Recoger muestras biológicas en secreto',h:'+130 ciencia · cierra la cadena',f:()=>{G.f[0].rp+=130;endChain('viltrum');return 'Tus médicos analizan su fisiología antes de que parta: +130 de investigación.'}}]},
  ch_viltrum_3:{t:'Legado de Viltrum (III/III)',d:c=>`La vanguardia viltrumita llega a ${c.p.name}. Reconocen el poder de tu imperio y te ofrecen un pacto definitivo.`,o:[
-  {l:'Incorporar la Escuadra Viltrumita',h:'Nave única «Escuadra Viltrumita» con Omni-Man (Ofensivo) y rasgo «Legado Viltrumita»',f:c=>{endChain('viltrum');addFeat(c.p,'viltrum');addLegendShip('vil',c.p,'Escuadra Viltrumita','Omni-Man','ofe',5);moment(`La Escuadra Viltrumita de Omni-Man se une a tu flota en ${c.p.name}.`,'g');return `Omni-Man y la Escuadra Viltrumita entran en servicio en ${c.p.name}.`}},
+  {l:'Incorporar la Escuadra Viltrumita',h:'Nave única «Escuadra Viltrumita» con Omni-Man (Ofensivo) y rasgo «Legado Viltrumita»',f:c=>{endChain('viltrum');addFeat(c.p,'viltrum');renameLeg(c.p,'Viltrum');addLegendShip('vil',c.p,'Escuadra Viltrumita','Omni-Man','ofe',5);moment(`La Escuadra Viltrumita de Omni-Man se une a tu flota en ${c.p.name}.`,'g');return `Omni-Man y la Escuadra Viltrumita entran en servicio en ${c.p.name}.`}},
   {l:'Secuenciar su genoma',h:'+2 niveles de ciencia al azar y +40k población',f:c=>{endChain('viltrum');if(c.p)c.p.pop+=40;return randTech('Primer avance:')+' '+randTech('Segundo avance:')}},
   {l:'Sellar el pacto comercial',h:'+420 créditos y +80 cohesión',f:()=>{endChain('viltrum');G.f[0].cr+=420;G.f[0].coh=(G.f[0].coh||0)+80;return 'Aseguras la frontera sin ceder mando militar: +420 créditos y +80 cohesión.'}}]},
  ch_cyber_1:{t:'Luces de Night City (I/III)',d:c=>`Megacorporaciones tecnológicas han levantado torres de neón y clínicas de ciberimplantes en ${c.p.name}. La productividad se dispara, pero las calles arden.`,o:[
-  {l:'Permitir la zona franca corporativa',h:'Rasgo «Metrópoli Cyberpunk» en el planeta (continúa la cadena)',f:c=>{addFeat(c.p,'nightcity');advChain(2,5);return `${c.p.name} se transforma en una metrópoli cyberpunk de neón y cromo.`}},
+  {l:'Permitir la zona franca corporativa',h:'Rasgo «Metrópoli Cyberpunk» en el planeta (continúa la cadena)',f:c=>{addFeat(c.p,'nightcity');renameLeg(c.p,'Night City');advChain(2,5);return `${c.p.name} se transforma en una metrópoli cyberpunk de neón y cromo.`}},
   {l:'Imponer control estatal inmediato',h:'+120 créditos · cierra la cadena',f:()=>{G.f[0].cr+=120;endChain('cyber');return 'Frenas la expansión corporativa y recaudas 120 créditos en sanciones.'}}]},
  ch_cyber_2:{t:'Guerra en la Red (II/III)',d:c=>`Las megacorporaciones de ${c.p.name} chocan con bandas de netrunners y mercenarios aumentados. Te ofrecen acceso a su proyecto militar más letal.`,o:[
   {l:'Financiar el programa de mercenarios de élite',h:'Cuesta 140 créditos · desbloquea a Adam Smasher o Weak Kingsley',ok:()=>G.f[0].cr>=140,f:()=>{G.f[0].cr-=140;advChain(3,5);return 'Los laboratorios cibernéticos ensamblan implantes militares de grado orbital.'}},
@@ -344,7 +416,7 @@ const EV={
   {l:'Reclutar a Weak Kingsley',h:'«Escuadrón Ciberpunk» (tropa armada) con Weak Kingsley (Tenaz) y +150 ciencia',f:c=>{endChain('cyber');G.f[0].rp+=150;addLegendShip('cyb',c.p,'Escuadrón Weak Kingsley','Weak Kingsley','ten',8);moment(`Weak Kingsley se une a tu flota ciberpunk en ${c.p.name}.`,'g');return `Weak Kingsley toma el mando del escuadrón en ${c.p.name} y aporta +150 ciencia.`}},
   {l:'Nacionalizar las megacorps',h:'+650 créditos y +8 fábricas en el planeta',f:c=>{endChain('cyber');G.f[0].cr+=650;if(c.p)c.p.fac+=8;return `Incautas las corporaciones de ${c.p.name}: +650 créditos y +8 fábricas.`}}]},
  ch_aot_1:{t:'Las Murallas de Paradis (I/III)',d:c=>`En ${c.p.name} conviven una isla rodeada de murallas colosales y el imperio militar de Marley. Ambos bandos observan tus naves en el cielo.`,o:[
-  {l:'Establecer contacto con la isla y Marley',h:'Rasgo «Murallas de Paradis» (+50 % defensas) · continúa la cadena',f:c=>{addFeat(c.p,'paradis');advChain(2,5);return `Las murallas de ${c.p.name} refuerzan el planeta mientras negocian contigo.`}},
+  {l:'Establecer contacto con la isla y Marley',h:'Rasgo «Murallas de Paradis» (+50 % defensas) · continúa la cadena',f:c=>{addFeat(c.p,'paradis');renameLeg(c.p,'Paradis');advChain(2,5);return `Las murallas de ${c.p.name} refuerzan el planeta mientras negocian contigo.`}},
   {l:'Mantener solo una base de observación',h:'+100 ciencia · cierra la cadena',f:()=>{G.f[0].rp+=100;endChain('aot');return 'Catalogas su historia desde órbita sin intervenir: +100 ciencia.'}}]},
  ch_aot_2:{t:'El dilema de Marley (II/III)',d:c=>`Los generales marleyanos de ${c.p.name} ofrecen sus divisiones de choque si les entregas armamento orbital, mientras bajo las murallas despierta un poder titánico.`,o:[
   {l:'Intervenir en el conflicto',h:'Cuesta 120 créditos · decide el destino de Paradis y Marley',ok:()=>G.f[0].cr>=120,f:()=>{G.f[0].cr-=120;advChain(3,5);return 'Tus asesores bajan a la superficie. El equilibrio del planeta está en tus manos.'}},
@@ -397,6 +469,10 @@ function stepChains(){const ch=G.chains&&G.chains.active;if(!ch||ch.queued||G.tu
  else if(pid==null||P(pid)==null)pid=mp[0].id;
  ch.queued=true;G.events.push({k:`ch_${ch.k}_${ch.step}`,p:pid})}
 function empireEvent(){if(G.turn<6)return;const mp=G.planets.filter(p=>p.owner===0);if(!mp.length)return;
+ const rev=mp.find(p=>stab(p)<25&&p.pop>20&&(p.revT||0)<=G.turn);
+ if(rev&&Math.random()<.35){rev.revT=G.turn+10;G.events.push({k:'revuelta',p:rev.id});return}
+ const warFoes=metAI().filter(i=>G.dip[i].state==='war');
+ if(warFoes.length&&(G.stats.desTurn||0)<=G.turn&&Math.random()<.1){G.stats.desTurn=G.turn+14;G.events.push({k:'desertores',o:warFoes[Math.random()*warFoes.length|0]});return}
  if(G.chains&&!G.chains.active&&Math.random()<.16){
   const allCh=G.opt.legend==='off'?CHAINS:[...CHAINS,...LEG_CHAINS];
   const avail=allCh.filter(([k,t])=>G.turn>=t&&!G.chains.done[k]);
@@ -428,7 +504,7 @@ function checkMissions(){if(!G.missions)return;let done=false;
 const VIC={
  conq:{n:'Conquista',v:'Victoria por conquista',d:'Elimina a todos los imperios rivales. Siempre activa.'},
  dom:{n:'Dominio',v:'Victoria por dominio',d:'Controla el 50 % de los planetas de la galaxia. Los rivales también pueden lograrla.'},
- sci:{n:'Científica',v:'Victoria científica',d:'Completa las cinco ramas de ciencia y termina la Puerta Estelar en uno de tus astilleros (17 turnos). Los rivales intentarán detenerla.'},
+ sci:{n:'Científica',v:'Victoria científica',d:'Completa las tres ramas de ciencia y termina la Puerta Estelar en uno de tus astilleros (17 turnos). Los rivales intentarán detenerla.'},
  dip:{n:'Diplomática',v:'Victoria diplomática',d:'Mantén la paz, el comercio y una opinión amistosa con todos los imperios supervivientes durante 20 turnos seguidos.'},
  eco:{n:'Económica',v:'Victoria económica',d:'Acumula una gran reserva de créditos.'},
  score:{n:'Por puntos',v:'Victoria por puntos',d:'Ten la mejor puntuación al llegar al límite de turnos.'}};
@@ -443,14 +519,14 @@ function partnersOf(o){const out=[];if(o===0){for(let i=1;i<G.f.length;i++)if(G.
  if(G.f[0].alive&&G.dip[o]&&G.dip[o].trade&&G.dip[o].state==='paz')out.push(0);
  for(const x of G.f)if(x.id&&x.id!==o&&x.alive&&getAid(o,x.id)&&getAid(o,x.id).state==='ali')out.push(x.id);return out}
 function baseScore(o){const f=G.f[o],ps=G.planets.filter(p=>p.owner===o);
- const r={pl:ps.length*10,pop:Math.round(ps.reduce((a,p)=>a+p.pop,0)/10),sci:techSum(o)*15,fl:Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk+s.mhp*.1,0)/4),
+ const r={pl:ps.length*10,pop:Math.round(ps.reduce((a,p)=>a+p.pop,0)/10),sci:techSum(o)*18,fl:Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk+s.mhp*.1,0)/4),
   eco:Math.round((ps.reduce((a,p)=>a+income(p),0)+(f.trd||0))/2),rel:(f.relics||[]).length*40,thr:(f.thr||0)*10,mis:o?0:(G.stats.mis||0)*5};
  r.base=r.pl+r.pop+r.sci+r.fl+r.eco+r.rel+r.thr+r.mis;return r}
 function score(o){const r=baseScore(o);r.soc=Math.round(partnersOf(o).reduce((a,i)=>a+baseScore(i).base,0)*.1);r.tot=r.base+r.soc;return r}
 const ranking=()=>G.f.filter(f=>f.alive).map(f=>({o:f.id,s:score(f.id).tot})).sort((a,b)=>b.s-a.s);
 const dipCond=i=>{const d=G.dip[i];return{met:d.met,paz:d.state==='paz',trade:d.trade,op:d.op>=50}};
 const dipOk=()=>{const r=rivals().filter(i=>G.f[i].alive);return r.length>0&&r.every(i=>Object.values(dipCond(i)).every(Boolean))};
-function startGate(o,p){const f=G.f[o];if(f.gate||techSum(o)<5*MAXL||!p.yard||p.owner!==o||f.cr<GATE.cr||p.ore<GATE.ore)return false;
+function startGate(o,p){const f=G.f[o];if(f.gate||techSum(o)<TECH_MAX()||!p.yard||p.owner!==o||f.cr<GATE.cr||p.ore<GATE.ore)return false;
  f.cr-=GATE.cr;p.ore-=GATE.ore;f.gate={p:p.id,left:GATE.t};
  moment(o===0?`Comienzas la Puerta Estelar en ${p.name}.`:`${NameOf(o)} ${vb(o,'comienza','comienzan')} una Puerta Estelar en ${p.name}.`,o===0?'g':'r');
  if(o===0){log(`Comienza la construcción de la Puerta Estelar en ${p.name}. Se abrirá en ${GATE.t} turnos.`,'g',p.id);

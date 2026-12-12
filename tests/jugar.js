@@ -51,7 +51,7 @@ const path = require('path');
     const G = JSON.parse(localStorage.getItem('imperios-vacio-v2'));
     return { turn: G.turn, over: G.over, planets: G.planets.length, W: G.W, H: G.H, opt: G.opt,
       owners: G.f.map(f => G.planets.filter(p => p.owner === f.id).length), alive: G.f.map(f => f.alive),
-      tech: G.f.map(f => Object.values(f.tech).join('')), size: JSON.stringify(G).length, gates: G.f.map(f => f.gate), sciMax: G.hist.d.map(d => { const i = d.sci.indexOf(30); return i < 0 ? null : G.hist.t[i]; }), cr: G.f.map(f => Math.round(f.cr)), end: G.end };
+      tech: G.f.map(f => Object.values(f.tech).join('')), size: JSON.stringify(G).length, gates: G.f.map(f => f.gate), sciMax: G.hist.d.map(d => { const i = d.sci.indexOf(24); return i < 0 ? null : G.hist.t[i]; }), cr: G.f.map(f => Math.round(f.cr)), end: G.end };
   });
   if (shot) {
     await page.screenshot({ path: shot + '-final.png' });

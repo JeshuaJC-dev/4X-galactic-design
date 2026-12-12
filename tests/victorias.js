@@ -6,8 +6,8 @@ const path = require('path');
 const SC = {
   eco: G => { G.f[0].cr = 20000; },
   dom: G => { const n = Math.ceil(G.planets.length * .6); let k = 0; for (const p of G.planets) if (p.owner < 0 && k < n) { p.owner = 0; p.pop = 50; k++; } },
-  sci: G => { G.f[0].tech = { prop: 6, arm: 6, def: 6, ind: 6, bio: 6 }; G.f[0].res = null; G.f[0].cr = 5000; const h = G.planets.find(p => p.owner === 0); h.ore = 2000; },
-  aigate: G => { G.f[1].tech = { prop: 6, arm: 6, def: 6, ind: 6, bio: 6 }; G.f[1].res = null; G.f[1].cr = 5000; const h = G.planets.find(p => p.owner === 1 && p.yard); h.ore = 3000; },
+  sci: G => { G.f[0].tech = { fis: 8, ing: 8, bio: 8 }; G.f[0].res = null; G.f[0].cr = 5000; const h = G.planets.find(p => p.owner === 0); h.ore = 2000; },
+  aigate: G => { G.f[1].tech = { fis: 8, ing: 8, bio: 8 }; G.f[1].res = null; G.f[1].cr = 5000; const h = G.planets.find(p => p.owner === 1 && p.yard); h.ore = 3000; },
   dip2: G => { G.f[0].cr = 7000; for (let i = 1; i < G.f.length; i++) Object.assign(G.dip[i], { met: true, state: 'paz', trade: true, op: 80 }); },
   conq: G => { for (const p of G.planets) if (p.owner > 0) { p.owner = -1; p.pop = 0; } G.ships = G.ships.filter(s => s.owner === 0); },
   fall: G => { for (const p of G.planets) if (p.owner === 0) { p.owner = 1; } G.ships = G.ships.filter(s => s.owner !== 0); },
