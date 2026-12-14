@@ -1209,7 +1209,7 @@ const TUTO=[
  {t:'La barra superior',d:()=>'Pasa el ratón sobre tus créditos: verás de dónde vienen y en qué se gastan. Lo mismo con ciencia, mineral, población y flota.',hl:['#res [data-tt="cr"]','#res']},
  {t:'Investiga',d:()=>'Abre la ciencia en la barra superior: ahí eliges qué rama investigar y puedes encolar la siguiente. Cada nivel mejora tus naves, tu industria o los climas que toleras.',hl:['#res [data-v="sci"]'],ok:()=>view==='sci'},
  {t:'Coloniza',d:()=>`Selecciona el colonizador (ya lleva colonos) y toca ${tgP()?tgP().name:'el planeta marcado'}, el mundo templado más cercano, para enviarlo. La vista Clima del mapa muestra la habitabilidad.`,hl:()=>{const c=myType('col');return c?[`#ol [data-ss="${c.id}"]`,'#mtog','#lens [data-lens="hab"]']:[]},ok:()=>{const c=myType('col');return !c||c.dest!=null||myP().length>1}},
- {t:'Fin del turno',d:()=>'Cuando hayas dado tus órdenes, pasa el turno (también con Intro). Tus naves se mueven y verás cuántos turnos les faltan.',hl:['#endb'],start:()=>({t:G.turn}),ok:s=>G.turn>s.t},
+ {t:'Fin del turno',d:()=>'Cuando hayas dado tus órdenes, pasa el turno (también con Espacio). Tus naves se mueven y verás cuántos turnos les faltan.',hl:['#endb'],start:()=>({t:G.turn}),ok:s=>G.turn>s.t},
  {t:'Funda la colonia',d:()=>`Pasa turnos hasta que el colonizador llegue a ${tgP()?tgP().name:'su destino'}. Entonces selecciónalo y usa «Colonizar»: tú eliges cuántos colonos dejas; el resto sigue a bordo para otra colonia.`,hl:['#pane .xfer','#pane [data-a="un"]','#endb'],ok:()=>myP().length>1},
  {t:'Explora',d:()=>'Selecciona el explorador y activa su exploración automática: descubrirá planetas y anomalías por su cuenta.',hl:()=>{const e=myType('exp');return e?[`#pane [data-a="autoexp"]`,`#ol [data-ss="${e.id}"]`,'#mtog']:[]},ok:()=>{const e=myType('exp');return !e||e.auto||e.dest!=null}},
  {t:'Avisos',d:()=>'Aquí aparece lo que necesita tu atención: naves sin órdenes, enemigos cerca, astilleros libres… Tócalos para ir directamente.',hl:['#al']},
@@ -1263,7 +1263,7 @@ let autoT=null,autoSnap=null,autoHot=null,autoWhy='';
 const alertSnap=()=>{const m={};for(const a of getAlerts())m[a.k]=new Set((a.list||['*']).map(o=>o&&o.id!=null?o.id:o));return m};
 function renderAuto(){const b=$('#autob');if(!b)return;const off=!G||!!G.over;
  b.innerHTML=ico(auto.on?'pause':'play')+`<span>${auto.on?'Pausa':'Auto'}</span>`;b.setAttribute('aria-pressed',auto.on);b.setAttribute('aria-label',auto.on?'Pausar el avance automático':'Avance automático');
- b.title=auto.on?'Pausar el avance automático (Espacio)':(autoWhy?`Detenido: ${autoWhy}. `:'')+'Avanzar turnos solo (Espacio)';
+ b.title=auto.on?'Pausar el avance automático (Intro)':(autoWhy?`Detenido: ${autoWhy}. `:'')+'Avanzar turnos solo (Intro)';
  const sp=$('#autos');sp.textContent=ASPD[auto.spd][1];sp.title=`Velocidad: un turno cada ${String(ASPD[auto.spd][0]/1000).replace('.',',')} s`;sp.setAttribute('aria-label',sp.title);
  b.disabled=sp.disabled=off;$('#endw').classList.toggle('run',auto.on)}
 function setAuto(on,why,hot){auto.on=!!on&&!!G&&!G.over;clearTimeout(autoT);autoT=null;
@@ -1390,8 +1390,8 @@ document.addEventListener('keydown',e=>{if(!G)return;const open=[...document.que
  if(open.length||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
  const k=e.key.toLowerCase(),step=80/cam.z,ae=document.activeElement;
  if(k==='/'){e.preventDefault();openFind();return}
- if(k==='enter'){if(ae===document.body||ae===cv||ae===$('#endb')){e.preventDefault();nextTurn()}return}
- if(k===' '){if(ae===document.body||ae===cv){e.preventDefault();setAuto(!auto.on)}return}
+ if(k===' '){if(ae===document.body||ae===cv||ae===$('#endb')){e.preventDefault();nextTurn()}return}
+ if(k==='enter'){if(ae===document.body||ae===cv){e.preventDefault();setAuto(!auto.on)}return}
  if(k==='tab'){e.preventDefault();alertAct('idle');return}
  const pan={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]}[k];
  if(pan){e.preventDefault();cam.x+=pan[0]*step;cam.y+=pan[1]*step;closeCtx();draw();drawMini();return}
