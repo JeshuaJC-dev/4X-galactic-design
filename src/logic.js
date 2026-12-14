@@ -427,7 +427,9 @@ function expelBorder(a,b){
   if(isSta(s))continue;
   const other=s.owner===a?b:s.owner===b?a:null;
   if(other==null)continue;
-  if(s.dest!=null&&sysOwner(P(s.dest))===other){s.dest=null;s.goal=null;s.cap=null}
+  if(s.dest!=null&&sysOwner(P(s.dest))===other){
+   if(s.at!=null){s.dest=null;s.goal=null;s.cap=null}
+   else{const near=nearest(s,G.planets.filter(p=>canEnter(s.owner,p)));s.dest=near?near.id:null;s.goal=s.dest;s.cap=null}}
   if(s.goal!=null&&sysOwner(P(s.goal))===other)s.goal=null;
   if(s.at!=null&&sysOwner(P(s.at))===other){
    const home=nearest(s,G.planets.filter(p=>p.owner===s.owner));
@@ -589,7 +591,8 @@ function buildStr(p,k,n){const c=strCost(p.owner,k),f=G.f[p.owner];let d=0;for(l
 function buildShip(p,type){const c=shipCost(p,type);if(!canBuildHere(p)||!unl(p.owner,type)||!canAfford(p,c))return null;G.f[p.owner].cr-=c.cr;p.ore-=c.ore;if(c.cry)G.f[p.owner].cry-=c.cry;p.built=(p.built|0)+1;p.lastShip=type;return addShip(p.owner,type,p)}
 function queueShip(p,type){if(!p.yard||!unl(p.owner,type))return false;if(!p.queue)p.queue=[];if(p.queue.length>=8)return false;p.queue.push(type);p.lastShip=type;return true}
 function autoExplore(s,taken){
- if(!s.auto||s.owner!==0||s.dest!=null||s.at==null)return false;
+ if(!s.auto||s.owner!==0||s.dest!=null)return false;
+ if(s.at==null){const near=nearest(s,G.planets.filter(q=>canEnter(0,q)));if(near){s.dest=near.id;s.goal=near.id;s.cap=null;return true}return false}
  const x=shSt(s),busy=taken||new Set(G.ships.filter(q=>q.owner===0&&q.id!==s.id&&q.auto&&(q.goal!=null||q.dest!=null)).map(q=>q.goal??q.dest));
  const safe=q=>{const k=G.known[q.id];return canEnter(0,q)&&(!k||k.o<=0||!hostile(0,k.o))&&!G.ships.some(x=>x.at===q.id&&x.owner<0&&visS.has(x.id))};
  const unvis=G.planets.filter(q=>!G.visited[q.id]&&!busy.has(q.id)&&safe(q));
@@ -866,7 +869,7 @@ function endTurn(){
  if(G.over)return;closeCtx();const mark=G.log[0];
  if(!isTuto()){diplo();stepThreats()}
  {const taken=new Set(G.ships.filter(s=>s.owner===0&&s.auto&&s.dest!=null).map(s=>s.dest));
-  for(const s of G.ships)if(s.owner===0&&s.auto&&s.dest==null&&s.at!=null)autoExplore(s,taken)}
+  for(const s of G.ships)if(s.owner===0&&s.auto&&s.dest==null)autoExplore(s,taken)}
  if(!isTuto())for(let i=1;i<G.f.length;i++)if(G.f[i].alive)ai(i);
  move();
  for(const p of G.planets)battle(p);

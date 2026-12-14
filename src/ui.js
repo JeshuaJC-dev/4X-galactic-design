@@ -54,7 +54,10 @@ function trip(ss,p){const cap=groupCap(ss);let n=0,ok=true,border=false;
    else if(s.dest!=null){const path=findPath(s.dest,p.id,0);if(!path){ok=false;continue}
     let tn=etaS(s),cur=s.dest;for(const nx of path){if(wormPair(cur)===nx)tn+=1;else{const d=dst(P(cur),P(nx));tn+=Math.max(1,Math.ceil(d/Math.min(x.spd,cap)))}cur=nx}
     n=Math.max(n,tn);continue}
-   ok=false;continue}
+   else{const near=nearest(s,G.planets.filter(q=>canEnter(0,q)));const path=near?findPath(near.id,p.id,0):null;if(!near||!path){ok=false;continue}
+    let tn=Math.max(1,Math.ceil(Math.hypot(near.x-s.x,near.y-s.y)/Math.min(x.spd,cap))),cur=near.id;
+    for(const nx of path){if(wormPair(cur)===nx)tn+=1;else{const d=dst(P(cur),P(nx));tn+=Math.max(1,Math.ceil(d/Math.min(x.spd,cap)))}cur=nx}
+    n=Math.max(n,tn);continue}}
   const d=Math.hypot(p.x-s.x,p.y-s.y);n=Math.max(n,Math.ceil(d/Math.min(x.spd,cap)))}
  return{n,ok,border,sup:isGas(p)||inSup(0,p.x,p.y)}}
 // texto del viaje para avisos y menús
@@ -66,7 +69,8 @@ function orderMove(ss,pid){const cap=ss.length>1?groupCap(ss):null,tp=P(pid);
   if(s.at===pid){s.dest=null;s.goal=null;s.cap=null;continue}
   if(isLanes()){
    if(s.at!=null){const path=findPath(s.at,pid,0);if(path&&path.length){s.dest=path[0];s.goal=pid;s.cap=cap}}
-   else if(s.dest!=null&&findPath(s.dest,pid,0)){s.goal=pid;s.cap=cap}
+   else if(s.dest!=null){if(findPath(s.dest,pid,0)){s.goal=pid;s.cap=cap}}
+   else{const near=nearest(s,G.planets.filter(q=>canEnter(0,q)));if(near&&findPath(near.id,pid,0)){s.dest=near.id;s.goal=pid;s.cap=cap}}
    continue}
   s.dest=pid;s.goal=pid;s.cap=cap}save()}
 const center=o=>{cam.x=o.x;cam.y=o.y};
@@ -676,11 +680,11 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'find':openFind();return;
   case 'gate':if(p&&p.owner===0&&startGate(0,p)){playSfx('alert');fillMissions()}break;
   case 'ctxmove':closeCtx();if(mv.length){orderMove(mv,+d.id);playSfx('click')}break;
-  case 'cancel':for(const x of mv){x.dest=null;x.cap=null;x.auto=false}break;
+  case 'cancel':for(const x of mv){x.auto=false;x.goal=null;if(!isLanes()||x.at!=null){x.dest=null;x.cap=null}}break;
   case 'post':if(POSTS[d.k]){for(const x of mv)if(T[x.type].atk>0){if(d.k==='agr')delete x.post;else x.post=d.k}playSfx('click')}break;
   case 'adm':{const w=mv.filter(x=>T[x.type].atk>0&&!x.adm).sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];if(w&&!mv.some(x=>x.adm)&&recruitAdm(w,d.k)){playSfx('col');log(`${w.adm.n} toma el mando a bordo de ${w.name} (almirante ${ADMT[d.k].n.toLowerCase()}).`,'g');moment(`Nombras al almirante ${w.adm.n}.`,'g')}break}
-  case 'hold':{const on=!mv.every(x=>x.hold);for(const x of mv){x.hold=on;x.auto=false;if(on){x.dest=null;x.cap=null}}break}
-  case 'autoexp':if(s&&s.type==='exp'){s.auto=!s.auto;if(s.auto){s.hold=false;s.dest=null;s.cap=null;autoExplore(s)}}break;
+  case 'hold':{const on=!mv.every(x=>x.hold);for(const x of mv){x.hold=on;x.auto=false;if(on){x.goal=null;if(!isLanes()||x.at!=null){x.dest=null;x.cap=null}}}break}
+  case 'autoexp':if(s&&s.type==='exp'){s.auto=!s.auto;if(s.auto){s.hold=false;if(s.at!=null){s.dest=null;s.cap=null}autoExplore(s)}}break;
   case 'selall':{const ids=G.ships.filter(x=>x.at===+d.id&&x.owner===0).map(x=>x.id);if(ids.length)sel=ids.length===1?{k:'s',id:ids[0]}:{k:'g',ids};view='sel';break}
   case 'war':{const ids=mv.filter(x=>T[x.type].atk>0).map(x=>x.id);if(ids.length)sel=ids.length===1?{k:'s',id:ids[0]}:{k:'g',ids};break}
   case 'lp':if(s&&s.at!=null)take(s,P(s.at),'pop',+d.n);break;
