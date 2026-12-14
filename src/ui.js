@@ -65,14 +65,17 @@ const tripTxt=tr=>tr.border?'frontera cerrada':`${tr.n} turno${tr.n>1?'s':''}${!
 const etaS=s=>{const d=P(s.dest);if(s.at!=null&&wormPair(s.at)===d.id)return 1;return Math.max(1,Math.ceil(Math.hypot(d.x-s.x,d.y-s.y)/Math.min(shSt(s).spd,s.cap||1e9)))};
 function orderMove(ss,pid){const cap=ss.length>1?groupCap(ss):null,tp=P(pid);
  if(!canEnter(0,tp)){const so=sysOwner(tp);log(`Frontera cerrada: no puedes entrar en ${tp.name} (${empA(so)}) sin alianza o guerra.`,'r',pid);return}
+ let moved=0;
  for(const s of ss){s.hold=false;s.auto=false;
-  if(s.at===pid){s.dest=null;s.goal=null;s.cap=null;continue}
+  if(s.at===pid){s.dest=null;s.goal=null;s.cap=null;moved++;continue}
   if(isLanes()){
-   if(s.at!=null){const path=findPath(s.at,pid,0);if(path&&path.length){s.dest=path[0];s.goal=pid;s.cap=cap}}
-   else if(s.dest!=null){if(findPath(s.dest,pid,0)){s.goal=pid;s.cap=cap}}
-   else{const near=nearest(s,G.planets.filter(q=>canEnter(0,q)));if(near&&findPath(near.id,pid,0)){s.dest=near.id;s.goal=pid;s.cap=cap}}
+   if(s.at!=null){const path=findPath(s.at,pid,0);if(path&&path.length){s.dest=path[0];s.goal=pid;s.cap=cap;moved++}}
+   else if(s.dest!=null){if(findPath(s.dest,pid,0)){s.goal=pid;s.cap=cap;moved++}}
+   else{const near=nearest(s,G.planets.filter(q=>canEnter(0,q)));if(near&&findPath(near.id,pid,0)){s.dest=near.id;s.goal=pid;s.cap=cap;moved++}}
    continue}
-  s.dest=pid;s.goal=pid;s.cap=cap}save()}
+  s.dest=pid;s.goal=pid;s.cap=cap;moved++}
+ if(!moved&&ss.length&&isLanes())log(`Sin ruta accesible hacia ${tp.name}: el paso está bloqueado por fronteras cerradas.`,'r',pid);
+ save()}
 const center=o=>{cam.x=o.x;cam.y=o.y};
 const mobile=()=>innerWidth<=760;
 let outl=!mobile(),alIdx={};

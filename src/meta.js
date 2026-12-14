@@ -78,7 +78,7 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
  if(d.state==='paz'){
   if(G.turn>d.truce&&G.turn-d.since>=5&&d.op<pe.war+(d.claim!=null?10:0)&&r>pe.ratio){declare(i);continue}
   // dilema triangular: comercio simultáneo con dos rivales en guerra
-  if(d.trade&&!d.emb&&(d.triCd||0)<G.turn&&Math.random()<.08){
+  if(d.trade&&!d.emb&&d.op<65&&(d.triCd||0)<G.turn&&Math.random()<.08){
    const foe=rivals().find(j=>j!==i&&G.f[j].alive&&G.dip[j]&&G.dip[j].met&&G.dip[j].state==='paz'&&G.dip[j].trade&&getAid(i,j)&&getAid(i,j).state==='war');
    if(foe){d.triCd=G.turn+25;G.dip[foe].triCd=G.turn+25;G.events.push({k:'tri_trade',o:i,foe});continue}}
   if(d.fear<G.turn&&r>1.2&&Math.random()<pe.dem){G.events.push({k:'demand',o:i,n:Math.round(60+G.turn*3)});continue}
@@ -238,7 +238,7 @@ function makePeace(i,mode='white'){const d=G.dip[i];d.state='paz';d.since=G.turn
  let extra='';
  if(mode==='rep_win'){const cr=Math.min(peaceRepCr(i),Math.floor(G.f[i].cr+80)),cry=12;G.f[i].cr=Math.max(0,G.f[i].cr-cr);G.f[0].cr+=cr;G.f[0].cry=(G.f[0].cry||0)+cry;addMem(i,`Paz con reparaciones (${cr} cr)`, -5, 2);extra=` Cobras ${cr} cr y ${cry} cristal en reparaciones.`}
  else if(mode==='rep_buy'){const cr=peaceRepCr(i);G.f[0].cr=Math.max(0,G.f[0].cr-cr);G.f[i].cr+=cr;addMem(i,`Pagaste reparaciones de paz (${cr} cr)`,10,5);extra=` Pagas ${cr} cr de indemnización.`}
- else if(mode==='cede'){const tg=peaceCedeTarget(i);if(tg){tg.owner=0;tg.def=0;tg.spec=null;tg.terra=false;tg.queue=[];d.myClaim=null;addMem(i,`Cedieron ${tg.name} en la paz`,-15,0);extra=` Te ceden el sistema ${tg.name}.`;moment(`Obtienes ${tg.name} en el tratado de paz con ${empA(i)}.`,'g')}}
+ else if(mode==='cede'){const tg=peaceCedeTarget(i);if(tg){tg.owner=0;tg.def=0;tg.spec=null;tg.terra=false;tg.exc=null;tg.mega=null;tg.queue=[];if(G.f[i].gate&&G.f[i].gate.p===tg.id)G.f[i].gate=null;const sa=staAt(tg);if(sa&&sa.owner===i)sa.owner=0;d.myClaim=null;addMem(i,`Cedieron ${tg.name} en la paz`,-15,0);extra=` Te ceden el sistema ${tg.name}.`;moment(`Obtienes ${tg.name} en el tratado de paz con ${empA(i)}.`,'g')}}
  else addMem(i,'Tratado de paz firmado',5,4);
  expelBorder(0,i);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.${extra}`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
 const peaceOk=i=>{const d=G.dip[i];return G.turn-d.since>=8&&(d.op>-30||ratio(i)<.8)};
@@ -421,8 +421,8 @@ const EV={
   {l:'Aceptar la paz',h:'Tregua de 15 turnos',f:c=>{makePeace(c.o);return 'Las armas callan.'}},
   {l:'Rechazar',h:'La guerra continúa',f:c=>{G.dip[c.o].op-=10;return 'La guerra continúa.'}}]},
  tri_trade:{art:'dip',t:c=>`Presión comercial de ${emp(c.o)}`,d:c=>`${RC(c.o).lead} protesta por tu comercio con su enemigo ${emp(c.e.foe)}: «No puedes financiar a quienes combaten contra nosotros y seguir llamándote socio.»`,o:[
-  {l:c=>`Romper comercio con ${RC(c.e.foe).n}`,h:c=>`+18 opinión y +8 confianza con ${RC(c.o).n} · −25 opinión y −10 confianza con ${RC(c.e.foe).n}`,f:c=>{const f=c.e.foe;G.dip[f].trade=false;addMem(c.o,`Cortaste comercio con ${RC(f).n}`,18,8);addMem(f,`Rompiste comercio por presión de ${RC(c.o).n}`,-25,-10);return `Cortas el comercio con ${emp(f)}. ${EmpA(c.o)} lo ${vb(c.o,'celebra','celebran')}.`}},
   {l:'Mantener neutralidad comercial',h:c=>`−15 opinión con ${RC(c.o).n} · +8 opinión con ${RC(c.e.foe).n}`,f:c=>{const f=c.e.foe;addMem(c.o,`Mantuviste comercio con su enemigo ${RC(f).n}`,-15,-4);addMem(f,'Respetaste el comercio en guerra',8,4);return 'Mantienes ambos acuerdos. La tensión diplomática aumenta.'}},
+  {l:c=>`Romper comercio con ${RC(c.e.foe).n}`,h:c=>`+18 opinión y +8 confianza con ${RC(c.o).n} · −25 opinión y −10 confianza con ${RC(c.e.foe).n}`,f:c=>{const f=c.e.foe;G.dip[f].trade=false;addMem(c.o,`Cortaste comercio con ${RC(f).n}`,18,8);addMem(f,`Rompiste comercio por presión de ${RC(c.o).n}`,-25,-10);return `Cortas el comercio con ${emp(f)}. ${EmpA(c.o)} lo ${vb(c.o,'celebra','celebran')}.`}},
   {l:c=>`Imponer embargo a ${RC(c.o).n}`,h:c=>`Embargo contra ${RC(c.o).n} · +20 opinión con ${RC(c.e.foe).n}`,f:c=>{toggleEmb(c.o);addMem(c.e.foe,`Embargaste a su enemigo ${RC(c.o).n}`,20,8);return `Impones un embargo comercial a ${emp(c.o)} en apoyo a ${emp(c.e.foe)}.`}}]},
  def_call:{art:'dip',t:c=>`Llamada defensiva de ${emp(c.o)}`,d:c=>`${emp(c.e.foe)} ha atacado a ${emp(c.o)}. ${RC(c.o).lead} invoca vuestro pacto y pide que entres en guerra a su lado.`,o:[
   {l:c=>`Cumplir el pacto y declarar guerra a ${RC(c.e.foe).n}`,h:c=>`Entras en guerra contra ${RC(c.e.foe).n} · +25 opinión y +15 confianza con ${RC(c.o).n}`,f:c=>{const f=c.e.foe;G.dip[f].state='war';G.dip[f].trade=false;G.dip[f].open=false;G.dip[f].def=false;G.dip[f].ally=false;G.dip[f].since=G.turn;addMem(f,`Entraste en guerra por ${RC(c.o).n}`,-30,-5);addMem(c.o,'Cumpliste el pacto defensivo',25,15);moment(`Acudes a defender a ${empA(c.o)} contra ${empA(f)}.`,'g');return `Honras tu palabra y entras en guerra contra ${emp(f)}.`}},
