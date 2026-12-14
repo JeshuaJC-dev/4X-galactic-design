@@ -256,16 +256,17 @@ kbd{font:600 11.5px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px
 .res{background:var(--pan2);border-radius:8px;padding:10px 12px;font-weight:600}
 #mtog{display:none}
 /* pantalla de inicio */
-.ov.title{background:#03050c;place-items:stretch;padding:0;z-index:9;overflow:hidden}
-#tart{position:absolute;inset:0;overflow:hidden}#tart svg{width:100%;height:100%;display:block}#tart .tcover{width:100%;height:100%;object-fit:cover;object-position:75% 50%;display:block}
-.tshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,12,.94),rgba(3,5,12,.7) 34%,rgba(3,5,12,0) 62%)}
-.tmenu{position:relative;align-self:center;width:100%;max-width:700px;padding:40px clamp(20px,7vw,110px)}
-.kick{font:600 12.5px 'IBM Plex Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:0 0 12px}
-.tt{font:700 clamp(48px,8vw,98px)/.92 Oxanium,sans-serif;margin:0 0 18px;text-shadow:0 4px 40px rgba(79,216,239,.25)}
-.tsub{color:var(--dim);font-size:16px;margin:0 0 28px;max-width:420px}
-.tbtns{display:grid;gap:8px;max-width:330px}
-.tbtns button{min-height:50px;text-align:left;padding:4px 18px;font-size:16px;display:flex;flex-direction:column;justify-content:center;background:rgba(14,21,40,.78);backdrop-filter:blur(6px)}
-.tbtns button.pri{background:var(--ac)}.tbtns small{font-weight:400;font-size:12.5px;opacity:.8}
+.ov.title{background:#03050c;place-items:stretch;padding:0;z-index:9;overflow-y:auto;overflow-x:hidden}
+#tart{position:fixed;inset:0;overflow:hidden}#tart svg{width:100%;height:100%;display:block}#tart .tcover{width:100%;height:100%;object-fit:cover;object-position:75% 50%;display:block}
+.tshade{position:fixed;inset:0;background:linear-gradient(90deg,rgba(3,5,12,.94),rgba(3,5,12,.7) 34%,rgba(3,5,12,0) 62%)}
+.tmenu{position:relative;margin:auto 0;width:100%;max-width:700px;padding:24px clamp(20px,7vw,110px)}
+.kick{font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:0 0 8px}
+.tt{font:700 clamp(38px,6.2vw,82px)/.94 Oxanium,sans-serif;margin:0 0 12px;text-shadow:0 4px 40px rgba(79,216,239,.25)}
+.tsub{color:var(--dim);font-size:15px;margin:0 0 18px;max-width:420px}
+.tbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:380px}
+.tbtns button{min-height:46px;text-align:left;padding:6px 14px;font-size:15px;display:flex;flex-direction:column;justify-content:center;background:rgba(14,21,40,.82);backdrop-filter:blur(6px)}
+.tbtns #tcont,.tbtns #tnew,.tbtns #ttut,.tbtns #tweek{grid-column:1/-1;padding:6px 18px;font-size:16px}
+.tbtns button.pri{background:var(--ac)}.tbtns small{font-weight:400;font-size:12px;opacity:.82}
 .tbtns button[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.tstars{animation:tdrift 90s linear infinite alternate}.tfleet{animation:tfly 14s ease-in-out infinite alternate}#tart .tcover{animation:tzoom 26s ease-in-out infinite alternate}
  @keyframes tdrift{to{transform:translateX(-60px)}}@keyframes tfly{to{transform:translate(-18px,6px)}}@keyframes tzoom{to{transform:scale(1.045)}}}
@@ -329,7 +330,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 @media(max-width:760px){
  #rail{display:none}
  #tart .tcover{object-position:62% 32%}
- .tshade{background:linear-gradient(0deg,rgba(3,5,12,.96),rgba(3,5,12,.75) 55%,rgba(3,5,12,.1))}.tmenu{align-self:end;padding:24px 20px 30px}.tsub{font-size:15px;margin-bottom:20px}.tbtns{max-width:none}
+ .tshade{background:linear-gradient(0deg,rgba(3,5,12,.96),rgba(3,5,12,.75) 55%,rgba(3,5,12,.1))}.tmenu{margin:auto 0 0;padding:20px 18px 24px}.tsub{font-size:14.5px;margin-bottom:14px}.tbtns{max-width:none}
  .card{padding:18px}.card h2{font-size:24px}.evban{margin:-18px -18px 14px}
  #top{flex-wrap:wrap;gap:4px 8px}#top h1{font-size:15px}#res{order:3;flex-basis:100%}.tb button{padding:0 9px;min-height:32px}
  #outl{left:8px;right:8px;top:56px;bottom:86px;width:auto;z-index:4}
