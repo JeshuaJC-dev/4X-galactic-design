@@ -71,7 +71,7 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
   d.op=Math.max(-100,Math.min(100,d.op));
   const knows=G.dip&&(G.dip[i].met||G.dip[j].met);
   if(d.state==='ali'){G.f[i].cr+=10;G.f[j].cr+=10;
-   if(d.op<5){d.state='paz';d.since=G.turn;if(knows)log(`Se disuelve la alianza entre ${emp(i)} y ${emp(j)}.`)}}
+   if(d.op<5){d.state='paz';d.since=G.turn;expelBorder(i,j);if(knows)log(`Se disuelve la alianza entre ${emp(i)} y ${emp(j)}.`)}}
   else if(d.state==='paz'){
    const pwR=power(i)/Math.max(1,power(j));
    if(G.turn>d.truce&&G.turn-d.since>=10&&(d.op<(pe1.war+pe2.war)/2+15||(Math.max(pwR,1/pwR)>1.5&&d.op<5&&Math.random()<.08))){
@@ -79,7 +79,7 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
    else if(d.op>=28&&G.turn-d.since>=12&&Math.random()<.08){
     d.state='ali';d.since=G.turn;if(knows){log(`${emp(i)} y ${emp(j)} firman una alianza.`,'');moment(`${EmpA(i)} y ${empA(j)} forman una alianza.`)}}
   }else if(d.state==='war'&&G.turn-d.since>=18&&Math.random()<.1){
-   d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-15);
+   d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-15);expelBorder(i,j);
    if(knows)log(`${emp(i)} y ${emp(j)} firman la paz.`,'')}}}}
 function stepThreats(){
  if(!G.pirates)G.pirates={base:null,nextRaid:0,truce:0,slain:0,spawned:false};
@@ -106,14 +106,15 @@ function stepThreats(){
    if(cur.owner>=0&&hostile(PIR,cur.owner)){
     const steal=Math.min(25,Math.floor(G.f[cur.owner].cr));
     if(steal>0){G.f[cur.owner].cr-=steal;if(cur.owner===0)log(`Corsarios piratas saquean ${steal} créditos en ${cur.name}.`,'r',cur.id)}
-    if(baseShip&&baseShip.at!=null){s.dest=baseShip.at;continue}}
-   const tgs=G.planets.filter(p=>p.owner>=0&&hostile(PIR,p.owner));
-   if(tgs.length){const tg=nearest(s,tgs,p=>p.def*10-(p.owner===0&&G.dip.some(d=>d&&d.trade)?60:0));if(tg&&tg.id!==s.at)s.dest=tg.id}
-   else if(baseShip&&baseShip.at!=null&&s.at!==baseShip.at)s.dest=baseShip.at;
+    if(baseShip&&baseShip.at!=null&&sendShipPath(s,baseShip.at))continue}
+   const tgs=G.planets.filter(p=>p.id!==s.at&&p.owner>=0&&hostile(PIR,p.owner)&&(!isLanes()||findPath(s.at,p.id,PIR)));
+   if(tgs.length){const tg=nearest(s,tgs,p=>p.def*10-(p.owner===0&&G.dip.some(d=>d&&d.trade)?60:0));if(tg)sendShipPath(s,tg.id)}
+   else if(baseShip&&baseShip.at!=null&&s.at!==baseShip.at)sendShipPath(s,baseShip.at);
   }
   if(s.type==='mon'&&G.turn%4===0&&s.dest==null&&s.at!=null&&Math.random()<.35){
-   const near=G.planets.filter(q=>q.id!==s.at&&q.owner<0&&dst(s,q)<220&&!G.ships.some(x=>x.at===q.id));
-   if(near.length)s.dest=near[Math.random()*near.length|0].id}
+   const pool=isLanes()?laneNeighbors(s.at).map(P):G.planets.filter(q=>q.id!==s.at&&dst(s,q)<220);
+   const near=pool.filter(q=>sysOwner(q)<0&&!G.ships.some(x=>x.at===q.id));
+   if(near.length){const tg=near[Math.random()*near.length|0];s.dest=tg.id;s.goal=tg.id}}
  }}
 const CRISIS_TYPES={
  enjambre:{n:'Enjambre del Abismo',w:'misil',d:'blindaje',tip:'Usa Misiles y Blindaje: contrarréstalo con Láser y Punto de defensa.'},
@@ -145,8 +146,8 @@ function stepCrisis(){
   const lv={fis:5,ing:4};
   for(let i=0;i<2&&vangs.length+i<6;i++)addNeut(CRI,'cri_s',bp,lv)}
  for(const s of G.ships)if(s.type==='cri_s'&&s.dest==null&&s.at!=null){
-  const tgs=G.planets.filter(q=>q.owner>=0&&q.id!==s.at);
-  if(tgs.length){const tg=nearest(s,tgs);const path=isLanes()?findPath(s.at,tg.id):[tg.id];if(path&&path.length){s.dest=path[0];s.goal=tg.id}}}}
+  const tgs=G.planets.filter(q=>q.owner>=0&&q.id!==s.at&&(!isLanes()||findPath(s.at,q.id,CRI)));
+  if(tgs.length){const tg=nearest(s,tgs);sendShipPath(s,tg.id)}}}
 const LAWS={
  desarme:{n:'Tratado de Desarme',d:'Los cruceros, destructores y acorazados cuestan +30 % más.',fav:['diplomatico','mercader','cientifico'],opp:['agresivo','expansionista']},
  ciencia:{n:'Red Científica Común',d:'+15 % investigación para imperios en paz con la mayoría.',fav:['cientifico','diplomatico'],opp:['agresivo']},
@@ -185,7 +186,7 @@ function stepCouncil(){if(!G.council)G.council={founded:false,laws:[],vote:null,
   c.vote={law,repeal,left:4,votes};
   log(`Consejo Galáctico: se vota ${repeal?'derogar ':''}«${L.n}» (${c.vote.left} turnos para votar).`,'g')}}
 function declare(i){const d=G.dip[i];d.state='war';d.trade=false;d.ally=false;d.since=G.turn;G.events.push({k:'war',o:i});log(`${emp(i)} te ha declarado la guerra.`,'r');moment(`${EmpA(i)} te declara la guerra.`,'r')}
-function makePeace(i){const d=G.dip[i];d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-20);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
+function makePeace(i){const d=G.dip[i];d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-20);expelBorder(0,i);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
 const peaceOk=i=>{const d=G.dip[i];return G.turn-d.since>=8&&(d.op>-30||ratio(i)<.8)};
 const tradeOk=i=>G.dip[i].op>=15;
 const tribOk=i=>ratio(i)<=.66;

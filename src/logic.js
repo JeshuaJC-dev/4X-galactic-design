@@ -373,8 +373,28 @@ function genLanes(planets){
  cand.sort((a,b)=>a[0]-b[0]);
  for(const [,a,b] of cand)if(deg[a]<4&&deg[b]<4&&edges.length<Math.round(n*1.55))add(a,b);
  return edges}
-function findPath(fromId,toId){
+function sysOwner(p){if(!p)return -1;if(p.owner>=0)return p.owner;const st=typeof staAt==='function'?staAt(p):null;return st&&st.owner>=0?st.owner:-1}
+function allied(a,b){if(a<0||b<0||a===b)return false;
+ if(a===0)return !!(G.dip&&G.dip[b]&&G.dip[b].ally);
+ if(b===0)return !!(G.dip&&G.dip[a]&&G.dip[a].ally);
+ return !!(typeof getAid==='function'&&getAid(a,b)&&getAid(a,b).state==='ali')}
+function canEnter(o,p){if(o==null||!p)return true;
+ if(o===0&&!G.known[p.id])return true;
+ const so=sysOwner(p);
+ if(so<0||so===o)return true;
+ return hostile(o,so)||allied(o,so)}
+function canTransit(o,p){if(o==null||!p)return true;
+ if(o===0&&!G.known[p.id])return true;
+ const so=sysOwner(p);
+ if(so<0||so===o)return true;
+ return allied(o,so)}
+function laneNeighbors(id){const out=[];
+ for(const [a,b] of G.lanes||[]){if(a===id)out.push(b);else if(b===id)out.push(a)}
+ for(const [a,b] of G.worms||[]){if(a===id)out.push(b);else if(b===id)out.push(a)}
+ return out}
+function findPath(fromId,toId,o){
  if(fromId===toId)return[];
+ if(o!=null&&!canEnter(o,P(toId)))return null;
  if(!isLanes())return[toId];
  const n=G.planets.length,adj=Array.from({length:n},()=>[]);
  for(const [a,b] of G.lanes){const d=dst(P(a),P(b));adj[a].push([b,d]);adj[b].push([a,d])}
@@ -383,10 +403,31 @@ function findPath(fromId,toId){
  dist[fromId]=0;
  for(let it=0;it<n;it++){let u=-1,bd=1e18;for(let i=0;i<n;i++)if(!vis[i]&&dist[i]<bd){bd=dist[i];u=i}
   if(u<0||u===toId)break;vis[u]=1;
-  for(const [v,w] of adj[u])if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}
+  for(const [v,w] of adj[u]){
+   if(o!=null&&!(v===toId?canEnter(o,P(v)):canTransit(o,P(v))))continue;
+   if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}}
  if(prev[toId]<0)return null;
  const path=[];for(let cur=toId;cur!==fromId;cur=prev[cur])path.push(cur);
  return path.reverse()}
+function sendShipPath(s,tgId){
+ if(tgId==null||s.at===tgId)return false;
+ if(isLanes()){
+  if(s.at==null)return false;
+  const path=findPath(s.at,tgId,s.owner);
+  if(path&&path.length){s.dest=path[0];s.goal=tgId;return true}
+  return false}
+ if(!canEnter(s.owner,P(tgId)))return false;
+ s.dest=tgId;s.goal=tgId;return true}
+function expelBorder(a,b){
+ for(const s of G.ships){
+  if(isSta(s))continue;
+  const other=s.owner===a?b:s.owner===b?a:null;
+  if(other==null)continue;
+  if(s.dest!=null&&sysOwner(P(s.dest))===other){s.dest=null;s.goal=null;s.cap=null}
+  if(s.goal!=null&&sysOwner(P(s.goal))===other)s.goal=null;
+  if(s.at!=null&&sysOwner(P(s.at))===other){
+   const home=nearest(s,G.planets.filter(p=>p.owner===s.owner));
+   if(home){s.x=home.x;s.y=home.y;s.at=home.id;s.dest=null;s.goal=null;s.cap=null}}}}
 /* ---------- red comercial: cada planeta envía su comercio a la capital o a la Lonja más cercana ---------- */
 const TRADE_R=340,TRADE_K=.05;
 let laneCache={lanes:null,prev:{}};
@@ -546,11 +587,11 @@ function queueShip(p,type){if(!p.yard||!unl(p.owner,type))return false;if(!p.que
 function autoExplore(s,taken){
  if(!s.auto||s.owner!==0||s.dest!=null||s.at==null)return false;
  const x=shSt(s),busy=taken||new Set(G.ships.filter(q=>q.owner===0&&q.id!==s.id&&q.auto&&(q.goal!=null||q.dest!=null)).map(q=>q.goal??q.dest));
- const safe=q=>{const k=G.known[q.id];return (!k||k.o<=0||!hostile(0,k.o))&&!G.ships.some(x=>x.at===q.id&&x.owner<0&&visS.has(x.id))};
+ const safe=q=>{const k=G.known[q.id];return canEnter(0,q)&&(!k||k.o<=0||!hostile(0,k.o))&&!G.ships.some(x=>x.at===q.id&&x.owner<0&&visS.has(x.id))};
  const unvis=G.planets.filter(q=>!G.visited[q.id]&&!busy.has(q.id)&&safe(q));
  if(!unvis.length){s.auto=false;log(`${s.name} ha terminado la exploración automática.`,'',s.at);return false}
  const tg=nearest(s,unvis,q=>G.known[q.id]?120:0);
- if(isLanes()){for(const q of unvis.slice().sort((a,b)=>dst(s,a)-dst(s,b)).slice(0,6)){const path=findPath(s.at,q.id);if(path&&path.length){s.dest=path[0];s.goal=q.id;s.cap=null;busy.add(q.id);return true}}
+ if(isLanes()){for(const q of unvis.slice().sort((a,b)=>dst(s,a)-dst(s,b)).slice(0,10)){const path=findPath(s.at,q.id,0);if(path&&path.length){s.dest=path[0];s.goal=q.id;s.cap=null;busy.add(q.id);return true}}
   s.auto=false;log(`${s.name} detiene la exploración automática: sin planetas alcanzables.`,'',s.at);return false}
  s.dest=tg.id;s.goal=tg.id;s.cap=null;busy.add(tg.id);return true}
 // importar mineral a un planeta propio, a precio fijo
@@ -603,16 +644,18 @@ function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
  if(p.pop<1){if(p.owner===0)log(p.name+' ha quedado deshabitado.','r',p.id);p.owner=-1;p.pop=0;p.def=0;p.spec=null;p.terra=false;p.exc=null;p.mega=null;p.queue=[];p.lastShip=null}
  return inc}
 function move(){for(const s of G.ships){if(s.dest==null)continue;const d=P(s.dest),t=shSt(s);
+ if(s.at!=null&&(!canEnter(s.owner,d)||(isLanes()&&!laneNeighbors(s.at).includes(d.id)))){s.dest=null;s.goal=null;s.cap=null;continue}
  // Salto instantáneo por agujero de gusano (1 turno)
  if(s.at!=null&&wormPair(s.at)===d.id){
   s.x=d.x;s.y=d.y;s.at=d.id;s.dest=null;s.cap=null;
   if(s.owner===0){log(`${s.name} cruza el agujero de gusano hacia ${d.name}.`,'g',d.id);arrive(d,s)}
-  if(s.goal!=null&&s.goal!==d.id){const nx=findPath(d.id,s.goal);if(nx&&nx.length&&!(d.owner>=0&&hostile(s.owner,d.owner)))s.dest=nx[0];else s.goal=null}else s.goal=null;
+  if(s.goal!=null&&s.goal!==d.id){const blocked=!canTransit(s.owner,d)||G.ships.some(x=>x.at===d.id&&hostile(s.owner,x.owner));
+   const nx=!blocked?findPath(d.id,s.goal,s.owner):null;if(nx&&nx.length)s.dest=nx[0];else s.goal=null}else s.goal=null;
   continue}
  const dd=Math.hypot(d.x-s.x,d.y-s.y),step=Math.min(t.spd,s.cap||1e9,dd);
  if(step>=dd-.01){s.x=d.x;s.y=d.y;s.at=d.id;s.dest=null;s.cap=null;if(s.owner===0){log(s.name+' llega a '+d.name+'.','',d.id);arrive(d,s)}
-  if(s.goal!=null&&s.goal!==d.id){const blocked=(d.owner>=0&&hostile(s.owner,d.owner))||G.ships.some(x=>x.at===d.id&&hostile(s.owner,x.owner));
-   const nx=!blocked?findPath(d.id,s.goal):null;if(nx&&nx.length)s.dest=nx[0];else s.goal=null}else s.goal=null}
+  if(s.goal!=null&&s.goal!==d.id){const blocked=!canTransit(s.owner,d)||G.ships.some(x=>x.at===d.id&&hostile(s.owner,x.owner));
+   const nx=!blocked?findPath(d.id,s.goal,s.owner):null;if(nx&&nx.length)s.dest=nx[0];else s.goal=null}else s.goal=null}
  else{s.x+=(d.x-s.x)/dd*step;s.y+=(d.y-s.y)/dd*step;s.at=null}}}
 function battle(p){
  let here=G.ships.filter(s=>s.at===p.id);const esc=new Set();
@@ -621,7 +664,7 @@ function battle(p){
   const mineA=here.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk,0)+(p.owner===o?p.def*2:0);
   const foeA=here.filter(s=>hostile(o,s.owner)).reduce((a,s)=>a+shSt(s).atk,0)+(p.owner>=0&&hostile(o,p.owner)?p.def*2:0);
   if(foeA>0&&foeA>mineA*1.3){const safe=nearest(p,G.planets.filter(q=>q.owner===o&&q.id!==p.id));
-   for(const s of ev){esc.add(s.id);s.goal=null;s.dest=null;if(safe){const nx=isLanes()?findPath(p.id,safe.id):[safe.id];if(nx&&nx.length){s.dest=nx[0];s.goal=safe.id}}}
+   for(const s of ev){esc.add(s.id);s.goal=null;s.dest=null;if(safe){const nx=isLanes()?findPath(p.id,safe.id,o):[safe.id];if(nx&&nx.length){s.dest=nx[0];s.goal=safe.id}}}
    here=here.filter(s=>!esc.has(s.id));if(o===0)log(`${ev.length>1?ev.length+' naves evasivas se retiran':ev[0].name+' se retira'} de ${p.name} ante un enemigo superior.`,'',p.id)}}
  const os=[...new Set(here.map(s=>s.owner))];
  if(p.owner>=0&&!os.includes(p.owner))os.push(p.owner);
@@ -743,8 +786,10 @@ function ai(o){
  for(const p of mine){if(p===gp&&p.ore<GATE.ore)continue;let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
   if(p.def<Math.min(capDef(p),G.turn/2)&&f.cr>80)buildStr(p,'def',2)}
  const taken=new Set(cols.filter(c=>c.goal!=null||c.dest!=null).map(c=>c.goal??c.dest));
- const sendToward=(s,tg)=>{if(isLanes()&&s.at!=null){const path=findPath(s.at,tg.id);if(path&&path.length){s.dest=path[0];s.goal=tg.id}return}s.dest=tg.id;s.goal=tg.id};
- const pick=s=>{const t=nearest(s,G.planets.filter(q=>q.owner<0&&!isGas(q)&&!taken.has(q.id)&&!G.ships.some(x=>x.at===q.id&&x.owner<0)),q=>(400-maxPop(q,o))*.6);if(t){sendToward(s,t);if(s.dest!=null)taken.add(t.id)}};
+ const sendToward=(s,tg)=>sendShipPath(s,tg.id);
+ const reachFrom=(fromId,tgId)=>!isLanes()||!!findPath(fromId,tgId,o);
+ const pick=s=>{const cands=G.planets.filter(q=>q.owner<0&&!staAt(q)&&!isGas(q)&&!taken.has(q.id)&&!G.ships.some(x=>x.at===q.id&&x.owner<0)).sort((a,b)=>(dst(s,a)+(400-maxPop(a,o))*.6)-(dst(s,b)+(400-maxPop(b,o))*.6));
+  for(const t of cands){if(sendToward(s,t)){taken.add(t.id);break}}};
  for(const s of cols){if(s.dest!=null||s.at==null)continue;const p=P(s.at);
   if(s.cargo.pop>0){if(p.owner<0)unload(s,p);else pick(s)}
   else if(p.owner===o&&p.pop>50){take(s,p,'pop',Math.min(80,p.pop-35));take(s,p,'ore',30);pick(s)}
@@ -785,9 +830,10 @@ function ai(o){
  if(f.war&&(P(f.war.tg).owner<0||!hostile(o,P(f.war.tg).owner)||P(f.war.rally).owner!==o||G.turn-f.war.t>40))f.war=null;
  const power=pool.reduce((a,s)=>a+shSt(s).atk,0);
  if(!f.war&&pool.length>=3){const c={x:pool.reduce((a,s)=>a+s.x,0)/pool.length,y:pool.reduce((a,s)=>a+s.y,0)/pool.length};
-  const cand=G.planets.filter(p=>p.owner>=0&&hostile(o,p.owner)&&defOf(p)*1.3<power+40);
+  const rallies=mine.filter(q=>!thr.some(x=>x.p===q));
+  const cand=G.planets.filter(p=>p.owner>=0&&hostile(o,p.owner)&&defOf(p)*1.3<power+40&&rallies.some(r=>reachFrom(r.id,p.id)));
   const tg=nearest(c,cand,p=>defOf(p)*6-p.pop*.5);
-  if(tg){const rally=nearest(tg,mine.filter(q=>!thr.some(x=>x.p===q)));if(rally)f.war={tg:tg.id,rally:rally.id,t:G.turn}}}
+  if(tg){const rally=nearest(tg,rallies.filter(q=>reachFrom(q.id,tg.id)));if(rally)f.war={tg:tg.id,rally:rally.id,t:G.turn}}}
  if(f.war){const tg=P(f.war.tg),rally=P(f.war.rally),at=pool.filter(s=>s.at===rally.id),gp=at.reduce((a,s)=>a+shSt(s).atk,0);
   if(at.length>=2&&gp>=defOf(tg)*1.3+10){for(const s of at){s.post='eva';sendToward(s,tg)}
    const tr=tros.filter(t=>t.at===rally.id).slice(0,troopsNeed(tg));for(const t of tr)sendToward(t,tg);f.war=null}

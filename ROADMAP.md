@@ -71,6 +71,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [ ] **Robo de tecnología** mediante espías. (M)
 - [x] **Doctrinas y Sendas de Ascensión**: recurso de Cohesión para desbloquear 4 árboles de Doctrinas (*Expansión*, *Supremacía*, *Prosperidad*, *Descubrimiento*, 12 rasgos) que culminan al 4.º rasgo en una Senda de Ascensión única por partida (*Sintética*, *Biológica* o *Energética*). (L)
 - [x] **Megaproyectos**: Puerta Estelar (victoria científica) más 3 megaproyectos de partida tardía desbloqueados a 15 niveles de ciencia: *Matriz de Sensores* (revela toda la galaxia), *Megaastillero* (2 naves/turno y −15 % coste) y *Recolector Estelar* (+90 cr y +40 combustible/turno). (M)
+- [ ] **Megaproyectos multifase y visibles en el mapa**: proyectos en varias etapas con decisiones, cambios visibles en el mapa galáctico y competencia o cooperación entre imperios. (M)
 
 ## 5. Naves y combate
 
@@ -89,22 +90,25 @@ Lo que hace que una partida tenga principio, nudo y final.
 ## 6. Diplomacia e IA
 
 - [x] **Diplomacia entre IAs**: alianzas, guerras y paces entre ellas, no solo con el jugador. (M) — Matriz `G.aidip` con guerras, paces, alianzas con bono comercial, reacción coordinada ante Puertas Estelares y relaciones visibles en el panel Diplomacia.
-- [ ] **Alianzas** con el jugador: comparten visión y se defienden. (M)
-- [ ] **Acuerdos de investigación**, de fronteras abiertas y de no agresión. (S)
-- [ ] **Comercio de recursos** (mineral por créditos, tecnologías). (M)
+- [ ] **Alianzas y pactos defensivos** con el jugador: comparten visión, se defienden y forman bloques o coaliciones. (M)
+- [ ] **Acuerdos de investigación**, de fronteras abiertas, garantías de independencia y pactos de no agresión. (S)
+- [ ] **Diplomacia emergente y memoria diplomática**: sanciones y embargos, reclamaciones territoriales, tratados de paz con condiciones, confianza/rivalidad con consecuencias por incumplir tratados y dilemas triangulares (p. ej. mantener o romper comercio con el enemigo de un socio). (L)
+- [ ] **Comercio de recursos** (mineral por créditos, tecnologías) y dependencia económica. (M)
 - [x] **Consejo galáctico**: votaciones periódicas ponderadas por peso diplomático sobre 6 leyes galácticas (desarme, red científica, libre comercio, protección planetaria, defensa mutua y movilización), accesible en la pestaña *Consejo* de Diplomacia. (L)
 - [ ] **Espionaje**: agentes que roban ciencia, sabotean astilleros o incitan revueltas. (L)
-- [ ] **IA más lista**: defender planetas amenazados, retirarse si pierde, reunir flotas antes de atacar, usar cargueros, elegir mejores planetas, priorizar por personalidad. (L) — Hecho: defiende planetas con naves enemigas en camino, reúne la flota en un planeta propio y ataca solo con ventaja (1,3×), asedia y trae tropas, usa la postura evasiva, va a repostar y nombra almirantes. Falta: cargueros y prioridades por personalidad.
+- [ ] **IA más lista**: defender planetas amenazados, retirarse si pierde, reunir flotas antes de atacar, usar cargueros, elegir mejores planetas y tener objetivos y prioridades coherentes según su personalidad (no solo reacciones numéricas aisladas). (L) — Hecho: defiende planetas con naves enemigas en camino, reúne la flota en un planeta propio y ataca solo con ventaja (1,3×), asedia y trae tropas, usa la postura evasiva, va a repostar y nombra almirantes. Falta: cargueros y objetivos/prioridades por personalidad.
 - [ ] **Retratos animados o expresiones** del líder según su opinión de ti. (S con imágenes)
 
 ## 7. Sucesos y narrativa
 
 - [x] **Cadenas de sucesos** de varias partes repartidas en el tiempo (p. ej. una señal precursora que lleva a un mundo oculto en tres pasos). (M) — 3 cadenas de 3 pasos (*Señal precursora*, *Flotilla errante* y *Ecos de la colmena*) con decisiones y recompensas finales.
-- [ ] **Más sucesos**, unos 40 en total, con condiciones (solo en guerra, solo con cierta especie, solo con cierto planeta). (M)
+- [ ] **Motor de eventos modular basado en datos**: sistema declarativo con condiciones de aparición (especie, tecnología, recursos, estado de guerra), efectos inmediatos y diferidos, etiquetas/banderas que disparen consecuencias futuras y límites de frecuencia para evitar repeticiones. (M)
+- [ ] **Más sucesos con consecuencias reconocibles**: pasar primero a 40–60 eventos bien diferenciados y escalar progresivamente hacia un catálogo amplio (~180 orientativos entre anomalías, imperio, diplomacia, cadenas, crisis y específicos de especie) que afecten a economía, estabilidad, diplomacia, ciencia y situaciones futuras. (L)
 - [x] **Piratas**: facción hostil que aparece a mitad de partida, ataca rutas comerciales y tiene una base que se puede destruir. (M) — Base pirata destruible (+400 cr y +100 ciencia), corsarios saqueadores y opción de pagar peaje por 15 turnos de tregua.
 - [x] **Crisis final**: amenaza galáctica configurable (*Enjambre del Abismo* o *Flota Autónoma Antigua*) con Nexo destruible, oleadas, respuesta diplomática común (+25 opinión), IA aliada contra el Nexo y Reliquia exclusiva *Núcleo de la Crisis*. (L)
+- [ ] **Crisis con dilemas y secuelas persistentes**: opciones de cooperación, oportunismo o traición durante la crisis y consecuencias duraderas en la galaxia tras superarla. (M)
 - [x] **Monstruos espaciales** que vagan por el mapa y protegen botines. (M) — 1–3 Leviatanes del vacío según tamaño de galaxia custodiando mundos ricos (+300 cr y +140 ciencia al abatirlos).
-- [ ] **Precursores**: una historia oculta que se va descubriendo con las anomalías, con recompensa final. (M)
+- [ ] **Precursores**: una historia oculta que se va descubriendo con anomalías y excavaciones, con decisiones sobre cómo usar el legado encontrado y consecuencias para otros imperios. (M)
 
 ## 8. Interfaz y comodidad
 
@@ -142,18 +146,22 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 ## 11. Técnico
 
-- [ ] **Separar en módulos ES** y quizá usar un bundler ligero (esbuild) en lugar de `build.py`. (S)
+- [ ] **Separar en módulos ES y desacoplar datos de contenido**: separar progresivamente los datos (eventos, especies, edificios, naves, tecnologías) de las reglas del motor y valorar un bundler ligero (esbuild) en lugar de `build.py` solo cuando el tamaño lo justifique. (M)
 - [x] **Pruebas automáticas**: simular 200 turnos con Playwright y comprobar que no hay errores ni bloqueos. (S) — Ver `tests/`.
 - [x] **Equilibrado**: script que juega muchas partidas IA contra IA y mide qué especie gana más. (M) — `tests/equilibrio.js`. Con 1.200 partidas en galaxia media (6 imperios), las victorias por especie pasaron de 7,5–31,5 % a 12,8–18,4 % (lo justo sería 16,7 %), y los huecos iniciales quedaron igualados. Cambios: mundos natales mejor repartidos y lejos del centro, al menos 4 planetas buenos en la zona de cada uno, y ajustes de tolerancia y rasgos de las especies.
+- [ ] **Métricas avanzadas de simulación**: ampliar `tests/equilibrio.js` para detectar estrategias dominantes, frecuencia de guerras/alianzas, partidas estancadas y repetición excesiva de eventos. (S)
 - [x] **Ritmo de la victoria científica**: Puerta Estelar ajustada a 3.000 cr, 1.200 min y 14 turnos; las IAs hostiles reaccionan enviando sus flotas a destruir Puertas Estelares rivales y defienden la suya propia. (S)
 - [ ] **Rendimiento** en galaxias grandes: dibujar solo lo visible, cachear el fondo. (S)
 - [ ] **Publicación en GitHub Pages** para que cualquiera juegue desde una dirección fija. (S)
+- [ ] **Pruebas con jugadores externos**: validar la experiencia individual con personas fuera del desarrollo (dónde abandonan, qué sistemas confunden y qué mecánicas enganchan más) antes de plantear multijugador o cambios de plataforma. (M)
 - [ ] **Versión instalable (PWA)** para jugar sin conexión desde el móvil. (S)
-- [ ] **Multijugador por turnos** (más adelante): servidor que guarda la partida y resuelve turnos cuando todos envían órdenes. (L)
+- [ ] **Multijugador por turnos** (solo tras validar el modo individual): servidor autoritativo con validación de acciones, persistencia centralizada, sincronización de turnos y protección frente a trampas (sin confiar el estado a `localStorage`). (L)
+- [ ] **Evaluación de plataformas futuras (Roblox / Unity)**: decisión de producto posterior a validar la versión web, no un destino obligatorio. Ambas implican reescritura/rediseño (Luau y UX móvil en Roblox; proyecto independiente en Unity), no migración directa del código JS.
 
 ## Orden recomendado
 
-1. **Oleada 1 (UI, mapa y sensaciones):** fronteras territoriales en el mapa, arreglos de solapamiento de `#top`/`#br`, outliner plegable con flotas agrupadas, combate visible y pulsos en el mapa, y efectos de sonido Web Audio.
-2. **Oleada 2 (estrategia de gran escala):** rutas estelares opcionales (hipervías, nebulosas, agujeros de gusano), Doctrinas y Sendas de Ascensión, Consejo Galáctico y nuevas lentes/diario de situaciones.
-3. **Oleada 3 (profundidad tardía):** crisis final, diseñador táctico ligero (láser/cinético/misiles vs escudos/blindaje), gestor de flotas, espionaje, excavaciones arqueológicas y megaproyectos extra.
-4. **Arte restante:** integrar los lotes pendientes de `ASSETS.md` (naves, especies, anomalías).
+1. **Consolidación, IA y diplomacia emergente:** prioridades por personalidad en la IA (y uso de cargueros), alianzas/pactos defensivos, tratados de paz con condiciones, sanciones y memoria diplomática.
+2. **Motor de eventos modular y narrativa:** separar los datos de eventos con condiciones, efectos diferidos y etiquetas; ampliar primero a 40–60 eventos de alto impacto y desarrollar la historia de Precursores.
+3. **Profundidad de partida tardía y economía:** edificios únicos planetarios, megaproyectos multifase visibles en el mapa y secuelas persistentes de la crisis.
+4. **Métricas de simulación y arte restante:** ampliar `tests/equilibrio.js` (estrategias dominantes, ritmo de guerras, repetición de eventos) y cerrar los 2 recursos pendientes de `ASSETS.md` (`grakk` y `socorro`).
+5. **Publicación y validación con jugadores reales:** activar GitHub Pages, recoger datos y comentarios de jugadores externos y pulir claridad/ritmo antes de decidir si abordar multijugador u otras plataformas.

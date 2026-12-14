@@ -43,21 +43,31 @@ function pruneSel(){if(sel&&sel.k!=='p'){const ids=selShips().map(s=>s.id);if(!i
 const onGuard=s=>s.hold||(T[s.type].atk>0&&s.dest==null&&s.at!=null&&(P(s.at).owner===0||s.post==='ase'));
 const idleList=()=>myS().filter(s=>s.dest==null&&!onGuard(s)&&!s.auto);
 const groupCap=ss=>ss.length>1?Math.min(...ss.map(s=>shSt(s).spd)):1e9;
-function trip(ss,p){const cap=groupCap(ss);let n=0,ok=true;
+function trip(ss,p){const cap=groupCap(ss);let n=0,ok=true,border=false;
+ if(!canEnter(0,p))return{n:0,ok:false,border:true,sup:false};
  for(const s of ss){const x=shSt(s);
   if(s.at!=null&&wormPair(s.at)===p.id){n=Math.max(n,1);continue}
-  if(isLanes()&&s.at!=null){const path=findPath(s.at,p.id);if(!path){ok=false;continue}
-   let tn=0,cur=s.at;for(const nx of path){if(wormPair(cur)===nx)tn+=1;else{const d=dst(P(cur),P(nx));tn+=Math.max(1,Math.ceil(d/Math.min(x.spd,cap)))}cur=nx}
-   n=Math.max(n,tn);continue}
+  if(isLanes()){
+   if(s.at!=null){const path=findPath(s.at,p.id,0);if(!path){ok=false;continue}
+    let tn=0,cur=s.at;for(const nx of path){if(wormPair(cur)===nx)tn+=1;else{const d=dst(P(cur),P(nx));tn+=Math.max(1,Math.ceil(d/Math.min(x.spd,cap)))}cur=nx}
+    n=Math.max(n,tn);continue}
+   else if(s.dest!=null){const path=findPath(s.dest,p.id,0);if(!path){ok=false;continue}
+    let tn=etaS(s),cur=s.dest;for(const nx of path){if(wormPair(cur)===nx)tn+=1;else{const d=dst(P(cur),P(nx));tn+=Math.max(1,Math.ceil(d/Math.min(x.spd,cap)))}cur=nx}
+    n=Math.max(n,tn);continue}
+   ok=false;continue}
   const d=Math.hypot(p.x-s.x,p.y-s.y);n=Math.max(n,Math.ceil(d/Math.min(x.spd,cap)))}
- return{n,ok,sup:isGas(p)||inSup(0,p.x,p.y)}}
+ return{n,ok,border,sup:isGas(p)||inSup(0,p.x,p.y)}}
 // texto del viaje para avisos y menús
-const tripTxt=tr=>`${tr.n} turno${tr.n>1?'s':''}${!tr.ok?' · sin ruta':!tr.sup?' · sin suministro':''}`;
+const tripTxt=tr=>tr.border?'frontera cerrada':`${tr.n} turno${tr.n>1?'s':''}${!tr.ok?' · sin ruta':!tr.sup?' · sin suministro':''}`;
 const etaS=s=>{const d=P(s.dest);if(s.at!=null&&wormPair(s.at)===d.id)return 1;return Math.max(1,Math.ceil(Math.hypot(d.x-s.x,d.y-s.y)/Math.min(shSt(s).spd,s.cap||1e9)))};
-function orderMove(ss,pid){const cap=ss.length>1?groupCap(ss):null;
+function orderMove(ss,pid){const cap=ss.length>1?groupCap(ss):null,tp=P(pid);
+ if(!canEnter(0,tp)){const so=sysOwner(tp);log(`Frontera cerrada: no puedes entrar en ${tp.name} (${empA(so)}) sin alianza o guerra.`,'r',pid);return}
  for(const s of ss){s.hold=false;s.auto=false;
   if(s.at===pid){s.dest=null;s.goal=null;s.cap=null;continue}
-  if(isLanes()&&s.at!=null){const path=findPath(s.at,pid);if(path&&path.length){s.dest=path[0];s.goal=pid;s.cap=cap;continue}}
+  if(isLanes()){
+   if(s.at!=null){const path=findPath(s.at,pid,0);if(path&&path.length){s.dest=path[0];s.goal=pid;s.cap=cap}}
+   else if(s.dest!=null&&findPath(s.dest,pid,0)){s.goal=pid;s.cap=cap}
+   continue}
   s.dest=pid;s.goal=pid;s.cap=cap}save()}
 const center=o=>{cam.x=o.x;cam.y=o.y};
 const mobile=()=>innerWidth<=760;
@@ -753,7 +763,7 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
  // routes with per-turn ticks (supports multi-hop hyperlanes)
  for(const s of G.ships){if(s.owner!==0||s.dest==null)continue;const d=P(s.dest),on=ids.has(s.id),[a,b]=w2s(...gw(s)),[c,e]=w2s(d.x,d.y),dd=Math.hypot(d.x-s.x,d.y-s.y),sp=Math.min(shSt(s).spd,s.cap||1e9);
   ctx.setLineDash([5,5]);ctx.lineWidth=on?2:1.3;ctx.strokeStyle=rgba(me,on?.95:.38);ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,e);
-  if(isLanes()&&s.goal!=null&&s.goal!==s.dest){const rest=findPath(s.dest,s.goal);if(rest)for(const id of rest){const [rx,ry]=w2s(P(id).x,P(id).y);ctx.lineTo(rx,ry)}}
+  if(isLanes()&&s.goal!=null&&s.goal!==s.dest){const rest=findPath(s.dest,s.goal,s.owner);if(rest)for(const id of rest){const [rx,ry]=w2s(P(id).x,P(id).y);ctx.lineTo(rx,ry)}}
   ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle=rgba(me,on?1:.5);for(let k=1;k*sp<dd;k++){const f=k*sp/dd;ctx.beginPath();ctx.arc(a+(c-a)*f,b+(e-b)*f,on?3:2,0,7);ctx.fill()}
   if(on)label(etaS(s)+' t',c,e-pr(d)-10,'#fff')}
@@ -762,9 +772,9 @@ function draw(){if(!G||!cw)return;const me=col(0),ids=new Set(selIds());
  if(lens==='res'||mv.length){ctx.save();const zp=new Path2D();for(const q of supSrc(0)){const [x,y]=w2s(q.x,q.y);zp.moveTo(x+q.r*cam.z,y);zp.arc(x,y,q.r*cam.z,0,7)}ctx.fillStyle=rgba(col(0),lens==='res'?.08:.05);ctx.fill(zp);ctx.restore()}
  if(mv.length&&hov&&hov.k==='p'&&!mv.every(s=>s.at===hov.id)){const p=P(hov.id),tr=trip(mv,p),[c,e]=w2s(p.x,p.y);ctx.strokeStyle=tr.ok&&tr.sup?'rgba(255,255,255,.9)':'rgba(255,123,107,.95)';ctx.lineWidth=1.6;ctx.setLineDash([2,4]);
   for(const s of mv){const [a,b]=w2s(s.x,s.y);ctx.beginPath();ctx.moveTo(a,b);
-   if(isLanes()&&s.at!=null){const path=findPath(s.at,p.id);if(path)for(const id of path){const [rx,ry]=w2s(P(id).x,P(id).y);ctx.lineTo(rx,ry)}}
-   else ctx.lineTo(c,e);
-   ctx.stroke()}ctx.setLineDash([]);label(tr.n+' t'+(!tr.ok?' · sin ruta':!tr.sup?' · sin suministro':''),c,e-pr(p)-12,tr.ok&&tr.sup?'#fff':'#ff7b6b')}
+   if(isLanes()&&s.at!=null){const path=findPath(s.at,p.id,0);if(path)for(const id of path){const [rx,ry]=w2s(P(id).x,P(id).y);ctx.lineTo(rx,ry)}}
+   else if(tr.ok)ctx.lineTo(c,e);
+   ctx.stroke()}ctx.setLineDash([]);label(tripTxt(tr),c,e-pr(p)-12,tr.ok&&tr.sup?'#fff':'#ff7b6b')}
  // planets
  if(lens==='trade'){const tn=tradeNet(0);ctx.save();ctx.lineCap='round';
   for(const r of tn.routes){if(!r.hub||r.ids.length<2)continue;ctx.strokeStyle=r.cut?'rgba(255,107,91,.85)':col(0);ctx.globalAlpha=r.cut?1:.75;ctx.lineWidth=r.cut?2:1.5+Math.min(4,r.v/4);ctx.setLineDash(r.cut?[6,5]:[]);
