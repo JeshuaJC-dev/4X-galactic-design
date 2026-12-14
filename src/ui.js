@@ -141,7 +141,7 @@ function renderRail(){const r=$('#rail');if(!r)return;
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
  const tc=$('#tcrest');if(tc){tc.innerHTML=emblem(f.race,20);tc.style.borderColor=col(0);tc.title=RC(0).emp+' · Imperio (tecla I)'}
  const ot=$('#oturn');if(ot)ot.textContent='T'+G.turn;
- const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,upk=upkeep(0),net=inc-upk,oreR=mp.reduce((a,p)=>a+Math.min(p.dOre,mineRate(p)*.6),0);
+ const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,upk=upkeep(0),net=inc-upk,oreR=mp.reduce((a,p)=>a+oreProd(p),0);
  const rs=f.res?`<span style="color:${TC[f.res]};display:inline-flex;align-items:center;gap:4px">${sico(f.res)}${TECH[f.res].n} ${f.tech[f.res]+1}</span>${rp>0?' · '+Math.max(1,Math.ceil((tcost(f.tech[f.res])-f.rp)/rp))+' t':''}`:'<span class="bad">elige investigación</span>';
  $('#res').innerHTML=
  `<button class="chip${view==='emp'?' on':''}" data-v="emp" data-tt="cr">${ico('cr')}<b>${fmt(f.cr)}</b><em${net<0?' class="bad"':''}>${net<0?'−':'+'}${fmt(Math.abs(net))}</em></button>`+
@@ -193,7 +193,7 @@ function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res
   :lens==='trade'?(()=>{const tn=tradeNet(0);return `<span>${swc(col(0))}Ruta</span><span>${swc('#ff6b5b')}Cortada</span><span>${swc('#f4c14e')}Centro</span><small>+${fmt(tn.tot)} cr/turno de comercio interno${tn.mult>1?` (×${tn.mult.toFixed(1)} por acuerdos)`:''}${tn.cut?` · ${tn.cut} ruta${tn.cut>1?'s':''} cortada${tn.cut>1?'s':''}`:''}. Alcance de ${TRADE_R} desde la capital o una Lonja.</small>`})()
   :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be08f;margin-right:4px"></i>Biosfera</span><span><i style="display:inline-block;width:7px;height:7px;background:#ff7b6b;margin-right:4px"></i>Obstáculo</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:''}
 
-function yields(p){const m=mineRate(p);return `<div class="yl"><span title="Créditos por turno">${ico('cr')}+${income(p).toFixed(0)}</span><span title="Investigación por turno">${ico('sci')}+${research(p).toFixed(0)}</span><span title="Mineral por turno">${ico('ore')}+${Math.min(p.dOre,m*.6).toFixed(0)}</span></div>`}
+function yields(p){return `<div class="yl"><span title="Créditos por turno">${ico('cr')}+${income(p).toFixed(0)}</span><span title="Investigación por turno">${ico('sci')}+${research(p).toFixed(0)}</span><span title="Mineral por turno${p.dOre<=0&&p.mines>0?' (extracción profunda 30 %)':''}">${ico('ore')}+${oreProd(p).toFixed(0)}</span></div>`}
 function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(p),wp=wormPair(p.id),nb=inNeb(p.x,p.y);
  let b=`<div class="badges"><span class="bdg" title="${pt.d}"><b>${pt.n}</b> <small>${pt.d}</small></span>`;
  for(const k of kf){const f=PFEATS[k];b+=`<span class="bdg ${f.bad?'bad':'good'}" title="${f.d}"><b>${f.n}</b> <small>${f.d}</small></span>`}
@@ -295,8 +295,9 @@ function planetHTML(p){
  <div class="ml" style="margin-top:8px"><span>Estabilidad <b>${st_} %</b></span><span class="${stCls}">${stLbl}</span></div><div class="meter"><i style="width:${st_}%;background:${st_>=75?'var(--ok)':st_<40?'var(--bad)':'var(--warn)'}"></i></div>
  ${tempBar(p)}
  <h3 id="taxh">Impuestos ${p.tax} %</h3><input type="range" min="0" max="30" value="${p.tax}" data-a="tax" aria-label="Impuestos"><p class="note" id="taxn" style="margin-top:2px">${taxNote(p)}</p>
- <div class="kv" style="margin-top:12px"><div><small>Mineral</small><b>${fmt(p.ore)}</b></div><div><small>Veta restante</small><b>${fmt(p.dOre)}</b></div></div>
- <div class="acts imp" style="margin-top:6px"><button data-a="buyore" title="Importar: compra mineral a ${ORE_P} cr por unidad" ${G.f[0].cr>=ORE_LOT*ORE_P?'':'disabled'}>Importar ${ORE_LOT} min<small>${ORE_LOT*ORE_P} cr</small></button><button data-a="buycry" title="Importar cristal: ${CRY_P} cr por unidad. El cristal es global del imperio." ${G.f[0].cr>=10*CRY_P?'':'disabled'}>Importar 10 cristal<small>${10*CRY_P} cr</small></button></div>${p.dCry>0?`<p class="note" style="margin:6px 0 0">Veta de cristal: <b>${fmt(p.dCry)}</b>. Tus minas extraen un ${Math.round(CRY_MINE*100)} % de su producción en cristal.</p>`:''}
+ <div class="kv" style="margin-top:12px"><div><small>Mineral</small><b>${fmt(p.ore)}</b></div><div><small>Veta restante</small><b>${p.dOre>0?fmt(p.dOre):'Agotada (30 %)'}</b></div></div>
+ ${p.dOre<=0&&p.mines>0?'<p class="note" style="margin:6px 0 0">Veta superficial agotada: tus minas siguen produciendo al <b>30 %</b> por extracción profunda y reciclaje.</p>':''}
+ ${(()=>{const op=mktPrice('ore',false),cp=mktPrice('cry',false),oc=Math.round(ORE_LOT*op),cc=Math.round(10*cp);return `<div class="acts imp" style="margin-top:6px"><button data-a="buyore" title="Comprar en el mercado galáctico (${op} cr/u)" ${G.f[0].cr>=oc?'':'disabled'}>Importar ${ORE_LOT} min<small>${oc} cr</small></button><button data-a="buycry" title="Comprar cristal en el mercado galáctico (${cp} cr/u)" ${G.f[0].cr>=cc?'':'disabled'}>Importar 10 cristal<small>${cc} cr</small></button></div>`})()}${p.dCry>0?`<p class="note" style="margin:6px 0 0">Veta de cristal: <b>${fmt(p.dCry)}</b>. Tus minas extraen un ${Math.round(CRY_MINE*100)} % de su producción en cristal.</p>`:''}
  ${tradeLine(p)}${orbitHTML(p)}`;
  const edif=`${specHTML(p)}<h3>Edificios</h3><div class="tiles">${tile(p,'mines','Minas','Extraen mineral')}${tile(p,'fac','Fábricas','Producen créditos')}${tile(p,'labs','Laboratorios','+1 de ciencia')}${tile(p,'def','Defensas','Protegen el planeta')}</div>${staHTML(p)}`;
  let ast=`<h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
@@ -461,9 +462,33 @@ function councilHTML(){const c=G.council||{founded:false,laws:[],vote:null,next:
  h+=`<h3>Leyes galácticas activas</h3>`+(c.laws.length?c.laws.map(k=>`<div class="tech"><div class="th"><b>${LAWS[k].n}</b><span class="good">Vigente</span></div><p class="note" style="margin:4px 0 0">${LAWS[k].d}</p></div>`).join(''):'<p class="note">Ninguna ley aprobada todavía.</p>');
  h+=`<h3>Peso diplomático</h3>`+ws.map(x=>`<div class="bar scb"><span>${dot(x.o===0||G.dip[x.o].met?x.o:-1)}${x.o===0?'<b>Tú</b>':G.dip[x.o].met?RC(x.o).emp:'Desconocido'}</span><span class="track"><i style="width:${x.w/mx*100}%;background:${x.o===0||G.dip[x.o].met?col(x.o):'#56607a'}"></i></span><b>${fmt(x.w)}</b></div>`).join('');
  return h}
-function marketHTML(){const m=G.market||{offer:null,next:18},o=m.offer;
- if(!o)return `<div class="tech"><b>Mercado galáctico en calma</b><p class="note" style="margin:4px 0 0">No hay subastas ni mercenarios disponibles ahora mismo. Próxima oportunidad en unos ${Math.max(1,m.next-G.turn)} turno(s).</p></div>`;
- return `<div class="tech on"><div class="th"><b>${o.n}</b><span class="warn">${o.left} t</span></div><p class="note" style="margin:4px 0 10px">${o.d}</p><div class="acts"><button class="pri" data-a="buymkt" ${G.f[0].cr>=o.cr?'':'disabled'}>Adquirir <small>${o.cr} cr</small></button></div></div><p class="note">Las ofertas del mercado galáctico caducan rápido y son únicas cada vez que aparecen.</p>`}
+let mktPid=null;
+function marketHTML(){const m=mktEnsure(),o=m.offer,f=G.f[0],mp=myP();
+ if(mktPid==null||!mp.some(x=>x.id===mktPid))mktPid=mp[0]?mp[0].id:null;
+ const tp=mktPid!=null?P(mktPid):null;
+ const cb=mktPrice('cry',false),cs=mktPrice('cry',true),ob=mktPrice('ore',false),os=mktPrice('ore',true);
+ const trend=(v,b)=>v>b*1.05?'<span class="bad">▲ caro</span>':v<b*.95?'<span class="good">▼ barato</span>':'<span>estable</span>';
+ let h=`<h3>Comercio galáctico</h3><p class="note" style="margin:0 0 10px">Compra y vende recursos al instante. Comprar sube el precio y vender lo baja; cada turno los precios se estabilizan hacia su valor base.</p>
+ <div class="tech"><div class="th"><b>${ico('cry')} Cristal raro</b><span>${cb} cr/u · ${trend(cb,CRY_P)}</span></div>
+  <p class="note" style="margin:4px 0 8px">Reserva imperial: <b>${fmt(f.cry||0)}</b> · Venta: <b>${cs} cr/u</b></p>
+  <div class="acts">
+   <button data-a="mktbuy" data-k="cry" data-n="10" ${f.cr>=Math.round(10*cb)?'':'disabled'}>Comprar 10 <small>${Math.round(10*cb)} cr</small></button>
+   <button data-a="mktbuy" data-k="cry" data-n="50" ${f.cr>=Math.round(50*cb)?'':'disabled'}>Comprar 50 <small>${Math.round(50*cb)} cr</small></button>
+   <button data-a="mktsell" data-k="cry" data-n="10" ${(f.cry||0)>=10?'':'disabled'}>Vender 10 <small>+${Math.round(10*cs)} cr</small></button>
+   <button data-a="mktsell" data-k="cry" data-n="50" ${(f.cry||0)>=50?'':'disabled'}>Vender 50 <small>+${Math.round(50*cs)} cr</small></button>
+  </div></div>`;
+ if(tp){
+  h+=`<div class="tech"><div class="th"><b>${ico('ore')} Mineral</b><span>${ob} cr/u · ${trend(ob,ORE_P)}</span></div>
+   <p class="note" style="margin:4px 0 8px">Planeta: <select data-a="mktp" style="background:var(--bg2,#111726);color:inherit;border:1px solid var(--ln);border-radius:6px;padding:2px 6px">${mp.map(x=>`<option value="${x.id}"${x.id===tp.id?' selected':''}>${x.name} (${fmt(x.ore)} min)</option>`).join('')}</select> · Venta: <b>${os} cr/u</b></p>
+   <div class="acts">
+    <button data-a="mktbuy" data-k="ore" data-n="50" ${f.cr>=Math.round(50*ob)?'':'disabled'}>Comprar 50 <small>${Math.round(50*ob)} cr</small></button>
+    <button data-a="mktbuy" data-k="ore" data-n="100" ${f.cr>=Math.round(100*ob)?'':'disabled'}>Comprar 100 <small>${Math.round(100*ob)} cr</small></button>
+    <button data-a="mktsell" data-k="ore" data-n="50" ${tp.ore>=50?'':'disabled'}>Vender 50 <small>+${Math.round(50*os)} cr</small></button>
+    <button data-a="mktsell" data-k="ore" data-n="100" ${tp.ore>=100?'':'disabled'}>Vender 100 <small>+${Math.round(100*os)} cr</small></button>
+   </div></div>`}
+ h+=`<h3>Subastas y mercenarios</h3>`;
+ if(!o)return h+`<div class="tech"><b>Sin subastas activas</b><p class="note" style="margin:4px 0 0">No hay subastas ni mercenarios disponibles ahora mismo. Próxima oportunidad en unos ${Math.max(1,m.next-G.turn)} turno(s).</p></div>`;
+ return h+`<div class="tech on"><div class="th"><b>${o.n}</b><span class="warn">${o.left} t</span></div><p class="note" style="margin:4px 0 10px">${o.d}</p><div class="acts"><button class="pri" data-a="buymkt" ${f.cr>=o.cr?'':'disabled'}>Adquirir <small>${o.cr} cr</small></button></div></div><p class="note">Las ofertas del mercado galáctico caducan rápido y son únicas cada vez que aparecen.</p>`}
 function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]==null,hasM=!!(G.market&&G.market.offer);
  let h=`<h2>Diplomacia</h2><div class="tabs"><button data-dtab="emp" aria-pressed="${dipTab==='emp'}">Imperios</button><button data-dtab="con" aria-pressed="${dipTab==='con'}">Consejo${hasV?' · ●':''}</button><button data-dtab="mkt" aria-pressed="${dipTab==='mkt'}">Mercado${hasM?' · ●':''}</button></div>`;
  if(dipTab==='con')return h+councilHTML();
@@ -478,22 +503,39 @@ function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]
   for(let j=1;j<G.f.length;j++){if(j===i||!G.f[j].alive||!G.dip[j].met)continue;const ad=getAid(i,j);if(!ad)continue;
    if(ad.state==='war')rels.push(`<span class="bad">En guerra con ${RC(j).n}</span>`);
    else if(ad.state==='ali')rels.push(`<span class="good">Aliado con ${RC(j).n}</span>`)}
-  const lo=loadoutOf(i),spyL=(d.spy||0)>G.turn?d.spy-G.turn:0,spyCd=(d.spyCd||0)>G.turn?d.spyCd-G.turn:0;
-  h+=`<div class="kv"><div><small>Estado</small><b class="${d.state==='war'?'bad':'good'}">${d.state==='war'?'En guerra':d.ally?'Aliado':'En paz'}${d.trade&&!d.ally?' · comercio':''}</b></div><div><small>Poder militar</small><b>${pw}</b></div></div>
-  <p class="note" style="margin:6px 0 0">Doctrina táctica: <b>${LOAD_W[lo.w].n}</b> · <b>${LOAD_D[lo.d].n}</b>${spyL?` · <span class="good">Espías activos (${spyL} t)</span>`:''}</p>
+  const lo=loadoutOf(i),spyL=(d.spy||0)>G.turn?d.spy-G.turn:0,spyCd=(d.spyCd||0)>G.turn?d.spyCd-G.turn:0,trv=Math.round(d.trust||0);
+  const tags=[];
+  if(d.state==='war')tags.push('En guerra');
+  else{tags.push(d.ally?'Aliado':'En paz');if(d.def&&!d.ally)tags.push('pacto def.');if(d.open&&!d.ally&&!d.def)tags.push('fronteras ab.');if(d.trade&&!d.ally)tags.push('comercio');if(d.guar)tags.push('garantizado');if(d.emb)tags.push('embargo')}
+  h+=`<div class="kv"><div><small>Estado</small><b class="${d.state==='war'||d.emb?'bad':'good'}">${tags.join(' · ')}</b></div><div><small>Poder militar</small><b>${pw}</b></div></div>
+  <p class="note" style="margin:6px 0 0">Doctrina táctica: <b>${LOAD_W[lo.w].n}</b> · <b>${LOAD_D[lo.d].n}</b> · Confianza: <b class="${trv>=10?'good':trv<=-10?'bad':''}">${trustTxt(trv)} (${trv>0?'+':''}${trv})</b>${spyL?` · <span class="good">Espías activos (${spyL} t)</span>`:''}</p>
+  ${d.claim!=null?`<p class="note bad" style="margin:4px 0 0">Reclaman tu sistema <b>${P(d.claim).name}</b>.</p>`:''}
+  ${d.myClaim!=null?`<p class="note good" style="margin:4px 0 0">Reclamas su sistema <b>${P(d.myClaim).name}</b> (exigible en un tratado de paz).</p>`:''}
   ${rels.length?`<p class="note" style="margin:6px 0 0">${rels.join(' · ')}</p>`:''}
   <div class="ml" style="margin-top:10px"><span>Opinión sobre ti</span><span>${opTxt(op)} (${op>0?'+':''}${op})</span></div><div class="opbar"><i style="left:${(op+100)/2}%"></i></div>
-  ${d.truce>G.turn&&d.state==='paz'?`<p class="note">Tregua: ${d.truce-G.turn} turnos.</p>`:''}<div class="acts">`;
+  ${d.mem&&d.mem.length?`<p class="note" style="margin:6px 0 0">Memoria: ${d.mem.slice(0,3).map(m=>`${m.m} <small class="${m.v>0?'good':m.v<0?'bad':''}">(${m.v>0?'+':''}${m.v})</small>`).join(' · ')}</p>`:''}
+  ${d.truce>G.turn&&d.state==='paz'?`<p class="note">Tregua: ${d.truce-G.turn} turnos (romperla daña tu confianza global).</p>`:''}<div class="acts">`;
   if(d.state==='paz'){
    h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
-   h+=d.trade?`<button data-a="dcancel" data-id="${i}">Cancelar comercio</button>`:`<button data-a="dtrade" data-id="${i}">Proponer comercio <small>${tradeOk(i)?'· aceptarían':'· rechazarían'}</small></button>`;
-   if(!d.ally)h+=`<button data-a="dally" data-id="${i}" class="${allyOk(i)?'pri':''}" ${allyOk(i)?'':'disabled'} title="Requiere opinión ≥ 60. Comparte sensores, +15 cr/t y permite pedir ayuda en guerras.">Alianza militar <small>${allyOk(i)?'· disponible':'· op. ≥ 60'}</small></button>`;
-   else{const foes=rivals().filter(j=>j!==i&&G.f[j].alive&&G.dip[j].state==='war'&&getAid(i,j)&&getAid(i,j).state!=='war');
+   if(!d.emb)h+=d.trade?`<button data-a="dcancel" data-id="${i}">Cancelar comercio</button>`:`<button data-a="dtrade" data-id="${i}">Proponer comercio <small>${tradeOk(i)?'· aceptarían':'· rechazarían'}</small></button>`;
+   if(!d.ally&&!d.def&&!d.emb)h+=`<button data-a="dopen" data-id="${i}" title="Permite cruzar sus sistemas en rutas estelares sin alianza.">${d.open?'Cerrar fronteras':'Fronteras abiertas <small>'+(openOk(i)?'· aceptarían':'· op. ≥ 18')+'</small>'}</button>`;
+   if(!d.ally&&!d.emb)h+=`<button data-a="ddef" data-id="${i}" title="Os defendéis mutuamente si un tercero ataca y compartís fronteras.">${d.def?'Romper pacto def.':'Pacto defensivo <small>'+(defOk(i)?'· disponible':'· op. ≥ 32')+'</small>'}</button>`;
+   if(!d.ally&&!d.emb&&(d.guar||rt<1.15))h+=`<button data-a="dguar" data-id="${i}" title="Proteges a un imperio más débil (+12 opinión).">${d.guar?'Retirar garantía':'Garantizar indep.'}</button>`;
+   if(!d.ally&&!d.emb)h+=`<button data-a="dally" data-id="${i}" class="${allyOk(i)?'pri':''}" ${allyOk(i)?'':'disabled'} title="Requiere opinión ≥ 60. Comparte sensores, fronteras, +15 cr/t y defensa mutua.">Alianza militar <small>${allyOk(i)?'· disponible':'· op. ≥ 60'}</small></button>`;
+   else if(d.ally){const foes=rivals().filter(j=>j!==i&&G.f[j].alive&&G.dip[j].state==='war'&&getAid(i,j)&&getAid(i,j).state!=='war');
     for(const fj of foes)h+=`<button data-a="dcall" data-id="${i}" data-k="${fj}" class="pri" ${(G.f[0].coh||0)>=30?'':'disabled'}>Llamar vs ${RC(fj).n} <small>30 coh</small></button>`}
+   if(peaceCedeTarget(i))h+=`<button data-a="dclaim" data-id="${i}" ${(G.f[0].coh||0)>=20?'':'disabled'} title="Reclama su planeta fronterizo más cercano para poder exigirlo en un tratado de paz.">Reclamar frontera <small>20 coh</small></button>`;
+   h+=`<button data-a="demb" data-id="${i}" class="${d.emb?'':'danger'}" title="Corta acuerdos y resta 15 cr/t a su economía (+8 opinión con sus enemigos en guerra).">${d.emb?'Levantar embargo':'Imponer embargo'}</button>`;
    h+=`<button data-a="dtrib" data-id="${i}" ${wait?'disabled':''}>Exigir tributo <small>${tribOk(i)?'· pagarían':'· se negarían'}</small></button>`;
    h+=`<button data-a="dwar" data-id="${i}" class="${confirmWar===i?'danger':''}">${confirmWar===i?'¿Seguro? Confirmar guerra':'Declarar la guerra'}</button>`;
   }else{
-   h+=`<button data-a="dpeace" data-id="${i}" class="pri" ${wait?'disabled':''}>Proponer la paz <small>${peaceOk(i)?'· aceptarían':'· rechazarían'}</small></button><button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`}
+   const repCr=peaceRepCr(i),cedeP=peaceCedeTarget(i);
+   h+=`<button data-a="dpeace" data-id="${i}" class="pri" ${wait?'disabled':''}>Paz blanca <small>${peaceOk(i)?'· aceptarían':'· rechazarían'}</small></button>`;
+   if(peaceRepWinOk(i))h+=`<button data-a="dpeace_rep" data-id="${i}" class="pri" ${wait?'disabled':''}>Paz + reparaciones <small>+${repCr} cr · +12 cris.</small></button>`;
+   else if(peaceRepBuyOk(i))h+=`<button data-a="dpeace_rep" data-id="${i}" ${wait?'disabled':''}>Comprar paz <small>−${repCr} cr</small></button>`;
+   if(peaceCedeOk(i)&&cedeP)h+=`<button data-a="dpeace_cede" data-id="${i}" class="pri" ${wait?'disabled':''}>Exigir ${cedeP.name} por la paz</button>`;
+   if(peaceCedeTarget(i)&&d.myClaim==null)h+=`<button data-a="dclaim" data-id="${i}" ${(G.f[0].coh||0)>=20?'':'disabled'}>Reclamar frontera <small>20 coh</small></button>`;
+   h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`}
   h+=`</div>${wait?'<p class="note">Esperan unos turnos antes de volver a negociar.</p>':''}
   <div class="spybox"><h4>Espionaje${spyCd?` · espera ${spyCd} t`:''}</h4><div class="acts">${Object.entries(SPY_OPS).map(([sk,so])=>`<button data-a="spy" data-id="${i}" data-k="${sk}" ${canSpy(i,sk)?'':'disabled'} title="${so.d}">${so.n} <small>${so.cr} cr · ${so.coh} coh</small></button>`).join('')}</div></div></div>`}
  const pbase=G.ships.find(s=>s.type==='pbase');
@@ -647,16 +689,25 @@ function act(d){const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length=
   case 'buycry':if(buyCry(0,10))playSfx('click');break;
   case 'xset':if(s&&s.at!=null){const pl=P(s.at),x=xf(s),f=+d.f;if(d.k==='col'){const [mn,mx]=xfCol(s);x.col=mn+Math.round((mx-mn)*f)}else if(d.k==='coo')x.coo=Math.round(s.cargo.ore*f);else x[d.k]=Math.round(xfMax(s,pl,d.k)*f)}break;
   case 'xfer':if(s&&s.at!=null){const pl=P(s.at),x=xf(s);for(const k of ['pop','ore'])if(x[k]!=null)setCargo(s,pl,k,x[k]);delete XF[s.id];playSfx('click')}break;
-  case 'dgift':{const i=+d.id;if(G.f[0].cr>=100){G.f[0].cr-=100;G.f[i].cr+=100;G.dip[i].op+=12;log(`Regalas 100 créditos a ${emp(i)}.`)}break}
-  case 'dtrade':{const i=+d.id;if(tradeOk(i)){G.dip[i].trade=true;G.dip[i].op+=5;G.stats.trades=(G.stats.trades||0)+1;log(`Acuerdo comercial con ${emp(i)}: +15 cr por turno.`,'g')}else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza el acuerdo comercial.`,'r')}break}
-  case 'dcancel':{const i=+d.id;G.dip[i].trade=false;G.dip[i].op-=10;log(`Cancelas el comercio con ${emp(i)}.`);break}
-  case 'dtrib':{const i=+d.id,dd=G.dip[i];dd.ask=G.turn+5;if(tribOk(i)){const n=100+G.turn*2,pay=Math.min(n,Math.floor(G.f[i].cr));G.f[i].cr-=pay;G.f[0].cr+=pay;dd.op-=20;log(`${emp(i)} paga un tributo de ${pay} créditos.`,'g')}else{dd.op-=15;log(`${emp(i)} se niega a pagar tributo.`,'r')}break}
-  case 'dwar':{const i=+d.id;if(confirmWar!==i){confirmWar=i;render();return}confirmWar=0;const dd=G.dip[i];dd.state='war';dd.trade=false;dd.ally=false;dd.since=G.turn;dd.op-=30;for(let j=1;j<G.f.length;j++)if(j!==i&&G.dip[j].met)G.dip[j].op-=5;log(`Declaras la guerra a ${emp(i)}.`,'r');moment(`Declaras la guerra a ${empA(i)}.`,'r');fillMissions();break}
-  case 'dpeace':{const i=+d.id;if(peaceOk(i))makePeace(i);else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza la paz.`,'r')}break}
+  case 'dgift':{const i=+d.id;if(G.f[0].cr>=100){G.f[0].cr-=100;G.f[i].cr+=100;addMem(i,'Regalo diplomático',12,3);log(`Regalas 100 créditos a ${emp(i)}.`)}break}
+  case 'dtrade':{const i=+d.id;if(tradeOk(i)){G.dip[i].trade=true;addMem(i,'Acuerdo comercial firmado',5,4);G.stats.trades=(G.stats.trades||0)+1;log(`Acuerdo comercial con ${emp(i)}: +15 cr por turno.`,'g')}else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza el acuerdo comercial.`,'r')}break}
+  case 'dcancel':{const i=+d.id;G.dip[i].trade=false;addMem(i,'Cancelaste el comercio',-12,-6);log(`Cancelas el comercio con ${emp(i)}.`);break}
+  case 'dopen':{if(toggleOpen(+d.id))playSfx('click');break}
+  case 'ddef':{if(toggleDef(+d.id))playSfx('col');break}
+  case 'dguar':{if(toggleGuar(+d.id))playSfx('click');break}
+  case 'demb':{if(toggleEmb(+d.id))playSfx('alert');break}
+  case 'dclaim':{if(claimEnemy(+d.id))playSfx('click');break}
+  case 'dtrib':{const i=+d.id,dd=G.dip[i];dd.ask=G.turn+5;if(tribOk(i)){const n=100+G.turn*2,pay=Math.min(n,Math.floor(G.f[i].cr));G.f[i].cr-=pay;G.f[0].cr+=pay;addMem(i,'Tributo exigido',-20,-6);log(`${emp(i)} paga un tributo de ${pay} créditos.`,'g')}else{addMem(i,'Intento de extorsión',-15,-4);log(`${emp(i)} se niega a pagar tributo.`,'r')}break}
+  case 'dwar':{const i=+d.id;if(confirmWar!==i){confirmWar=i;render();return}confirmWar=0;playerDeclareWar(i);fillMissions();break}
+  case 'dpeace':{const i=+d.id;if(peaceOk(i))makePeace(i,'white');else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza la paz.`,'r')}break}
+  case 'dpeace_rep':{const i=+d.id;if(peaceRepWinOk(i))makePeace(i,'rep_win');else if(peaceRepBuyOk(i))makePeace(i,'rep_buy');else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza las condiciones de paz.`,'r')}break}
+  case 'dpeace_cede':{const i=+d.id;if(peaceCedeOk(i))makePeace(i,'cede');else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza ceder territorio.`,'r')}break}
   case 'dally':{const i=+d.id;if(makeAlly(i))playSfx('col');break}
   case 'dcall':{if(callAlly(+d.id,+d.k))playSfx('alert');break}
   case 'spy':{if(runSpyOp(+d.id,d.k))playSfx('click');break}
   case 'buymkt':{if(buyMarket())playSfx('col');break}
+  case 'mktbuy':{const n=+d.n;if(mktBuy(d.k,n,d.k==='ore'?mktPid:null)){playSfx('build');log(`Mercado galáctico: compras ${n} de ${d.k==='cry'?'cristal':'mineral'}.`,'g')}break}
+  case 'mktsell':{const n=+d.n,g=mktSell(d.k,n,d.k==='ore'?mktPid:null);if(g){playSfx('click');log(`Mercado galáctico: vendes ${n} de ${d.k==='cry'?'cristal':'mineral'} por +${g} cr.`,'g')}break}
   case 'renp':{const pl=P(+d.id);if(pl&&pl.owner===0){const n=prompt('Nuevo nombre del planeta:',pl.name);if(n&&n.trim())pl.name=n.trim().slice(0,24)}break}
   case 'rens':{const sh=G.ships.find(x=>x.id===+d.id);if(sh&&sh.owner===0){const n=prompt('Nuevo nombre de la nave:',sh.name);if(n&&n.trim())sh.name=n.trim().slice(0,24)}break}
   case 'ptruce':if(G.f[0].cr>=120&&G.pirates){G.f[0].cr-=120;G.pirates.truce=G.turn+15;log('Pagas 120 créditos de peaje a los piratas: tregua de 15 turnos.','g')}break;
@@ -1265,7 +1316,7 @@ function syncEvBar(title,p,isDip){evPid=p?p.id:null;
  if(p){bGo.textContent=`Ir a ${p.name}`;dGo.textContent=p.name}
  $('#evdk-t').textContent=title;$('#evdk-s').textContent=p?`Planeta ${p.name} · haz clic para responder`:'Suceso pendiente · haz clic para responder'}
 function showEvent(){const box=$('#evc');let e=G.events[0];
- while(e&&e.k&&(!EV[e.k]||(e.o!=null&&!G.f[e.o].alive))){G.events.shift();e=G.events[0]}
+ while(e&&e.k&&(!EV[e.k]||(e.o!=null&&!G.f[e.o].alive)||(e.foe!=null&&!G.f[e.foe].alive))){G.events.shift();e=G.events[0]}
  if(!e){evActive=false;evFold=false;evPid=null;box.hidden=true;$('#evdock').hidden=true;return}
  const wasOpen=evActive;evActive=true;evFold=false;$('#evdock').hidden=true;
  if(!e.k){$('#evart').innerHTML=ANOMART;$('#evt').textContent=e.t;$('#evd').textContent=e.d;$('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="old">Continuar</button>`;$('#evo .res').textContent=e.r;syncEvBar(e.t,e.p!=null?P(e.p):null,false);box.hidden=false;return}
@@ -1273,7 +1324,7 @@ function showEvent(){const box=$('#evc');let e=G.events[0];
  $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
  $('#evt').textContent=title;$('#evd').textContent=E.d(c);
  syncEvBar(title,c.p,E.art==='dip');
- $('#evo').innerHTML=E.o.map((o,i)=>{const ok=!o.ok||o.ok(c),h=typeof o.h==='function'?o.h(c):o.h;return `<button class="opt" data-ev="${i}" ${ok?'':'disabled'}><b>${o.l}</b>${h?`<small>${h}</small>`:''}</button>`}).join('');
+ $('#evo').innerHTML=E.o.map((o,i)=>{const ok=!o.ok||o.ok(c),l=typeof o.l==='function'?o.l(c):o.l,h=typeof o.h==='function'?o.h(c):o.h;return `<button class="opt" data-ev="${i}" ${ok?'':'disabled'}><b>${l}</b>${h?`<small>${h}</small>`:''}</button>`}).join('');
  if(!wasOpen)playSfx('alert');
  box.hidden=false;$('#evo button:not(:disabled)')?.focus()}
 $('#evmin').onclick=()=>{playSfx('click');setEvFold(true)};
@@ -1332,7 +1383,7 @@ document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&
  else act(d)});
 const pane=$('#pane');
 pane.addEventListener('input',e=>{const k=e.target.dataset.xf;if(k){const ss=selShips(),sh=ss.length===1?ss[0]:null;if(!sh||sh.at==null)return;const x=xf(sh);x[k]=+e.target.value;const lb=$('#xv-'+k);if(lb)lb.innerHTML=xvText(k,+e.target.value,sh,P(sh.at));const b=pane.querySelector('[data-a="un"]');if(b&&k==='col')b.textContent='Colonizar con '+e.target.value+'k';return}if(e.target.dataset.a!=='tax'||!sel)return;const p=P(sel.id);p.tax=+e.target.value;$('#taxh').textContent=`Impuestos ${p.tax} %`;$('#taxn').textContent=taxNote(p)});
-pane.addEventListener('change',e=>{if(e.target.dataset.a==='tax'){save();render()}});
+pane.addEventListener('change',e=>{if(e.target.dataset.a==='tax'){save();render()}else if(e.target.dataset.a==='mktp'){mktPid=+e.target.value;render()}});
 document.addEventListener('keydown',e=>{if(!G)return;const open=[...document.querySelectorAll('.ov')].filter(o=>!o.hidden);
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){if(!open.length||open[0].id==='findc'){e.preventDefault();openFind()}return}
  if(e.key==='Escape'){if(open.length){if(open.some(o=>o.id==='evc')){setEvFold(true);return}open.forEach(o=>{if(o.id!=='racec'&&o.id!=='titlec')o.hidden=true})}else{closeCtx();sel=null;view=null;render()}return}
@@ -1369,9 +1420,9 @@ showTitle();
    return `<h4>Créditos por turno</h4>${row('Impuestos y fábricas ('+mp.length+' planetas)',sg(pl))}${row('Comercio',sg(tr))}${row('Estaciones orbitales',sg(-st))}${row(`Flota sobre la capacidad (${n}/${cap})`,sg(-over),over>0?'bad':'')}<div class="ttr tot"><span>Neto</span><b class="${net<0?'bad':'good'}">${sg(net)}</b></div><h5>Mayores ingresos</h5>${top(mp,income,v=>sg(v))}<p class="ttn">Clic para abrir el resumen del imperio.</p>`}
   if(k==='sci'){const rp=rpOf(0),c=f.res?tcost(f.tech[f.res]):0;
    return `<h4>Investigación por turno</h4>${row('Total',sg(rp))}${row('En reserva',fmt(f.rp))}${f.res?row('Rama en curso',`${TECH[f.res].n} ${f.tech[f.res]+1}`)+row('Coste',fmt(c))+row('Turnos restantes',rp>0?Math.max(1,Math.ceil((c-f.rp)/rp)):'—'):'<p class="ttn bad">No hay investigación en curso.</p>'}${(f.rq||[]).length?row('En cola',f.rq.map(x=>TECH[x].n).join(' → ')):''}<h5>Mayores laboratorios</h5>${top(mp,research,v=>sg(v))}`}
-  if(k==='ore'){const eff=p=>Math.min(p.dOre,mineRate(p)*.6),ex=mp.reduce((a,p)=>a+eff(p),0);
-   return `<h4>Mineral</h4>${row('Almacenado en tus planetas',fmt(mp.reduce((a,p)=>a+p.ore,0)))}${row('Extracción por turno',sg(ex))}${row('Veta restante total',fmt(mp.reduce((a,p)=>a+p.dOre,0)))}<h5>Mayores minas</h5>${top(mp,eff,v=>sg(v))}<p class="ttn">Cada planeta usa su propio mineral: lo necesitas en el planeta donde construyes.</p>`}
-  if(k==='cry'){const ds=mp.filter(p=>p.dCry>0);return `<h4>Cristal</h4>${row('En reserva',fmt(f.cry||0))}${row('Extracción por turno',sg(cryRate(0)))}${row('Veta restante en tus planetas',fmt(ds.reduce((a,p)=>a+p.dCry,0)))}<h5>Vetas propias</h5>${top(ds,p=>p.dCry,v=>fmt(v))||'<p class="ttn">Ninguno de tus planetas tiene veta.</p>'}<p class="ttn">Mineral estratégico para cruceros, destructores, acorazados y estaciones de nivel 3. Se extrae con las minas de planetas con veta y con el módulo Colector en gigantes gaseosos. Se puede importar a ${CRY_P} cr por unidad.</p>`}
+  if(k==='ore'){const ex=mp.reduce((a,p)=>a+oreProd(p),0);
+   return `<h4>Mineral</h4>${row('Almacenado en tus planetas',fmt(mp.reduce((a,p)=>a+p.ore,0)))}${row('Extracción por turno',sg(ex))}${row('Veta restante total',fmt(mp.reduce((a,p)=>a+p.dOre,0)))}<h5>Mayores minas</h5>${top(mp,oreProd,v=>sg(v))}<p class="ttn">Al agotarse una veta, las minas siguen produciendo al 30 % (extracción profunda). Puedes comprar o vender mineral en Diplomacia → Mercado.</p>`}
+  if(k==='cry'){const ds=mp.filter(p=>p.dCry>0);return `<h4>Cristal</h4>${row('En reserva',fmt(f.cry||0))}${row('Extracción por turno',sg(cryRate(0)))}${row('Precio actual en mercado',mktPrice('cry',false)+' cr/u')}${row('Veta restante en tus planetas',fmt(ds.reduce((a,p)=>a+p.dCry,0)))}<h5>Vetas propias</h5>${top(ds,p=>p.dCry,v=>fmt(v))||'<p class="ttn">Ninguno de tus planetas tiene veta.</p>'}<p class="ttn">Mineral estratégico para cruceros, destructores, acorazados y estaciones de nivel 3. Se extrae en planetas con veta, con Colectores en gigantes gaseosos, o en Diplomacia → Mercado.</p>`}
   if(k==='pop')return `<h4>Población</h4>${row('Total',fmt(mp.reduce((a,p)=>a+p.pop,0))+'k')}${row('Capacidad máxima',fmt(mp.reduce((a,p)=>a+maxPop(p),0))+'k')}<h5>Mayores colonias</h5>${top(mp,p=>p.pop,v=>fmt(v)+'k')}`;
   if(k==='fleet'){const sh=myS().filter(x=>!isSta(x)),cap=navCap(0),by={};for(const x of sh)by[x.type]=(by[x.type]||0)+1;
    return `<h4>Planetas y flota</h4>${row('Planetas',mp.length)}${row('Naves',`${sh.length} de ${cap} libres`,sh.length>cap?'bad':'')}<h5>Composición</h5>${Object.entries(by).map(([t,n])=>row(T[t].n,'×'+n)).join('')||'<p class="ttn">Sin naves.</p>'}<p class="ttn">Capacidad naval = 4 + 1 por planeta. Las naves por encima pagan un 3 % de su precio por turno; las estaciones pagan siempre.</p>`}

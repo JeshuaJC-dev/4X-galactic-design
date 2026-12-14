@@ -378,16 +378,20 @@ function allied(a,b){if(a<0||b<0||a===b)return false;
  if(a===0)return !!(G.dip&&G.dip[b]&&G.dip[b].ally);
  if(b===0)return !!(G.dip&&G.dip[a]&&G.dip[a].ally);
  return !!(typeof getAid==='function'&&getAid(a,b)&&getAid(a,b).state==='ali')}
+function openBorder(a,b){if(allied(a,b))return true;
+ if(a===0&&b>0)return !!(G.dip&&G.dip[b]&&(G.dip[b].open||G.dip[b].def));
+ if(b===0&&a>0)return !!(G.dip&&G.dip[a]&&(G.dip[a].open||G.dip[a].def));
+ return false}
 function canEnter(o,p){if(o==null||!p)return true;
  if(o===0&&!G.known[p.id])return true;
  const so=sysOwner(p);
  if(so<0||so===o)return true;
- return hostile(o,so)||allied(o,so)}
+ return hostile(o,so)||openBorder(o,so)}
 function canTransit(o,p){if(o==null||!p)return true;
  if(o===0&&!G.known[p.id])return true;
  const so=sysOwner(p);
  if(so<0||so===o)return true;
- return allied(o,so)}
+ return openBorder(o,so)}
 function laneNeighbors(id){const out=[];
  for(const [a,b] of G.lanes||[]){if(a===id)out.push(b);else if(b===id)out.push(a)}
  for(const [a,b] of G.worms||[]){if(a===id)out.push(b);else if(b===id)out.push(a)}
@@ -595,11 +599,26 @@ function autoExplore(s,taken){
   s.auto=false;log(`${s.name} detiene la exploración automática: sin planetas alcanzables.`,'',s.at);return false}
  s.dest=tg.id;s.goal=tg.id;s.cap=null;busy.add(tg.id);return true}
 // importar mineral a un planeta propio, a precio fijo
-const ORE_P=3,ORE_LOT=100;
+const ORE_P=3,ORE_LOT=100,DEEP_MINE=.3;
 const CRY_P=10,CRY_COL=5,CRY_MINE=.05;
-function buyCry(o,n){const c=n*CRY_P;if(n<=0||G.f[o].cr<c)return false;G.f[o].cr-=c;G.f[o].cry=(G.f[o].cry||0)+n;return true}
+const oreProd=p=>{const m=mineRate(p)*(besieged(p)?.5:1),raw=m*.6,fv=Math.min(p.dOre,raw);return fv+(raw-fv)*DEEP_MINE};
+function mktEnsure(){if(!G.market)G.market={offer:null,next:18,oreP:ORE_P,cryP:CRY_P};
+ if(G.market.oreP==null)G.market.oreP=ORE_P;if(G.market.cryP==null)G.market.cryP=CRY_P;return G.market}
+function mktPrice(k,sell){const m=mktEnsure(),base=k==='cry'?m.cryP:m.oreP;return Math.max(.5,Math.round(base*(sell?.75:1)*10)/10)}
+function mktBuy(k,n,pid){if(n<=0)return false;const m=mktEnsure(),pr=mktPrice(k,false),cost=Math.round(n*pr);
+ if(G.f[0].cr<cost)return false;
+ if(k==='ore'){const p=pid!=null?P(pid):G.planets.filter(x=>x.owner===0).sort((a,b)=>b.pop-a.pop)[0];if(!p||p.owner!==0)return false;
+  G.f[0].cr-=cost;p.ore+=n;m.oreP=Math.min(6.5,+(m.oreP+n*.004).toFixed(3));return true}
+ if(k==='cry'){G.f[0].cr-=cost;G.f[0].cry=(G.f[0].cry||0)+n;m.cryP=Math.min(22,+(m.cryP+n*.05).toFixed(3));return true}
+ return false}
+function mktSell(k,n,pid){if(n<=0)return false;const m=mktEnsure(),pr=mktPrice(k,true);
+ if(k==='ore'){const p=pid!=null?P(pid):G.planets.filter(x=>x.owner===0).sort((a,b)=>b.ore-a.ore)[0];if(!p||p.owner!==0||p.ore<n)return false;
+  const gain=Math.round(n*pr);p.ore-=n;G.f[0].cr+=gain;m.oreP=Math.max(1.8,+(m.oreP-n*.004).toFixed(3));return gain}
+ if(k==='cry'){if((G.f[0].cry||0)<n)return false;const gain=Math.round(n*pr);G.f[0].cry-=n;G.f[0].cr+=gain;m.cryP=Math.max(5,+(m.cryP-n*.05).toFixed(3));return gain}
+ return false}
+function buyCry(o,n){if(o===0)return mktBuy('cry',n);const c=n*CRY_P;if(n<=0||G.f[o].cr<c)return false;G.f[o].cr-=c;G.f[o].cry=(G.f[o].cry||0)+n;return true}
 const cryRate=o=>G.planets.filter(p=>p.owner===o&&p.dCry>0).reduce((a,p)=>a+Math.min(p.dCry,mineRate(p)*CRY_MINE),0)+G.ships.filter(s=>s.owner===o&&isSta(s)&&(s.mods||[]).includes('col')).reduce((a,s)=>{const p=P(s.at);return a+(p&&p.dCry>0?Math.min(p.dCry,CRY_COL):0)},0);
-function buyOre(p,n){const c=n*ORE_P;if(p.owner<0||n<=0||G.f[p.owner].cr<c)return false;G.f[p.owner].cr-=c;p.ore+=n;return true}
+function buyOre(p,n){if(p.owner===0)return mktBuy('ore',n,p.id);const c=n*ORE_P;if(p.owner<0||n<=0||G.f[p.owner].cr<c)return false;G.f[p.owner].cr-=c;p.ore+=n;return true}
 function buildYard(p){if(p.yard||!canAfford(p,COST.yard))return false;G.f[p.owner].cr-=COST.yard.cr;p.ore-=COST.yard.ore;p.yard=true;return true}
 function buildTerra(p){const c=terraCost(p.owner);if(!canTerra(p))return false;G.f[p.owner].cr-=c.cr;p.ore-=c.ore;p.terra=true;return true}
 
@@ -622,8 +641,8 @@ function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
  // el asedio desgasta las defensas: −10 % por turno
  if(sg)p.def=Math.max(0,p.def*.9-.5);
  if(sg){p.pop*=.97;if(Math.random()<.3){const k=['mines','fac','labs'].sort((a,b)=>p[b]-p[a])[0];if(p[k]>0)p[k]--}}
- const mo=Math.min(p.dOre,m*.6);
- p.ore+=mo;p.dOre-=mo;
+ const raw=m*.6,fv=Math.min(p.dOre,raw),mo=fv+(raw-fv)*DEEP_MINE;
+ p.ore+=mo;p.dOre-=fv;
  if(p.dCry>0){const cc=Math.min(p.dCry,m*CRY_MINE);p.dCry-=cc;f.cry=(f.cry||0)+cc}
  const inc=income(p)*(sg?.5:1);f.cr+=p.owner?inc*DF().inc:inc;
  stepSurface(p);
@@ -747,7 +766,7 @@ function battle(p){
 }
 
 function ai(o){
- const f=G.f[o],mine=G.planets.filter(p=>p.owner===o).sort((a,b)=>b.pop-a.pop),myS=G.ships.filter(s=>s.owner===o&&!isSta(s));
+ const f=G.f[o],pers=RC(o).pers,mine=G.planets.filter(p=>p.owner===o).sort((a,b)=>b.pop-a.pop),myS=G.ships.filter(s=>s.owner===o&&!isSta(s));
  if(canUnlockDoc(o)){const pref=({agresivo:['sup','exp','pro','dis'],expansionista:['exp','sup','pro','dis'],cientifico:['dis','pro','exp','sup'],mercader:['pro','dis','exp','sup'],diplomatico:['pro','exp','dis','sup']})[RC(o).pers]||['pro','sup','dis','exp'];
   for(const tr of pref){const idx=DOCTRINES[tr].perks.findIndex((_,j)=>canPickPerk(o,tr,j));if(idx>=0){unlockPerk(o,tr,idx);break}}}
  if(canAscend(o)){const ap=({agresivo:'energetica',cientifico:'energetica',mercader:'sintetica',diplomatico:'sintetica',expansionista:'biologica'})[RC(o).pers]||'sintetica';pickAsc(o,ap)}
@@ -773,7 +792,8 @@ function ai(o){
  if(f.cr>700){const c=mine.find(p=>!p.yard&&p.pop>80&&p.ore>=150);if(c)buildYard(c)}
  // estaciones: una nueva en el planeta más expuesto y módulos o mejoras para las que hay
  if(f.cr>480&&staCount(o)<maxSta(o)){const foes=G.planets.filter(q=>q.owner>=0&&q.owner!==o);const cp=mine.filter(p=>!staAt(p)&&p.pop>60&&canSta(p,o)).sort((a,b)=>Math.min(...foes.map(q=>dst(a,q)),9e9)-Math.min(...foes.map(q=>dst(b,q)),9e9))[0];if(cp)buildSta(cp,o)}
- else if(f.cr>420)for(const s of G.ships.filter(s=>s.owner===o&&isSta(s))){if(s.mods.length<s.slv){const k=['bat','lon','mue','rad'].find(k=>!s.mods.includes(k));if(k&&addMod(s,k))break}else if(f.cr>650&&upSta(s))break}
+ else if(f.cr>420){const mOrd=pers==='mercader'?['lon','bat','mue','rad']:pers==='cientifico'?['rad','lon','bat','mue']:['bat','lon','mue','rad'];
+  for(const s of G.ships.filter(s=>s.owner===o&&isSta(s))){if(s.mods.length<s.slv){const k=mOrd.find(k=>!s.mods.includes(k));if(k&&addMod(s,k))break}else if(f.cr>650&&upSta(s))break}}
  // superficie: despejar obstáculos y estudiar o aprovechar biosferas cuando sobra dinero
  if(f.cr>320){const cp=mine.filter(p=>!p.clr&&p.obs.length&&p.pop>40).sort((a,b)=>b.pop-a.pop)[0];if(cp){const k=cp.obs.find(k=>canClear(cp,k));if(k)startClear(cp,k)}}
  if(f.cr>260)for(const p of mine.filter(p=>p.bio)){const bi=BIOS[p.bio],bad=Object.values(bi.b).every(v=>v<1)&&!(bi.st>0);
@@ -781,7 +801,7 @@ function ai(o){
  if(!wantGate&&TL(o,'bio')>=TERRA_REQ&&f.cr>850){const tp=mine.find(p=>!p.terra&&needsTerra(p,o)&&(Math.abs(p.temp-RC(o).temp)>=20||(p.feats||[]).includes('toxica'))&&canTerra(p));if(tp)buildTerra(tp)}
  if(!wantGate&&f.cr>350){const ep=mine.find(p=>canExc(p));if(ep)startExc(ep)}
  if(!wantGate&&techSum(o)>=MEGA_REQ&&f.cr>1500){const mp=mine.find(p=>p.yard&&!p.mega&&!p.megaDone);if(mp){const mk=['recolector','megaast','matriz'].find(k=>canMega(mp,k));if(mk)startMega(mp,mk)}}
- const w=k=>k==='labs'?2:1;
+ const w=k=>k==='labs'?(pers==='cientifico'?1.35:2):k==='fac'?(pers==='mercader'?.78:1):1;
  const reserve=wantGate?GATE.cr:G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
  for(const p of mine){if(p===gp&&p.ore<GATE.ore)continue;let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
   if(p.def<Math.min(capDef(p),G.turn/2)&&f.cr>80)buildStr(p,'def',2)}
@@ -829,13 +849,14 @@ function ai(o){
  // 3. ataque: reunir la flota en un planeta propio y lanzarla cuando haya ventaja clara
  if(f.war&&(P(f.war.tg).owner<0||!hostile(o,P(f.war.tg).owner)||P(f.war.rally).owner!==o||G.turn-f.war.t>40))f.war=null;
  const power=pool.reduce((a,s)=>a+shSt(s).atk,0);
+ const atkR=pers==='agresivo'?1.15:(pers==='mercader'||pers==='diplomatico')?1.45:1.3;
  if(!f.war&&pool.length>=3){const c={x:pool.reduce((a,s)=>a+s.x,0)/pool.length,y:pool.reduce((a,s)=>a+s.y,0)/pool.length};
   const rallies=mine.filter(q=>!thr.some(x=>x.p===q));
-  const cand=G.planets.filter(p=>p.owner>=0&&hostile(o,p.owner)&&defOf(p)*1.3<power+40&&rallies.some(r=>reachFrom(r.id,p.id)));
+  const cand=G.planets.filter(p=>p.owner>=0&&hostile(o,p.owner)&&defOf(p)*atkR<power+40&&rallies.some(r=>reachFrom(r.id,p.id)));
   const tg=nearest(c,cand,p=>defOf(p)*6-p.pop*.5);
   if(tg){const rally=nearest(tg,rallies.filter(q=>reachFrom(q.id,tg.id)));if(rally)f.war={tg:tg.id,rally:rally.id,t:G.turn}}}
  if(f.war){const tg=P(f.war.tg),rally=P(f.war.rally),at=pool.filter(s=>s.at===rally.id),gp=at.reduce((a,s)=>a+shSt(s).atk,0);
-  if(at.length>=2&&gp>=defOf(tg)*1.3+10){for(const s of at){s.post='eva';sendToward(s,tg)}
+  if(at.length>=2&&gp>=defOf(tg)*atkR+10){for(const s of at){s.post='eva';sendToward(s,tg)}
    const tr=tros.filter(t=>t.at===rally.id).slice(0,troopsNeed(tg));for(const t of tr)sendToward(t,tg);f.war=null}
   else{for(const s of pool)if(s.at!==rally.id){s.post='agr';sendToward(s,rally)}
    for(const t of tros)if(t.dest==null&&t.at!==rally.id&&P(t.at).owner===o)sendToward(t,rally)}}
