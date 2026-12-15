@@ -167,6 +167,15 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .lleg small{flex-basis:100%;color:var(--dim);font-weight:400;font-size:11.5px}
 #wrap:has(.lleg:not([hidden])) #outl{bottom:322px}
 .zoom{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+#sysbar{position:absolute;left:50%;top:58px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;font-size:13px;z-index:3;white-space:nowrap}
+#sysbar[hidden]{display:none}
+#sysbar button{padding:4px 10px;font-size:12px}
+.sysnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:-4px 0 12px;font-size:12.5px;color:var(--dim)}
+.sysnav b{color:var(--ink)}
+.sysb{display:flex;gap:4px}
+.sysb button{min-width:30px;padding:3px 7px;font-size:12px;position:relative}
+.sysb button.on{border-color:var(--ac);color:var(--ac)}
+.sysb i{position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%}
 .zoom button{width:40px;min-height:40px;padding:0;font-size:18px;background:var(--glass)}
 #side:not([hidden])~.zoom{right:410px}
 /* bottom right: alerts + end turn */
@@ -357,6 +366,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <div id="outl" class="glass"><div class="ohead"><span>Resumen del imperio</span><span id="oturn"></span></div><div id="ol"></div></div>
  <div id="bl" class="glass"><canvas id="mini" aria-label="Minimapa"></canvas><button id="mtog">Lista</button><div class="lens" id="lens"></div><div class="lleg" id="lleg" hidden></div></div>
  <div id="side" class="glass" hidden><button id="sx" data-a="close" aria-label="Cerrar panel">×</button><div id="pane"></div></div>
+ <div id="sysbar" class="glass" hidden></div>
  <div class="zoom"><button data-a="zin" aria-label="Acercar">+</button><button data-a="zout" aria-label="Alejar">−</button><button data-a="home" aria-label="Centrar en tu mundo natal" style="font-size:13px">⌂</button></div>
  <div id="br"><div id="al"></div><div id="endw"><div id="autow"><button id="autob" aria-pressed="false"></button><button id="autos"></button><button id="autoo" title="Velocidad y cuándo se detiene" aria-label="Opciones del avance automático"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/></svg></button></div><button id="endb" class="pri"><b>Fin del turno</b><small id="endt2"></small></button></div></div>
  <div id="toasts"></div>
@@ -420,6 +430,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <p>Diriges un imperio joven. <span id="helpi"></span></p>
  <ul>
   <li><b>Órdenes y exploración.</b> Los sistemas lejanos empiezan <b>sin explorar</b>: su tipo, habitabilidad y recursos no se revelan hasta que entran en tus sensores. Selecciona una nave o una flota y toca un planeta para enviarla (clic derecho con ratón). Los exploradores pueden activar la <b>exploración automática</b> y los astilleros admiten <b>colas de construcción</b> y «repetir último».</li>
+  <li><b>Sistemas estelares.</b> Cada estrella tiene de uno a cuatro cuerpos en órbita. Acerca el zoom (rueda o <kbd>+</kbd>) o pulsa una estrella para ver el interior del sistema; el botón <b>Vista galáctica</b> te devuelve al mapa completo. Dentro de un sistema las naves avanzan despacio hasta un punto de salto y de ahí viajan por el hiperespacio. Las fronteras son por sistema: si otro imperio tiene una colonia o una estación en un sistema, nadie más puede colonizarlo, y las flotas armadas enemigas en sus planetas cortan el paso a las naves que lo cruzan.</li>
   <li><b>Avisos.</b> Abajo a la derecha aparece lo que necesita tu atención: naves sin órdenes, astilleros libres, investigación por elegir, amenazas.</li>
   <li><b>Planetas, rasgos y terraformación.</b> Cada planeta tiene un tipo (helado, oceánico, volcánico, yermo, gigante gaseoso…) y puede ocultar rasgos que se descubren al visitarlo. Los gigantes gaseosos no se colonizan, pero abastecen a cualquier nave en órbita. Puedes especializar cada colonia y, con Biología 3, terraformar su clima hacia tu temperatura ideal.</li>
   <li><b>Economía.</b> Impuestos y fábricas dan créditos; las minas, mineral, que se queda en cada planeta. Si te falta mineral en un planeta, puedes <b>importarlo</b> desde su panel pagando créditos. Las naves que superan tu <b>capacidad naval</b> (4 más 1 por planeta) y las estaciones cuestan un <b>mantenimiento</b> por turno (un 3 % de su precio; las estaciones, la mitad por nivel) que se descuenta de tus ingresos. Tus naves están <b>abastecidas</b> cerca de tus planetas y estaciones (más lejos con Propulsión y el módulo Muelle) o en órbita de un gigante gaseoso; fuera de esa zona pierden un 5 % de casco por turno, hasta un mínimo del 25 % (lente Recursos). Con impuestos por encima del 15 % la población baja.</li>
@@ -435,7 +446,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <li><b>Superficie, estaciones y comercio.</b> Algunos planetas tienen <b>biosferas</b> (vida nativa con ventajas y desventajas: estúdiala, aprovéchala o errádicala) y <b>obstáculos</b> que restan población y espacio hasta despejarlos. Puedes construir <b>estaciones orbitales</b> con módulos, también en sistemas libres para reclamarlos. Tus planetas comercian con la capital o con una estación con <b>Lonja</b>; las naves enemigas en el camino cortan las rutas (lente <b>Comercio</b>, tecla <kbd>6</kbd>).</li>
   <li><b>Combate y mejoras.</b> El combate se resuelve al coincidir en un planeta y genera un informe ronda a ronda (accesible desde los avisos o el Registro). Para ocupar un planeta poblado sin defensas necesitas además <b>transportes de tropas</b> en órbita (el panel del planeta dice cuántos). Cada flota tiene una <b>postura</b>: agresiva, defensiva, evasiva (se retira ante un enemigo muy superior) o <b>asedio</b> (bloquea el planeta, bombardea su población y edificios y desgasta sus defensas). Las naves ganan <b>experiencia</b> (veterana, élite) y puedes ponerles un <b>almirante</b>. Al investigar nuevas tecnologías, puedes modernizar tus naves antiguas en cualquier astillero propio pagando la diferencia.</li>
  </ul>
- <p><kbd>Espacio</kbd> fin del turno · <kbd>Intro</kbd> avance automático · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>T</kbd> doctrinas · <kbd>P</kbd> diplomacia/consejo · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> diario/registro · <kbd>V</kbd> victoria · <kbd>1</kbd>–<kbd>6</kbd> vistas del mapa</p>
+ <p><kbd>Espacio</kbd> fin del turno · <kbd>Intro</kbd> avance automático · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>T</kbd> doctrinas · <kbd>P</kbd> diplomacia/consejo · <kbd>M</kbd> mercado · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> diario/registro · <kbd>V</kbd> victoria · <kbd>1</kbd>–<kbd>6</kbd> vistas del mapa</p>
  <div class="btns"><button class="pri" data-close>Al mando</button><button id="ttuto">Repetir el tutorial</button></div>
 </div></div>
 <div class="ov" id="evc" hidden><div class="card"><div class="evbar"><span class="evtag" id="evtag">Suceso</span><div class="evacts"><button id="evgo" hidden>Ir al planeta</button><button id="evmin" title="Plegar para ver el mapa (Esc)">Plegar ▴</button></div></div><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>

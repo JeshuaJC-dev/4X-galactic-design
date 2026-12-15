@@ -32,7 +32,7 @@ function addMem(i,m,v=0,tr=0){const d=G.dip&&G.dip[i];if(!d)return;
 function globalTrust(tr,m){for(const j of rivals())if(G.f[j].alive&&G.dip[j]&&G.dip[j].met)addMem(j,m,Math.round(tr*.6),tr)}
 function initMeta(){
  if(typeof clearCaches==='function')clearCaches();
- if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.opt.lanes)G.opt.lanes='libre';if(!G.opt.crisis)G.opt.crisis='on';if(!G.opt.legend)G.opt.legend='on';if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;
+ if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.opt.lanes)G.opt.lanes='libre';if(!G.opt.crisis)G.opt.crisis='on';if(!G.opt.legend)G.opt.legend='on';if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;convertSys();
  if(!Array.isArray(G.lanes))G.lanes=[];if(!Array.isArray(G.nebs))G.nebs=[];if(!Array.isArray(G.worms))G.worms=[];
  for(const f of G.f){if(f.cry==null)f.cry=0;if(f.coh==null)f.coh=0;if(!Array.isArray(f.doc))f.doc=[];if(f.asc===undefined)f.asc=null;if(!Array.isArray(f.edicts))f.edicts=[];if(!Array.isArray(f.relics))f.relics=[];if(!f.loadout)f.loadout={w:['laser','cinetica','misil'][f.race%3],d:['escudo','blindaje','punto'][f.race%3]};
   if(f.tech&&(f.tech.fis==null||f.tech.ing==null)){const t=f.tech,mp={prop:'fis',arm:'fis',def:'ing',ind:'ing',bio:'bio'};f.tech={fis:Math.min(MAXL,Math.round(((t.arm||0)+(t.prop||0))*.65)),ing:Math.min(MAXL,Math.round(((t.ind||0)+(t.def||0))*.65)),bio:Math.min(MAXL,Math.round((t.bio||0)*1.3))};if(f.res&&!TECH[f.res])f.res=mp[f.res]||'ing';if(Array.isArray(f.rq))f.rq=[...new Set(f.rq.map(k=>mp[k]).filter(Boolean))]}}
@@ -238,7 +238,7 @@ function makePeace(i,mode='white'){const d=G.dip[i];d.state='paz';d.since=G.turn
  let extra='';
  if(mode==='rep_win'){const cr=Math.min(peaceRepCr(i),Math.floor(G.f[i].cr+80)),cry=12;G.f[i].cr=Math.max(0,G.f[i].cr-cr);G.f[0].cr+=cr;G.f[0].cry=(G.f[0].cry||0)+cry;addMem(i,`Paz con reparaciones (${cr} cr)`, -5, 2);extra=` Cobras ${cr} cr y ${cry} cristal en reparaciones.`}
  else if(mode==='rep_buy'){const cr=peaceRepCr(i);G.f[0].cr=Math.max(0,G.f[0].cr-cr);G.f[i].cr+=cr;addMem(i,`Pagaste reparaciones de paz (${cr} cr)`,10,5);extra=` Pagas ${cr} cr de indemnización.`}
- else if(mode==='cede'){const tg=peaceCedeTarget(i);if(tg){tg.owner=0;tg.def=0;tg.spec=null;tg.terra=false;tg.exc=null;tg.mega=null;tg.queue=[];if(G.f[i].gate&&G.f[i].gate.p===tg.id)G.f[i].gate=null;const sa=staAt(tg);if(sa&&sa.owner===i)sa.owner=0;d.myClaim=null;addMem(i,`Cedieron ${tg.name} en la paz`,-15,0);extra=` Te ceden el sistema ${tg.name}.`;moment(`Obtienes ${tg.name} en el tratado de paz con ${empA(i)}.`,'g')}}
+ else if(mode==='cede'){const tg=peaceCedeTarget(i);if(tg){tg.owner=0;OWNV++;tg.def=0;tg.spec=null;tg.terra=false;tg.exc=null;tg.mega=null;tg.queue=[];if(G.f[i].gate&&G.f[i].gate.p===tg.id)G.f[i].gate=null;const sa=staAt(tg);if(sa&&sa.owner===i)sa.owner=0;d.myClaim=null;addMem(i,`Cedieron ${tg.name} en la paz`,-15,0);extra=` Te ceden el sistema ${tg.name}.`;moment(`Obtienes ${tg.name} en el tratado de paz con ${empA(i)}.`,'g')}}
  else addMem(i,'Tratado de paz firmado',5,4);
  expelBorder(0,i);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.${extra}`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
 const peaceOk=i=>{const d=G.dip[i];return G.turn-d.since>=8&&(d.op>-30||ratio(i)<.8)};
@@ -303,6 +303,7 @@ function runSpyOp(i,k){if(!canSpy(i,k))return null;const op=SPY_OPS[k],d=G.dip[i
 function stepMarket(){const m=mktEnsure();
  m.oreP=+(m.oreP+(ORE_P-m.oreP)*.08).toFixed(3);
  m.cryP=+(m.cryP+(CRY_P-m.cryP)*.08).toFixed(3);
+ if(!m.h)m.h={o:[],c:[]};m.h.o.push(m.oreP);m.h.c.push(m.cryP);if(m.h.o.length>40){m.h.o.shift();m.h.c.shift()}
  if(m.offer){if(--m.offer.left<=0){m.offer=null;m.next=G.turn+18}return}
  if(G.turn<m.next)return;
  const pool=['merc','cry','adm'];

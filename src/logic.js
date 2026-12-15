@@ -25,7 +25,7 @@ const TECH={
  ing:{n:'Ingeniería',d:'+12 % minería, +8 % fábricas y +12 % casco y defensas por nivel. Desbloquea estaciones nv. 2 (2), nv. 3 (4) y acorazados (4).'},
  bio:{n:'Sociedad',d:'+6° de tolerancia térmica, +8 % crecimiento y +8 % comercio y cohesión por nivel. Nivel 3: desbloquea la terraformación.'}};
 const TECH_MAX=()=>Object.keys(TECH).length*MAXL;
-const tcost=l=>Math.round(40*(l+1)**1.7);
+const tcost=l=>Math.round(80*(l+1)**1.8);
 const T={
  exp:{n:'Explorador',spd:95,hp:12,atk:0,cr:40,ore:15,cargo:0,scan:160},
  col:{n:'Colonizador',spd:55,hp:20,atk:0,cr:60,ore:30,cargo:120,scan:80},
@@ -288,7 +288,7 @@ const maxSta=o=>2+Math.floor(G.planets.filter(p=>p.owner===o).length/4);
 // en un sistema sin colonizar no hay mineral: se paga todo en créditos
 const staPay=(p,o,c)=>p.owner===o?{cr:c.cr,ore:c.ore,cry:c.cry||0}:{cr:Math.round(c.cr+c.ore*1.5),ore:0,cry:c.cry||0};
 const payable=(p,o,c)=>G.f[o].cr>=c.cr&&(!c.ore||p.ore>=c.ore)&&(G.f[o].cry||0)>=(c.cry||0);
-function staWhy(p,o){if(staAt(p))return 'Ya hay una estación';if(p.owner>=0&&p.owner!==o)return 'Planeta ajeno';
+function staWhy(p,o){if(staAt(p))return 'Ya hay una estación';if(p.owner>=0&&p.owner!==o)return 'Planeta ajeno';{const so=sysOwner(p);if(so>=0&&so!==o)return 'Sistema ajeno'}
  if(p.owner<0&&!G.ships.some(s=>s.at===p.id&&s.owner===o&&!isSta(s)))return 'Necesitas una nave en órbita';
  if(G.ships.some(s=>s.at===p.id&&T[s.type].atk>0&&hostile(o,s.owner)))return 'Hay enemigos en órbita';
  if(staCount(o)>=maxSta(o))return `Límite de estaciones (${maxSta(o)})`;
@@ -347,7 +347,7 @@ function emblem(i,s=56){const c=RACES[i].col,sw=`fill="none" stroke="${c}" strok
  return `<svg width="${s}" height="${s}" viewBox="0 0 56 56" aria-hidden="true">${g[i]}</svg>`}
 
 /* ---------- opciones de partida ---------- */
-const SIZES={s:{n:'Pequeña',pl:30,w:1100,h:800},m:{n:'Media',pl:54,w:1400,h:1000},l:{n:'Grande',pl:90,w:1800,h:1300}};
+const SIZES={s:{n:'Pequeña',pl:30,ns:15,w:860,h:620},m:{n:'Media',pl:54,ns:27,w:1120,h:800},l:{n:'Grande',pl:90,ns:45,w:1440,h:1040}};
 const SHAPES={disco:'Disco',espiral:'Espiral',anillo:'Anillo',cumulos:'Cúmulos'};
 const DIFF={facil:{n:'Fácil',d:'Los rivales ingresan e investigan un 25 % menos.',inc:.75,sci:.75,cr:300},
  normal:{n:'Normal',d:'Los rivales juegan con tus mismas reglas.',inc:1,sci:1,cr:450},
@@ -359,8 +359,31 @@ const LEGEND_OPT={on:'Activos',off:'Desactivados'};
 const DEFVIC={conq:true,dom:true,sci:true,dip:true,eco:true,score:true};
 const DEFOPT={size:'m',shape:'disco',lanes:'libre',crisis:'on',legend:'on',rivals:3,diff:'normal',seed:'',limit:200,vic:DEFVIC};
 const inNeb=(x,y)=>!!(G&&G.nebs&&G.nebs.some(n=>(x-n.x)**2+(y-n.y)**2<=n.r*n.r));
-const wormPair=pid=>{if(!G||!G.worms)return null;for(const [a,b] of G.worms){if(a===pid)return b;if(b===pid)return a}return null};
+/* ---------- sistemas estelares: cada estrella tiene de 1 a 4 cuerpos en órbita ---------- */
+// heat: temperatura de la órbita interior; con el reparto de clases las temperaturas salen casi uniformes de 0 a 100
+const STARS={amarilla:{n:'Enana amarilla',c:'#ffe39a',heat:62,r:1,w:.22},naranja:{n:'Enana naranja',c:'#ffb877',heat:44,r:.9,w:.2},roja:{n:'Enana roja',c:'#ff8466',heat:24,r:.78,w:.22},blanca:{n:'Estrella blanca',c:'#eef3ff',heat:80,r:1.1,w:.2},azul:{n:'Gigante azul',c:'#9cc2ff',heat:96,r:1.35,w:.16}};
+const ROMAN=['I','II','III','IV','V','VI'];
+// radios en unidades del mapa: primera órbita, separación entre órbitas y anillo de los puntos de salto
+// SLK: velocidad dentro de un sistema respecto a la de hiperespacio
+const ORB0=9,ORBD=5.7,RJ=30,SLK=.5;
+const SY=id=>G.sys[id];
+const shSys=s=>s.at!=null&&P(s.at)?P(s.at).sys:s.sys;
+const sysKnown=sid=>SY(sid).pl.some(id=>G.known[id]||P(id).owner===0);
+const inInterior=(sid,x,y)=>{const S=SY(sid);return Math.hypot(S.x-x,S.y-y)<=RJ+1};
+const wormOf=sid=>{if(!G||!G.worms||sid==null)return null;for(const [a,b] of G.worms){if(a===sid)return b;if(b===sid)return a}return null};
+const wormPair=pid=>{const p=P(pid),w=p?wormOf(p.sys):null;return w==null?null:SY(w).pl[0]};
 const isLanes=()=>!!(G&&G.opt&&G.opt.lanes==='rutas'&&G.lanes&&G.lanes.length);
+function jumpPt(a,b){const A=SY(a),B=SY(b),dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy);return l?{x:A.x+dx/l*RJ,y:A.y+dy/l*RJ}:{x:A.x+RJ,y:A.y}}
+function wormPt(a){const A=SY(a),an=A.wa||0;return{x:A.x+Math.cos(an)*RJ*.62,y:A.y+Math.sin(an)*RJ*.62}}
+// dueño de cada sistema: el del planeta más poblado; si no hay colonias, el de su estación
+let sownC={k:null,v:null},OWNV=0;
+function sysOwnS(sid){if(sid==null||!G.sys)return -1;const k=G.turn+'|'+OWNV+'|'+G.ships.length+'|'+G.sys.length;
+ if(sownC.k!==k){const n=G.sys.length,v=new Array(n).fill(-1),bp=new Array(n).fill(-1),st=new Array(n).fill(-1);
+  for(const p of G.planets)if(p.owner>=0&&p.pop>bp[p.sys]){bp[p.sys]=p.pop;v[p.sys]=p.owner}
+  for(const s of G.ships)if(T[s.type].fixed&&s.owner>=0&&s.at!=null){const q=P(s.at).sys;if(st[q]<0)st[q]=s.owner}
+  for(let i=0;i<n;i++)if(v[i]<0)v[i]=st[i];sownC={k,v}}
+ return sownC.v[sid]}
+const sysHas=(sid,o)=>SY(sid).pl.some(id=>P(id).owner===o);
 function genLanes(planets){
  const n=planets.length,inT=new Uint8Array(n),edges=[],deg=new Uint8Array(n),has=new Set();
  const add=(a,b)=>{const k=a<b?a+'-'+b:b+'-'+a;if(a===b||has.has(k))return;has.add(k);edges.push([Math.min(a,b),Math.max(a,b)]);deg[a]++;deg[b]++};
@@ -373,7 +396,7 @@ function genLanes(planets){
  cand.sort((a,b)=>a[0]-b[0]);
  for(const [,a,b] of cand)if(deg[a]<4&&deg[b]<4&&edges.length<Math.round(n*1.55))add(a,b);
  return edges}
-function sysOwner(p){if(!p)return -1;if(p.owner>=0)return p.owner;const st=typeof staAt==='function'?staAt(p):null;return st&&st.owner>=0?st.owner:-1}
+function sysOwner(p){return p?sysOwnS(p.sys):-1}
 function allied(a,b){if(a<0||b<0||a===b)return false;
  if(a===0)return !!(G.dip&&G.dip[b]&&G.dip[b].ally);
  if(b===0)return !!(G.dip&&G.dip[a]&&G.dip[a].ally);
@@ -382,46 +405,32 @@ function openBorder(a,b){if(allied(a,b))return true;
  if(a===0&&b>0)return !!(G.dip&&G.dip[b]&&(G.dip[b].open||G.dip[b].def));
  if(b===0&&a>0)return !!(G.dip&&G.dip[a]&&(G.dip[a].open||G.dip[a].def));
  return false}
-function canEnter(o,p){if(o==null||!p)return true;
- if(o===0&&!G.known[p.id])return true;
- const so=sysOwner(p);
- if(so<0||so===o)return true;
- return hostile(o,so)||openBorder(o,so)}
-function canTransit(o,p){if(o==null||!p)return true;
- if(o===0&&!G.known[p.id])return true;
- const so=sysOwner(p);
- if(so<0||so===o)return true;
- return openBorder(o,so)}
-function laneNeighbors(id){const out=[];
- for(const [a,b] of G.lanes||[]){if(a===id)out.push(b);else if(b===id)out.push(a)}
- for(const [a,b] of G.worms||[]){if(a===id)out.push(b);else if(b===id)out.push(a)}
- return out}
-function findPath(fromId,toId,o){
- if(fromId===toId)return[];
- if(o!=null&&!canEnter(o,P(toId)))return null;
- if(!isLanes())return[toId];
- const n=G.planets.length,adj=Array.from({length:n},()=>[]);
- for(const [a,b] of G.lanes){const d=dst(P(a),P(b));adj[a].push([b,d]);adj[b].push([a,d])}
- for(const [a,b] of G.worms||[]){adj[a].push([b,30]);adj[b].push([a,30])}
- const dist=new Float64Array(n).fill(1e18),prev=new Int16Array(n).fill(-1),vis=new Uint8Array(n);
- dist[fromId]=0;
+// las fronteras son por sistema: entrar exige que sea libre, propio, de un aliado/con fronteras abiertas o de un enemigo en guerra
+function canEnterS(o,sid){if(o==null||sid==null)return true;if(o===0&&!sysKnown(sid))return true;
+ const so=sysOwnS(sid);if(so<0||so===o||sysHas(sid,o))return true;return hostile(o,so)||openBorder(o,so)}
+function canTransitS(o,sid){if(o==null||sid==null)return true;if(o===0&&!sysKnown(sid))return true;
+ const so=sysOwnS(sid);if(so<0||so===o||sysHas(sid,o))return true;return openBorder(o,so)}
+function canEnter(o,p){return !p||canEnterS(o,p.sys)}
+function canTransit(o,p){return !p||canTransitS(o,p.sys)}
+function sysNeighbors(sid){const out=[];for(const [a,b] of G.lanes||[]){if(a===sid)out.push(b);else if(b===sid)out.push(a)}const w=wormOf(sid);if(w!=null&&!out.includes(w))out.push(w);return out}
+// planetas del propio sistema y de los sistemas vecinos
+function laneNeighbors(pid){const p=P(pid),out=SY(p.sys).pl.filter(id=>id!==pid);for(const n of sysNeighbors(p.sys))out.push(...SY(n).pl);return out}
+// ruta entre sistemas: sistemas que cruzar (sin el de salida), [] si es el mismo, null si no hay paso
+function sysRoute(a,b,o){if(a==null||b==null)return null;if(a===b)return[];
+ if(o!=null&&!canEnterS(o,b))return null;
+ if(!isLanes())return[b];
+ const n=G.sys.length,dist=new Float64Array(n).fill(1e18),prev=new Int16Array(n).fill(-1),vis=new Uint8Array(n);dist[a]=0;
  for(let it=0;it<n;it++){let u=-1,bd=1e18;for(let i=0;i<n;i++)if(!vis[i]&&dist[i]<bd){bd=dist[i];u=i}
-  if(u<0||u===toId)break;vis[u]=1;
-  for(const [v,w] of adj[u]){
-   if(o!=null&&!(v===toId?canEnter(o,P(v)):canTransit(o,P(v))))continue;
-   if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}}
- if(prev[toId]<0)return null;
- const path=[];for(let cur=toId;cur!==fromId;cur=prev[cur])path.push(cur);
- return path.reverse()}
-function sendShipPath(s,tgId){
- if(tgId==null||s.at===tgId)return false;
- if(isLanes()){
-  if(s.at==null)return false;
-  const path=findPath(s.at,tgId,s.owner);
-  if(path&&path.length){s.dest=path[0];s.goal=tgId;return true}
-  return false}
- if(!canEnter(s.owner,P(tgId)))return false;
- s.dest=tgId;s.goal=tgId;return true}
+  if(u<0||u===b)break;vis[u]=1;
+  for(const v of sysNeighbors(u)){if(o!=null&&v!==b&&!canTransitS(o,v))continue;const w=wormOf(u)===v?30:dst(SY(u),SY(v));if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}}
+ if(prev[b]<0)return null;const path=[];for(let c=b;c!==a;c=prev[c])path.push(c);return path.reverse()}
+// [destino] si se puede llegar, [] si ya está allí, null si no hay paso
+function findPath(fromId,toId,o){if(fromId===toId)return[];const tp=P(toId);if(o!=null&&!canEnter(o,tp))return null;return sysRoute(P(fromId).sys,tp.sys,o)?[toId]:null}
+const startSys=s=>{const q=shSys(s);return q!=null?q:s.hop};
+function canReach(s,pid){const tp=P(pid);if(!tp||!canEnter(s.owner,tp))return false;const a=startSys(s);return a!=null&&!!sysRoute(a,tp.sys,s.owner)}
+function sendShipPath(s,tgId){if(tgId==null||s.at===tgId)return false;if(!canReach(s,tgId))return false;s.dest=tgId;s.goal=tgId;return true}
+// coloca una nave en la órbita de un planeta (traslados instantáneos)
+function placeAt(s,p){s.x=p.x;s.y=p.y;s.at=p.id;s.sys=p.sys;s.hop=null;s.dest=null;s.goal=null;s.cap=null}
 function expelBorder(a,b){
  if(openBorder(a,b))return;
  for(const s of G.ships){
@@ -434,22 +443,21 @@ function expelBorder(a,b){
   if(s.goal!=null&&sysOwner(P(s.goal))===other)s.goal=null;
   if(s.at!=null&&sysOwner(P(s.at))===other){
    const home=nearest(s,G.planets.filter(p=>p.owner===s.owner));
-   if(home){s.x=home.x;s.y=home.y;s.at=home.id;s.dest=null;s.goal=null;s.cap=null}}}}
+   if(home)placeAt(s,home)}}}
 function expelFrom(p,owner){
  for(const s of G.ships){
   if(isSta(s)||s.owner<0||s.owner===owner||s.at!==p.id)continue;
   if(hostile(s.owner,owner)||openBorder(s.owner,owner))continue;
   const home=nearest(s,G.planets.filter(q=>q.owner===s.owner));
-  if(home){s.x=home.x;s.y=home.y;s.at=home.id;s.dest=null;s.goal=null;s.cap=null}}}
+  if(home)placeAt(s,home)}}
 /* ---------- red comercial: cada planeta envía su comercio a la capital o a la Lonja más cercana ---------- */
 const TRADE_R=340,TRADE_K=.05;
 let laneCache={lanes:null,prev:{}};
 // árbol de caminos más cortos por rutas estelares desde un planeta (las rutas no cambian durante la partida)
 function lanePrev(src){if(laneCache.lanes!==G.lanes)laneCache={lanes:G.lanes,prev:{}};if(laneCache.prev[src])return laneCache.prev[src];
- const n=G.planets.length,adj=Array.from({length:n},()=>[]);for(const [a,b] of G.lanes){const d=dst(P(a),P(b));adj[a].push([b,d]);adj[b].push([a,d])}
- for(const [a,b] of G.worms||[]){adj[a].push([b,30]);adj[b].push([a,30])}
- const dist=new Float64Array(n).fill(1e18),prev=new Int16Array(n).fill(-1),vis=new Uint8Array(n);dist[src]=0;
- for(let it=0;it<n;it++){let u=-1,bd=1e18;for(let i=0;i<n;i++)if(!vis[i]&&dist[i]<bd){bd=dist[i];u=i}if(u<0)break;vis[u]=1;for(const [v,w] of adj[u])if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}
+ const n=G.sys.length,dist=new Float64Array(n).fill(1e18),prev=new Int16Array(n).fill(-1),vis=new Uint8Array(n);dist[src]=0;
+ for(let it=0;it<n;it++){let u=-1,bd=1e18;for(let i=0;i<n;i++)if(!vis[i]&&dist[i]<bd){bd=dist[i];u=i}if(u<0)break;vis[u]=1;
+  for(const v of sysNeighbors(u)){const w=wormOf(u)===v?30:dst(SY(u),SY(v));if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}}
  return laneCache.prev[src]=prev}
 const capitalOf=o=>G.planets.filter(p=>p.owner===o).sort((a,b)=>b.pop-a.pop)[0];
 const tradeVal=p=>p.pop*TRADE_K*pm(p,'tax')*B(p.owner,'trade')*(1+.08*TL(p.owner,'bio'));
@@ -465,8 +473,8 @@ function tradeNet(o){const f=G.f[o];if(!f||!f.alive)return {routes:[],hubs:[],to
   const foes=G.ships.filter(s=>T[s.type].atk>0&&s.owner!==o&&hostile(o,s.owner)),lanes=isLanes(),mult=1+.1*tradePartners(o),routes=[];
   const occ=new Set(foes.filter(s=>s.at!=null).map(s=>s.at)),fly=foes.filter(s=>s.at==null),blocked=q=>occ.has(q.id);
   for(const p of mine){const hb=hubs.filter(h=>dst(h.p,p)<=TRADE_R).sort((a,b)=>dst(a.p,p)-dst(b.p,p))[0];if(!hb){routes.push({src:p,hub:null,ids:null,v:tradeVal(p),cut:false,far:true});continue}
-   let ids=[p.id];if(lanes&&p!==hb.p){const pv=lanePrev(hb.p.id);if(pv[p.id]<0&&p.id!==hb.p.id){routes.push({src:p,hub:null,ids:null,v:tradeVal(p),cut:false,far:true});continue}for(let c=p.id;c!==hb.p.id;){c=pv[c];ids.push(c)}}else if(p!==hb.p)ids.push(hb.p.id);
-   let cut=besieged(p)||ids.some(i=>blocked(P(i)));
+   let ids=[p.id],mid=[];if(lanes&&p.sys!==hb.p.sys){const pv=lanePrev(hb.p.sys);if(pv[p.sys]<0){routes.push({src:p,hub:null,ids:null,v:tradeVal(p),cut:false,far:true});continue}for(let c=p.sys;c!==hb.p.sys;){c=pv[c];if(c===hb.p.sys)ids.push(hb.p.id);else{mid.push(c);ids.push(SY(c).pl[0])}}}else if(p!==hb.p)ids.push(hb.p.id);
+   let cut=besieged(p)||blocked(p)||blocked(hb.p)||mid.some(c=>SY(c).pl.some(i=>occ.has(i)));
    if(!cut&&!lanes&&ids.length>1)cut=foes.some(s=>segD(s,p,hb.p)<35);
    if(!cut&&lanes)for(let i=1;i<ids.length&&!cut;i++)cut=fly.some(s=>segD(s,P(ids[i-1]),P(ids[i]))<20);
    const v=tradeVal(p)*mult*(hb.lon?1.25:1);routes.push({src:p,hub:hb,ids,v,cut});if(!cut)hb.v+=v}
@@ -500,7 +508,7 @@ function placeHomes(planets,rs){const c0={x:W/2,y:H/2},nr=p=>Math.hypot((p.x-c0.
  return{homes,protectedP}}
 const FAIRGOOD=4;
 
-function names(n){const sy=['ka','ri','zon','te','vel','mar','os','ul','den','sa','tor','qui','lun','ax','be','ne','fi','ra','go','ish','dra','me','co','pha','yr'];const out=new Set();while(out.size<n){let s='';const k=2+(RNG()<.4);for(let i=0;i<k;i++)s+=sy[RNG()*sy.length|0];s=s[0].toUpperCase()+s.slice(1);if(RNG()<.16)s+=' '+['II','IV','Prime','Menor','VII'][RNG()*5|0];out.add(s)}return[...out]}
+function names(n,plain){const sy=['ka','ri','zon','te','vel','mar','os','ul','den','sa','tor','qui','lun','ax','be','ne','fi','ra','go','ish','dra','me','co','pha','yr'];const out=new Set();while(out.size<n){let s='';const k=2+(RNG()<.4);for(let i=0;i<k;i++)s+=sy[RNG()*sy.length|0];s=s[0].toUpperCase()+s.slice(1);if(!plain&&RNG()<.16)s+=' '+['II','IV','Prime','Menor','VII'][RNG()*5|0];out.add(s)}return[...out]}
 
 // Galaxia guiada del tutorial: pequeña, sin amenazas y con tres mundos cercanos a medida; se guarda aparte de tus partidas
 function newTutorial(){
@@ -515,10 +523,16 @@ function newTutorial(){
 function newGame(race,opt){
  opt=Object.assign({},DEFOPT,opt);opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;opt.rivals=Math.max(1,Math.min(RACES.length-1,+opt.rivals||3));if(!opt.seed)opt.seed=newSeed();
  const sz=SIZES[opt.size]||SIZES.m;W=sz.w;H=sz.h;RNG=seeded(opt.seed+'|'+opt.size+'|'+opt.shape+'|'+opt.rivals);
- const gen=shapeGen(opt.shape,opt.rivals+1),pts=[];let tries=0,dmin=opt.shape==='cumulos'?64:72;
- while(pts.length<sz.pl&&tries<20000){tries++;if(tries%3000===0)dmin*=.9;let [x,y]=gen();x=Math.max(50,Math.min(W-50,x));y=Math.max(50,Math.min(H-50,y));if(pts.some(p=>Math.hypot(p.x-x,p.y-y)<dmin))continue;pts.push({x,y})}
- const nm=names(pts.length);
- const planets=pts.map((q,i)=>({id:i,name:nm[i],x:Math.round(q.x),y:Math.round(q.y),temp:Math.round(rnd(0,100)),size:Math.round(rnd(4,9)),ptype:null,feats:[],spec:null,terra:false,queue:[],lastShip:null,owner:-1,pop:0,mines:0,fac:0,labs:0,def:0,yard:false,tax:10,ore:Math.round(rnd(0,80)),fuel:Math.round(rnd(0,60)),dOre:Math.round(rnd(300,1800)),dFuel:Math.round(rnd(200,1200)),built:false}));
+ const gen=shapeGen(opt.shape,opt.rivals+1),spts=[];let tries=0,dmin=opt.shape==='cumulos'?92:104;
+ while(spts.length<sz.ns&&tries<20000){tries++;if(tries%3000===0)dmin*=.92;let [x,y]=gen();x=Math.max(55,Math.min(W-55,x));y=Math.max(55,Math.min(H-55,y));if(spts.some(p=>Math.hypot(p.x-x,p.y-y)<dmin))continue;spts.push({x,y})}
+ // cada estrella tiene de 1 a 4 cuerpos; en total, tantos como planetas tenía la galaxia antes
+ const nb=spts.map(()=>1);let tot=spts.length;while(tot<sz.pl){const i=RNG()*nb.length|0;if(nb[i]<4){nb[i]++;tot++}}
+ const snm=names(spts.length,true),sys=[],planets=[],TAU=Math.PI*2,sk=Object.keys(STARS);
+ spts.forEach((q,si)=>{let u=RNG(),cls=sk[sk.length-1];for(const k of sk){u-=STARS[k].w;if(u<=0){cls=k;break}}
+  const S={id:si,name:snm[si],x:Math.round(q.x),y:Math.round(q.y),cls,pl:[],wa:+(RNG()*TAU).toFixed(2)};sys.push(S);
+  let a=RNG()*TAU;
+  for(let k=0;k<nb[si];k++){const r=ORB0+k*ORBD+rnd(0,1.4);a+=.95+RNG()*1.6;const id=planets.length;S.pl.push(id);
+   planets.push({id,name:S.name+' '+ROMAN[k],sys:si,orb:k,x:+(q.x+Math.cos(a)*r).toFixed(1),y:+(q.y+Math.sin(a)*r).toFixed(1),temp:Math.round(Math.max(0,Math.min(100,STARS[cls].heat-k*18+rnd(-26,26)))),size:Math.round(rnd(4,9)),ptype:null,feats:[],spec:null,terra:false,queue:[],lastShip:null,owner:-1,pop:0,mines:0,fac:0,labs:0,def:0,yard:false,tax:10,ore:Math.round(rnd(0,80)),fuel:Math.round(rnd(0,60)),dOre:Math.round(rnd(300,1800)),dFuel:Math.round(rnd(200,1200)),built:false})}});
  // los rivales se barajan con su propio generador: añadir especies no cambia la galaxia de cada semilla
  const RR=seeded(opt.seed+'|rivales'),others=RACES.map((_,i)=>i).filter(i=>i!==race);for(let i=others.length-1;i>0;i--){const j=RR()*(i+1)|0;[others[i],others[j]]=[others[j],others[i]]}
  const rs=[race,...others.slice(0,opt.rivals)];
@@ -530,7 +544,7 @@ function newGame(race,opt){
  for(const p of planets){
   if(homes.includes(p))continue;
   const prot=protectedP.has(p);
-  if(!prot&&RNG()<.08){p.ptype='gaseoso';p.size=Math.round(rnd(8,9));p.ore=0;p.dOre=0;p.fuel=Math.round(rnd(350,650));p.dFuel=Math.round(rnd(2200,3600));if(RNG()<.45)p.feats.push(RNG()<.6?'anillos':'magneto');continue}
+  if(!prot&&RNG()<.03+.07*p.orb){p.ptype='gaseoso';p.size=Math.round(rnd(8,9));p.ore=0;p.dOre=0;p.fuel=Math.round(rnd(350,650));p.dFuel=Math.round(rnd(2200,3600));if(RNG()<.45)p.feats.push(RNG()<.6?'anillos':'magneto');continue}
   if(!prot&&RNG()<.10){p.ptype='yermo';p.dOre=Math.round(rnd(900,2200))}
   else if(p.temp>=40&&p.temp<=60)p.ptype=RNG()<.45?'oceanico':'continental';
   else p.ptype=tempType(p.temp,p.id);
@@ -538,15 +552,15 @@ function newGame(race,opt){
    if(RNG()<.2){const f2=hFeats[RNG()*hFeats.length|0];if(f2!==f&&!(f==='hogar'&&f2==='toxica'))p.feats.push(f2)}}
  }
  {const CR=seeded(opt.seed+'|cristal');for(const p of planets)p.dCry=isGas(p)?1500:homes.includes(p)?600:(CR()<.28?Math.round(250+CR()*650):0)}
- const lanes=opt.lanes==='rutas'?genLanes(planets):[];
+ const lanes=opt.lanes==='rutas'?genLanes(sys):[];
  const nNeb=({s:2,m:3,l:4})[opt.size]||3,nebs=[];
  for(let i=0;i<nNeb;i++){const x=Math.round(rnd(160,W-160)),y=Math.round(rnd(160,H-160)),r=Math.round(rnd(105,155));if(homes.every(h=>Math.hypot(h.x-x,h.y-y)>r+70))nebs.push({x,y,r})}
- const nWorm=opt.size==='s'?1:2,worms=[],usedW=new Set(homes.map(h=>h.id));
- for(let k=0;k<nWorm;k++){const cands=planets.filter(p=>!usedW.has(p.id)&&!isGas(p));if(cands.length<2)break;
-  const a=cands[RNG()*cands.length|0],far=cands.filter(p=>p.id!==a.id&&dst(a,p)>W*.5).sort((x,y)=>dst(a,y)-dst(a,x));
+ const nWorm=opt.size==='s'?1:2,worms=[],usedW=new Set(homes.map(h=>h.sys));
+ for(let k=0;k<nWorm;k++){const cands=sys.filter(q=>!usedW.has(q.id));if(cands.length<2)break;
+  const a=cands[RNG()*cands.length|0],far=cands.filter(q=>q.id!==a.id&&dst(a,q)>W*.5).sort((x,y)=>dst(a,y)-dst(a,x));
   const b=far[Math.min(far.length-1,RNG()*Math.min(4,far.length)|0)];if(b){worms.push([a.id,b.id]);usedW.add(a.id);usedW.add(b.id)}}
  RNG=Math.random;
- G={turn:1,W,H,opt,planets,lanes,nebs,worms,ships:[],f:rs.map((r,i)=>({id:i,race:r,cr:i?DIFF[opt.diff].cr:400,alive:true,tech:{fis:0,ing:0,bio:0},res:i?null:'ing',rp:0,cry:20,coh:0,doc:[],asc:null,edicts:[],relics:[],loadout:{w:['laser','cinetica','misil'][r%3],d:['escudo','blindaje','punto'][r%3]}})),known:{},visited:{},events:[],battles:[],log:[],nid:1,over:null};
+ G={turn:1,W,H,opt,sys,planets,lanes,nebs,worms,ships:[],f:rs.map((r,i)=>({id:i,race:r,cr:i?DIFF[opt.diff].cr:400,alive:true,tech:{fis:0,ing:0,bio:0},res:i?null:'ing',rp:0,cry:20,coh:0,doc:[],asc:null,edicts:[],relics:[],loadout:{w:['laser','cinetica','misil'][r%3],d:['escudo','blindaje','punto'][r%3]}})),known:{},visited:{},events:[],battles:[],log:[],nid:1,over:null};
  if(opt.custom)G.custom=Object.assign({art:'el',lead:'Líder Supremo',pers:'diplomatico'},opt.custom);
  homes.forEach((b,i)=>{const ht=(i===0&&G.custom?G.custom:RACES[rs[i]]).temp;
   Object.assign(b,{owner:i,temp:ht,ptype:ht>=40&&ht<=60?'continental':tempType(ht,b.id),feats:[],spec:null,terra:false,size:9,pop:260,mines:22,fac:22,labs:5,def:12,yard:true,tax:10,ore:320,fuel:300,dOre:2500,dFuel:1800});
@@ -555,14 +569,22 @@ function newGame(race,opt){
  const nMon=({s:1,m:2,l:3})[opt.size]||2;
  const mCands=planets.filter(p=>p.owner<0&&!protectedP.has(p)&&!isGas(p)&&homes.every(h=>dst(p,h)>220)).sort((a,b)=>(b.dOre+b.dFuel)-(a.dOre+a.dFuel));
  for(let i=0;i<Math.min(nMon,mCands.length);i++){const mp=mCands[i];mp.dOre+=700;mp.dFuel+=500;if(!mp.feats.includes('ruinas')&&!mp.feats.includes('hogar'))mp.feats.push('ruinas');addNeut(MON,'mon',mp,{fis:0,ing:0})}
- const h=homes[0];G.visited[h.id]=1;cam={x:h.x,y:h.y,z:.9};sel={k:'p',id:h.id};view='sel';
+ const h=homes[0];G.visited[h.id]=1;cam={x:sys[h.sys].x,y:sys[h.sys].y,z:6};sel={k:'p',id:h.id};view='sel';
  initMeta();
  moment(`${vb(0,'Nace','Nacen')} ${empA(0)} en ${h.name}.`,'g');
  log(`${vb(0,'Nace','Nacen')} ${empA(0)}. Tu mundo natal es ${h.name}. Explora, investiga y coloniza para crecer.`,'g');
  updVis();save();
 }
-function addShip(o,type,p){const t=T[type],lv={fis:TL(o,'fis'),ing:TL(o,'ing')},m=st(type,o,lv).hp;const s={id:G.nid++,owner:o,type,lv,x:p.x,y:p.y,at:p.id,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:t.n+' '+(G.nid-1)};G.ships.push(s);if(o===0&&typeof visS!=='undefined')visS.add(s.id);return s}
-function addNeut(o,type,p,lv){lv=lv||{fis:0,ing:0};const t=T[type],m=st(type,o,lv).hp;const s={id:G.nid++,owner:o,type,lv,x:p.x,y:p.y,at:p.id,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:t.n};G.ships.push(s);return s}
+// partidas guardadas antes de los sistemas estelares: cada planeta pasa a ser un sistema de un solo cuerpo
+function convertSys(){if(G.sys)return;
+ G.sys=G.planets.map(p=>({id:p.id,name:p.name,x:p.x,y:p.y,cls:'amarilla',pl:[p.id],wa:1}));
+ for(const p of G.planets){p.sys=p.id;p.orb=0;p.x=+(p.x+ORB0+2).toFixed(1)}
+ for(const s of G.ships){if(s.goal!=null&&s.goal!==s.dest)s.dest=s.goal;
+  if(s.at!=null){const p=P(s.at);s.x=p.x;s.y=p.y;s.sys=p.sys;s.hop=null;continue}
+  const d=s.dest!=null?P(s.dest):nearest(s,G.planets);if(!d)continue;
+  const fr=nearest(s,G.sys.filter(q=>q.id!==d.sys));s.sys=null;s.hop=d.sys;s.hf=fr?fr.id:d.sys;if(s.dest==null){s.dest=d.id;s.goal=d.id}}}
+function addShip(o,type,p){const t=T[type],lv={fis:TL(o,'fis'),ing:TL(o,'ing')},m=st(type,o,lv).hp;const s={id:G.nid++,owner:o,type,lv,x:p.x,y:p.y,at:p.id,sys:p.sys,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:t.n+' '+(G.nid-1)};G.ships.push(s);if(o===0&&typeof visS!=='undefined')visS.add(s.id);return s}
+function addNeut(o,type,p,lv){lv=lv||{fis:0,ing:0};const t=T[type],m=st(type,o,lv).hp;const s={id:G.nid++,owner:o,type,lv,x:p.x,y:p.y,at:p.id,sys:p.sys,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:t.n};G.ships.push(s);return s}
 // suministro: cerca de tus planetas y estaciones, o en órbita de un gigante gaseoso, tus naves se mantienen; lejos sufren desgaste
 const SUP_R=210,SUP_W=.05,SUP_MIN=.25,supC={};
 const supR=o=>SUP_R*(1+.06*TL(o,'fis'))*(hasDoc(o,'exp3')?1.25:1);
@@ -588,7 +610,7 @@ function unload(s,p,np,no){
  if(isGas(p)||(p.owner>=0&&p.owner!==s.owner))return false;
  const cl=(v,m)=>v==null?m:Math.min(m,Math.max(0,Math.floor(+v)||0));np=cl(np,s.cargo.pop);no=cl(no,s.cargo.ore);
  if(np+no<=0)return false;
- if(p.owner<0){if(np<=0||np<Math.min(COL_MIN,s.cargo.pop))return false;const sa=staAt(p);if(sa&&sa.owner!==s.owner){if(s.owner===0)log(`No puedes colonizar ${p.name}: la estación de ${empA(sa.owner)} reclama el sistema.`,'r',p.id);return false}p.owner=s.owner;p.tax=10;p.built=false;p.spec=null;p.terra=false;expelFrom(p,s.owner);if(s.owner===0){log(`Has fundado una colonia en ${p.name} (habitabilidad ${Math.round(hab(p,0)*100)} %).`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,col(0));if(typeof playSfx==='function')playSfx('col')}}
+ if(p.owner<0){if(np<=0||np<Math.min(COL_MIN,s.cargo.pop))return false;const so=sysOwner(p);if(so>=0&&so!==s.owner){if(s.owner===0)log(`No puedes colonizar ${p.name}: el sistema ${SY(p.sys).name} pertenece a ${empA(so)}.`,'r',p.id);return false}p.owner=s.owner;OWNV++;p.tax=10;p.built=false;p.spec=null;p.terra=false;expelFrom(p,s.owner);if(s.owner===0){log(`Has fundado una colonia en ${p.name} (habitabilidad ${Math.round(hab(p,0)*100)} %).`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,col(0));if(typeof playSfx==='function')playSfx('col')}}
  p.pop+=np;p.ore+=no;s.cargo.pop-=np;s.cargo.ore-=no;return true}
 // ajusta la carga de la nave en un planeta propio hasta «to» unidades a bordo (carga o descarga)
 function setCargo(s,p,k,to){if(p.owner!==s.owner||isGas(p))return 0;const cur=s.cargo[k];to=Math.max(0,Math.floor(+to)||0);
@@ -599,18 +621,16 @@ function buildShip(p,type){const c=shipCost(p,type);if(!canBuildHere(p)||!unl(p.
 function queueShip(p,type){if(!p.yard||!unl(p.owner,type))return false;if(!p.queue)p.queue=[];if(p.queue.length>=8)return false;p.queue.push(type);p.lastShip=type;return true}
 function autoExplore(s,taken){
  if(!s.auto||s.owner!==0||s.dest!=null)return false;
- if(s.at==null){const near=nearest(s,G.planets.filter(q=>canEnter(0,q)));if(near){s.dest=near.id;s.goal=near.id;s.cap=null;return true}return false}
- const x=shSt(s),busy=taken||new Set(G.ships.filter(q=>q.owner===0&&q.id!==s.id&&q.auto&&(q.goal!=null||q.dest!=null)).map(q=>q.goal??q.dest));
+ const busy=taken||new Set(G.ships.filter(q=>q.owner===0&&q.id!==s.id&&q.auto&&(q.goal!=null||q.dest!=null)).map(q=>q.goal??q.dest));
  const safe=q=>{const k=G.known[q.id];return canEnter(0,q)&&(!k||k.o<=0||!hostile(0,k.o))&&!G.ships.some(x=>x.at===q.id&&x.owner<0&&visS.has(x.id))};
  const unvis=G.planets.filter(q=>!G.visited[q.id]&&!busy.has(q.id)&&safe(q));
  if(!unvis.length){s.auto=false;log(`${s.name} ha terminado la exploración automática.`,'',s.at);return false}
- const tg=nearest(s,unvis,q=>G.known[q.id]?120:0);
- if(isLanes()){for(const q of unvis.slice().sort((a,b)=>dst(s,a)-dst(s,b))){const path=findPath(s.at,q.id,0);if(path&&path.length){s.dest=path[0];s.goal=q.id;s.cap=null;busy.add(q.id);return true}}
-  s.auto=false;log(`${s.name} detiene la exploración automática: sin planetas alcanzables.`,'',s.at);return false}
- s.dest=tg.id;s.goal=tg.id;s.cap=null;busy.add(tg.id);return true}
+ const here=startSys(s);
+ for(const q of unvis.slice().sort((a,b)=>(dst(s,a)-(a.sys===here?1e4:0))-(dst(s,b)-(b.sys===here?1e4:0)))){if(canReach(s,q.id)){s.dest=q.id;s.goal=q.id;s.cap=null;busy.add(q.id);return true}}
+ s.auto=false;log(`${s.name} detiene la exploración automática: sin planetas alcanzables.`,'',s.at);return false}
 // importar mineral a un planeta propio, a precio fijo
 const ORE_P=3,ORE_LOT=100,DEEP_MINE=.3;
-const CRY_P=10,CRY_COL=5,CRY_MINE=.05;
+const CRY_P=10,CRY_COL=5,CRY_MINE=.05,MKT_MAX={ore:500,cry:100};
 const oreProd=p=>{const m=mineRate(p)*(besieged(p)?.5:1),raw=m*.6,fv=Math.min(p.dOre,raw);return fv+(raw-fv)*DEEP_MINE};
 function mktEnsure(){if(!G.market)G.market={offer:null,next:18,oreP:ORE_P,cryP:CRY_P};
  if(G.market.oreP==null)G.market.oreP=ORE_P;if(G.market.cryP==null)G.market.cryP=CRY_P;return G.market}
@@ -670,28 +690,49 @@ function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
  p.pop+=g>0?p.pop*g*Math.max(0,1-p.pop/mp):p.pop*g;
  if(p.pop>mp)p.pop-=(p.pop-mp)*.1;
  p.built=0;
- if(p.pop<1){if(p.owner===0)log(p.name+' ha quedado deshabitado.','r',p.id);p.owner=-1;p.pop=0;p.def=0;p.spec=null;p.terra=false;p.exc=null;p.mega=null;p.queue=[];p.lastShip=null}
+ if(p.pop<1){if(p.owner===0)log(p.name+' ha quedado deshabitado.','r',p.id);OWNV++;p.owner=-1;p.pop=0;p.def=0;p.spec=null;p.terra=false;p.exc=null;p.mega=null;p.queue=[];p.lastShip=null}
  return inc}
-function move(){for(const s of G.ships){if(s.dest==null)continue;const d=P(s.dest),t=shSt(s);
- if(s.at!=null&&(!canEnter(s.owner,d)||(isLanes()&&!laneNeighbors(s.at).includes(d.id)))){s.dest=null;s.goal=null;s.cap=null;continue}
- // Salto instantáneo por agujero de gusano (1 turno)
- if(s.at!=null&&wormPair(s.at)===d.id){
-  s.x=d.x;s.y=d.y;s.at=d.id;s.dest=null;s.cap=null;
-  if(s.owner===0){log(`${s.name} cruza el agujero de gusano hacia ${d.name}.`,'g',d.id);arrive(d,s)}
-  if(s.goal!=null&&s.goal!==d.id){const blocked=!canTransit(s.owner,d)||G.ships.some(x=>x.at===d.id&&hostile(s.owner,x.owner));
-   const nx=!blocked?findPath(d.id,s.goal,s.owner):null;if(nx&&nx.length)s.dest=nx[0];else s.goal=null}else s.goal=null;
-  continue}
- const dd=Math.hypot(d.x-s.x,d.y-s.y),step=Math.min(t.spd,s.cap||1e9,dd);
- if(step>=dd-.01){
-  if(s.owner>=0&&!canEnter(s.owner,d)){
-   const home=nearest(s,G.planets.filter(q=>q.owner===s.owner));
-   if(home){s.x=home.x;s.y=home.y;s.at=home.id;s.dest=null;s.goal=null;s.cap=null;if(s.owner===0)log(`Frontera cerrada en ${d.name}: ${s.name} regresa a ${home.name}.`,'r',d.id)}
-   else{s.x=d.x;s.y=d.y;s.at=d.id;s.dest=null;s.goal=null;s.cap=null}
-   continue}
-  s.x=d.x;s.y=d.y;s.at=d.id;s.dest=null;s.cap=null;if(s.owner===0){log(s.name+' llega a '+d.name+'.','',d.id);arrive(d,s)}
-  if(s.goal!=null&&s.goal!==d.id){const blocked=!canTransit(s.owner,d)||G.ships.some(x=>x.at===d.id&&hostile(s.owner,x.owner));
-   const nx=!blocked?findPath(d.id,s.goal,s.owner):null;if(nx&&nx.length)s.dest=nx[0];else s.goal=null}else s.goal=null}
- else{s.x+=(d.x-s.x)/dd*step;s.y+=(d.y-s.y)/dd*step;s.at=null}}}
+// Movimiento por turno: dentro de un sistema a velocidad sublumínica (SLK) hasta un punto de salto,
+// y de ahí por el hiperespacio hasta el punto de entrada del siguiente sistema.
+// live=false simula sin efectos (estimar turnos y dibujar rutas).
+const MPATH=new Map();
+function advance(s,live,rec){if(s.at!=null){const p=P(s.at);s.sys=p.sys;s.hop=null}
+ let tau=1,g=0;const fv=Math.min(shSt(s).spd,s.cap||1e9),sv=fv*SLK,wp=rec||(live?[]:null);
+ const go=(tx,ty,v)=>{const dd=Math.hypot(tx-s.x,ty-s.y);if(dd<=v*tau+1e-6){tau-=v>0?dd/v:tau;s.x=tx;s.y=ty;if(wp)wp.push([tx,ty]);return true}
+  if(v>0){s.x+=(tx-s.x)/dd*v*tau;s.y+=(ty-s.y)/dd*v*tau}tau=0;return false};
+ while(tau>1e-4&&g++<16){
+  if(s.sys==null){if(s.hop==null)break;const e=jumpPt(s.hop,s.hf!=null?s.hf:s.hop);if(!go(e.x,e.y,fv))break;s.sys=s.hop;s.hop=null;if(live)enterSys(s);continue}
+  if(s.dest==null)break;
+  const d=P(s.dest);
+  if(d.sys===s.sys){s.at=null;if(!go(d.x,d.y,sv))break;s.at=d.id;s.dest=null;s.goal=null;s.cap=null;if(live)arriveAt(s,d);break}
+  const r=sysRoute(s.sys,d.sys,s.owner);
+  if(!r||!r.length){if(live)stuck(s);else s.dest=null;if(s.dest==null||P(s.dest).sys!==s.sys)break;continue}
+  const nx=r[0],wm=wormOf(s.sys)===nx,jp=wm?wormPt(s.sys):jumpPt(s.sys,nx);s.at=null;
+  if(!go(jp.x,jp.y,sv))break;
+  if(wm){const e=wormPt(nx);s.x=e.x;s.y=e.y;s.sys=nx;if(wp)wp.push(null,[e.x,e.y]);if(live){if(s.owner===0)log(`${s.name} cruza el agujero de gusano hacia ${SY(nx).name}.`,'g');enterSys(s)}break}
+  s.hf=s.sys;s.hop=nx;s.sys=null}
+ if(live&&!rec&&wp.length)MPATH.set(s.id,wp)}
+// al entrar en un sistema de paso, las naves armadas hostiles en sus planetas cortan el camino y obligan a combatir
+function enterSys(s){if(s.dest==null)return;const d=P(s.dest);if(d.sys===s.sys)return;
+ const by={};for(const x of G.ships)if(x.at!=null&&T[x.type].atk>0&&hostile(s.owner,x.owner)&&P(x.at).sys===s.sys)by[x.at]=(by[x.at]||0)+shSt(x).atk;
+ const ks=Object.keys(by);if(!ks.length)return;const tg=+ks.sort((a,b)=>by[b]-by[a])[0];
+ if(s.owner===0)log(`${s.name} es interceptada en ${SY(s.sys).name}: naves hostiles cierran el paso y la obligan a combatir en ${P(tg).name}.`,'r',tg);
+ s.dest=tg;s.goal=tg}
+function arriveAt(s,d){if(s.owner===0){log(s.name+' llega a '+d.name+'.','',d.id);arrive(d,s)}}
+// sin ruta posible: se queda en el planeta más cercano del sistema en el que está
+function stuck(s){const ps=SY(s.sys).pl.map(P),ok=ps.filter(q=>canEnter(s.owner,q)),q=nearest(s,ok.length?ok:ps);
+ if(s.owner===0&&s.dest!=null&&(!q||q.id!==s.dest))log(`${s.name} no encuentra paso hacia ${P(s.dest).name} y se detiene en ${SY(s.sys).name}.`,'r',q?q.id:null);
+ s.dest=q?q.id:null;s.goal=s.dest;s.cap=null}
+function move(){MPATH.clear();
+ for(const s of G.ships){if(T[s.type].fixed)continue;const hyp=s.at==null&&s.sys==null&&s.hop!=null;if(s.dest==null&&!hyp)continue;
+  if(s.dest!=null&&s.at!=null&&!canEnter(s.owner,P(s.dest))){s.dest=null;s.goal=null;s.cap=null;continue}
+  advance(s,true)}}
+// simulación de un viaje: turnos, puntos del trazado y posición al final de cada turno
+function simTrip(s,pid,cap){const c={id:s.id,owner:s.owner,type:s.type,lv:s.lv,x:s.x,y:s.y,at:s.at,sys:s.sys,hop:s.hop,hf:s.hf,dest:pid,cap:cap!==undefined?cap:s.cap};
+ const pts=[[c.x,c.y]],ticks=[];let n=0;
+ if(pid==null||c.at===pid)return{n:0,ok:pid!=null,pts,ticks};
+ while(n<80){n++;advance(c,false,pts);ticks.push([c.x,c.y]);pts.push([c.x,c.y]);if(c.at===pid||c.dest==null)break}
+ return{n,ok:c.at===pid,pts,ticks}}
 function battle(p){
  let here=G.ships.filter(s=>s.at===p.id);const esc=new Set();
  // las naves evasivas se retiran si el enemigo es claramente más fuerte
@@ -760,7 +801,7 @@ function battle(p){
    const w=att.length?att.sort((a,b)=>atkOf(b)-atkOf(a))[0]:null,need=w==null?0:troopsNeed(p),trp=w==null?[]:rem.filter(s=>s.owner===w&&T[s.type].troop);
    if(w===0&&trp.length<need&&(!p.trw||G.turn-p.trw>=5)){p.trw=G.turn;log(`${p.name} está indefenso, pero para ocuparlo necesitas ${need} transporte${need>1?'s':''} de tropas en órbita.`,'r',p.id)}
    if(w!=null&&trp.length>=need){const old=p.owner;if(need){const u=new Set(trp.slice(0,need).map(s=>s.id));G.ships=G.ships.filter(s=>!u.has(s.id))}
-    conq={from:old,to:w};
+    conq={from:old,to:w};OWNV++;
     Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,tax:10,spec:null,terra:false,exc:null,mega:null,queue:[],lastShip:null});
     expelFrom(p,w);
     if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r')}}}
@@ -797,7 +838,7 @@ function ai(o){
  // si sobra dinero, compra mineral para sus astilleros (igual que el jugador)
  if(f.cr>900&&(f.cry||0)<60)buyCry(o,Math.min(40,Math.floor((f.cr-800)/CRY_P)));
  if(f.cr>1200)for(const y of mine.filter(p=>p.yard&&p.ore<250)){const n=Math.min(250-y.ore,Math.floor((f.cr-1000)/ORE_P));if(n>0)buyOre(y,n)}
- const cols=myS.filter(s=>s.type==='col'),free=G.planets.filter(p=>p.owner<0&&!isGas(p)&&!(staAt(p)&&staAt(p).owner!==o));
+ const cols=myS.filter(s=>s.type==='col'),free=G.planets.filter(p=>p.owner<0&&!isGas(p)&&!(sysOwner(p)>=0&&sysOwner(p)!==o));
  let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
  const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=TECH_MAX(),gp=wantGate?mine.filter(p=>p.yard).sort((a,b)=>b.ore-a.ore)[0]:null;
  if(gp&&f.cr>=GATE.cr&&gp.ore>=GATE.ore)startGate(o,gp);
@@ -825,7 +866,7 @@ function ai(o){
  const taken=new Set(cols.filter(c=>c.goal!=null||c.dest!=null).map(c=>c.goal??c.dest));
  const sendToward=(s,tg)=>sendShipPath(s,tg.id);
  const reachFrom=(fromId,tgId)=>!isLanes()||!!findPath(fromId,tgId,o);
- const pick=s=>{const cands=G.planets.filter(q=>q.owner<0&&!staAt(q)&&!isGas(q)&&!taken.has(q.id)&&!G.ships.some(x=>x.at===q.id&&x.owner<0)).sort((a,b)=>(dst(s,a)+(400-maxPop(a,o))*.6)-(dst(s,b)+(400-maxPop(b,o))*.6));
+ const pick=s=>{const cands=G.planets.filter(q=>q.owner<0&&!(staAt(q)&&staAt(q).owner!==o)&&!(sysOwner(q)>=0&&sysOwner(q)!==o)&&!isGas(q)&&!taken.has(q.id)&&!G.ships.some(x=>x.at===q.id&&x.owner<0)).sort((a,b)=>(dst(s,a)+(400-maxPop(a,o))*.6)-(dst(s,b)+(400-maxPop(b,o))*.6));
   for(const t of cands){if(sendToward(s,t)){taken.add(t.id);break}}};
  for(const s of cols){if(s.dest!=null||s.at==null)continue;const p=P(s.at);
   if(s.cargo.pop>0){if(p.owner<0)unload(s,p);else pick(s)}
@@ -880,7 +921,7 @@ function ai(o){
 }
 
 function endTurn(){
- if(G.over)return;closeCtx();const mark=G.log[0];
+ if(G.over)return;OWNV++;closeCtx();const mark=G.log[0];
  if(!isTuto()){diplo();stepThreats()}
  {const taken=new Set(G.ships.filter(s=>s.owner===0&&s.auto&&s.dest!=null).map(s=>s.dest));
   for(const s of G.ships)if(s.owner===0&&s.auto&&s.dest==null)autoExplore(s,taken)}
