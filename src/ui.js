@@ -11,7 +11,7 @@ const hasArt=k=>typeof ART!=='undefined'&&!!ART[k];
 const sico=k=>`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const ico=k=>RESART[k]&&hasArt(RESART[k])?`<img class="i ri" src="${ART[RESART[k]]}" alt="" aria-hidden="true">`:sico(k);
 // coste con icono: «ok===false» lo pinta en rojo (no te llega)
-const rc=(k,n,ok)=>`<span class="rc rc-${k}${ok===false?' bad':''}">${ico(k)}${n}</span>`;
+const rc=(k,n,ok)=>`<span class="rcost rcost-${k}${ok===false?' bad':''}">${ico(k)}${n}</span>`;
 function costH(c,p,o=0){const f=G&&G.f[o];return [c.cr?rc('cr',fmt(c.cr),f?f.cr>=c.cr:undefined):'',c.ore?rc('ore',fmt(c.ore),p?p.ore>=c.ore:undefined):'',c.cry?rc('cry',c.cry,f?(f.cry||0)>=c.cry:undefined):''].filter(Boolean).join('')}
 function portrait(i,sz=64,cls=''){const ak=RACEART[i],c=(RACES[i]&&RACES[i].col)||'#56607a';
  if(ak&&hasArt(ak))return `<div class="port${cls?' '+cls:''}" style="width:${sz}px;height:${sz}px;--c:${c}"><img src="${ART[ak]}" alt=""><span class="pemb">${emblem(i,Math.max(14,Math.min(20,Math.round(sz*.26))))}</span></div>`;
@@ -311,7 +311,7 @@ function shipCard(p,key,q,qFull){const id=kType(key),tp=kTpl(0,key),t=T[id],s=st
  const act=now?'Construir ahora':canQ?(why||'Poner en cola'):'Cola llena';
  return `<button class="shc${u?'':' lock'}" data-a="ship" data-id="${key}" ${now||canQ?'':'disabled'}><span class="shi">${shipSvg(id,u?col(0):'#56607a',34)}</span><span class="shb"><b>${tp?escH(tp.n):t.n} ${ctag(id)}</b><small>${tp?T[id].n+' · '+dsTxt(tp):SHIPD[id]||''}</small>`+
   (u?`<span class="shs"><span title="Daño por ronda de combate (hasta 10 rondas por batalla)">${t.atk?'⚔ Daño <b>'+s.atk+'</b>':'⚔ Sin armas'}</span><span title="Puntos de casco">♥ Casco <b>${s.hp}</b></span><span title="Alcance por turno">➤ Vel. <b>${s.spd}</b></span>${t.cargo?`<span>▣ Bodega <b>${t.cargo}</b></span>`:`<span>◎ Sensores <b>${s.scan}</b></span>`}</span>
-  <span class="shp"><span class="rc rc-cr ${f.cr>=c.cr?'':'bad'}">${ico('cr')}${c.cr}</span><span class="rc rc-ore ${p.ore>=c.ore?'':'bad'}">${ico('ore')}${c.ore}</span>${c.cry?`<span class="rc rc-cry ${(f.cry||0)>=c.cry?'':'bad'}">${ico('cry')}${c.cry}</span>`:''}<small>mant. ${upk.toFixed(1)} cr/t</small><em>${act}</em></span>`:`<span class="shp"><small>${why}</small></span>`)+`</span></button>`}
+  <span class="shp"><span class="rcost rcost-cr ${f.cr>=c.cr?'':'bad'}">${ico('cr')}${c.cr}</span><span class="rcost rcost-ore ${p.ore>=c.ore?'':'bad'}">${ico('ore')}${c.ore}</span>${c.cry?`<span class="rcost rcost-cry ${(f.cry||0)>=c.cry?'':'bad'}">${ico('cry')}${c.cry}</span>`:''}<small>mant. ${upk.toFixed(1)} cr/t</small><em>${act}</em></span>`:`<span class="shp"><small>${why}</small></span>`)+`</span></button>`}
 // invasión: guarnición, desembarco y combate terrestre en el panel del planeta
 function invHTML(p){if(p.owner<0||isGas(p))return '';const o=p.owner,vis=o===0||inR.has(p.id)||(p.gb&&p.gb.o===0);if(!vis&&!G.known[p.id])return '';
  const gar=garOf(p),mx=garMax(p);
@@ -1467,10 +1467,10 @@ function buildCustomRace(){const b={};for(const id of cust.ts){const t=CUST_TRAI
 function renderCustom(){const box=$('#customb');box.hidden=pickRace!=='custom';if(box.hidden)return;
  const pts=custPts();
  box.innerHTML=`<div class="th" style="margin-bottom:10px"><b style="color:var(--gold)">Creador de imperio propio</b><span class="${pts<0?'bad':'good'}">Puntos disponibles: <b>${pts}</b></span></div>
- <div class="cgrid"><div><label>Nombre de la especie</label><input id="cn" type="text" maxlength="20" value="${cust.n}"></div>
- <div><label>Nombre del imperio</label><input id="ce" type="text" maxlength="28" value="${cust.emp}"></div>
+ <div class="cgrid"><div><label>Nombre de la especie</label><input id="cn" type="text" maxlength="20" value="${escH(cust.n)}"></div>
+ <div><label>Nombre del imperio</label><input id="ce" type="text" maxlength="28" value="${escH(cust.emp)}"></div>
  <div><label>Color del imperio</label><div class="sws">${CUST_COLS.map(c=>`<button data-cc="${c}" style="background:${c}" aria-pressed="${cust.col===c}" aria-label="${c}"></button>`).join('')}</div></div>
- <div><label>Clima ideal: <b>${cust.temp}° (${climate(cust.temp)})</b> · Tolerancia ±${cust.tol}°</label><input id="ctemp" type="range" min="10" max="90" step="5" value="${cust.temp}"><div class="seg" style="margin-top:6px">${[30,40,50].map(v=>`<button data-ctol="${v}" aria-pressed="${cust.tol===v}">±${v}°</button>`).join('')}</div></div></div>
+ <div><label>Clima ideal: <b id="ctempl">${cust.temp}° (${climate(cust.temp)})</b> · Tolerancia ±${cust.tol}°</label><input id="ctemp" type="range" min="10" max="90" step="5" value="${cust.temp}"><div class="seg" style="margin-top:6px">${[30,40,50].map(v=>`<button data-ctol="${v}" aria-pressed="${cust.tol===v}">±${v}°</button>`).join('')}</div></div></div>
  <label>Rasgos (elige ventajas y compénsalas con debilidades si quieres más puntos)</label>
  <div class="ctraits">${CUST_TRAITS.map(t=>{const on=cust.ts.includes(t.id),bad=t.c<0;return `<button data-ct="${t.id}" aria-pressed="${on}" class="${on?(bad?'danger':'pri'):''}">${t.l}</button>`}).join('')}</div>`;
  $('#bfound').disabled=pts<0}
@@ -1487,7 +1487,7 @@ $('#races').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)r
 $('#customb').addEventListener('click',e=>{const cc=e.target.closest('[data-cc]');if(cc){cust.col=cc.dataset.cc;renderCustom();return}
  const tl=e.target.closest('[data-ctol]');if(tl){cust.tol=+tl.dataset.ctol;renderCustom();return}
  const ct=e.target.closest('[data-ct]');if(ct){const id=ct.dataset.ct,tr=CUST_TRAITS.find(x=>x.id===id);if(cust.ts.includes(id))cust.ts=cust.ts.filter(x=>x!==id);else{cust.ts=cust.ts.filter(x=>CUST_TRAITS.find(y=>y.id===x)?.k!==tr.k);cust.ts.push(id)}renderCustom()}});
-$('#customb').addEventListener('input',e=>{if(e.target.id==='cn')cust.n=e.target.value;else if(e.target.id==='ce')cust.emp=e.target.value;else if(e.target.id==='ctemp'){cust.temp=+e.target.value;renderCustom()}});
+$('#customb').addEventListener('input',e=>{if(e.target.id==='cn')cust.n=e.target.value;else if(e.target.id==='ce')cust.emp=e.target.value;else if(e.target.id==='ctemp'){cust.temp=+e.target.value;const el=$('#ctempl');if(el)el.textContent=`${cust.temp}° (${climate(cust.temp)})`}});
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;opt[k]=k==='rivals'?+b.dataset.v:b.dataset.v;renderSetup()});
 $('#vics').addEventListener('click',e=>{const b=e.target.closest('[data-vic]');if(b){opt.vic[b.dataset.vic]=!opt.vic[b.dataset.vic];renderSetup();return}const l=e.target.closest('[data-o=limit]');if(l){opt.limit=+l.dataset.v;renderSetup()}});
 $('#seedr').onclick=()=>{$('#seedi').value=newSeed()};
