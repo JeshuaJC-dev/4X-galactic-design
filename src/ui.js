@@ -43,15 +43,15 @@ function pruneSel(){if(sel&&sel.k!=='p'){const ids=selShips().map(s=>s.id);if(!i
 const onGuard=s=>s.hold||(T[s.type].atk>0&&s.dest==null&&s.at!=null&&(P(s.at).owner===0||s.post==='ase'));
 const idleList=()=>myS().filter(s=>s.dest==null&&!onGuard(s)&&!s.auto);
 const groupCap=ss=>ss.length>1?Math.min(...ss.map(s=>shSt(s).spd)):1e9;
-function trip(ss,p){if(!canEnter(0,p))return{n:0,ok:false,border:true,sup:false};const cap=ss.length>1?groupCap(ss):null;let n=0,ok=true;
+function trip(ss,p){if(!canEnter(0,p))return{n:0,ok:false,border:true};const cap=ss.length>1?groupCap(ss):null;let n=0,ok=true;
  for(const s of ss){if(s.at===p.id)continue;const r=routeOf(s,p.id,cap);if(!r.ok){ok=false;continue}n=Math.max(n,r.n)}
- return{n,ok,border:false,sup:isGas(p)||inSup(0,p.x,p.y)}}
+ return{n,ok,border:false}}
 // trayecto simulado (se guarda mientras no cambien la nave, su destino ni el turno)
 let rMemo=new Map(),rTurn=-1;
 function routeOf(s,pid,cap){if(pid===undefined)pid=s.dest;const c=cap===undefined?s.cap:cap,k=[s.id,pid,s.x.toFixed(2),s.y.toFixed(2),c,s.at,s.sys,s.hop,OWNV].join('|');
  if(rTurn!==G.turn){rMemo.clear();rTurn=G.turn}let r=rMemo.get(k);if(!r){if(rMemo.size>500)rMemo.clear();r=simTrip(s,pid,c);rMemo.set(k,r)}return r}
 // texto del viaje para avisos y menús
-const tripTxt=tr=>tr.border?'frontera cerrada':`${tr.n} turno${tr.n>1?'s':''}${!tr.ok?' · sin ruta':!tr.sup?' · sin suministro':''}`;
+const tripTxt=tr=>tr.border?'frontera cerrada':`${tr.n} turno${tr.n>1?'s':''}${!tr.ok?' · sin ruta':''}`;
 const etaS=s=>s.dest==null?0:Math.max(1,routeOf(s).n);
 function orderMove(ss,pid){const cap=ss.length>1?groupCap(ss):null,tp=P(pid);
  if(!canEnter(0,tp)){const so=sysOwner(tp);log(`Frontera cerrada: no puedes entrar en ${tp.name} (${empA(so)}) sin alianza o guerra.`,'r',pid);return}
@@ -64,9 +64,9 @@ function orderMove(ss,pid){const cap=ss.length>1?groupCap(ss):null,tp=P(pid);
 // centra un planeta o nave; dentro de un sistema abre el sistema donde está
 const center=o=>{if(SYSM!=null){const sid=o.sys!==undefined&&o.orb!==undefined?o.sys:shSys(o);if(sid!=null){if(sid!==SYSM)openSys(sid,true);return}SYSM=null;cam.z=ZGAL}cam.x=o.x;cam.y=o.y};
 // dos mapas: la galaxia (estrellas y rutas) y el mapa propio de un sistema (SYSM = id de la estrella abierta)
-let SYSM=null,sysZ=1;
+let SYSM=null,sysZ=1,lastSys=null;
 const ZSYS=2.6,ZGAL=2.4,sysV=()=>SYSM!=null;
-const sysFit=()=>Math.max(2,Math.min(cw*.9,ch*.82)/(2*(RJ+12)));
+const sysFit=()=>Math.max(2,Math.min(cw*(cw<760?1:.84),ch*.8/tlt())/(2*(RJ+12)));
 let flyA=0;
 function flyTo(x,y,z,cb){cancelAnimationFrame(flyA);if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam.x=x;cam.y=y;cam.z=z;closeCtx();if(cb)cb();draw();drawMini();return}
  const a={x:cam.x,y:cam.y,z:cam.z},t0=performance.now(),D=430;closeCtx();
@@ -76,14 +76,31 @@ const camSys=()=>SYSM!=null?SY(SYSM):null;
 function openSys(sid,now){const S=SY(sid);if(!S)return;cancelAnimationFrame(flyA);closeCtx();hov=null;$('#tip').hidden=true;
  const go=()=>{SYSM=sid;sysZ=1;cam.x=S.x;cam.y=S.y;cam.z=sysFit();if(typeof render==='function'&&!now)render();else{draw();drawMini()}};
  if(now||SYSM!=null)go();else flyTo(S.x,S.y,ZGAL,go)}
-function leaveSys(){if(SYSM==null)return;const S=SY(SYSM);SYSM=null;closeCtx();hov=null;$('#tip').hidden=true;cam.x=S.x;cam.y=S.y;cam.z=ZGAL;flyTo(S.x,S.y,1.1)}
+function leaveSys(){if(SYSM==null)return;const S=SY(SYSM);lastSys=SYSM;SYSM=null;closeCtx();hov=null;$('#tip').hidden=true;cam.x=S.x;cam.y=S.y;cam.z=ZGAL;flyTo(S.x,S.y,1.1)}
 function startCam(p){SYSM=null;openSys(p.sys,true)}
 const primaryBody=sid=>{const ps=SY(sid).pl.map(P);return (ps.filter(p=>p.owner===0).sort((a,b)=>b.pop-a.pop)[0]||ps.find(p=>!isGas(p))||ps[0]).id};
 const mobile=()=>innerWidth<=760;
 let outl=!mobile(),alIdx={};
 const fold={mis:false,pl:false,fl:false};
 
-/* ---------- sonido sintetizado (Web Audio API) ---------- */
+/* ---------- opciones y controles reasignables ---------- */
+const OPTKEY2='imperios-vacio-opciones',KEYKEY='imperios-vacio-teclas';
+const UOPT=Object.assign({anim:'normal',fx:'alta',incl:false,labels:'todas',sfxV:.8,musV:.7,edge:false},(()=>{try{return JSON.parse(localStorage.getItem(OPTKEY2))||{}}catch(e){return{}}})());
+const saveOpts=()=>{try{localStorage.setItem(OPTKEY2,JSON.stringify(UOPT))}catch(e){}};
+const ANIMT={rapida:550,normal:1100,lenta:1800,off:0};
+const KACT=[['g','Turno y mapa'],['end','Fin del turno',' '],['auto','Avance automático','enter'],['map','Abrir o cerrar el mapa galáctico','m'],['idle','Siguiente nave sin órdenes','tab'],['home','Ir al mundo natal','h'],['hold','Mantener posición','g'],['find','Buscar planeta o flota','/'],
+ ['g','Paneles'],['emp','Imperio y colonias','i'],['sci','Ciencia','c'],['doc','Doctrinas y edictos','t'],['dip','Diplomacia y consejo','p'],['mkt','Mercado','k'],['dsg','Diseñador de naves','b'],['log','Diario','l'],['vic','Victoria y gráficas','v'],['opt','Opciones','o'],
+ ['g','Cámara'],['up','Mover hacia arriba','w'],['down','Mover hacia abajo','s'],['left','Mover a la izquierda','a'],['right','Mover a la derecha','d'],['zin','Acercar','+'],['zout','Alejar','-'],
+ ['g','Vistas del mapa'],['l1','Vista política','1'],['l2','Vista de clima','2'],['l3','Vista de recursos','3'],['l4','Vista diplomática','4'],['l5','Vista de rasgos','5'],['l6','Vista de comercio','6']];
+const KDEF={};for(const [a,,k] of KACT)if(k!==undefined)KDEF[a]=k;
+let KEYS=Object.assign({},KDEF,(()=>{try{return JSON.parse(localStorage.getItem(KEYKEY))||{}}catch(e){return{}}})());
+const saveKeys=()=>{try{localStorage.setItem(KEYKEY,JSON.stringify(KEYS))}catch(e){}};
+const KNAMES={' ':'Espacio',enter:'Intro',tab:'Tab',escape:'Esc',arrowup:'↑',arrowdown:'↓',arrowleft:'←',arrowright:'→',backspace:'Retroceso',delete:'Supr',home:'Inicio',end:'Fin',pageup:'RePág',pagedown:'AvPág',insert:'Insert'};
+const keyLabel=k=>k==null||k===''?'—':KNAMES[k]||(k.length===1?k.toUpperCase():k[0].toUpperCase()+k.slice(1));
+const kn=a=>keyLabel(KEYS[a]);
+const keyAct=k=>{for(const a in KEYS)if(KEYS[a]===k)return a;return null};
+let keyCap=null;
+
 const SFXKEY='imperios-vacio-sfx';
 let sfxOn=(()=>{try{const d=JSON.parse(localStorage.getItem(SFXKEY));return d&&typeof d.on==='boolean'?d.on:true}catch(e){return true}})();
 let actx=null;
@@ -95,7 +112,7 @@ function playSfx(k){if(!sfxOn)return;try{
   const o=actx.createOscillator(),g=actx.createGain();
   o.type=type;o.frequency.setValueAtTime(f1,t+delay);
   if(f2&&f2!==f1)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+delay+dur);
-  g.gain.setValueAtTime(0.0001,t+delay);g.gain.linearRampToValueAtTime(vol,t+delay+.012);
+  vol*=UOPT.sfxV;g.gain.setValueAtTime(0.0001,t+delay);g.gain.linearRampToValueAtTime(vol,t+delay+.012);
   g.gain.exponentialRampToValueAtTime(0.0001,t+delay+dur);
   o.connect(g);g.connect(actx.destination);o.start(t+delay);o.stop(t+delay+dur+.02)};
  if(k==='click')tone(520,660,.04,'sine',.05);
@@ -114,12 +131,12 @@ function startMusic(){try{const AC=window.AudioContext||window.webkitAudioContex
  const t=actx.currentTime,g=actx.createGain(),flt=actx.createBiquadFilter(),o1=actx.createOscillator(),o2=actx.createOscillator(),lfo=actx.createOscillator(),lg=actx.createGain();
  flt.type='lowpass';flt.frequency.setValueAtTime(340,t);lfo.frequency.setValueAtTime(.07,t);lg.gain.setValueAtTime(140,t);lfo.connect(lg);lg.connect(flt.frequency);
  o1.type='sine';o1.frequency.setValueAtTime(65.41,t);o2.type='triangle';o2.frequency.setValueAtTime(98.0,t);
- g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+1.4);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045*UOPT.musV+.0001,t+1.4);
  o1.connect(flt);o2.connect(flt);flt.connect(g);g.connect(actx.destination);o1.start(t);o2.start(t);lfo.start(t);
  musNodes={o1,o2,lfo,g};
  const notes=[261.63,293.66,329.63,392,440,523.25];
  musTimer=setInterval(()=>{if(!musOn||!actx||document.hidden)return;try{const nt=actx.currentTime,o=actx.createOscillator(),ng=actx.createGain(),f=notes[Math.random()*notes.length|0];
-  o.type='sine';o.frequency.setValueAtTime(f,nt);ng.gain.setValueAtTime(.0001,nt);ng.gain.linearRampToValueAtTime(.022,nt+.6);ng.gain.exponentialRampToValueAtTime(.0001,nt+3.6);
+  o.type='sine';o.frequency.setValueAtTime(f,nt);ng.gain.setValueAtTime(.0001,nt);ng.gain.linearRampToValueAtTime(.022*UOPT.musV+.0001,nt+.6);ng.gain.exponentialRampToValueAtTime(.0001,nt+3.6);
   o.connect(ng);ng.connect(actx.destination);o.start(nt);o.stop(nt+3.7)}catch(e){}},4800)}catch(e){}}
 function renderMus(){const b=$('#bmus');if(!b)return;b.innerHTML=ico('mus');b.setAttribute('aria-pressed',musOn);b.title=musOn?'Pausar música ambiental':'Activar música ambiental espacial'}
 $('#bmus').onclick=()=>{musOn=!musOn;renderMus();if(musOn)startMusic();else stopMusic()};
@@ -137,19 +154,20 @@ function renderRail(){const r=$('#rail');if(!r)return;
  const wars=G.dip.filter(d=>d&&d.state==='war').length,cv=G.council&&G.council.vote&&G.council.vote.votes[0]==null;
  const cri=G.crisis&&G.crisis.active,bat=(G.battles||[]).some(b=>b.t>=G.turn-1&&!b.seen);
  const items=[
-  ['emp','pl','Imperio y colonias (tecla I)',''],
-  ['sci','sci','Ciencia y doctrina táctica (tecla C)',noRes?'r':''],
-  ['doc','doc','Doctrinas, Edictos y Reliquias (tecla T)',docOk?'c':''],
-  ['dip','flag','Diplomacia y Consejo Galáctico (tecla P)',wars?'r':cv?'w':''],
-  ['mkt','mkt','Mercado galáctico y comercio (tecla M)',G.market&&G.market.offer?'w':''],
-  ['log','turn','Diario de situaciones y registro (tecla L)',cri?'r':bat?'w':''],
-  ['vic','star','Victoria y gráficas (tecla V)','']
+  ['emp','pl','Imperio y colonias (tecla '+kn('emp')+')',''],
+  ['sci','sci','Ciencia y doctrina táctica (tecla '+kn('sci')+')',noRes?'r':''],
+  ['doc','doc','Doctrinas, Edictos y Reliquias (tecla '+kn('doc')+')',docOk?'c':''],
+  ['dip','flag','Diplomacia y Consejo Galáctico (tecla '+kn('dip')+')',wars?'r':cv?'w':''],
+  ['mkt','mkt','Mercado galáctico y comercio (tecla '+kn('mkt')+')',G.market&&G.market.offer?'w':''],
+  ['dsg','ship','Diseñador de naves: plantillas de naves de guerra (tecla '+kn('dsg')+')',''],
+  ['log','turn','Diario de situaciones y registro (tecla '+kn('log')+')',cri?'r':bat?'w':''],
+  ['vic','star','Victoria y gráficas (tecla '+kn('vic')+')','']
  ];
  r.innerHTML=items.map(([k,ic,ti,dt])=>`<button data-nav="${k}" class="${view===k?'on':''}" title="${ti}" aria-label="${ti}">${sico(ic)}${dt?`<span class="rdot${dt==='c'?'':' '+dt}"></span>`:''}</button>`).join('')+
   `<span class="rsep"></span><button data-a="find" title="Buscador galáctico (Ctrl+F)" aria-label="Buscador galáctico">${sico('find')}</button>`;
 }
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
- const tc=$('#tcrest');if(tc){tc.innerHTML=emblem(f.race,20);tc.style.borderColor=col(0);tc.title=RC(0).emp+' · Imperio (tecla I)'}
+ const tc=$('#tcrest');if(tc){tc.innerHTML=emblem(f.race,20);tc.style.borderColor=col(0);tc.title=RC(0).emp+' · Imperio (tecla '+kn('emp')+')'}
  const ot=$('#oturn');if(ot)ot.textContent='T'+G.turn;
  const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,upk=upkeep(0),net=inc-upk,oreR=mp.reduce((a,p)=>a+oreProd(p),0);
  const rs=f.res?`<span style="color:${TC[f.res]};display:inline-flex;align-items:center;gap:4px">${sico(f.res)}${TECH[f.res].n} ${f.tech[f.res]+1}</span>${rp>0?' · '+Math.max(1,Math.ceil((tcost(f.tech[f.res])-f.rp)/rp))+' t':''}`:'<span class="bad">elige investigación</span>';
@@ -172,7 +190,7 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
  const pr_=p=>{const upg=p.yard&&ss.some(s=>s.at===p.id&&upgradeDiff(s)>0),st_=stab(p);
   const bdg=(st_<40?'<span class="bad" title="Estabilidad baja">!</span>':'')+(p.exc||p.mega?'<span style="color:#f4c14e" title="Proyecto en curso">★</span>':'')+(p.terra?'<span class="good" title="Terraformando">✦</span>':'')+(upg?'<span class="good" title="Naves listas para modernizar">↑</span>':'')+(p.yard&&(p.queue&&p.queue.length)?`<span style="color:var(--ac)" title="En cola: ${p.queue.length}">Q${p.queue.length}</span>`:canBuildHere(p)?'<em title="Astillero libre">'+ico('ship')+'</em>':'');
   return `<button class="ol${sel&&sel.k==='p'&&sel.id===p.id?' on':''}" data-sp="${p.id}"><span class="nm">${dot(0)}${p.name}${p.spec?`<span class="sdot" style="background:${SPECS[p.spec].col}" title="Enfoque: ${SPECS[p.spec].n}"></span>`:''}</span><span class="mt">${bdg}${fmt(p.pop)}k</span></button>`};
- const sr=s=>`<button class="ol${ids.includes(s.id)?' on':''}" data-ss="${s.id}"><span class="nm">${shipSvg(s.type,col(0),18)}${s.name}</span><span class="mt">${s.dest!=null?(s.auto?'<span style="color:var(--ac)">auto</span> · ':'')+'→ '+P(s.dest).name+' · '+etaS(s)+'t':s.auto?'<span style="color:var(--ac)">explorando</span>':onGuard(s)?'en guardia':'<em>sin órdenes</em>'}</span></button>`;
+ const sr=s=>`<button class="ol${ids.includes(s.id)?' on':''}" data-ss="${s.id}"><span class="nm">${shipSvg(s.type,col(0),18)}${ctag(s.type)}${s.name}</span><span class="mt">${s.dest!=null?(s.auto?'<span style="color:var(--ac)">auto</span> · ':'')+'→ '+P(s.dest).name+' · '+etaS(s)+'t':s.auto?'<span style="color:var(--ac)">explorando</span>':onGuard(s)?'en guardia':'<em>sin órdenes</em>'}</span></button>`;
  // Civiles en filas individuales; naves de guerra agrupadas por órbita o destino
  const civ=ss.filter(s=>!T[s.type].atk).sort((a,b)=>(a.dest==null&&!onGuard(a)&&!a.auto?0:1)-(b.dest==null&&!onGuard(b)&&!b.auto?0:1));
  const wMap=new Map();
@@ -183,22 +201,22 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
   const s0=arr[0],idN=arr.filter(s=>s.dest==null&&!onGuard(s)).length,dsh=arr.find(s=>s.dest!=null);
   const stTxt=dsh?'→ '+P(dsh.dest).name+' · '+etaS(dsh)+'t':idN?`<em>${idN} sin órd.</em>`:'en guardia';
   const loc=s0.at!=null?' · '+P(s0.at).name:'';
-  return `<button class="ol${on?' on':''}" data-sg="${gids.join(',')}"><span class="nm">${shipSvg(best.type,col(0),18)}Flota (${arr.length})<small style="color:var(--dim)">${loc}</small></span><span class="mt">${stTxt}</span></button>`});
+  return `<button class="ol${on?' on':''}" data-sg="${gids.join(',')}"><span class="nm">${shipSvg(best.type,col(0),18)}Flota (${arr.length})${compTags(arr,2)}<small style="color:var(--dim)">${loc}</small></span><span class="mt">${stTxt}</span></button>`});
  const misBody=fold.mis?'':G.missions.map(m=>{const M=MIS[m.k],v=Math.max(0,Math.min(m.n,M.m()-m.base));return `<div class="mis"><span>${M.t(m.n)}</span><small>${v}/${m.n} · ${rTxt(m.r)}</small><div class="meter"><i style="width:${v/m.n*100}%"></i></div></div>`}).join('');
  const plBody=fold.pl?'':ps.map(pr_).join('');
  const flBody=fold.fl?'':(civ.map(sr).join('')+warRows.join('')||'<p class="note" style="padding:0 8px">Sin naves.</p>');
  $('#ol').innerHTML=`<button class="ofind" data-a="find"><span>Buscar planeta o flota…</span><kbd>Ctrl+F</kbd></button>`+oh('mis','Objetivos',(G.stats.mis||0)+' cumplidos')+misBody+oh('pl','Planetas',ps.length)+plBody+oh('fl','Flotas y naves',ss.length)+flBody}
 const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id)+(sel.k==='p'?plTab:''):'');
 function renderSide(){let h='';
- if(view==='sel'){if(sel&&sel.k==='p')h=planetHTML(P(sel.id));else{const ss=selShips();h=ss.length===1?shipHTML(ss[0]):ss.length?groupHTML(ss):''}if(!h)view=null}
- else if(view==='emp')h=empHTML();else if(view==='sci')h=sciHTML();else if(view==='doc')h=docHTML();else if(view==='log')h=logHTML();else if(view==='dip')h=dipHTML();else if(view==='mkt')h=marketHTML();else if(view==='vic')h=vicHTML();
+ if(view==='sel'){if(sel&&sel.k==='o'){const S=SY(Math.floor(sel.id/10));h=S&&S.ob&&S.ob[sel.id%10]?obHTML(S,sel.id%10):''}else if(sel&&sel.k==='p')h=planetHTML(P(sel.id));else{const ss=selShips();h=ss.length===1?shipHTML(ss[0]):ss.length?groupHTML(ss):''}if(!h)view=null}
+ else if(view==='emp')h=empHTML();else if(view==='sci')h=sciHTML();else if(view==='doc')h=docHTML();else if(view==='log')h=logHTML();else if(view==='dip')h=dipHTML();else if(view==='mkt')h=marketHTML();else if(view==='dsg')h=dsgHTML();else if(view==='vic')h=vicHTML();
  $('#side').hidden=!view;if(!view)return;
  const pane=$('#pane'),k=viewKey(),keep=pane.dataset.k===k?pane.scrollTop:0;pane.innerHTML=h;pane.scrollTop=keep;pane.dataset.k=k}
 const RESC={ore:'#e8c37a',fuel:'#6fd0ff'};
 const swc=c=>`<i style="background:${c}"></i>`;
 function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res','Recursos'],['dip','Diplo'],['feat','Rasgos'],['trade','Comercio']].map(([k,n])=>`<button data-lens="${k}" aria-pressed="${lens===k}" title="Vista del mapa: ${n}">${n}</button>`).join('');
  const lg=$('#lleg');lg.hidden=lens==='pol';
- lg.innerHTML=lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><span>${swc(col(0))}Suministro</span><small>Veta de mineral de cada planeta y zona donde tus naves no sufren desgaste</small>`
+ lg.innerHTML=lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><small>Veta de mineral de cada planeta</small>`
   :lens==='hab'?`<span>${swc('#7be08f')}Buena</span><span>${swc('#f4c14e')}Media</span><span>${swc('#ff7b6b')}Mala</span><small>Habitabilidad para tu especie</small>`
   :lens==='dip'?`<span>${swc(col(0))}Tuyo</span><span>${swc('#7be08f')}Paz</span><span>${swc('#ff6b5b')}Guerra</span><span>${swc('#ff9340')}Piratas</span><span>${swc('#d95bff')}Bestias</span><small>Relaciones diplomáticas y amenazas</small>`
   :lens==='trade'?(()=>{const tn=tradeNet(0);return `<span>${swc(col(0))}Ruta</span><span>${swc('#ff6b5b')}Cortada</span><span>${swc('#f4c14e')}Centro</span><small>+${fmt(tn.tot)} cr/turno de comercio interno${tn.mult>1?` (×${tn.mult.toFixed(1)} por acuerdos)`:''}${tn.cut?` · ${tn.cut} ruta${tn.cut>1?'s':''} cortada${tn.cut>1?'s':''}`:''}. Alcance de ${TRADE_R} desde la capital o una Lonja.</small>`})()
@@ -232,7 +250,7 @@ function staHTML(p){const sa=staAt(p),cst=c=>`${c.cr} cr${c.ore?' + '+c.ore+' mi
   return h+'</div>'}
  if(!(p.owner===0||(p.owner<0&&G.ships.some(s=>s.at===p.id&&s.owner===0&&!isSta(s)))))return '';
  const w=staWhy(p,0),c=staPay(p,0,STA_UP[1]);
- return `<h3>Estación orbital</h3><div class="tile sta"><b>Construir estación orbital</b><small>${p.owner===0?'Es una base fija en órbita: dispara a los enemigos que ataquen el planeta (casco 180, ataque 10 en nivel 1), amplía tus sensores y tu zona de suministro, y admite módulos: Baterías (más daño y casco), Muelle (repara naves), Radar o Lonja (comercio). Paga mantenimiento cada turno y no puede moverse.':'Puesto avanzado: reclama el sistema (nadie más podrá colonizarlo), amplía tus sensores y admite módulos. Sin mineral local, se paga en créditos.'} Tienes ${staCount(0)} de ${maxSta(0)} (una más por cada 4 planetas).</small><div class="btns"><button data-a="sta" ${w?'disabled':''}>${w&&w!=='Faltan recursos'?w:'Construir · '+cst(c)}</button></div></div>`}
+ return `<h3>Estación orbital</h3><div class="tile sta"><b>Construir estación orbital</b><small>${p.owner===0?'Es una base fija en órbita: dispara a los enemigos que ataquen el planeta (casco 180, ataque 10 en nivel 1), amplía tus sensores, y admite módulos: Baterías (más daño y casco), Muelle (repara naves), Radar o Lonja (comercio). Paga mantenimiento cada turno y no puede moverse.':'Puesto avanzado: reclama el sistema (nadie más podrá colonizarlo), amplía tus sensores y admite módulos. Sin mineral local, se paga en créditos.'} Tienes ${staCount(0)} de ${maxSta(0)} (una más por cada 4 planetas).</small><div class="btns"><button data-a="sta" ${w?'disabled':''}>${w&&w!=='Faltan recursos'?w:'Construir · '+cst(c)}</button></div></div>`}
 function surfHTML(p){const f=G.f[0],bi=p.bio&&BIOS[p.bio];if(!bi&&!(p.obs||[]).length&&!(p.errT>G.turn))return '';
  const cst=c=>`${c.cr} cr${c.ore?' + '+c.ore+' min':''}${c.cry?' + '+c.cry+' cristal':''}`;let h='<h3>Superficie</h3>';
  if(bi){const st=p.bioSt,bt=(a,lbl,c,why)=>{const ok=canBio(p,a);return `<button data-a="bio" data-k="${a}" ${ok?'':'disabled'} title="${ok?'':why||'Faltan recursos'}">${lbl} · ${cst(c)}</button>`};
@@ -277,32 +295,54 @@ function tile(p,k,n,d){const c=strCost(p.owner,k),lim=k==='def'?capDef(p):cap(p)
  const tot=m=>`${c.cr*m} cr${c.ore?' + '+c.ore*m+' min':''}`;
  const mx=full?0:Math.max(0,Math.min(lim-cur,c.cr>0?Math.floor(f.cr/c.cr):99,c.ore>0?Math.floor(p.ore/c.ore):99));
  return `<div class="tile bld"><span class="cnt">${cur}/${lim}</span><b>${n}</b><small>${d}${gain>0?` · cada una <b class="good" style="display:inline">+${gain.toFixed(1)} ${unit}</b>/turno`:''}</small><div class="meter"><i style="width:${Math.min(100,cur/lim*100)}%"></i></div><small class="bc">Coste: <span class="${crOk?'':'bad'}">${c.cr} cr</span>${c.ore?` + <span class="${oreOk?'':'bad'}">${c.ore} min</span>`:''}${why?`<br><span class="bad">${why}</span>`:''}</small><div class="btns"><button data-a="b" data-k="${k}" data-n="1" ${ok?'':'disabled'} title="Construir 1 por ${tot(1)}">+1</button><button data-a="b" data-k="${k}" data-n="5" ${ok?'':'disabled'} title="Construir hasta 5 (hasta ${tot(5)}, según lo que puedas pagar)">+5</button><button data-a="b" data-k="${k}" data-n="${mx}" ${mx>0?'':'disabled'} title="Construir todas las que puedas pagar y quepan: ${mx} por ${tot(mx)}">Máx</button></div></div>`}
-const lrow=s=>`<button class="lr" data-ss="${s.id}"><span style="display:flex;align-items:center;gap:8px">${shipSvg(s.type,col(s.owner),20)}${s.owner===0?s.name:T[s.type].n+' · '+(s.owner<0?NEUT[s.owner].n:RC(s.owner).n)}</span><small>${s.owner!==0?'':(s.adm?'★ ':'')+(rankOf(s)?RANKS[rankOf(s)].n.toLowerCase()+' · ':'')+(s.dest!=null?'→ '+P(s.dest).name:onGuard(s)?'en guardia':'sin órdenes')}</small></button>`;
+const lrow=s=>`<button class="lr" data-ss="${s.id}"><span style="display:flex;align-items:center;gap:8px">${shipSvg(s.type,col(s.owner),20)}${ctag(s.type)}${s.owner===0?s.name:T[s.type].n+' · '+(s.owner<0?NEUT[s.owner].n:RC(s.owner).n)}</span><small>${s.owner!==0?'':(s.adm?'★ ':'')+(rankOf(s)?RANKS[rankOf(s)].n.toLowerCase()+' · ':'')+(s.dest!=null?'→ '+P(s.dest).name:onGuard(s)?'en guardia':'sin órdenes')}</small></button>`;
 function orbitHTML(p){const ss=G.ships.filter(s=>s.at===p.id&&visS.has(s.id));if(!ss.length)return '';const mine=ss.filter(s=>s.owner===0);
  const upg=p.owner===0&&p.yard?mine.filter(s=>upgradeDiff(s)>0):[];
  const upgCost=upg.reduce((a,s)=>{const c=upgradeCost(s,p);return{cr:a.cr+c.cr,ore:a.ore+c.ore}},{cr:0,ore:0});
  const canAny=upg.some(s=>canAfford(p,upgradeCost(s,p)));
  return `<h3>En órbita</h3>${mine.length>1||upg.length?`<div class="acts" style="margin:0 0 6px">${mine.length>1?`<button data-a="selall" data-id="${p.id}">Seleccionar mis ${mine.length} naves</button>`:''}${new Set(mine.filter(s=>!isSta(s)).map(s=>s.grp||0)).size>1?`<button data-a="mergeorb" data-id="${p.id}" title="Junta en una sola flota todas tus naves en órbita">Unir flotas (${new Set(mine.filter(s=>!isSta(s)).map(s=>s.grp||0)).size})</button>`:''}${upg.length?`<button data-a="upgall" data-id="${p.id}" ${canAny?'':'disabled'}>Mejorar ${upg.length} nave${upg.length>1?'s':''} <small>${upgCost.cr} cr · ${upgCost.ore} min</small></button>`:''}</div>`:''}<div class="list">${ss.map(lrow).join('')}</div>`}
-function sendHTML(p){const mv=movers();if(!mv.length||mv.every(s=>s.at===p.id))return '';const tr=trip(mv,p);return `<div class="acts"><button class="pri" data-a="ctxmove" data-id="${p.id}">Enviar ${mv.length>1?'la flota':mv[0].name} aquí · ${tr.n} t</button></div>${!tr.ok?'<p class="note bad">Alguna nave no tiene ruta hasta aquí.</p>':!tr.sup?'<p class="note bad">Fuera de tu zona de suministro: las naves sufrirán desgaste.</p>':''}`}
-const SHIPD={exp:'Explora y revela planetas. Sin armas: huye del combate.',col:'Lleva colonos para fundar colonias en mundos libres.',car:'Transporta colonos o mineral entre planetas.',tro:'Ocupa planetas poblados enemigos (hacen falta varios). Sin armas.',fra:'Guerra ligera: barata y rápida. Escolta y caza piratas.',cru:'Guerra media: buen equilibrio de casco y ataque.',des:'Guerra pesada: mucho daño y bastante velocidad.',aco:'Buque insignia: casco y daño enormes, pero lento y muy caro.'};
-function shipCard(p,id,q,qFull){const t=T[id],s=st(id,0),c=shipCost(p,id),u=unl(0,id),f=G.f[0],upk=upkOf({type:id,owner:0});
- const now=u&&canBuildHere(p)&&!q.length&&canAfford(p,c),canQ=u&&!now&&!qFull,why=!u?'Requiere '+reqTxt(id):!canBuildHere(p)?'Límite de naves de este turno: se pondrá en cola':f.cr<c.cr&&p.ore<c.ore?'Faltan créditos y mineral':f.cr<c.cr?'Faltan créditos':p.ore<c.ore?'Faltan minerales':(f.cry||0)<(c.cry||0)?'Faltan cristales':'';
+function sendHTML(p){const mv=movers();if(!mv.length||mv.every(s=>s.at===p.id))return '';const tr=trip(mv,p);return `<div class="acts"><button class="pri" data-a="ctxmove" data-id="${p.id}">Enviar ${mv.length>1?'la flota':mv[0].name} aquí · ${tr.n} t</button></div>${!tr.ok?'<p class="note bad">Alguna nave no tiene ruta hasta aquí.</p>':''}`}
+const SHIPD={exp:'Explora y revela planetas. Sin armas: huye del combate.',col:'Lleva colonos para fundar colonias en mundos libres.',car:'Transporta colonos o mineral entre planetas.',tro:'Lleva un ejército de asalto: desembárcalo en un planeta enemigo sin defensas orbitales para invadirlo, o úsalo para reforzar la guarnición de uno tuyo. Sin armas.',fra:'Guerra ligera: barata y rápida. Escolta y caza piratas.',cru:'Guerra media: buen equilibrio de casco y ataque.',des:'Guerra pesada: mucho daño y bastante velocidad.',aco:'Buque insignia: casco y daño enormes, pero lento y muy caro.'};
+function shipCard(p,key,q,qFull){const id=kType(key),tp=kTpl(0,key),t=T[id],s=st(id,0,null,tp),c=shipCost(p,key),u=unl(0,key),f=G.f[0],upk=upkOf({type:id,owner:0});
+ const now=u&&canBuildHere(p)&&!q.length&&canAfford(p,c),canQ=u&&!now&&!qFull,why=!u?(unl(0,id)?'Algún componente aún no está investigado':'Requiere '+reqTxt(id)):!canBuildHere(p)?'Límite de naves de este turno: se pondrá en cola':f.cr<c.cr&&p.ore<c.ore?'Faltan créditos y mineral':f.cr<c.cr?'Faltan créditos':p.ore<c.ore?'Faltan minerales':(f.cry||0)<(c.cry||0)?'Faltan cristales':'';
  const act=now?'Construir ahora':canQ?(why||'Poner en cola'):'Cola llena';
- return `<button class="shc${u?'':' lock'}" data-a="ship" data-id="${id}" ${now||canQ?'':'disabled'}><span class="shi">${shipSvg(id,u?col(0):'#56607a',34)}</span><span class="shb"><b>${t.n}</b><small>${SHIPD[id]||''}</small>`+
+ return `<button class="shc${u?'':' lock'}" data-a="ship" data-id="${key}" ${now||canQ?'':'disabled'}><span class="shi">${shipSvg(id,u?col(0):'#56607a',34)}</span><span class="shb"><b>${tp?escH(tp.n):t.n} ${ctag(id)}</b><small>${tp?T[id].n+' · '+dsTxt(tp):SHIPD[id]||''}</small>`+
   (u?`<span class="shs"><span title="Daño por ronda de combate (hasta 10 rondas por batalla)">${t.atk?'⚔ Daño <b>'+s.atk+'</b>':'⚔ Sin armas'}</span><span title="Puntos de casco">♥ Casco <b>${s.hp}</b></span><span title="Alcance por turno">➤ Vel. <b>${s.spd}</b></span>${t.cargo?`<span>▣ Bodega <b>${t.cargo}</b></span>`:`<span>◎ Sensores <b>${s.scan}</b></span>`}</span>
-  <span class="shp"><span class="${f.cr>=c.cr?'':'bad'}">${c.cr} cr</span><span class="${p.ore>=c.ore?'':'bad'}">${c.ore} min</span>${c.cry?`<span class="${(f.cry||0)>=c.cry?'':'bad'}">${c.cry} cristal</span>`:''}<small>mant. ${upk.toFixed(1)} cr/t</small><em>${act}</em></span>`:`<span class="shp"><small>Requiere ${reqTxt(id)}</small></span>`)+`</span></button>`}
+  <span class="shp"><span class="${f.cr>=c.cr?'':'bad'}">${c.cr} cr</span><span class="${p.ore>=c.ore?'':'bad'}">${c.ore} min</span>${c.cry?`<span class="${(f.cry||0)>=c.cry?'':'bad'}">${c.cry} cristal</span>`:''}<small>mant. ${upk.toFixed(1)} cr/t</small><em>${act}</em></span>`:`<span class="shp"><small>${why}</small></span>`)+`</span></button>`}
+// invasión: guarnición, desembarco y combate terrestre en el panel del planeta
+function invHTML(p){if(p.owner<0||isGas(p))return '';const o=p.owner,vis=o===0||inR.has(p.id)||(p.gb&&p.gb.o===0);if(!vis&&!G.known[p.id])return '';
+ const gar=garOf(p),mx=garMax(p);
+ if(p.gb){const g=p.gb,mine=g.o===0,tot=Math.max(1,g.str+p.gar),odds=invOdds(g.str,p.gar*GAR_FORT);
+  return `<div class="tech warb" style="margin-top:10px"><div class="th"><b>Combate terrestre · turno ${g.r+1}</b><span class="${(mine?odds==='desfavorable':odds!=='desfavorable')?'bad':'good'}">${mine?odds:o===0?'te invaden':odds}</span></div>
+   <div class="gbar"><i style="width:${g.str/tot*100}%;background:${col(g.o)}"></i><i style="background:${col(o)}"></i></div>
+   <div class="ml"><span>${mine?'Tus tropas':'Invasores ('+RC(g.o).n+')'} <b>${Math.round(g.str)}</b> <small>de ${Math.round(g.a0)}</small></span><span>Guarnición <b>${Math.round(p.gar)}</b>${o===0?'':' ('+RC(o).n+')'}</span></div>
+   <p class="note" style="margin:4px 0 0">${mine?'Los combates siguen cada turno hasta que caiga la guarnición o tus tropas. Desembarcar más transportes refuerza el asalto. La población sufre bajas mientras dura.':'Tu guarnición resiste con ventaja de atrincheramiento. Trae transportes de tropas a la órbita para reforzarla.'}</p>
+   ${(()=>{const ts=troopsAt(p,0);if(!ts.length)return '';return mine?`<div class="acts"><button class="pri" data-a="land" data-id="${p.id}" ${landWhy(p,0)?'disabled':''}>Reforzar el asalto <small>+${ts.length*armyStr(0)}</small></button></div>`:o===0?`<div class="acts"><button class="pri" data-a="garinf" data-id="${p.id}">Reforzar la guarnición <small>+${ts.length*armyStr(0)}</small></button></div>`:''})()}</div>`}
+ if(p.pop<25)return '';
+ if(o===0){const ts=troopsAt(p,0);
+  return `<div class="tech" style="margin-top:10px"><div class="th"><b>Guarnición</b><span>${gar} / ${mx}</span></div><div class="meter"><i style="width:${Math.min(100,gar/Math.max(1,mx)*100)}%"></i></div>
+   <p class="note" style="margin:4px 0 0">Las tropas que defienden el planeta de una invasión. Crecen con la población, las defensas y la Ingeniería, y se recuperan un 10 % por turno; un asedio enemigo las desgasta.</p>
+   ${ts.length?`<div class="acts"><button data-a="garinf" data-id="${p.id}">Reforzar con ${ts.length} transporte${ts.length>1?'s':''} <small>+${ts.length*armyStr(0)}</small></button></div>`:''}</div>`}
+ if(!hostile(0,o))return `<div class="kv" style="margin-top:8px"><div><small>Guarnición</small><b>${gar}</b></div></div>`;
+ const ts=troopsAt(p,0),str=ts.length*armyStr(0),why=landWhy(p,0),need=troopsNeed(p,0);
+ const msg={def:`Destruye primero sus defensas orbitales (quedan ${Math.ceil(p.def)}).`,flota:'Hay naves de guerra enemigas en órbita: derrótalas primero.',tropas:`Trae transportes de tropas a la órbita: cada uno aporta ${armyStr(0)} de fuerza y necesitas unos ${need}.`,otro:'Otro imperio ya combate en su superficie.'}[why]||'';
+ return `<div class="tech warb" style="margin-top:10px"><div class="th"><b>Invasión</b><span>Guarnición ${gar}${besieged(p)?' · bombardeada':''}</span></div>
+  <div class="kv"><div><small>Tus tropas en órbita</small><b>${ts.length?ts.length+' · fuerza '+str:'ninguna'}</b></div><div><small>Pronóstico</small><b class="${!str?'':invOdds(str,gar*GAR_FORT)==='desfavorable'?'bad':invOdds(str,gar*GAR_FORT)==='igualada'?'':'good'}">${str?invOdds(str,gar*GAR_FORT):'—'}</b></div></div>
+  ${msg?`<p class="note" style="margin:6px 0 0">${msg}</p>`:''}
+  <p class="note" style="margin:4px 0 0">Pon tus naves de guerra en postura de <b>asedio</b> para bombardear la guarnición antes de desembarcar.</p>
+  <div class="acts"><button class="pri" data-a="land" data-id="${p.id}" ${why?'disabled':''}>Desembarcar tropas${str?` <small>fuerza ${str} vs ${gar}</small>`:''}</button></div></div>`}
 function planetHTML(p){
  const own=p.owner===0,k=G.known[p.id],o=own?0:k?k.o:null,pt=PTYPES[p.ptype]||PTYPES.continental;
  if(!own&&!k){
   return `<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${dot(-1)}Sistema sin explorar</p></div></div>${sysNavHTML(p)}${sendHTML(p)}
   <div class="tech" style="margin-top:12px"><b>Datos desconocidos</b><p class="note" style="margin:4px 0 0">El tipo de mundo, su habitabilidad, su veta de mineral y posibles rasgos permanecen ocultos hasta que entre en el alcance de tus sensores.</p><p class="note" style="margin:6px 0 0">Envía un <b>Explorador</b> (o activa su <i>Exploración automática</i>) para cartografiar este sector.</p></div>${orbitHTML(p)}`}
  if(!own){const ownerTxt=isGas(p)?'Gigante gaseoso · no habitable':o<0?'Sin colonizar':emp(o)+' · '+RC(o).n;
-  return `<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${dot(o)}${ownerTxt}</p></div></div>${sysNavHTML(p)}${sendHTML(p)}${featBadges(p)}${isGas(p)?`<div class="kv" style="margin-top:8px"><div><small>Suministro</small><b>Sí, en órbita</b></div><div><small>Habitabilidad</small><b class="bad">No habitable</b></div></div><p class="note">Cualquier nave en órbita de un gigante gaseoso está abastecida y no sufre desgaste, aunque esté lejos de tus planetas.${G.visited[p.id]&&p.dCry>0?` Rico en cristal (${fmt(p.dCry)}): una estación con módulo Colector extrae +${CRY_COL} por turno.`:''}${!G.visited[p.id]?' Sin visitar: puede esconder una anomalía.':''}</p>`:`${tempBar(p)}
-  <div class="kv" style="margin-top:12px"><div><small>Población máx. para ti</small><b>${maxPop(p,0)}k</b></div><div><small>Veta de mineral</small><b>${fmt(p.dOre)}</b></div>${G.visited[p.id]&&p.dCry>0?`<div><small>Veta de cristal</small><b>${fmt(p.dCry)}</b></div>`:''}${k&&k.o>=0?`<div><small>Población</small><b>${k.pop}k</b></div><div><small>Defensas</small><b>${k.def}</b></div><div><small>Tropas para ocuparlo</small><b>${troopsNeed({pop:k.pop})?troopsNeed({pop:k.pop})+' transporte'+(troopsNeed({pop:k.pop})>1?'s':''):'ninguna'}</b></div>`:''}</div>${besieged(p)&&inR.has(p.id)?'<p class="note bad">Bajo asedio: produce la mitad y pierde población.</p>':''}
+  return `<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${dot(o)}${ownerTxt}</p></div></div>${sysNavHTML(p)}${sendHTML(p)}${featBadges(p)}${isGas(p)?`<div class="kv" style="margin-top:8px"><div><small>Habitabilidad</small><b class="bad">No habitable</b></div></div><p class="note">No se puede colonizar, pero sí reclamar con una estación orbital.${G.visited[p.id]&&p.dCry>0?` Rico en cristal (${fmt(p.dCry)}): una estación con módulo Colector extrae +${CRY_COL} por turno.`:''}${!G.visited[p.id]?' Sin visitar: puede esconder una anomalía.':''}</p>`:`${tempBar(p)}
+  <div class="kv" style="margin-top:12px"><div><small>Población máx. para ti</small><b>${maxPop(p,0)}k</b></div><div><small>Veta de mineral</small><b>${fmt(p.dOre)}</b></div>${G.visited[p.id]&&p.dCry>0?`<div><small>Veta de cristal</small><b>${fmt(p.dCry)}</b></div>`:''}${k&&k.o>=0?`<div><small>Población</small><b>${k.pop}k</b></div><div><small>Defensas</small><b>${k.def}</b></div>`:''}</div>${k&&k.o>=0?invHTML(p):''}${besieged(p)&&inR.has(p.id)?'<p class="note bad">Bajo asedio: produce la mitad y pierde población.</p>':''}
   <p class="note">${inR.has(p.id)?'Bajo la vigilancia de tus sensores.':'Datos del turno '+k.t+'.'}${!G.visited[p.id]&&k.o<0?' Sin visitar: puede esconder rasgos o anomalías.':''}${k.o<0?' Lleva un colonizador con colonos para fundar una colonia.':''}</p>`}${staHTML(p)}${orbitHTML(p)}`}
  const g=growth(p)*100,mp=maxPop(p),st_=stab(p),stLbl=st_>=75?'Próspero (+10 % prod.)':st_>=40?'Estable':st_>=25?'Inestable (−20 % prod.)':'¡Disturbios! (−20 % prod.)',stCls=st_>=75?'good':st_<40?'bad':'';
  const head=(besieged(p)?'<p class="note bad" style="margin:0 0 8px">⚠ Bajo asedio: produce la mitad, pierde población y edificios. Envía naves de guerra para romperlo.</p>':'')+`<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}<button class="renb" data-a="renp" data-id="${p.id}" title="Renombrar planeta">✎</button></h2><p class="sub">${pt.n}${p.spec?' · '+SPECS[p.spec].n.toLowerCase():''}${p.yard&&p.spec!=='astillero'?' · astillero':''}${p.terra?' · terraformando':''}</p></div></div>${sysNavHTML(p)}${sendHTML(p)}`;
- const resumen=`${yields(p)}${featBadges(p)}
+ const resumen=`${yields(p)}${featBadges(p)}${invHTML(p)}
  <div class="ml"><span>Población ${fmt(p.pop)}k de ${mp}k</span><span>${g>0?'+':''}${g.toFixed(1)} % por turno</span></div><div class="meter"><i style="width:${Math.min(100,p.pop/mp*100)}%"></i></div>
  <div class="ml" style="margin-top:8px"><span>Estabilidad <b>${st_} %</b></span><span class="${stCls}">${stLbl}</span></div><div class="meter"><i style="width:${st_}%;background:${st_>=75?'var(--ok)':st_<40?'var(--bad)':'var(--warn)'}"></i></div>
  ${tempBar(p)}
@@ -315,15 +355,83 @@ function planetHTML(p){
  let ast=`<h3>Astillero${p.yard&&!canBuildHere(p)?` · límite alcanzado (${p.built|0}/${buildLim(p)} este turno)`:p.yard&&buildLim(p)>1?` · Megaastillero (${p.built|0}/2 este turno)`:''}</h3>`;
  if(!p.yard)ast+=`<div class="tile"><b>Construir astillero</b><small>Permite botar una nave por turno. Sin astillero no puedes construir ni mejorar naves aquí. · ${COST.yard.cr} cr + ${COST.yard.ore} min</small><div class="btns"><button data-a="yard" ${canAfford(p,COST.yard)?'':'disabled'}>Construir</button></div></div>`;
  else{const q=p.queue||[],qFull=q.length>=8,fcr=G.f[0].cr;
-  ast+=`<p class="note" style="margin:0 0 8px">Tienes <b>${fmt(fcr)} cr</b> y <b>${fmt(p.ore)} min</b> en este planeta. El mantenimiento solo se paga por las naves que superen tu capacidad naval (${navCap(0)}); las estaciones pagan siempre.</p><div class="shl">${BUILDABLE.map(id=>shipCard(p,id,q,qFull)).join('')}</div>`;
-  if(p.lastShip&&unl(0,p.lastShip))ast+=`<div class="acts" style="margin-top:8px"><button data-a="qrep" ${qFull&&(!canBuildHere(p)||!canAfford(p,shipCost(p,p.lastShip)))?'disabled':''}>Repetir último (${T[p.lastShip].n})</button>${q.length>1?'<button data-a="qclr">Vaciar cola</button>':''}</div>`;
-  if(q.length)ast+=`<h3>Cola de construcción (${q.length}/8)</h3><div class="qlist">${q.map((k,i)=>{const c=shipCost(p,k);return `<div class="qi"><span><small style="color:var(--dim)">#${i+1}</small>${shipSvg(k,col(0),18)}<b>${T[k].n}</b> <small style="color:var(--dim)">${c.cr} cr · ${c.ore} min${c.cry?' · '+c.cry+' cristal':''}</small></span><button data-a="qdel" data-i="${i}" aria-label="Quitar de la cola">×</button></div>`}).join('')}</div>`}
+  ast+=`<p class="note" style="margin:0 0 8px">Tienes <b>${fmt(fcr)} cr</b> y <b>${fmt(p.ore)} min</b> en este planeta. El mantenimiento solo se paga por las naves que superen tu capacidad naval (${navCap(0)}); las estaciones pagan siempre.</p>${(()=>{const tp=(G.f[0].tpls||[]);return `<h3>Tus plantillas</h3>${tp.length?`<div class="shl">${tp.map(t=>shipCard(p,t.h+'@'+t.id,q,qFull)).join('')}</div>`:'<p class="note">Aún no tienes plantillas de naves de guerra.</p>'}<div class="acts" style="margin:6px 0 4px"><button data-v="dsg">Abrir el diseñador de naves (${kn('dsg')})</button></div><h3>Diseños estándar</h3>`})()}<div class="shl">${BUILDABLE.map(id=>shipCard(p,id,q,qFull)).join('')}</div>`;
+  if(p.lastShip&&unl(0,p.lastShip))ast+=`<div class="acts" style="margin-top:8px"><button data-a="qrep" ${qFull&&(!canBuildHere(p)||!canAfford(p,shipCost(p,p.lastShip)))?'disabled':''}>Repetir último (${escH(kName(0,p.lastShip))})</button>${q.length>1?'<button data-a="qclr">Vaciar cola</button>':''}</div>`;
+  if(q.length)ast+=`<h3>Cola de construcción (${q.length}/8)</h3><div class="qlist">${q.map((k,i)=>{const c=shipCost(p,k);return `<div class="qi"><span><small style="color:var(--dim)">#${i+1}</small>${shipSvg(kType(k),col(0),18)}<b>${escH(kName(0,k))}</b> <small style="color:var(--dim)">${c.cr} cr · ${c.ore} min${c.cry?' · '+c.cry+' cristal':''}</small></span><button data-a="qdel" data-i="${i}" aria-label="Quitar de la cola">×</button></div>`}).join('')}</div>`}
  const mas=surfHTML(p)+excHTML(p)+terraHTML(p)+megaHTML(p)+gateHTML(p);
  const tabs=[['res','Resumen',resumen],['edi','Edificios',edif],['ast','Astillero'+(p.queue&&p.queue.length?' ('+p.queue.length+')':''),ast],['mas','Más'+(mas?'':''),mas||'<p class="note">Este planeta no tiene superficie especial, ruinas ni proyectos disponibles ahora mismo. Los megaproyectos aparecen cuando tienes astillero y suficiente ciencia.</p>']];
  if(!tabs.some(t=>t[0]===plTab))plTab='res';
  return head+`<div class="tabs ptabs">${tabs.map(([k,n])=>`<button data-ptab="${k}" aria-pressed="${plTab===k}">${n}</button>`).join('')}</div>`+tabs.find(t=>t[0]===plTab)[2]}
-function shipHead(type,c,title,sub){return `<div class="hd"><div style="width:56px;height:56px;display:grid;place-items:center;background:var(--pan2);border-radius:12px;flex:none">${shipSvg(type,c,44)}</div><div><h2>${title}</h2><p class="sub">${sub}</p></div></div>`}
-function upgGains(s){const x=shSt(s),nx=st(s.type,s.owner),g=[];
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// clase y función de cada nave: etiqueta corta y color por función (guerra, tropas, civil)
+const SHAB={exp:'EXP',col:'COL',car:'CAR',tro:'TRO',fra:'FRA',cru:'CRU',des:'DES',aco:'ACO',est:'EST'};
+const roleOf=t=>T[t].troop&&!T[t].atk?'tro':T[t].atk?'war':'civ';
+const ROLEN={war:'Nave de guerra',tro:'Tropas de invasión',civ:'Nave civil'},ROLEC={war:'#ff8a70',tro:'#ffb347',civ:'#8fb8dc'};
+const shAb=t=>SHAB[t]||(T[t].special?'ESP':'···');
+const ctag=(t,n)=>`<span class="ctag r-${roleOf(t)}" title="${T[t].n} · ${ROLEN[roleOf(t)].toLowerCase()}">${n>1?n+' ':''}${shAb(t)}</span>`;
+const shKey=s=>s.ds&&s.ds.tid!=null&&tplOf(s.owner,s.ds.tid)?s.type+'@'+s.ds.tid:s.type;
+function compTags(arr,max=3){const m={};for(const s of arr)m[s.type]=(m[s.type]||0)+1;const e=Object.entries(m).sort((a,b)=>T[b[0]].hp-T[a[0]].hp);
+ return e.slice(0,max).map(([k,n])=>ctag(k,n)).join('')+(e.length>max?'<span class="ctag">+'+(e.length-max)+'</span>':'')}
+function compTxt(arr,max=2){const m={};for(const s of arr)m[s.type]=(m[s.type]||0)+1;const e=Object.entries(m).sort((a,b)=>T[b[0]].hp-T[a[0]].hp);
+ return{t:e.slice(0,max).map(([k,n])=>(n>1?n+' ':'')+shAb(k)).join(' · ')+(e.length>max?' +':''),r:roleOf(e[0][0])}}
+// resumen de los componentes de un diseño
+function dsTxt(ds){if(!ds)return '';const cnt=a=>{const m={};for(const k of a)if(k)m[k]=(m[k]||0)+1;return Object.entries(m).map(([k,n])=>COMP[k].n+(n>1?' ×'+n:''))};
+ return [...cnt(ds.w),...cnt(ds.d),...cnt(ds.a||[])].join(' · ')}
+const reqC=k=>Object.entries(COMP[k].req||{}).map(([b,l])=>TECH[b].n+' '+l).join(' y ');
+/* ---------- diseñador de naves ---------- */
+let DSG=null;
+function dsgEdit(t){DSG=JSON.parse(JSON.stringify(t))}
+function dsgHull(h){const H=HULLS[h],lo=loadoutOf(0),old=DSG||{};const keep=(arr,n,def)=>Array.from({length:n},(_,i)=>arr&&arr[i]!==undefined?arr[i]:def);
+ const nm=!old.n||Object.values(T).some(t=>old.n===t.n||old.n===t.n+' estándar')?T[h].n:old.n;
+ DSG={id:old.id,n:nm,h,w:keep(old.w,H.w,lo.w),d:keep(old.d,H.d,lo.d),a:keep(old.a,H.a,null)}}
+// iconos de componentes (trazo, caja de 16)
+const CICO={laser:'<path d="M2 8h9"/><path d="M11 5.5 14 8l-3 2.5"/><circle cx="2.5" cy="8" r="1.2"/>',cinetica:'<rect x="2" y="6" width="8" height="4" rx="1"/><path d="M10 6.5c3 0 4 1.5 4 1.5s-1 1.5-4 1.5"/><path d="M4 4v1.5M4 10.5V12"/>',
+ misil:'<path d="M3 11 10 4l2 0 0 2-7 7z"/><path d="M3 11l-1 3 3-1M6 6 4 5.5M10 10l.5 2"/>',lanza:'<path d="M9 1.5 4 9h4l-1 5.5L12 7H8z"/>',
+ escudo:'<path d="M8 1.8 13.5 4v3.6c0 3.3-2.4 5.4-5.5 6.6C4.9 13 2.5 10.9 2.5 7.6V4z"/>',blindaje:'<rect x="2.5" y="2.5" width="11" height="11" rx="1"/><path d="M2.5 6.2h11M2.5 9.8h11M6.2 2.5v3.7M9.8 6.2v3.6M6.2 9.8v3.7"/>',
+ punto:'<circle cx="8" cy="8" r="4.5"/><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3"/><circle cx="8" cy="8" r=".9"/>',placas:'<path d="M2 5.5 8 3l6 2.5-6 2.5z"/><path d="M2 8.2 8 10.7l6-2.5"/><path d="M2 10.9 8 13.4l6-2.5"/>',
+ motor:'<path d="M5 3h6v6l-3 2-3-2z"/><path d="M6.5 12.5 8 15l1.5-2.5"/>',sensor:'<path d="M3 13a7 7 0 0 1 0-10"/><path d="M5.5 10.5a3.5 3.5 0 0 1 0-5"/><circle cx="9" cy="8" r="1.4"/><path d="M9 8l5-4"/>',
+ tiro:'<circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2.2"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/>',nano:'<path d="M10.5 2.5a3 3 0 0 0-3.6 3.9L2.5 10.8l2.7 2.7 4.4-4.4a3 3 0 0 0 3.9-3.6l-1.9 1.9-1.6-.4-.4-1.6z"/>'};
+const cico=(k,s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CICO[k]||'<circle cx="8" cy="8" r="2" />'}</svg>`;
+const SLOTN={w:'Arma',d:'Defensa',a:'Auxiliar'},SHORTC={laser:'Láser',cinetica:'Cinético',misil:'Misiles',lanza:'Lanza',escudo:'Escudos',blindaje:'Blindaje',punto:'P. defensa',placas:'Placas',motor:'Motor',sensor:'Sensores',tiro:'Tiro',nano:'Nanorrep.'};
+let DSGS='w:0';
+const cCost=k=>{const c=COMP[k].c;if(!c)return 'sin coste extra';return ['cr','ore','cry'].filter(x=>c[x]).map(x=>'+'+c[x]+' '+({cr:'cr',ore:'min',cry:'cristal'})[x]).join(' · ')+' por ranura'};
+// barra de estadística con marca del diseño estándar
+function sBar(lbl,v,b,mx,ic){const pct=Math.min(100,v/mx*100),bp=Math.min(100,b/mx*100),dv=v-b;
+ return `<div class="sbar"><div class="sl"><span>${ic} ${lbl}</span><b>${v}${dv?` <small class="${dv>0?'good':'bad'}">${dv>0?'+':''}${dv}</small>`:''}</b></div><div class="st"><i style="width:${pct}%"></i><em style="left:${bp}%" title="Estándar: ${b}"></em></div></div>`}
+function dsgHTML(){const f=G.f[0],tp=f.tpls||[],hp=homeP()||myP()[0],hulls=Object.keys(HULLS);
+ let h=`<div class="dsgh"><div><h2>Diseñador de naves</h2><p class="sub">Plantillas de naves de guerra · ${tp.length}/${DSG_MAX}</p></div></div>`;
+ if(!DSG){
+  h+=`<p class="note" style="margin:0 0 12px">Elige un casco y equipa sus ranuras: las <b class="kw">armas</b> deciden el daño y su tipo, las <b class="kd">defensas</b> el casco y qué armas resisten, y los <b class="ka">auxiliares</b> dan ventajas especiales. Tus plantillas aparecen en el Astillero de cada planeta.</p>`;
+  h+=`<div class="tplg">${tp.map(t=>{const s=st(t.h,0,null,t),ok=unl(0,t.h+'@'+t.id),mx=st('aco',0).atk*1.5;
+   return `<div class="tplc${ok?'':' lock'}"><div class="tpa">${shipSvg(t.h,ok?col(0):'#56607a',62)}</div><b>${escH(t.n)}</b><span class="tps">${ctag(t.h)}${T[t.h].n}</span>
+    <div class="tpl3">${[...t.w,...t.d,...t.a.filter(Boolean)].map(k=>`<span class="cpi k${COMP[k].s}" title="${COMP[k].n}">${cico(k,12)}</span>`).join('')}</div>
+    <small>⚔ ${s.atk} · ♥ ${s.hp} · ➤ ${s.spd}</small>${ok?'':`<small class="bad">${unl(0,t.h)?'Componente sin investigar':'Requiere '+reqTxt(t.h)}</small>`}
+    <div class="tpb"><button data-a="dsgedit" data-id="${t.id}">Editar</button><button data-a="dsgdup" data-id="${t.id}" title="Duplicar" ${tp.length>=DSG_MAX?'disabled':''}>⧉</button><button data-a="dsgdel" data-id="${t.id}" title="Borrar plantilla" aria-label="Borrar">×</button></div></div>`}).join('')}
+   ${hulls.map(k=>{const u=unl(0,k),H=HULLS[k];return `<button class="tplc tnew${u?'':' lock'}" data-a="dsgnew" data-k="${k}" ${u&&tp.length<DSG_MAX?'':'disabled'}><div class="tpa">${shipSvg(k,u?col(0):'#56607a',54)}</div><b>+ Nuevo ${T[k].n.toLowerCase()}</b><small>${u?`${H.w} armas · ${H.d} defensas · ${H.a} aux.`:'Requiere '+reqTxt(k)}</small></button>`}).join('')}</div>`;
+  if(tp.length>=DSG_MAX)h+=`<p class="note">Has llegado al máximo de ${DSG_MAX} plantillas: borra alguna para crear otra.</p>`;
+  return h}
+ const d=DSG,H=HULLS[d.h],s=st(d.h,0,null,d),s0=st(d.h,0),c=hp?shipCostD(hp,d.h,d):{cr:0,ore:0,cry:0},c0=hp?shipCostD(hp,d.h,null):c;
+ if(!/^[wda]:\d+$/.test(DSGS)||!d[DSGS[0]]||+DSGS.slice(2)>=d[DSGS[0]].length)DSGS='w:0';
+ const [sk,si]=[DSGS[0],+DSGS.slice(2)],cur=d[sk][si];
+ const sock=(k,i)=>{const v=d[k][i],on=DSGS===k+':'+i;return `<button class="sock k${k}${on?' on':''}${v?'':' empty'}" data-a="dsgslot" data-k="${k}:${i}" title="${SLOTN[k]} ${i+1}: ${v?COMP[v].n:'vacía'}">${v?cico(v,18):'<span>+</span>'}<small>${v?SHORTC[v]:'Vacía'}</small></button>`};
+ const mxS={atk:st('aco',0).atk*1.6,hp:st('aco',0).hp*1.5,spd:Math.max(...hulls.map(k=>st(k,0).spd))*1.25,scan:st('aco',0).scan*1.6};
+ const wm=mixOf([{type:d.h,owner:0,lv:null,ds:d,hp:1}],0,'w');
+ h+=`<div class="dsge">
+  <input class="dsgn" type="text" maxlength="28" value="${escH(d.n)}" data-dsn="1" aria-label="Nombre de la plantilla" placeholder="Nombre de la plantilla">
+  <div class="hullt">${hulls.map(k=>`<button data-a="dsghull" data-k="${k}" aria-pressed="${d.h===k}" ${unl(0,k)?'':'disabled'} title="${unl(0,k)?T[k].n:'Requiere '+reqTxt(k)}">${shipSvg(k,d.h===k?col(0):unl(0,k)?'#8fb0c4':'#56607a',26)}<small>${T[k].n}</small></button>`).join('')}</div>
+  <div class="bp"><div class="bpr"><span class="bpl kw">Armas</span>${d.w.map((_,i)=>sock('w',i)).join('')}</div>
+   <div class="bps">${shipSvg(d.h,col(0),d.h==='aco'?150:d.h==='des'?138:d.h==='cru'?126:104)}<div class="bpa"><span class="bpl ka">Aux.</span>${d.a.map((_,i)=>sock('a',i)).join('')}</div></div>
+   <div class="bpr"><span class="bpl kd">Defensas</span>${d.d.map((_,i)=>sock('d',i)).join('')}</div></div>
+  <div class="cpk"><div class="cph"><b>${SLOTN[sk]} ${si+1}</b><small>elige un componente</small></div><div class="cpg">
+   ${sk==='a'?`<button class="cpc${!cur?' on':''}" data-a="dsgpick" data-k=""><span class="cpi ka">∅</span><b>Vacía</b><small>Sin efecto ni coste.</small></button>`:''}
+   ${Object.entries(COMP).filter(([,x])=>x.s===sk).map(([k,x])=>{const ok=compOk(0,k);return `<button class="cpc${cur===k?' on':''}" data-a="dsgpick" data-k="${k}" ${ok?'':'disabled'}><span class="cpi k${sk}">${cico(k,18)}</span><b>${x.n}</b><small>${ok?x.d:'Requiere '+reqC(k)}</small><em>${cCost(k)}</em></button>`}).join('')}</div></div>
+  <div class="dstat">${sBar('Daño',s.atk,s0.atk,mxS.atk,'⚔')}${sBar('Casco',s.hp,s0.hp,mxS.hp,'♥')}${sBar('Velocidad',s.spd,s0.spd,mxS.spd,'➤')}${sBar('Sensores',s.scan,s0.scan,mxS.scan,'◎')}</div>
+  <div class="affr"><small>Contra</small>${['escudo','blindaje','punto','placas'].map(x=>{const m=mixMult(wm,{[x]:1}),p=Math.round((m-1)*100);return `<span class="aff ${p>3?'good':p<-3?'bad':''}">${cico(x,13)}${COMP[x].n.split(' ')[0]} <b>${p>0?'+':''}${p} %</b></span>`}).join('')}</div>
+  <div class="dcost"><span><small>Coste</small><b>${c.cr} cr · ${c.ore} min${c.cry?' · '+c.cry+' cristal':''}</b></span><span><small>Frente al estándar</small><b class="${c.cr>c0.cr?'warn':''}">${c.cr-c0.cr>0?'+'+(c.cr-c0.cr)+' cr':'igual'}${c.ore-c0.ore>0?' · +'+(c.ore-c0.ore)+' min':''}${c.cry-c0.cry>0?' · +'+(c.cry-c0.cry)+' cristal':''}</b></span>${(d.a||[]).includes('nano')?'<span><small>Especial</small><b class="good">Se repara sola</b></span>':''}</div>
+  <div class="acts"><button class="pri" data-a="dsgsave">${d.id!=null?'Guardar cambios':'Crear plantilla'}</button><button data-a="dsgcancel">Cancelar</button></div></div>`;
+ return h}
+function shipHead(type,c,title,sub,tags){return `<div class="hd"><div style="width:56px;height:56px;display:grid;place-items:center;background:var(--pan2);border-radius:12px;flex:none">${shipSvg(type,c,44)}</div><div><h2>${title}</h2><p class="sub">${sub}</p><p class="rolel">${tags!=null?tags:`${ctag(type)}<span style="color:${ROLEC[roleOf(type)]}">${ROLEN[roleOf(type)]} · ${T[type].n}</span>`}</p></div></div>`}
+function upgGains(s){const x=shSt(s),nd=dsOld(s)?tplOf(s.owner,s.ds.tid):s.ds,nx=st(s.type,s.owner,null,nd),g=[];if(dsOld(s))g.push('nuevo diseño «'+escH(nd.n)+'»');
  if(nx.hp>s.mhp)g.push(`casco ${s.mhp}→${nx.hp}`);
  if(T[s.type].atk&&nx.atk>x.atk)g.push(`ataque ${x.atk}→${nx.atk}`);
  if(nx.spd>x.spd)g.push(`vel. ${x.spd}→${nx.spd}`);
@@ -337,7 +445,7 @@ function xvText(k,v,s,p){const c=s.cargo;
  if(k==='coo')return `Desembarcan <b>${v}</b> de mineral`;
  const u=k==='pop'?'k':'',pl=Math.floor(k==='pop'?p.pop:p.ore);return `Nave <b>${v}${u}</b> · Planeta ${Math.floor(pl-(v-c[k]))}${u}`}
 function xferHTML(s,p){const c=s.cargo,x=xf(s),pre=(k,lbl)=>`<div class="xp">${[[lbl,0],['25 %',.25],['50 %',.5],['Todo',1]].map(([n,f])=>`<button data-a="xset" data-k="${k}" data-f="${f}">${n}</button>`).join('')}</div>`;
- if(isGas(p))return '<p class="note">Gigante gaseoso: no habitable. En su órbita tu nave está abastecida y no sufre desgaste.</p>';
+ if(isGas(p))return '<p class="note">Gigante gaseoso: no habitable.</p>';
  if(p.owner===0){let h='<h3>Transferencia nave ⇄ planeta</h3><div class="xfer">';
   for(const k of ['pop','ore']){const M=xfMax(s,p,k),v=Math.min(M,x[k]!=null?x[k]:c[k]);
    h+=`<div class="xr"><b>${k==='pop'?'Colonos':'Mineral'} a bordo</b><span id="xv-${k}">${xvText(k,v,s,p)}</span></div><input type="range" min="0" max="${M}" value="${v}" data-xf="${k}" aria-label="${k==='pop'?'Colonos':'Mineral'} a bordo">${pre(k,'Vaciar')}`}
@@ -352,12 +460,14 @@ function xferHTML(s,p){const c=s.cargo,x=xf(s),pre=(k,lbl)=>`<div class="xp">${[
 function shipHTML(s){
  const t=T[s.type],x=shSt(s),here=s.at!=null?P(s.at):null,sy=shSys(s),where=here?'en órbita de '+here.name:sy!=null?'en el sistema '+SY(sy).name:'en el hiperespacio'+(s.hop!=null?' hacia '+SY(s.hop).name:'');
  if(s.owner!==0)return shipHead(s.type,col(s.owner),t.n,`${emp(s.owner)} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Ataque</small><b>${x.atk}</b></div><div><small>Velocidad</small><b>${x.spd}</b></div></div>`;
- let h=shipHead(s.type,col(0),`${s.name}<button class="renb" data-a="rens" data-id="${s.id}" title="Renombrar nave">✎</button>`,`${t.n}${t.atk?' · '+RANKS[rankOf(s)].n.toLowerCase():''} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Suministro</small><b class="${supplied(s)?'good':'bad'}">${supplied(s)?'Abastecida':'Desgaste −5 %/t'}</b></div><div><small>Velocidad</small><b>${x.spd} al/turno</b></div><div><small>${t.atk?'Ataque':'Sensores'}</small><b>${t.atk?x.atk:x.scan}</b></div></div>`;
- if(s.dest!=null){const d=P(s.dest);h+=`<p class="res" style="margin-top:12px">${s.auto?'Exploración automática · ':''}Rumbo a ${d.name} · llega en ${etaS(s)} turno(s)${!(isGas(d)||inSup(0,d.x,d.y))?' · <span class="bad">destino sin suministro</span>':''}</p>`}
+ let h=shipHead(s.type,col(0),`${s.name}<button class="renb" data-a="rens" data-id="${s.id}" title="Renombrar nave">✎</button>`,`${t.n}${t.atk?' · '+RANKS[rankOf(s)].n.toLowerCase():''} · ${where}`)+`<div class="kv"><div><small>Casco</small><b>${Math.ceil(s.hp)}/${s.mhp}</b></div><div><small>Velocidad</small><b>${x.spd} al/turno</b></div><div><small>${t.atk?'Ataque':'Sensores'}</small><b>${t.atk?x.atk:x.scan}</b></div></div>`;
+ if(s.dest!=null){const d=P(s.dest);h+=`<p class="res" style="margin-top:12px">${s.auto?'Exploración automática · ':''}Rumbo a ${d.name} · llega en ${etaS(s)} turno(s)</p>`}
  else h+=`<p class="note">${s.auto?'Exploración automática activa: busca planetas sin visitar de forma autónoma.':s.hold?'En guardia: no aparece en los avisos. ':'Toca un planeta en el mapa para enviarla'+(matchMedia('(pointer:fine)').matches?' o haz clic derecho sobre él':'')+'.'}</p>`;
+ if(isWarHull(s.type))h+=`<p class="note dsl">${s.ds?`Diseño <b>${escH(s.ds.n)}</b>${dsOld(s)?' <span class="good">(hay una versión nueva: modernízala en un astillero)</span>':''}: ${dsTxt(s.ds)}`:`Diseño estándar: ${dsTxt(stdDesign(0,s.type))} (sigue tu doctrina táctica)`}. <button class="lnk" data-v="dsg">Diseñador</button></p>`;
+ if(s.type==='tro')h+='<p class="note dsl">Transporte de tropas: no combate. Llévalo a un planeta enemigo sin defensas orbitales y pulsa «Desembarcar tropas» en su panel.</p>';
  if(t.atk)h+=fleetCtl([s]);
  const hasY=myP().some(p=>p.yard);
- h+=`<div class="acts">${s.dest!=null?'<button data-a="cancel">Detener</button>':''}${s.type==='exp'?`<button data-a="autoexp" class="${s.auto?'pri':''}">${s.auto?'Detener exploración':'Exploración automática'}</button>`:''}<button data-a="hold">${s.hold?'Quitar guardia':'Mantener posición'}</button>${t.atk&&hasY?`<button data-a="reinf" data-k="${s.type}" title="Encarga una nave igual en tu astillero más cercano">Reforzar (+1 ${t.n})</button>`:''}</div>`;
+ h+=`<div class="acts">${s.dest!=null?'<button data-a="cancel">Detener</button>':''}${s.type==='exp'?`<button data-a="autoexp" class="${s.auto?'pri':''}">${s.auto?'Detener exploración':'Exploración automática'}</button>`:''}<button data-a="hold">${s.hold?'Quitar guardia':'Mantener posición'}</button>${t.atk&&hasY?`<button data-a="reinf" data-k="${shKey(s)}" title="Encarga una nave igual en tu astillero más cercano">Reforzar (+1 ${escH(kName(0,shKey(s)))})</button>`:''}</div>`;
  if(upgradeDiff(s)>0){const gains=upgGains(s);
   if(here&&here.owner===0&&here.yard){const uc=upgradeCost(s,here);h+=`<h3>Modernización</h3><div class="tile"><b>Mejorar en el astillero de ${here.name}</b><small>${gains} · ${uc.cr} cr + ${uc.ore} min</small><div class="btns"><button class="pri" data-a="upg" ${canAfford(here,uc)?'':'disabled'}>Mejorar nave</button></div></div>`}
   else h+=`<p class="note">Mejora disponible (${gains}): llévala a un astillero propio para modernizarla.</p>`}
@@ -381,16 +491,16 @@ function groupHTML(ss){const o=ss[0].owner,own=o===0,best=ss.slice().sort((a,b)=
  const spd=Math.min(...ss.map(s=>shSt(s).spd)),atk=ss.reduce((a,s)=>a+shSt(s).atk,0),hp=ss.reduce((a,s)=>a+Math.ceil(s.hp),0),mhp=ss.reduce((a,s)=>a+s.mhp,0);
  const sameAt=ss.every(s=>s.at!=null&&s.at===ss[0].at)?P(ss[0].at):null;
  const at=sameAt?'en órbita de '+sameAt.name:'en el espacio';
- const comp=Object.entries(ss.reduce((m,s)=>(m[s.type]=(m[s.type]||0)+1,m),{})).sort((a,b)=>T[b[0]].hp-T[a[0]].hp).map(([k,n])=>`<span class="cmp">${shipSvg(k,col(o),16)}${n}× ${T[k].n}</span>`).join('');
+ const comp=Object.entries(ss.reduce((m,s)=>(m[s.type]=(m[s.type]||0)+1,m),{})).sort((a,b)=>T[b[0]].hp-T[a[0]].hp).map(([k,n])=>`<span class="cmp">${shipSvg(k,col(o),16)}${ctag(k)}${n}× ${T[k].n}</span>`).join('');
  let h=shipHead(best.type,col(o),`Flota de ${ss.length} naves`,(own?'':emp(o)+' · ')+at)+`<div class="cmps">${comp}</div>`+`<div class="kv"><div><small>Velocidad de flota</small><b>${spd} al/turno</b></div><div><small>Ataque total</small><b>${atk}</b></div><div><small>Casco</small><b>${hp}/${mhp}</b></div>${own?`<div><small>Mantenimiento si superas la capacidad</small><b>${fmt(ss.reduce((a,s)=>a+upkOf(s),0))} cr/t</b></div>`:''}</div>`;
  if(own){const mixed=ss.some(s=>T[s.type].atk)&&ss.some(s=>!T[s.type].atk);
   const upg=sameAt&&sameAt.owner===0&&sameAt.yard?ss.filter(s=>upgradeDiff(s)>0):[];
   const uc=upg.reduce((a,s)=>{const c=upgradeCost(s,sameAt);return{cr:a.cr+c.cr,ore:a.ore+c.ore}},{cr:0,ore:0});
   const canAny=upg.some(s=>canAfford(sameAt,upgradeCost(s,sameAt)));
-  const wClasses=[...new Set(ss.filter(s=>T[s.type].atk&&unl(0,s.type)).map(s=>s.type))];
+  const wClasses=[...new Set(ss.filter(s=>T[s.type].atk&&unl(0,shKey(s))).map(shKey))];
   const hasY=myP().some(p=>p.yard);
   h+=fleetCtl(ss)+`<p class="note">Toca un planeta para mover la flota: viajan juntas a la velocidad de la más lenta.</p><div class="acts">${ss.some(s=>s.dest!=null)?'<button data-a="cancel">Detener</button>':''}<button data-a="hold">${ss.every(s=>s.hold)?'Quitar guardia':'Mantener posición'}</button>${mixed?'<button data-a="war">Solo naves de guerra</button>':''}${upg.length?`<button class="pri" data-a="upgall" ${canAny?'':'disabled'}>Mejorar ${upg.length} nave${upg.length>1?'s':''} <small>${uc.cr} cr · ${uc.ore} min</small></button>`:''}</div>`;
-  if(hasY&&wClasses.length)h+=`<div class="acts" style="margin-top:6px">${wClasses.map(k=>`<button data-a="reinf" data-k="${k}" title="Pone en cola en el astillero más cercano">Reforzar +1 ${T[k].n}</button>`).join('')}</div>`}
+  if(hasY&&wClasses.length)h+=`<div class="acts" style="margin-top:6px">${wClasses.map(k=>`<button data-a="reinf" data-k="${k}" title="Pone en cola en el astillero más cercano">Reforzar +1 ${escH(kName(0,k))}</button>`).join('')}</div>`}
  return h+(own&&ss.every(x=>x.at===ss[0].at)?outpostHTML(ss[0].at):'')+`<h3>Naves</h3><div class="list">${ss.map(lrow).join('')}</div>`}
 let plSort={k:'pop',dir:-1};
 const PLCOLS=[['pop','Pob.'],['hab','Hab.'],['inc','Cr'],['sci','Ciencia'],['mine','Min.'],['name','Nombre']];
@@ -415,8 +525,8 @@ function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)
  let h=`<h2>Victoria</h2><p class="sub" style="margin-bottom:6px">${V.score?`Turno ${G.turn} de ${G.opt.limit} · quedan ${Math.max(0,G.opt.limit-G.turn+1)}`:`Turno ${G.turn} · sin límite de turnos`}</p>
  <div class="acts" style="margin:8px 0 2px"><button data-a="stats">Gráficas de la partida</button></div>
  <h3>Puntuación de la galaxia</h3>${r.map(x=>`<div class="bar scb"><span>${dot(x.o===0||G.dip[x.o].met?x.o:-1)}${x.o===0?'<b>Tú</b>':G.dip[x.o].met?RC(x.o).emp:'Imperio desconocido'}</span><span class="track"><i style="width:${x.s/max*100}%;background:${x.o===0||G.dip[x.o].met?col(x.o):'#56607a'}"></i></span><b>${fmt(x.s)}</b></div>`).join('')}
- <div class="kv" style="margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))">${[['Planetas',me.pl],['Población',me.pop],['Ciencia',me.sci],['Flota',me.fl],['Economía',me.eco],['Reliquias',me.rel],['Amenazas',me.thr],['Socios',me.soc],['Objetivos',me.mis]].map(([n,v])=>`<div><small>${n}</small><b>${fmt(v)}</b></div>`).join('')}</div>
- <p class="note">10 por planeta, 1 por cada 10k habitantes, 18 por nivel de ciencia, la fuerza de tu flota, la mitad de tus ingresos por turno, 40 por reliquia, 10 por nave de la Crisis o leviatán abatido, el 10 % de la puntuación de tus socios (acuerdos comerciales en paz) y 5 por objetivo cumplido.</p>
+ <div class="kv" style="margin-top:10px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))">${[['Planetas',me.pl],['Población',me.pop],['Ciencia',me.sci],['Flota',me.fl],['Economía',me.eco],['Reliquias',me.rel],['Amenazas',me.thr],['Socios',me.soc],['Vasallos',me.vas||0],['Objetivos',me.mis]].map(([n,v])=>`<div><small>${n}</small><b>${fmt(v)}</b></div>`).join('')}</div>
+ <p class="note">10 por planeta, 1 por cada 10k habitantes, 18 por nivel de ciencia, la fuerza de tu flota, la mitad de tus ingresos por turno, 40 por reliquia, 10 por nave de la Crisis o leviatán abatido, el 10 % de la puntuación de tus socios (acuerdos comerciales en paz), el 25 % de la de tus vasallos y 5 por objetivo cumplido.</p>
  <h3>Formas de ganar activas</h3>`;
  const card=(k,body)=>`<div class="tech"><div class="th"><b>${VIC[k].n}</b></div><p class="note" style="margin:2px 0 8px">${VIC[k].d}</p>${body}</div>`;
  if(V.conq){const n=G.f.length-1,el=n-riv.length;h+=card('conq',`<div class="ml"><span>Rivales eliminados</span><span>${el} de ${n}</span></div>${meter(el,n)}`)}
@@ -522,17 +632,23 @@ function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]
   const lo=loadoutOf(i),spyL=(d.spy||0)>G.turn?d.spy-G.turn:0,spyCd=(d.spyCd||0)>G.turn?d.spyCd-G.turn:0,trv=Math.round(d.trust||0);
   const tags=[];
   if(d.state==='war')tags.push('En guerra');
+  else if(d.vas)tags.push('Estado vasallo');
   else{tags.push(d.ally?'Aliado':'En paz');if(d.def&&!d.ally)tags.push('pacto def.');if(d.open&&!d.ally&&!d.def)tags.push('fronteras ab.');if(d.trade&&!d.ally)tags.push('comercio');if(d.guar)tags.push('garantizado');if(d.emb)tags.push('embargo')}
   h+=`<div class="kv"><div><small>Estado</small><b class="${d.state==='war'||d.emb?'bad':'good'}">${tags.join(' · ')}</b></div><div><small>Poder militar</small><b>${pw}</b></div></div>
   <p class="note" style="margin:6px 0 0">Doctrina táctica: <b>${LOAD_W[lo.w].n}</b> · <b>${LOAD_D[lo.d].n}</b> · Confianza: <b class="${trv>=10?'good':trv<=-10?'bad':''}">${trustTxt(trv)} (${trv>0?'+':''}${trv})</b>${spyL?` · <span class="good">Espías activos (${spyL} t)</span>`:''}</p>
+  ${d.vas?`<p class="note good" style="margin:4px 0 0">Te paga <b>${d.vtr??vasTrib(i)} cr/t</b> de tributo, lucha en tus guerras y comparte sensores y fronteras.${ratio(i)>.6?' <span class="bad">Se está haciendo fuerte: si te guarda rencor, se independizará.</span>':''}</p>`:''}
   ${d.claim!=null?`<p class="note bad" style="margin:4px 0 0">Reclaman tu sistema <b>${P(d.claim).name}</b>.</p>`:''}
   ${d.myClaim!=null?`<p class="note good" style="margin:4px 0 0">Reclamas su sistema <b>${P(d.myClaim).name}</b> (exigible en un tratado de paz).</p>`:''}
   ${rels.length?`<p class="note" style="margin:6px 0 0">${rels.join(' · ')}</p>`:''}
   <div class="ml" style="margin-top:10px"><span>Opinión sobre ti</span><span>${opTxt(op)} (${op>0?'+':''}${op})</span></div><div class="opbar"><i style="left:${(op+100)/2}%"></i></div>
   ${d.mem&&d.mem.length?`<p class="note" style="margin:6px 0 0">Memoria: ${d.mem.slice(0,3).map(m=>`${m.m} <small class="${m.v>0?'good':m.v<0?'bad':''}">(${m.v>0?'+':''}${m.v})</small>`).join(' · ')}</p>`:''}
   ${d.truce>G.turn&&d.state==='paz'?`<p class="note">Tregua: ${d.truce-G.turn} turnos (romperla daña tu confianza global).</p>`:''}<div class="acts">`;
-  if(d.state==='paz'){
+  if(d.vas){
    h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
+   h+=`<button data-a="dfree" data-id="${i}" title="Dejan de pagarte tributo y de luchar en tus guerras (+25 opinión).">Conceder la independencia</button>`;
+  }else if(d.state==='paz'){
+   h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
+   h+=`<button data-a="dvas" data-id="${i}" class="${vasDemandOk(i)&&vasAccept(i)&&!wait?'pri':''}" ${vasDemandOk(i)&&!wait?'':'disabled'} title="Pasa a ser tu estado vasallo: te paga el ${Math.round(VAS_TRIB*100)} % de sus ingresos, lucha en tus guerras y no puede atacarte. Solo acepta si eres mucho más fuerte.">Exigir vasallaje <small>${vasAccept(i)?'· aceptarían':'· se negarían'} · ${VAS_COH} coh</small></button>`;
    if(!d.emb)h+=d.trade?`<button data-a="dcancel" data-id="${i}">Cancelar comercio</button>`:`<button data-a="dtrade" data-id="${i}">Proponer comercio <small>${tradeOk(i)?'· aceptarían':'· rechazarían'}</small></button>`;
    if(!d.ally&&!d.def&&!d.emb)h+=`<button data-a="dopen" data-id="${i}" title="Permite cruzar sus sistemas en rutas estelares sin alianza.">${d.open?'Cerrar fronteras':'Fronteras abiertas <small>'+(openOk(i)?'· aceptarían':'· op. ≥ 18')+'</small>'}</button>`;
    if(!d.ally&&!d.emb)h+=`<button data-a="ddef" data-id="${i}" title="Os defendéis mutuamente si un tercero ataca y compartís fronteras.">${d.def?'Romper pacto def.':'Pacto defensivo <small>'+(defOk(i)?'· disponible':'· op. ≥ 32')+'</small>'}</button>`;
@@ -549,6 +665,7 @@ function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]
    h+=`<button data-a="dpeace" data-id="${i}" class="pri" ${wait?'disabled':''}>Paz blanca <small>${peaceOk(i)?'· aceptarían':'· rechazarían'}</small></button>`;
    if(peaceRepWinOk(i))h+=`<button data-a="dpeace_rep" data-id="${i}" class="pri" ${wait?'disabled':''}>Paz + reparaciones <small>+${repCr} cr · +12 cris.</small></button>`;
    else if(peaceRepBuyOk(i))h+=`<button data-a="dpeace_rep" data-id="${i}" ${wait?'disabled':''}>Comprar paz <small>−${repCr} cr</small></button>`;
+   if(peaceVasOk(i))h+=`<button data-a="dpeace_vas" data-id="${i}" class="pri" ${wait?'disabled':''} title="La paz los convierte en tu estado vasallo.">Paz con vasallaje</button>`;
    if(peaceCedeOk(i)&&cedeP)h+=`<button data-a="dpeace_cede" data-id="${i}" class="pri" ${wait?'disabled':''}>Exigir ${cedeP.name} por la paz</button>`;
    if(peaceCedeTarget(i)&&d.myClaim==null)h+=`<button data-a="dclaim" data-id="${i}" ${(G.f[0].coh||0)>=20?'':'disabled'}>Reclamar frontera <small>20 coh</small></button>`;
    h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`}
@@ -638,10 +755,10 @@ function toasts(list){const box=$('#toasts');toastT.forEach(clearTimeout);toastT
  const seen=new Map();for(const l of list.filter(l=>l.c||l.p!=null)){const k=l.m+'|'+l.c;if(seen.has(k))seen.get(k).n++;else seen.set(k,{l,n:1})}
  [...seen.values()].sort((a,b)=>rank(a.l)-rank(b.l)).slice(0,4).forEach(({l,n},i)=>{const b=document.createElement('button');b.className='toast '+l.c;b.textContent=l.m+(n>1?` (×${n})`:'')+(l.b!=null?' · ver informe':'');if(l.b!=null)b.dataset.bat=l.b;else if(l.p!=null)b.dataset.p=l.p;box.appendChild(b);toastT.push(setTimeout(()=>b.remove(),6500+i*600))})}
 function openCtxSys(x,y,sid){const ss=movers(),S=SY(sid),c=$('#ctx');
- c.innerHTML=S.pl.map(id=>{const p=P(id),tr=trip(ss,p),k=G.known[id],o=p.owner===0?0:k?k.o:-1;return `<button data-a="ctxmove" data-id="${id}">${dot(o)}${p.name}${isGas(p)?' (gas)':''} <small class="${tr.ok&&tr.sup?'':'bad'}">${tripTxt(tr)}</small></button>`}).join('')+`<button data-a="entersys" data-id="${sid}">Ver el sistema ${S.name}</button>`;
+ c.innerHTML=S.pl.map(id=>{const p=P(id),tr=trip(ss,p),k=G.known[id],o=p.owner===0?0:k?k.o:-1;return `<button data-a="ctxmove" data-id="${id}">${dot(o)}${p.name}${isGas(p)?' (gas)':''} <small class="${tr.ok?'':'bad'}">${tripTxt(tr)}</small></button>`}).join('')+`<button data-a="entersys" data-id="${sid}">Ver el sistema ${S.name}</button>`;
  c.hidden=false;const w=c.offsetWidth,h=c.offsetHeight;c.style.left=Math.max(6,Math.min(cw-w-6,x+10))+'px';c.style.top=Math.max(6,Math.min(ch-h-6,y+10))+'px'}
 function openCtx(x,y,pid){const ss=movers(),p=P(pid),tr=trip(ss,p),c=$('#ctx');
- c.innerHTML=`<button data-a="ctxmove" data-id="${pid}">Mover ${ss.length>1?'flota':'nave'} aquí <small class="${tr.ok&&tr.sup?'':'bad'}">${tripTxt(tr)}</small></button><button data-sp="${pid}">Ver ${p.name}</button>`;
+ c.innerHTML=`<button data-a="ctxmove" data-id="${pid}">Mover ${ss.length>1?'flota':'nave'} aquí <small class="${tr.ok?'':'bad'}">${tripTxt(tr)}</small></button><button data-sp="${pid}">Ver ${p.name}</button>`;
  c.hidden=false;const w=c.offsetWidth,h=c.offsetHeight;c.style.left=Math.max(6,Math.min(cw-w-6,x+10))+'px';c.style.top=Math.max(6,Math.min(ch-h-6,y+10))+'px'}
 function closeCtx(){const c=$('#ctx');if(c)c.hidden=true}
 
@@ -657,14 +774,14 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'b':if(p&&p.owner===0&&buildStr(p,d.k,+d.n))playSfx('build');break;
   case 'ship':if(p&&p.owner===0){const q=p.queue||[];
    if(canBuildHere(p)&&!q.length&&canAfford(p,shipCost(p,d.id))){const sh=buildShip(p,d.id);if(sh){playSfx('build');log(`${sh.name} sale del astillero de ${p.name}.`,'g',p.id)}}
-   else if(queueShip(p,d.id)){playSfx('click');log(`${T[d.id].n} añadida a la cola de ${p.name}.`,'',p.id)}}break;
+   else if(queueShip(p,d.id)){playSfx('click');log(`${kName(0,d.id)} añadida a la cola de ${p.name}.`,'',p.id)}}break;
   case 'qrep':if(p&&p.owner===0&&p.lastShip){const id=p.lastShip,q=p.queue||[];
    if(canBuildHere(p)&&!q.length&&canAfford(p,shipCost(p,id))){const sh=buildShip(p,id);if(sh){playSfx('build');log(`${sh.name} sale del astillero de ${p.name}.`,'g',p.id)}}
-   else if(queueShip(p,id)){playSfx('click');log(`${T[id].n} añadida a la cola de ${p.name}.`,'',p.id)}}break;
+   else if(queueShip(p,id)){playSfx('click');log(`${kName(0,id)} añadida a la cola de ${p.name}.`,'',p.id)}}break;
   case 'reinf':{const k=d.k,ref=mv[0]||home(),ys=myP().filter(q=>q.yard&&((q.queue||[]).length<8||canBuildHere(q)));
    const y=nearest(ref,ys);if(!y||!unl(0,k))break;
    if(canBuildHere(y)&&!(y.queue&&y.queue.length)&&canAfford(y,shipCost(y,k))){const sh=buildShip(y,k);if(sh){playSfx('build');log(`Refuerzo inmediato: ${sh.name} sale de ${y.name}.`,'g',y.id)}}
-   else if(queueShip(y,k)){playSfx('click');log(`Refuerzo en cola: +1 ${T[k].n} en el astillero de ${y.name}.`,'g',y.id)}break}
+   else if(queueShip(y,k)){playSfx('click');log(`Refuerzo en cola: +1 ${kName(0,k)} en el astillero de ${y.name}.`,'g',y.id)}break}
   case 'find':openFind();return;
   case 'exc':if(p&&p.owner===0&&startExc(p)){playSfx('build');log(`Excavación arqueológica iniciada en ${p.name} (${EXC_TURNS} turnos).`,'g',p.id)}break;
   case 'mega':if(p&&p.owner===0&&startMega(p,d.k)){playSfx('col');log(`Comienza el megaproyecto ${MEGAS[d.k].n} en ${p.name} (${MEGAS[d.k].t} t).`,'g',p.id);moment(`Inicias el megaproyecto ${MEGAS[d.k].n} en ${p.name}.`,'g')}break;
@@ -724,6 +841,21 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'dpeace':{const i=+d.id;if(peaceOk(i))makePeace(i,'white');else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza la paz.`,'r')}break}
   case 'dpeace_rep':{const i=+d.id;if(peaceRepWinOk(i))makePeace(i,'rep_win');else if(peaceRepBuyOk(i))makePeace(i,'rep_buy');else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza las condiciones de paz.`,'r')}break}
   case 'dpeace_cede':{const i=+d.id;if(peaceCedeOk(i))makePeace(i,'cede');else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza ceder territorio.`,'r')}break}
+  case 'dvas':{if(demandVassal(+d.id))playSfx('col');break}
+  case 'dfree':{if(releaseVassal(+d.id))playSfx('click');break}
+  case 'dpeace_vas':{const i=+d.id;if(peaceVasOk(i)){makePeace(i,'vas');playSfx('col')}else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza someterse.`,'r')}break}
+  case 'dsgslot':{const n=$('#pane [data-dsn]');if(DSG&&n)DSG.n=n.value;DSGS=d.k;break}
+  case 'dsgpick':if(DSG){const n=$('#pane [data-dsn]');if(n)DSG.n=n.value;const k=DSGS[0],i=+DSGS.slice(2);if(d.k===''||(COMP[d.k]&&COMP[d.k].s===k&&compOk(0,d.k))){DSG[k][i]=d.k||null;const L=DSG[k].length;if(i+1<L)DSGS=k+':'+(i+1)}}break;
+  case 'dsgnew':if(unl(0,d.k)){DSG=null;DSGS='w:0';dsgHull(d.k);DSG.n=T[d.k].n+' '+((G.f[0].tplN||0)+1)}break;
+  case 'dsghull':if(DSG&&unl(0,d.k)){const n=$('#pane [data-dsn]');if(n)DSG.n=n.value;dsgHull(d.k)}break;
+  case 'dsgedit':{const t=tplOf(0,+d.id);if(t){dsgEdit(t);DSGS='w:0'}break}
+  case 'dsgdup':{const t=tplOf(0,+d.id);if(t){dsgEdit(t);DSG.id=undefined;DSG.n=(t.n+' (copia)').slice(0,28)}break}
+  case 'dsgdel':{const t=tplOf(0,+d.id);if(t&&confirm(`¿Borrar la plantilla «${t.n}»? Las naves ya construidas la conservan; se quitará de las colas de los astilleros.`)){delTpl(0,t.id);if(DSG&&DSG.id===t.id)DSG=null;log(`Plantilla «${t.n}» borrada.`)}break}
+  case 'dsgsave':if(DSG){const n=$('#pane [data-dsn]');if(n)DSG.n=n.value;const t=saveTpl(0,DSG);if(t){playSfx('build');log(`Plantilla «${t.n}» guardada.`+(G.ships.some(s=>s.owner===0&&s.ds&&s.ds.tid===t.id&&dsOld(s))?' Moderniza sus naves en un astillero para aplicar los cambios.':''),'g');DSG=null}}break;
+  case 'dsgcancel':DSG=null;break;
+  case 'obuild':{const id=+d.id,S=SY(Math.floor(id/10));if(buildOb(0,S.id,id%10)){playSfx('build');log(`Estación de extracción construida en el ${SOBJ[S.ob[id%10].k].n.toLowerCase()} de ${S.name}: ${yTxt(obYield(0,S.ob[id%10].k))} por turno.`,'g')}break}
+  case 'land':{const pl=P(+d.id);if(pl&&landTroops(pl,0)){playSfx('bat');if(typeof addFx==='function')addFx('bat',pl.x,pl.y,col(0),col(pl.owner))}break}
+  case 'garinf':{const pl=P(+d.id);if(pl&&reinforce(pl))playSfx('build');break}
   case 'dally':{const i=+d.id;if(makeAlly(i))playSfx('col');break}
   case 'dcall':{if(callAlly(+d.id,+d.k))playSfx('alert');break}
   case 'spy':{if(runSpyOp(+d.id,d.k))playSfx('click');break}
@@ -783,8 +915,11 @@ function drawFx(){if(!fxList.length)return;const now=performance.now();
     ctx.fillStyle=rgba(s%2?f.c1:'#ffd27d',(1-u)*.9);ctx.beginPath();ctx.arc(x+Math.cos(a)*rr,y+Math.sin(a)*rr,Math.max(1,2.5*(1-u)),0,7);ctx.fill()}}}}
 function genBg(){tKey='';const kx=W/1400,ky=H/1000;stars=Array.from({length:Math.round(650*kx*ky)},()=>({x:rnd(-500,W+500),y:rnd(-500,H+500),r:Math.random()*1.3+.3,a:Math.random()*.55+.2}));
  neb=[[300,720,400,'90,60,170'],[1000,300,430,'30,110,160'],[760,520,300,'160,50,100'],[1260,860,330,'40,80,180'],[140,140,270,'50,130,140']].map(([x,y,r,c])=>[x*kx,y*ky,r*Math.max(kx,ky),c])}
-const w2s=(x,y)=>[(x-cam.x)*cam.z+cw/2,(y-cam.y)*cam.z+ch/2];
-const pr=p=>Math.max(2.5,p.size*Math.sqrt(cam.z)*.62);
+// perspectiva opcional (UOPT.incl): el plano de la galaxia y el de cada sistema se ven inclinados (eje y comprimido)
+const tlt=()=>!UOPT.incl?1:SYSM!=null?.56:.8;
+const w2s=(x,y)=>[(x-cam.x)*cam.z+cw/2,(y-cam.y)*cam.z*tlt()+ch/2];
+const s2w=(sx,sy)=>[(sx-cw/2)/cam.z+cam.x,(sy-ch/2)/(cam.z*tlt())+cam.y];
+const pr=p=>SYSM!=null?Math.max(5,p.size*cam.z*.2):Math.max(2.5,p.size*Math.sqrt(cam.z)*.62);
 const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
 const habCol=h=>h>=.6?'#7be08f':h>=.3?'#f4c14e':'#ff7b6b';
 const ICP={};for(const k of ['ore','fuel'])ICP[k]=new Path2D(ICON[k].match(/d="([^"]+)"/)[1]);
@@ -805,7 +940,7 @@ function specGlyph(sp,x,y){const c=SPECS[sp].col;ctx.save();ctx.translate(x,y);
  else if(sp==='fortaleza'){ctx.moveTo(-2.8,-2.8);ctx.lineTo(2.8,-2.8);ctx.lineTo(2.8,.2);ctx.lineTo(0,3.5);ctx.lineTo(-2.8,.2);ctx.closePath();ctx.fill()}
  else if(sp==='astillero'){ctx.moveTo(3.4,0);ctx.lineTo(-2.6,2.8);ctx.lineTo(-1.2,0);ctx.lineTo(-2.6,-2.8);ctx.closePath();ctx.fill()}
  ctx.restore()}
-function label(t,x,y,c){ctx.lineWidth=3;ctx.strokeStyle='rgba(4,6,14,.85)';ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y)}
+function label(t,x,y,c){t=tr(t);ctx.lineWidth=3;ctx.strokeStyle='rgba(4,6,14,.85)';ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y)}
 /* ---------- sistemas estelares en el mapa ---------- */
 const starPx=S=>Math.max(3,(2.6+2*STARS[S.cls].r)*Math.sqrt(Math.max(.45,Math.min(cam.z,ZSYS))));
 const lerpPath=(pts,k)=>{let L=0;const sg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);sg.push(d);L+=d}
@@ -816,6 +951,11 @@ function sysSum(S){const ps=S.pl.map(P);let o=-1,bp=-1,known=false,mine=false;
  if(o<0){const st=G.ships.find(s=>isSta(s)&&s.at!=null&&P(s.at).sys===S.id&&visS.has(s.id));if(st)o=st.owner}
  return{ps,o,known,mine}}
 const relCol=o=>o===0?col(0):o>0?(G.dip[o].met?(G.dip[o].state==='war'?'#ff6b5b':'#7be08f'):'#6d7894'):'#ff9340';
+// semilla determinista para el cielo de cada sistema
+function seedRng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+let vigC=null,vigK='';
+function drawVignette(){const k=cw+'x'+ch;if(k!==vigK){vigK=k;vigC=document.createElement('canvas');vigC.width=Math.ceil(cw/2);vigC.height=Math.ceil(ch/2);const g=vigC.getContext('2d'),w=vigC.width,h=vigC.height,gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.hypot(w,h)*.55);gr.addColorStop(0,'rgba(2,4,10,0)');gr.addColorStop(1,'rgba(2,4,10,.62)');g.fillStyle=gr;g.fillRect(0,0,w,h)}
+ ctx.drawImage(vigC,0,0,cw,ch)}
 function starGlyph(x,y,r,c,dim){const g=ctx.createRadialGradient(x,y,0,x,y,r*3.4);g.addColorStop(0,rgba(c,dim?.16:.5));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3.4,0,7);ctx.fill();
  const g2=ctx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);g2.addColorStop(0,'#fff');g2.addColorStop(1,dim?'#4a5470':c);ctx.fillStyle=g2;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
 function selMarks(x,y,rr,isSel){ctx.save();const a0=isSel?(performance.now()/2400)%(Math.PI*2):0;ctx.strokeStyle=isSel?col(0):'rgba(255,255,255,.55)';ctx.lineWidth=isSel?2:1.4;
@@ -836,6 +976,7 @@ function drawGal(){const tn=lens==='trade'?tradeNet(0):null;
    ctx.fillStyle=ow>=0?col(ow):ow===-1?(isGas(p)?'#8f9bb8':'#d2dbef'):'#3a4460';ctx.beginPath();ctx.arc(px,py,ow>=0?2.7:1.9,0,7);ctx.fill();
    if(sel&&sel.k==='p'&&sel.id===p.id){ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.beginPath();ctx.arc(px,py,4.5,0,7);ctx.stroke()}});
   if(v.ps.some(p=>p.owner===0&&p.yard)){ctx.fillStyle=col(0);ctx.fillRect(x+r+5,y-r-9,5,5)}
+  if(v.ps.some(p=>p.gb&&(p.owner===0||p.gb.o===0||inR.has(p.id)))){ctx.strokeStyle='#ffb347';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+15,0,7);ctx.stroke()}
   if(v.ps.some(p=>p.owner>=0&&(p.owner===0||inR.has(p.id))&&besieged(p))){ctx.strokeStyle='#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([2,4]);ctx.beginPath();ctx.arc(x,y,r+12,0,7);ctx.stroke();ctx.setLineDash([])}
   let tag=null,tc=null;
   if(G.crisis&&G.crisis.active&&G.crisis.p!=null&&P(G.crisis.p).sys===S.id){tag='Nexo de la Crisis';tc=col(CRI)}
@@ -843,45 +984,211 @@ function drawGal(){const tn=lens==='trade'?tradeNet(0):null;
   else{const gt=G.f.find(f=>f.gate&&P(f.gate.p).sys===S.id&&(f.id===0||G.known[f.gate.p]));if(gt){tag='Puerta Estelar · '+gt.gate.left+' t';tc='#f4c14e'}}
   if(tag){ctx.font='700 11px "IBM Plex Sans",sans-serif';label(tag,x,y-r-16,tc)}
   if(selHere||isHov)selMarks(x,y,r+16,selHere);
-  if(cam.z>.5||v.mine||selHere||isHov){ctx.font=(selHere?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(v.known||cam.z>.75?lt:'?',x,y+r+24,lc)}}}
+  if((cam.z>.5&&(UOPT.labels==='todas'||v.o>=0))||v.mine||selHere||isHov){ctx.font=(selHere?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(v.known||cam.z>.75?lt:'?',x,y+r+24,lc)}}}
 // nave visible en el mapa del sistema abierto (también la que sale de él durante la animación del turno)
 function inSysV(s,gk){const S=SY(SYSM);if(shSys(s)===SYSM)return true;if(gk<1){const fr=glide.from.get(s.id);if(fr&&Math.hypot(fr[0]-S.x,fr[1]-S.y)<RJ+6)return true}return false}
 // vista de sistema: estrella, órbitas, límite del sistema y puntos de salto
 const jumpList=sid=>{const out=[];if(isLanes())for(const n of sysNeighbors(sid))if(wormOf(sid)!==n)out.push({id:n,w:false,pt:jumpPt(sid,n)});const w=wormOf(sid);if(w!=null&&sysKnown(sid))out.push({id:w,w:true,pt:wormPt(sid)});return out};
+const sunR=S=>Math.max(12,RJ*cam.z*.072*(.75+.35*STARS[S.cls].r));
+// etiqueta en placa oscura con una barra del color del dueño
+function plate(t,x,y,c,bar,hl){t=tr(t);if(!bar){ctx.font=(hl?'600 ':'500 ')+'11.5px "IBM Plex Sans",sans-serif';ctx.textAlign='center';label(t,x,y,c);return}
+ ctx.font=(hl?'600 ':'500 ')+'11.5px "IBM Plex Sans",sans-serif';const w=ctx.measureText(t).width+(bar?16:12),h=17,x0=x-w/2,y0=y-12;
+ ctx.fillStyle=hl?'rgba(10,18,36,.9)':'rgba(4,8,18,.72)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x0,y0,w,h,2):ctx.rect(x0,y0,w,h);ctx.fill();
+ ctx.strokeStyle=hl?'rgba(255,255,255,.45)':'rgba(140,170,230,.16)';ctx.lineWidth=1;ctx.stroke();
+ if(bar){ctx.fillStyle=bar;ctx.fillRect(x0,y0,3,h)}
+ ctx.fillStyle=c;ctx.textAlign='center';ctx.fillText(t,x+(bar?2:0),y+1)}
+// ---------- motor de neón: líneas con núcleo brillante y halo, dibujadas con WebGL2 y compuestas sobre el mapa ----------
+// modo 0 continua, 1 discontinua (e1 trazo, e2 hueco), 2 con pulsos que avanzan (e1 separación, e2 velocidad en px/s)
+const NEON=(()=>{let gl=null,cvN=null,ok=null,pr=null,vao=null,ib=null,n=0,data=new Float32Array(14*4096);const U={},t0=performance.now(),hc=new Map();
+ const VS=`#version 300 es
+layout(location=0) in vec2 cr;layout(location=1) in vec4 pp;layout(location=2) in vec4 cl;layout(location=3) in vec4 pm;layout(location=4) in vec2 ex;
+uniform vec2 res;out vec2 vp;flat out vec4 vpp;flat out vec4 vc;flat out vec4 vpm;flat out vec2 vex;
+void main(){vec2 a=pp.xy,b=pp.zw,d=b-a;float L=length(d);vec2 u=L>1e-4?d/L:vec2(1.,0.),nn=vec2(-u.y,u.x);float e=pm.x*.5+pm.y*2.2+1.5;
+vec2 p=(cr.x<0.?a-u*e:b+u*e)+nn*cr.y*e;vp=p;vpp=pp;vc=cl;vpm=pm;vex=ex;gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,0.,1.);}`;
+ const FS=`#version 300 es
+precision highp float;in vec2 vp;flat in vec4 vpp;flat in vec4 vc;flat in vec4 vpm;flat in vec2 vex;uniform float ut;uniform float dp;out vec4 o;
+void main(){vec2 a=vpp.xy,d=vpp.zw-a;float L=max(length(d),1e-4);vec2 u=d/L,q=vp-a;float t=clamp(dot(q,u),0.,L),dist=length(q-u*t);
+float w=vpm.x*.5,g=vpm.y,core=clamp((w-dist)*dp+.5,0.,1.),hl=g>0.?exp(-dist*dist/(g*g)):0.,m=1.,s=vpm.z+t;
+if(vpm.w==1.)m=step(mod(s,vex.x+vex.y),vex.x);
+vec3 c=mix(vc.rgb,vec3(1.),core*.35);float al=core+hl*.55;
+if(vpm.w==2.){float ph=fract((s-ut*vex.y)/vex.x),pk=smoothstep(0.,.03,ph)*(1.-smoothstep(.03,.12,ph));c=mix(c,vec3(1.),pk*.7);al+=pk*(core*.8+hl*.6);}
+al*=m*vc.a;o=vec4(c*al,al);}`;
+ function init(){try{cvN=document.createElement('canvas');gl=cvN.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false});if(!gl)return false;
+  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x};
+  pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));
+  for(const k of ['res','ut','dp'])U[k]=gl.getUniformLocation(pr,k);
+  vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  const cb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ib);for(const [l,k,of] of [[1,4,0],[2,4,16],[3,4,32],[4,2,48]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,gl.FLOAT,false,56,of);gl.vertexAttribDivisor(l,1)}
+  gl.bindVertexArray(null);cvN.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false});return true}catch(e){console.warn('Neón desactivado:',e.message||e);return false}}
+ const rgb=h=>{let v=hc.get(h);if(!v){v=[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];hc.set(h,v)}return v};
+ function line(x1,y1,x2,y2,c,a,w,g,md,e1,e2,s0){if(Math.max(x1,x2)<-30||Math.min(x1,x2)>cw+30||Math.max(y1,y2)<-30||Math.min(y1,y2)>ch+30)return;
+  if((n+1)*14>data.length){const d=new Float32Array(data.length*2);d.set(data);data=d}
+  const k=n*14,C=rgb(c);data[k]=x1;data[k+1]=y1;data[k+2]=x2;data[k+3]=y2;data[k+4]=C[0];data[k+5]=C[1];data[k+6]=C[2];data[k+7]=a;
+  data[k+8]=w;data[k+9]=g||0;data[k+10]=s0||0;data[k+11]=md||0;data[k+12]=e1||0;data[k+13]=e2||0;n++}
+ // elipse (círculo si rx==ry) como polilínea con el recorrido acumulado para los trazos
+ function ring(x,y,rx,ry,c,a,w,g,md,e1,e2){if(x+rx<-30||x-rx>cw+30||y+ry<-30||y-ry>ch+30)return;const N=Math.max(24,Math.min(220,Math.round(rx*.35)));let px=x+rx,py=y,s=0;
+  for(let i=1;i<=N;i++){const an=i/N*Math.PI*2,qx=x+Math.cos(an)*rx,qy=y+Math.sin(an)*ry;line(px,py,qx,qy,c,a,w,g,md,e1,e2,s);s+=Math.hypot(qx-px,qy-py);px=qx;py=qy}}
+ function flush(c2){if(!n||!ok)return void(n=0);const W_=Math.round(cw*dpr),H_=Math.round(ch*dpr);if(cvN.width!==W_||cvN.height!==H_){cvN.width=W_;cvN.height=H_}
+  gl.viewport(0,0,W_,H_);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(pr);gl.uniform2f(U.res,cw,ch);gl.uniform1f(U.ut,(performance.now()-t0)/1000);gl.uniform1f(U.dp,dpr);
+  gl.enable(gl.BLEND);gl.blendEquation(gl.MAX);gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,n*14),gl.STREAM_DRAW);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);gl.bindVertexArray(null);n=0;
+  c2.save();c2.setTransform(1,0,0,1,0,0);c2.globalCompositeOperation='lighter';c2.drawImage(cvN,0,0);c2.restore()}
+ return{on(){if(UOPT.fx!=='alta')return false;if(ok===null)ok=init();return ok},begin(){n=0},line,ring,flush}})();
+// cielo de cada sistema: nebulosa y estrellas nítidas a la resolución de la pantalla (se genera una vez por sistema y tamaño)
+let skyC=null,skyK='';
+function buildSky(S){const c=document.createElement('canvas'),w=c.width=Math.round(cw*1.2*dpr),h=c.height=Math.round(ch*1.2*dpr),g=c.getContext('2d'),R_=seedRng((G.opt.seed||'x')+'|cielo|'+S.id),hi=UOPT.fx==='alta';
+ const tones=['40,150,165','55,95,195','115,70,185','30,125,115','150,60,125','70,130,210'],t1=tones[Math.floor(R_()*tones.length)],t2=tones[Math.floor(R_()*tones.length)];
+ g.globalCompositeOperation='lighter';
+ for(let i=0;i<(hi?7:3);i++){const x=R_()*w,y=R_()*h,r=(.25+R_()*.45)*Math.max(w,h),t=i%2?t1:t2,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${t},${(.07+R_()*.07).toFixed(3)})`);gr.addColorStop(.6,`rgba(${t},.025)`);gr.addColorStop(1,`rgba(${t},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+ const sc=['255,255,255','205,222,255','255,238,210','255,214,196','190,206,255'],N=Math.round(w*h/(hi?1700:3200));
+ for(let i=0;i<N;i++){const x=Math.floor(R_()*w),y=Math.floor(R_()*h),q=R_(),a=(.25+R_()*.7).toFixed(2),cc=sc[i%5];
+  if(q<.015&&hi){const r=3+R_()*4*dpr,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${cc},.9)`);gr.addColorStop(.25,`rgba(${cc},.25)`);gr.addColorStop(1,`rgba(${cc},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+  else{g.fillStyle=`rgba(${cc},${a})`;const z=q<.12?2:1;g.fillRect(x,y,z,z)}}
+ return c}
+function drawSysSky(S){const k=S.id+'|'+cw+'x'+ch+'|'+dpr+'|'+UOPT.fx;if(k!==skyK){skyK=k;skyC=buildSky(S)}
+ const ox=Math.max(-cw*.1,Math.min(cw*.1,-(cam.x-S.x)*cam.z*.05)),oy=Math.max(-ch*.1,Math.min(ch*.1,-(cam.y-S.y)*cam.z*.05));
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(skyC,Math.round((-cw*.1+ox)*dpr),Math.round((-ch*.1+oy)*dpr));ctx.restore();
+ const st=STARS[S.cls],[x,y]=w2s(S.x,S.y),R=Math.max(cw,ch)*.8,gr=ctx.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,rgba(st.c,.08));gr.addColorStop(.5,rgba(st.c,.02));gr.addColorStop(1,rgba(st.c,0));ctx.fillStyle=gr;ctx.fillRect(0,0,cw,ch)}
+// vista de sistema: órbitas finas, límite tenue, estrella con corona y salidas de las rutas estelares
+// objetos espaciales del sistema abierto: dibujo, panel y selección
+const OBC={geo:'#c58cff',pla:'#a9c4d6',ast:'#b9a58a',met:'#c9ced8',cri:'#7fe3ff',com:'#bfe8ff',gas:'#5fd6b0',pec:'#9aa0ad',neg:'#ff9a4a'};
+const YN={ore:'mineral',cry:'cristal',sci:'ciencia',cr:'créditos'};
+const yTxt=y=>Object.entries(y).map(([k,v])=>`+${v} ${YN[k]}`).join(' · ');
+// forma irregular de roca, estable para cada objeto
+function rockPath(R_,n,r){const pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(.72+R_()*.36);pts.push([Math.cos(a)*rr,Math.sin(a)*rr])}return pts}
+function fillPoly(pts){ctx.beginPath();pts.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath()}
+const obU=()=>Math.max(6,cam.z*.85);
+function drawObs(S){if(!S.ob||!S.ob.length||!sysKnown(S.id))return;const T=tlt(),[cx,cy]=w2s(S.x,S.y),z=cam.z,t=performance.now()/1000,hi=UOPT.fx==='alta';
+ S.ob.forEach((ob,i)=>{const R_=seedRng((G.opt.seed||'x')+'|obd|'+S.id+'|'+i),p=obPos(S,ob),[x,y]=w2s(p.x,p.y),c=OBC[ob.k],isS=sel&&sel.k==='o'&&sel.id===obKey(S.id,i),isH=hov&&hov.k==='ob'&&hov.id===obKey(S.id,i),u=obU();
+  ctx.save();
+  if(ob.k==='ast'){// anillo de rocas a lo largo de su órbita, con el yacimiento marcado
+   const d=ob.r*z,N=hi?420:200;for(let k=0;k<N;k++){const a=R_()*Math.PI*2,rr=d*(1+(R_()-.5)*.12),s=.8+R_()*2;ctx.fillStyle=`rgba(${R_()<.5?'200,180,150':'160,150,138'},${(.45+R_()*.5).toFixed(2)})`;ctx.fillRect(cx+Math.cos(a)*rr-s/2,cy+Math.sin(a)*rr*T-s/2,s,s)}
+   ctx.translate(x,y);for(let k=0;k<4;k++){ctx.save();ctx.translate((R_()-.5)*u*2.2,(R_()-.5)*u*1.4);ctx.fillStyle=k?'#8d7d6a':'#b9a58a';ctx.strokeStyle='rgba(0,0,0,.5)';fillPoly(rockPath(R_,7,u*(k?.45:.8)));ctx.fill();ctx.stroke();ctx.restore()}}
+  else if(ob.k==='met'||ob.k==='cri'||ob.k==='geo'){const cz=ob.k!=='met',gv=ob.k==='geo';ctx.translate(x,y);ctx.rotate(t*.05*(R_()<.5?1:-1));const pts=rockPath(R_,cz?6:10,u*1.3);
+   if(cz){ctx.shadowColor=c;ctx.shadowBlur=hi?14:6}
+   const g=ctx.createLinearGradient(-u,-u,u,u);g.addColorStop(0,cz?(gv?'#f1dcff':'#d6f7ff'):'#eef1f6');g.addColorStop(.5,cz?(gv?'#9a5ad6':'#46a9d6'):'#8b93a3');g.addColorStop(1,cz?(gv?'#2a1440':'#3b2a7a'):'#3c414c');
+   ctx.fillStyle=g;fillPoly(pts);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle=cz?(gv?'rgba(230,200,255,.7)':'rgba(190,240,255,.7)'):'rgba(255,255,255,.25)';ctx.lineWidth=1;ctx.stroke();
+   if(cz){ctx.strokeStyle=gv?'rgba(240,215,255,.55)':'rgba(220,250,255,.55)';ctx.beginPath();for(let k=0;k<3;k++){const a=R_()*7;ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*u,Math.sin(a)*u)}ctx.stroke()}
+   else{ctx.fillStyle='rgba(20,22,28,.55)';for(let k=0;k<3;k++){ctx.beginPath();ctx.arc((R_()-.5)*u,(R_()-.5)*u,u*(.12+R_()*.15),0,7);ctx.fill()}}}
+  else if(ob.k==='pla'){ctx.translate(x,y);const rr=u*1.15,g=ctx.createRadialGradient(-rr*.35,-rr*.35,rr*.1,0,0,rr);g.addColorStop(0,'#e6f2fa');g.addColorStop(.6,'#8fa9bd');g.addColorStop(1,'#33424f');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,rr,0,7);ctx.fill();
+   ctx.fillStyle='rgba(40,55,70,.45)';for(let k=0;k<4;k++){ctx.beginPath();ctx.arc((R_()-.5)*rr*1.1,(R_()-.5)*rr*1.1,rr*(.1+R_()*.14),0,7);ctx.fill()}ctx.strokeStyle='rgba(200,230,255,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,rr,0,7);ctx.stroke()}
+  else if(ob.k==='com'){const ang=Math.atan2(y-cy,x-cx);ctx.translate(x,y);ctx.globalCompositeOperation='lighter';
+   for(let k=0;k<2;k++){const L=u*(k?5:8),w=u*(k?.9:.6);ctx.save();ctx.rotate(ang+(k?.18:0));const g=ctx.createLinearGradient(0,0,L,0);g.addColorStop(0,k?'rgba(140,200,255,.35)':'rgba(220,240,255,.55)');g.addColorStop(1,'rgba(140,200,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-w*.4);ctx.quadraticCurveTo(L*.5,-w,L,0);ctx.quadraticCurveTo(L*.5,w,0,w*.4);ctx.fill();ctx.restore()}
+   const g=ctx.createRadialGradient(0,0,0,0,0,u*1.2);g.addColorStop(0,'#ffffff');g.addColorStop(.3,'rgba(190,232,255,.8)');g.addColorStop(1,'rgba(190,232,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,u*1.2,0,7);ctx.fill()}
+  else if(ob.k==='gas'){ctx.translate(x,y);ctx.globalCompositeOperation='lighter';for(let k=0;k<(hi?7:4);k++){const ox=(R_()-.5)*u*4,oy=(R_()-.5)*u*2.6,rr=u*(1.6+R_()*1.8),g=ctx.createRadialGradient(ox,oy,0,ox,oy,rr),pl=1+.12*Math.sin(t*.6+k);
+    g.addColorStop(0,rgba(k%2?'#5fd6b0':'#4aa8d8',.22*pl));g.addColorStop(1,rgba('#5fd6b0',0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(ox,oy,rr,0,7);ctx.fill()}}
+  else if(ob.k==='pec'){ctx.translate(x,y);ctx.rotate(R_()*7+t*.03);ctx.fillStyle='#4b505c';ctx.strokeStyle='#9aa0ad';ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(u*1.6,0);ctx.lineTo(u*.4,u*.5);ctx.lineTo(-u*.2,u*.2);ctx.lineTo(-u*.5,u*.6);ctx.lineTo(-u*1.4,u*.3);ctx.lineTo(-u*1.1,-u*.2);ctx.lineTo(-u*.2,-u*.5);ctx.lineTo(u*.4,-u*.5);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.translate(-u*2.2,u*.4);ctx.rotate(.6);ctx.fillRect(-u*.4,-u*.2,u*.8,u*.4);ctx.strokeRect(-u*.4,-u*.2,u*.8,u*.4);if(hi&&Math.sin(t*3+i)>.6){ctx.fillStyle='#ff6a4a';ctx.beginPath();ctx.arc(u*1.6,0,1.5,0,7);ctx.fill()}}
+  else if(ob.k==='neg'){ctx.translate(x,y);ctx.scale(1,.5);ctx.rotate(t*.4);ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,0,u*.6,0,0,u*2.2);g.addColorStop(0,'rgba(255,170,80,.9)');g.addColorStop(.45,'rgba(255,110,40,.35)');g.addColorStop(1,'rgba(255,90,30,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,u*2.2,0,7);ctx.fill();
+   ctx.globalCompositeOperation='source-over';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#000';ctx.beginPath();ctx.arc(x,y,u*.7,0,7);ctx.fill();ctx.strokeStyle='rgba(255,200,140,.8)';ctx.lineWidth=1;ctx.stroke()}
+  ctx.restore();
+  // estación de extracción y nombre
+  if(ob.o>=0){ctx.save();ctx.translate(x+u*1.7,y-u*1.3);ctx.scale(.8,.8);ctx.fillStyle='#0a1020';ctx.strokeStyle=col(ob.o);ctx.lineWidth=2;ctx.fill(SP.est);ctx.stroke(SP.est);ctx.restore()}
+  if(isS||isH){ctx.strokeStyle=isS?col(0):'rgba(255,255,255,.55)';ctx.lineWidth=1.4;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,u*2+6,0,7);ctx.stroke();ctx.setLineDash([])}
+  if(ob.o>=0||isS||isH){ctx.font='600 10.5px "IBM Plex Sans",sans-serif';ctx.textAlign='center';label(SOBJ[ob.k].n+(ob.o>=0?' · '+(ob.o===0?'tu estación':RC(ob.o).n):''),x,y+u*2+12,ob.o>=0?col(ob.o):isS||isH?'#fff':rgba(c,.8))}})}
+function obIcon(k,s=56){const c=OBC[k];return `<svg width="${s}" height="${s}" viewBox="-14 -14 28 28" aria-hidden="true">${{
+ ast:`<g fill="${c}" stroke="#000" stroke-opacity=".4"><path d="M-9-2l3-3 4 1 1 4-4 2-4-1z"/><path d="M2 3l3-2 4 1 0 4-4 2-3-2z" opacity=".8"/><path d="M1-8l3-1 2 2-1 3-3 0z" opacity=".7"/></g><ellipse rx="12" ry="5" fill="none" stroke="${c}" stroke-opacity=".35" stroke-dasharray="1 2"/>`,
+ met:`<path d="M-8-3l4-6 7 1 5 5-1 7-6 4-7-1-3-5z" fill="#9aa1b0" stroke="#e8ecf3" stroke-opacity=".5"/><circle cx="-2" cy="1" r="2" fill="#555b66"/><circle cx="4" cy="-3" r="1.4" fill="#555b66"/>`,
+ cri:`<path d="M0-11l6 5 1 8-7 8-6-6 0-9z" fill="#46a9d6" stroke="#d6f7ff"/><path d="M0-11v21M-6-3l13 5" stroke="#d6f7ff" stroke-opacity=".6"/>`,
+ com:`<path d="M-3 0Q4-6 13-9Q6-2 13 7Q4 4-3 0z" fill="#9fd4ff" opacity=".45"/><circle cx="-4" cy="0" r="4" fill="#fff"/>`,
+ gas:`<circle cx="-4" cy="-2" r="7" fill="#5fd6b0" opacity=".35"/><circle cx="4" cy="2" r="8" fill="#4aa8d8" opacity=".3"/><circle cx="0" cy="-4" r="5" fill="#5fd6b0" opacity=".35"/>`,
+ pec:`<path d="M10 0L3 3-1 1-3 4-9 2-7-1-1-3 3-3z" fill="#4b505c" stroke="#c0c6d2"/><rect x="-13" y="2" width="5" height="3" fill="#4b505c" stroke="#c0c6d2" transform="rotate(30 -10 3)"/>`,
+ geo:`<path d="M0-11l6 5 1 8-7 8-6-6 0-9z" fill="#9a5ad6" stroke="#f1dcff"/><path d="M0-11v21M-6-3l13 5" stroke="#f1dcff" stroke-opacity=".6"/>`,
+ pla:`<circle r="9" fill="#8fa9bd" stroke="#e6f2fa" stroke-opacity=".5"/><circle cx="-3" cy="-2" r="2" fill="#4a5e70"/><circle cx="3" cy="3" r="1.5" fill="#4a5e70"/>`,
+ neg:`<ellipse rx="12" ry="5" fill="none" stroke="#ff9a4a" stroke-width="2.5" opacity=".8"/><circle r="4.5" fill="#000" stroke="#ffc890"/>`}[k]}</svg>`}
+function obHTML(S,i){const ob=S.ob[i],O=SOBJ[ob.k],w=obWhy(0,S,ob),h=obHub(0,S),own=ob.o===0;
+ const msg={sistema:'Para construir aquí, el sistema tiene que ser tuyo: coloniza uno de sus planetas o levanta una estación orbital.',coste:`Faltan recursos (${OB_COST.cr} cr y ${OB_COST.ore} de mineral${h?' en '+h.name:''}).`,otro:ob.o>=0?`Explotado por ${emp(ob.o)}.`:""}[w]||'';
+ return `<div class="hd"><div class="obi">${obIcon(ob.k,56)}</div><div><h2>${O.n}</h2><p class="sub">Sistema ${S.name} · ${own?'<span class="good">estación de extracción tuya</span>':ob.o>=0?dot(ob.o)+emp(ob.o):'sin explotar'}</p></div></div>${sysNavHTML(P(S.pl[0]))}
+ <p class="note" style="margin:8px 0">${O.d}</p>
+ <div class="kv"><div><small>${own?'Produce':'Producción con estación'}</small><b class="good">${yTxt(obYield(0,ob.k))} /turno</b></div><div><small>Destino</small><b>${ob.k==='ast'||ob.k==='met'||ob.k==='pec'?(h?'mineral a '+h.name:'tu planeta principal'):'tu imperio'}</b></div></div>
+ ${own?`<p class="note">La estación trabaja sola cada turno. Si otro imperio se queda con el sistema, también se quedará con ella. La Ingeniería mejora su rendimiento.</p>`:ob.o>=0?`<p class="note">${msg}</p>`:`<div class="tile" style="margin-top:10px"><b>Estación de extracción</b><small>Una plataforma automática que explota este objeto para siempre.${ob.k==='pec'?' Al montarla, recuperas además 60 de mineral y 60 de ciencia del pecio.':''} · ${OB_COST.cr} cr + ${OB_COST.ore} min</small>${msg?`<small class="bad">${msg}</small>`:''}<div class="btns"><button class="pri" data-a="obuild" data-id="${obKey(S.id,i)}" ${w?'disabled':''}>Construir estación</button></div></div>`}`}
+// aspecto propio de cada tipo de sistema (pre: bajo la estrella; post: sobre ella)
+function drawSysVar(S,x,y,r,T,ph){const sv=S.sv;if(!sv||!sysKnown(S.id))return;const z=cam.z,R=RJ*z,t=performance.now()/1000,hi=UOPT.fx==='alta',R_=seedRng((G.opt.seed||'x')+'|svd|'+S.id),hue=S.sh||200;
+ ctx.save();
+ if(ph==='pre'){
+  if(sv==='neb'||sv==='ion'){ctx.globalCompositeOperation='lighter';const n=hi?7:4;for(let i=0;i<n;i++){const a=R_()*7,d=R_()*R*.85,cx=x+Math.cos(a)*d,cy=y+Math.sin(a)*d*T,rr=R*(.25+R_()*.35),h=sv==='ion'?270+R_()*40:(hue+R_()*70)%360,g=ctx.createRadialGradient(cx,cy,0,cx,cy,rr);
+    g.addColorStop(0,`hsla(${h},75%,58%,${sv==='ion'?.09:.13})`);g.addColorStop(1,`hsla(${h},75%,58%,0)`);ctx.fillStyle=g;ctx.fillRect(cx-rr,cy-rr,rr*2,rr*2)}
+   if(sv==='ion'){ctx.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const ph2=(t*.7+i*.37)%1;const a=R_()*7,d=R*(.3+R_()*.6);if(ph2>.12)continue;const sx=x+Math.cos(a)*d,sy=y+Math.sin(a)*d*T;
+     ctx.strokeStyle=`rgba(200,170,255,${(1-ph2/.12)*.85})`;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(sx,sy);let px=sx,py=sy;for(let k=0;k<7;k++){px+=(R_()-.5)*R*.12;py+=(R_()-.5)*R*.12*T+R*.02;ctx.lineTo(px,py)}ctx.stroke()}}}
+  if(sv==='dis'||sv==='met'){const r0=ORB0*.5*z,r1=RJ*.85*z;ctx.translate(x,y);ctx.scale(1,T);const g=ctx.createRadialGradient(0,0,r0,0,0,r1);const c=sv==='dis'?'190,150,110':'165,170,180';
+   g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.35,`rgba(${c},.17)`);g.addColorStop(.7,`rgba(${c},.09)`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r1,0,7);ctx.arc(0,0,r0,0,7,true);ctx.fill();
+   const N=hi?700:300;for(let i=0;i<N;i++){const a=R_()*7+t*.004*(1+R_()),d=r0+(r1-r0)*Math.pow(R_(),.8),s=.7+R_()*1.6;ctx.fillStyle=`rgba(${c},${(.4+R_()*.5).toFixed(2)})`;ctx.fillRect(Math.cos(a)*d,Math.sin(a)*d,s,s)}}
+  if(sv==='oor'){{ctx.save();ctx.translate(x,y);ctx.scale(1,T);const g=ctx.createRadialGradient(0,0,R*.8,0,0,R*1.12);g.addColorStop(0,'rgba(170,215,255,0)');g.addColorStop(.5,'rgba(170,215,255,.1)');g.addColorStop(1,'rgba(170,215,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*1.12,0,7);ctx.fill();ctx.restore()}
+   const N=hi?700:300;for(let i=0;i<N;i++){const a=R_()*7,d=R*(.86+R_()*.24),s=.7+R_()*1.5;ctx.fillStyle=`rgba(200,230,255,${(.4+R_()*.5).toFixed(2)})`;ctx.fillRect(x+Math.cos(a)*d,y+Math.sin(a)*d*T,s,s)}}
+  if(sv==='rui'){const rr=(ORB0+ORBD*.5+ (S.pl.length>1?ORBD:0))*z+R_()*0,a0=S.sa||0;ctx.translate(x,y);ctx.scale(1,T);ctx.lineCap='butt';
+   for(let i=0;i<5;i++){const s=a0+i*1.13+R_()*.3,e=s+.35+R_()*.45;ctx.strokeStyle='rgba(120,135,160,.55)';ctx.lineWidth=Math.max(3,z*.9);ctx.beginPath();ctx.arc(0,0,rr,s,e);ctx.stroke();
+    ctx.strokeStyle='rgba(170,220,255,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,rr-Math.max(1.5,z*.45),s,e);ctx.stroke();
+    for(let k=0;k<4;k++){const aa=s+(e-s)*R_();ctx.fillStyle=Math.sin(t*2+i*3+k)>.3?'rgba(255,210,120,.9)':'rgba(255,210,120,.25)';ctx.fillRect(Math.cos(aa)*rr-1,Math.sin(aa)*rr-1,2,2)}}}}
+ else{
+  if(sv==='bin'){const keys=Object.keys(STARS).filter(k=>k!==S.cls),c2=STARS[keys[hue%keys.length]].c,a=(S.sa||0)+t*.03,d=ORB0*.48*z,cx=x+Math.cos(a)*d,cy=y+Math.sin(a)*d*T,r2=Math.max(5,r*.5);
+   ctx.globalCompositeOperation='lighter';let g=ctx.createRadialGradient(cx,cy,r2*.6,cx,cy,r2*4);g.addColorStop(0,rgba(c2,.5));g.addColorStop(.3,rgba(c2,.12));g.addColorStop(1,rgba(c2,0));ctx.fillStyle=g;ctx.fillRect(cx-r2*4,cy-r2*4,r2*8,r2*8);
+   ctx.globalCompositeOperation='source-over';g=ctx.createRadialGradient(cx,cy,0,cx,cy,r2);g.addColorStop(0,'#fffdf6');g.addColorStop(.65,c2);g.addColorStop(1,rgba(c2,.85));ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r2,0,7);ctx.fill()}
+  if(sv==='pul'){ctx.globalCompositeOperation='lighter';const a=t*.9;for(const s of [0,Math.PI]){ctx.save();ctx.translate(x,y);ctx.scale(1,T);ctx.rotate(a+s);const L=R*1.05,g=ctx.createLinearGradient(0,0,L,0);g.addColorStop(0,'rgba(200,225,255,.45)');g.addColorStop(1,'rgba(160,200,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(L,-L*.05);ctx.lineTo(L,L*.05);ctx.closePath();ctx.fill();ctx.restore()}
+   const g=ctx.createRadialGradient(x,y,0,x,y,r*1.6);g.addColorStop(0,'rgba(220,235,255,.6)');g.addColorStop(1,'rgba(160,200,255,0)');ctx.fillStyle=g;ctx.fillRect(x-r*1.6,y-r*1.6,r*3.2,r*3.2)}
+  if(sv==='fla'){ctx.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const a=(S.sa||0)+i*1.7+Math.sin(t*.2+i)*.2,k=.5+.5*Math.sin(t*(.6+i*.13)+i*2),h=r*(.5+k*1.1);if(k<.15)continue;
+    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.strokeStyle=`rgba(255,${150+i*15},70,${.35+k*.4})`;ctx.lineWidth=Math.max(1.5,r*.14);ctx.beginPath();ctx.moveTo(r*.95,-r*.3);ctx.quadraticCurveTo(r+h*1.4,0,r*.95,r*.3);ctx.stroke();ctx.restore()}}}
+ ctx.restore()}
 function drawSysIn(){
- for(const S of [SY(SYSM)]){const [x,y]=w2s(S.x,S.y),R=(RJ+10)*cam.z;if(x<-R||y<-R||x>cw+R||y>ch+R)continue;
-  const st=STARS[S.cls],v=sysSum(S),r=Math.max(5,(3.2+2.2*st.r)*Math.sqrt(cam.z));
-  if(v.o>=0&&(lens==='pol'||lens==='dip')){ctx.fillStyle=rgba(lens==='pol'?col(v.o):relCol(v.o),.045);ctx.beginPath();ctx.arc(x,y,RJ*cam.z,0,7);ctx.fill()}
-  ctx.strokeStyle=v.o>=0&&lens==='pol'?rgba(col(v.o),.35):'rgba(120,150,210,.2)';ctx.lineWidth=1;ctx.setLineDash([2,6]);ctx.beginPath();ctx.arc(x,y,RJ*cam.z,0,7);ctx.stroke();ctx.setLineDash([]);
-  ctx.strokeStyle='rgba(150,175,225,.14)';for(const id of S.pl){const p=P(id);ctx.beginPath();ctx.arc(x,y,Math.hypot(p.x-S.x,p.y-S.y)*cam.z,0,7);ctx.stroke()}
-  starGlyph(x,y,r,st.c,!v.known);
-  ctx.font='600 11px "IBM Plex Sans",sans-serif';
-  for(const j of jumpList(S.id)){const [jx,jy]=w2s(j.pt.x,j.pt.y),isH=hov&&hov.k==='jp'&&hov.from===S.id&&hov.id===j.id,dx=jx-x,dy=jy-y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;
-   ctx.strokeStyle=isH?'#fff':j.w?'#b68cff':'rgba(140,185,255,.8)';ctx.lineWidth=isH?2:1.4;ctx.beginPath();ctx.arc(jx,jy,6.5,0,7);ctx.stroke();
-   if(j.w){ctx.beginPath();ctx.arc(jx,jy,3,0,5);ctx.stroke()}
-   else{ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(jx+ux*4,jy+uy*4);ctx.lineTo(jx-ux*2.5-uy*3,jy-uy*2.5+ux*3);ctx.lineTo(jx-ux*2.5+uy*3,jy-uy*2.5-ux*3);ctx.closePath();ctx.fill()}
-   if(cam.z>3.2||isH){ctx.textAlign=ux<-.3?'right':ux>.3?'left':'center';label((j.w?'Gusano → ':'→ ')+(sysKnown(j.id)?SY(j.id).name:'?'),jx+ux*12,jy+uy*12+4,isH?'#fff':j.w?'#c9a8ff':'rgba(160,195,255,.8)');ctx.textAlign='center'}}
-  ctx.font='700 13px Oxanium,sans-serif';label(S.name+(v.known?'':' · sin explorar'),x,y-RJ*cam.z-10,v.o>=0?col(v.o):'rgba(210,220,245,.85)')}}
+ const S=SY(SYSM),[x,y]=w2s(S.x,S.y),T=tlt(),R=RJ*cam.z,st=STARS[S.cls],v=sysSum(S),r=sunR(S),hi=UOPT.fx==='alta',NE=NEON.on(),oc=v.o>=0?(lens==='dip'?relCol(v.o):col(v.o)):null,jl=jumpList(S.id);
+ // luz de la estrella sobre el sistema
+ ctx.save();ctx.translate(x,y);ctx.scale(1,T);
+ let g=ctx.createRadialGradient(0,0,0,0,0,R*1.1);g.addColorStop(0,rgba(st.c,hi?.1:.06));g.addColorStop(.35,rgba(st.c,.03));g.addColorStop(1,rgba(st.c,0));
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*1.1,0,7);ctx.fill();ctx.restore();
+ // límite del sistema: un trazo fino y discreto (del color del dueño en la vista política)
+ ctx.strokeStyle=oc&&lens==='pol'?rgba(oc,.38):'rgba(140,165,215,.22)';ctx.lineWidth=1;ctx.setLineDash([2,5]);ctx.beginPath();ctx.ellipse(x,y,R,R*T,0,0,7);ctx.stroke();ctx.setLineDash([]);
+ // órbitas: líneas de un píxel; la de un planeta con dueño, apenas teñida de su color
+ for(const id of S.pl){const p=P(id),d=Math.hypot(p.x-S.x,p.y-S.y)*cam.z,k=G.known[id],o=p.owner===0?0:k?k.o:-1;
+  ctx.strokeStyle=o>=0?rgba(col(o),.3):'rgba(170,190,230,.13)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,d,d*T,0,0,7);ctx.stroke()}
+ drawSysVar(S,x,y,r,T,'pre');
+ drawObs(S);
+ // salidas de las rutas: una línea que se pierde hacia el sistema vecino
+ for(const j of jl){const [jx,jy]=w2s(j.pt.x,j.pt.y),isH=hov&&hov.k==='jp'&&hov.from===S.id&&hov.id===j.id,dx=jx-x,dy=jy-y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,jc=j.w?'#b68cff':'#8cb9ff',L=Math.max(cw,ch)*.4;
+  if(NE){const K=8;for(let i=0;i<K;i++){const a0=7+L*i/K,a1=7+L*(i+1)/K;NEON.line(jx+ux*a0,jy+uy*a0,jx+ux*a1,jy+uy*a1,isH?'#ffffff':jc,(isH?.9:.6)*(1-i/K),1,3,j.w?1:2,j.w?7:80,j.w?5:40,a0)}}
+  else{const lg=ctx.createLinearGradient(jx,jy,jx+ux*L,jy+uy*L);lg.addColorStop(0,rgba(jc,isH?.8:.45));lg.addColorStop(1,rgba(jc,0));ctx.strokeStyle=lg;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(jx+ux*7,jy+uy*7);ctx.lineTo(jx+ux*L,jy+uy*L);ctx.stroke()}}
+ if(NE)NEON.flush(ctx);
+ // estrella: corona suave, disco con el borde más intenso y un leve latido
+ const dim=!v.known,sc=dim?'#5d6884':st.c,t=performance.now()/1000;
+ if(!dim){ctx.save();ctx.globalCompositeOperation='lighter';const cr=r*(4.2+(hi?.15*Math.sin(t*1.1):0));
+  g=ctx.createRadialGradient(x,y,r*.8,x,y,cr);g.addColorStop(0,rgba(sc,.55));g.addColorStop(.18,rgba(sc,.2));g.addColorStop(.5,rgba(sc,.05));g.addColorStop(1,rgba(sc,0));ctx.fillStyle=g;ctx.fillRect(x-cr,y-cr,cr*2,cr*2);
+  if(T<1){ctx.translate(x,y);ctx.scale(1,.05);g=ctx.createRadialGradient(0,0,0,0,0,r*14);g.addColorStop(0,'rgba(255,255,255,.4)');g.addColorStop(.3,rgba(sc,.12));g.addColorStop(1,rgba(sc,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r*14,0,7);ctx.fill()}
+  ctx.restore()}
+ g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,dim?'#9aa3bb':'#fffdf6');g.addColorStop(.6,dim?'#6b7490':'#fff3d6');g.addColorStop(.88,dim?'#4a5470':sc);g.addColorStop(1,dim?'#363d52':rgba(sc,.9));
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+ drawSysVar(S,x,y,r,T,'post');
+ // salidas: rombo pequeño y el nombre del destino en texto
+ ctx.font='600 11px Oxanium,sans-serif';
+ for(const j of jl){const [jx,jy]=w2s(j.pt.x,j.pt.y),isH=hov&&hov.k==='jp'&&hov.from===S.id&&hov.id===j.id,dx=jx-x,dy=jy-y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,jc=j.w?'#b68cff':'#8cb9ff';
+  ctx.save();ctx.translate(jx,jy);ctx.rotate(Math.PI/4);const z=isH?6:4.5;ctx.fillStyle='#070c18';ctx.strokeStyle=isH?'#fff':jc;ctx.lineWidth=1.3;ctx.fillRect(-z,-z,2*z,2*z);ctx.strokeRect(-z,-z,2*z,2*z);ctx.restore();
+  const nm=(j.w?'Gusano · ':'')+(sysKnown(j.id)?SY(j.id).name:'Sin explorar'),o2=sysKnown(j.id)?sysSum(SY(j.id)).o:-1;
+  ctx.textAlign=ux<-.35?'left':ux>.35?'right':'center';label(nm+' ›',jx-ux*12,jy-uy*14+(uy>.35?-2:uy<-.35?11:4),isH?'#fff':o2>=0?col(o2):j.w?'#c9a8ff':'rgba(170,200,250,.85)')}
+ ctx.textAlign='center';
+ // nombre del sistema sobre el límite
+ ctx.save();ctx.font='600 14px Oxanium,sans-serif';if('letterSpacing' in ctx)ctx.letterSpacing='3px';
+ label(S.name.toUpperCase()+(v.known?'':' · SIN EXPLORAR'),x,y-R*T-14,oc||'rgba(210,220,245,.85)');
+ if('letterSpacing' in ctx)ctx.letterSpacing='0px';ctx.restore()}
 // barra con el sistema actual y botón para volver a la galaxia
 let sbKey='';
 function syncSysBar(){const b=$('#sysbar');if(!b)return;const S=sysV()?camSys():null,k=S?S.id+'|'+sysKnown(S.id):'';if(k===sbKey)return;sbKey=k;b.hidden=!S;
- if(S)b.innerHTML=`<span><b>${S.name}</b> · ${STARS[S.cls].n} · ${S.pl.length} cuerpo${S.pl.length>1?'s':''}</span><button data-a="galaxy">Vista galáctica</button>`}
+ if(S)b.innerHTML=`<span><b>${S.name}</b> · ${STARS[S.cls].n}${svOf(S)&&sysKnown(S.id)?' · <span style="color:#ffc65a">'+svOf(S).n+'</span>':''} · ${S.pl.length} cuerpo${S.pl.length>1?'s':''}</span><button data-a="galaxy">Vista galáctica</button>`}
 function sysNavHTML(p){const S=SY(p.sys);if(!S)return '';
- return `<div class="sysnav"><span>Sistema <b>${S.name}</b> · ${STARS[S.cls].n.toLowerCase()}</span><span class="sysb">${S.pl.map(id=>{const q=P(id),k=G.known[id],o=q.owner===0?0:k?k.o:-2;return `<button data-sp="${id}" class="${id===p.id?'on':''}" title="${q.name}">${ROMAN[q.orb]||'·'}${o>=0?`<i style="background:${col(o)}"></i>`:''}</button>`}).join('')}<button data-a="entersys" data-id="${S.id}" title="Ver el sistema en el mapa">◎</button></span></div>`}
+ return `${svOf(S)&&sysKnown(S.id)?`<div class="svb" title="${svOf(S).x}"><b>${svOf(S).n}</b><span>${svOf(S).d}</span></div>`:''}<div class="sysnav"><span>Sistema <b>${S.name}</b> · ${STARS[S.cls].n.toLowerCase()}</span><span class="sysb">${S.pl.map(id=>{const q=P(id),k=G.known[id],o=q.owner===0?0:k?k.o:-2;return `<button data-sp="${id}" class="${id===p.id?'on':''}" title="${q.name}">${ROMAN[q.orb]||'·'}${o>=0?`<i style="background:${col(o)}"></i>`:''}</button>`}).join('')}<button data-a="entersys" data-id="${S.id}" title="Ver el sistema en el mapa">◎</button></span></div>${S.ob&&S.ob.length&&sysKnown(S.id)?`<div class="obnav">${S.ob.map((ob,i)=>`<button data-ob="${obKey(S.id,i)}" class="${sel&&sel.k==='o'&&sel.id===obKey(S.id,i)?'on':''}" title="${SOBJ[ob.k].n}${ob.o>=0?' · explotado':' · sin explotar'}">${obIcon(ob.k,18)}<span>${SOBJ[ob.k].n}</span>${ob.o>=0?`<i style="background:${col(ob.o)}"></i>`:''}</button>`).join('')}</div>`:''}`}
 function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}syncSysBar();const me=col(0),ids=new Set(selIds());
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#04060e';ctx.fillRect(0,0,cw,ch);
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#04060e';ctx.fillRect(0,0,cw,ch);NEON.begin();
  const SV=sysV(),SS=SV?SY(SYSM):null;
+ if(SV)drawSysSky(SS);
  for(const [x,y,r,c] of SV?[]:neb){const [sx,sy]=w2s(x,y),R=r*cam.z,g=ctx.createRadialGradient(sx,sy,0,sx,sy,R);g.addColorStop(0,`rgba(${c},.24)`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(sx-R,sy-R,2*R,2*R)}
- for(const s of stars){const x=(s.x-cam.x)*cam.z*.5+cw/2,y=(s.y-cam.y)*cam.z*.5+ch/2;if(x<0||y<0||x>cw||y>ch)continue;ctx.fillStyle=`rgba(220,230,255,${s.a})`;ctx.fillRect(x,y,s.r,s.r)}
+ for(const s of SV?[]:stars){const x=(s.x-cam.x)*cam.z*.5+cw/2,y=(s.y-cam.y)*cam.z*.5+ch/2;if(x<0||y<0||x>cw||y>ch)continue;ctx.fillStyle=`rgba(220,230,255,${s.a})`;ctx.fillRect(x,y,s.r,s.r)}
  if(!SV){ctx.strokeStyle='rgba(120,150,210,.07)';ctx.lineWidth=1;ctx.beginPath();
  for(let gx=0;gx<=W;gx+=100){const [a,b]=w2s(gx,0),[,d]=w2s(gx,H);ctx.moveTo(a,b);ctx.lineTo(a,d)}
  for(let gy=0;gy<=H;gy+=100){const [a,b]=w2s(0,gy),[c]=w2s(W,gy);ctx.moveTo(a,b);ctx.lineTo(c,b)}ctx.stroke()}
- if(!SV&&lens==='pol'){ensureTerr();const [tx0,ty0]=w2s(-TPAD,-TPAD);ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(tcv,tx0,ty0,(W+TPAD*2)*cam.z,(H+TPAD*2)*cam.z);ctx.restore()}
+ if(!SV&&lens==='pol'){ensureTerr();const [tx0,ty0]=w2s(-TPAD,-TPAD);ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(tcv,tx0,ty0,(W+TPAD*2)*cam.z,(H+TPAD*2)*cam.z*tlt());ctx.restore()}
  // Nebulosas tácticas (reducen sensores enemigos)
  for(const nb of SV?[]:G.nebs||[]){const [sx,sy]=w2s(nb.x,nb.y),R=nb.r*cam.z;
-  const g=ctx.createRadialGradient(sx,sy,R*.1,sx,sy,R);g.addColorStop(0,'rgba(110,95,215,.30)');g.addColorStop(.7,'rgba(65,130,195,.16)');g.addColorStop(1,'rgba(65,130,195,0)');
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(sx,sy,R,0,7);ctx.fill();
-  ctx.strokeStyle='rgba(140,175,255,.22)';ctx.lineWidth=1;ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(sx,sy,R*.92,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.save();ctx.translate(sx,sy);ctx.scale(1,tlt());const g=ctx.createRadialGradient(0,0,R*.1,0,0,R);g.addColorStop(0,'rgba(110,95,215,.30)');g.addColorStop(.7,'rgba(65,130,195,.16)');g.addColorStop(1,'rgba(65,130,195,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();ctx.restore();
+  ctx.strokeStyle='rgba(140,175,255,.22)';ctx.lineWidth=1;ctx.setLineDash([4,6]);ctx.beginPath();ctx.ellipse(sx,sy,R*.92,R*.92*tlt(),0,0,7);ctx.stroke();ctx.setLineDash([]);
   if(lens==='feat'||cam.z>.85){ctx.font='600 11px "IBM Plex Sans",sans-serif';ctx.textAlign='center';label('Nebulosa',sx,sy-R*.7,'rgba(160,195,255,.75)')}}
  // Rutas estelares (hipervías): de estrella a estrella en la galaxia, de punto de salto a punto de salto dentro de los sistemas
  if(!SV&&isLanes()){ctx.strokeStyle='rgba(115,155,225,.24)';ctx.lineWidth=Math.max(1,1.3*Math.min(cam.z,2));ctx.beginPath();
@@ -894,7 +1201,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke();ctx.setLineDash([]);
   if(!SV)for(const [px,py,q] of [[x1,y1,a],[x2,y2,b]])if(sysKnown(q)){ctx.strokeStyle='#b68cff';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(px,py,starPx(SY(q))+10,0,7);ctx.stroke()}
   ctx.restore()}
- if(!SV){ctx.fillStyle=rgba(me,.05);ctx.beginPath();for(const [x,y,r] of sensors(0)){const [sx,sy]=w2s(x,y);ctx.moveTo(sx+r*cam.z,sy);ctx.arc(sx,sy,r*cam.z,0,7)}ctx.fill('nonzero')}
+ if(!SV){ctx.fillStyle=rgba(me,.05);ctx.beginPath();for(const [x,y,r] of sensors(0)){const [sx,sy]=w2s(x,y);ctx.moveTo(sx+r*cam.z,sy);ctx.ellipse(sx,sy,r*cam.z,r*cam.z*tlt(),0,0,7)}ctx.fill('nonzero')}
  ctx.font='600 12px "IBM Plex Sans",sans-serif';ctx.textAlign='center';
  // rutas de tus naves con una marca por turno
  const poly=(pts,x0,y0)=>{ctx.beginPath();let first=true;if(x0!=null){ctx.moveTo(x0,y0);first=false}for(const q of pts){if(!q){first=true;continue}const [x,y]=w2s(q[0],q[1]);if(first){ctx.moveTo(x,y);first=false}else ctx.lineTo(x,y)}ctx.stroke()};
@@ -904,16 +1211,15 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   if(on){const d=P(s.dest),A=SV?d:SY(d.sys),[c,e]=w2s(A.x,A.y);label(r.n+' t',c,e-(SV?pr(d):starPx(SY(d.sys)))-12,'#fff')}}
  // move preview
  const mv=movers();
- if(!SV&&(lens==='res'||mv.length)){ctx.save();const zp=new Path2D();for(const q of supSrc(0)){const [x,y]=w2s(q.x,q.y);zp.moveTo(x+q.r*cam.z,y);zp.arc(x,y,q.r*cam.z,0,7)}ctx.fillStyle=rgba(col(0),lens==='res'?.08:.05);ctx.fill(zp);ctx.restore()}
  {const hp=hov&&(hov.k==='p'?P(hov.id):hov.k==='sys'?P(primaryBody(hov.id)):null);
-  if(mv.length&&hp&&!mv.every(s=>s.at===hp.id)){const tr=trip(mv,hp),A=SV?hp:SY(hp.sys),[c,e]=w2s(A.x,A.y),cap=mv.length>1?groupCap(mv):null;ctx.strokeStyle=tr.ok&&tr.sup?'rgba(255,255,255,.9)':'rgba(255,123,107,.95)';ctx.lineWidth=1.6;ctx.setLineDash([2,4]);
+  if(mv.length&&hp&&!mv.every(s=>s.at===hp.id)){const tr=trip(mv,hp),A=SV?hp:SY(hp.sys),[c,e]=w2s(A.x,A.y),cap=mv.length>1?groupCap(mv):null;ctx.strokeStyle=tr.ok?'rgba(255,255,255,.9)':'rgba(255,123,107,.95)';ctx.lineWidth=1.6;ctx.setLineDash([2,4]);
    for(const s of mv){const r=routeOf(s,hp.id,cap);if(r.ok){const [a,b]=w2s(s.x,s.y);poly(r.pts.slice(1),a,b)}}
-   ctx.setLineDash([]);label((hov.k==='sys'?hp.name+' · ':'')+tripTxt(tr),c,e-(SV?pr(hp):starPx(SY(hp.sys)))-14,tr.ok&&tr.sup?'#fff':'#ff7b6b')}}
+   ctx.setLineDash([]);label((hov.k==='sys'?hp.name+' · ':'')+tripTxt(tr),c,e-(SV?pr(hp):starPx(SY(hp.sys)))-14,tr.ok?'#fff':'#ff7b6b')}}
  // planets
  if(!SV&&lens==='trade'){const tn=tradeNet(0);ctx.save();ctx.lineCap='round';
   for(const r of tn.routes){if(!r.hub||r.ids.length<2)continue;ctx.strokeStyle=r.cut?'rgba(255,107,91,.85)':col(0);ctx.globalAlpha=r.cut?1:.75;ctx.lineWidth=r.cut?2:1.5+Math.min(4,r.v/4);ctx.setLineDash(r.cut?[6,5]:[]);
    ctx.beginPath();r.ids.forEach((id,i)=>{const q=P(id),[x,y]=w2s(q.x,q.y);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
-  ctx.setLineDash([]);ctx.globalAlpha=1;for(const h of tn.hubs){const [x,y]=w2s(h.p.x,h.p.y);ctx.strokeStyle='#f4c14e';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(x,y,TRADE_R*cam.z,0,7);ctx.stroke()}
+  ctx.setLineDash([]);ctx.globalAlpha=1;for(const h of tn.hubs){const [x,y]=w2s(h.p.x,h.p.y);ctx.strokeStyle='#f4c14e';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.beginPath();ctx.ellipse(x,y,TRADE_R*cam.z,TRADE_R*cam.z*tlt(),0,0,7);ctx.stroke()}
   ctx.restore()}
  if(SV)drawSysIn();else drawGal();
  if(SV)for(const id of SS.pl){const p=P(id),[x,y]=w2s(p.x,p.y);if(x<-60||y<-60||x>cw+60||y>ch+60)continue;
@@ -924,12 +1230,16 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
    ctx.strokeStyle=isSel?'#fff':isHov?'rgba(255,255,255,.65)':'rgba(135,160,210,.42)';ctx.lineWidth=isSel||isHov?1.5:1;ctx.setLineDash([2.5,2.5]);ctx.beginPath();ctx.arc(x,y,r+(isSel||isHov?6:2.5),0,7);ctx.stroke();ctx.setLineDash([]);
    if(cam.z>.72){ctx.font='700 '+Math.max(8,Math.round(r*1.15))+'px Oxanium,sans-serif';ctx.fillStyle='rgba(155,175,215,.7)';ctx.fillText('?',x,y+r*.42)}
-   if(cam.z>.55||isSel||isHov){ctx.font=(isSel?'600 ':'')+'11.5px "IBM Plex Sans",sans-serif';label(lens==='hab'?p.name+' · ?':p.name,x,y+r+16,isSel?'#d8e2ff':'rgba(145,160,192,.58)')}
+   plate(lens==='hab'?p.name+' · ?':p.name,x,y+r+15,isSel?'#d8e2ff':'rgba(160,175,205,.7)',null,isSel)
    continue}
   const r=pr(p),o=p.owner===0?0:k.o,hue=215-p.temp*1.9,hb=hab(p,0),gas=isGas(p),pt=PTYPES[p.ptype],im=pt&&IMG[pt.art],rings=(p.feats||[]).includes('anillos');
   if(rings){ctx.save();ctx.translate(x,y);ctx.rotate(-.32);ctx.strokeStyle='rgba(215,225,245,.34)';ctx.lineWidth=Math.max(1,r*.2);ctx.beginPath();ctx.ellipse(0,0,r*1.55,r*.38,0,Math.PI,Math.PI*2);ctx.stroke();ctx.restore()}
   if(im&&im.complete&&im.naturalWidth){const d=r*2.227;ctx.drawImage(im,x-d/2,y-d/2,d,d)}
   else{const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,`hsl(${hue} 70% 76%)`);g.addColorStop(1,`hsl(${hue} 45% 24%)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+  // luz de la estrella: cara iluminada, sombra al otro lado y borde de atmósfera
+  if(UOPT.fx==='alta'){const S_=SY(p.sys),[sx_,sy_]=w2s(S_.x,S_.y),ang=Math.atan2(y-sy_,x-sx_),ux=Math.cos(ang),uy=Math.sin(ang),sc_=STARS[S_.cls].c;
+   ctx.save();ctx.beginPath();ctx.arc(x,y,r+.5,0,7);ctx.clip();const lg=ctx.createLinearGradient(x-ux*r,y-uy*r,x+ux*r,y+uy*r);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(.45,'rgba(2,4,12,.15)');lg.addColorStop(1,'rgba(2,4,12,.82)');ctx.fillStyle=lg;ctx.fillRect(x-r-1,y-r-1,2*r+2,2*r+2);ctx.restore();
+   ctx.strokeStyle=rgba(sc_,.55);ctx.lineWidth=Math.max(1,r*.09);ctx.beginPath();ctx.arc(x,y,r+.4,ang+Math.PI-1.25,ang+Math.PI+1.25);ctx.stroke()}
   if(rings){ctx.save();ctx.translate(x,y);ctx.rotate(-.32);ctx.strokeStyle='rgba(215,225,245,.52)';ctx.lineWidth=Math.max(1,r*.2);ctx.beginPath();ctx.ellipse(0,0,r*1.55,r*.38,0,0,Math.PI);ctx.stroke();ctx.restore()}
   let lc=o>=0?col(o):gas?'#a8b4d0':hb>=.6?'#9fe6b0':'rgba(185,195,220,.8)',lt=p.name;
   if(lens==='pol'){
@@ -953,6 +1263,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   if(G.pirates&&G.pirates.base===p.id&&G.ships.some(s=>s.type==='pbase'&&s.at===p.id)&&G.known[p.id]){ctx.strokeStyle=col(PIR);ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(x,y,r+14,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11px "IBM Plex Sans",sans-serif';label('Base pirata',x,y-r-19,col(PIR))}
   if(G.crisis&&G.crisis.active&&G.crisis.p===p.id){ctx.strokeStyle=col(CRI);ctx.lineWidth=2.5;ctx.setLineDash([6,3]);ctx.beginPath();ctx.arc(x,y,r+16,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11.5px "IBM Plex Sans",sans-serif';label('Nexo de la Crisis',x,y-r-21,col(CRI))}
   if(o>=0&&(o===0||inR.has(p.id))&&besieged(p)){ctx.strokeStyle='#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([2,4]);ctx.beginPath();ctx.arc(x,y,r+8,0,7);ctx.stroke();ctx.setLineDash([])}
+  if(p.gb&&(o===0||p.gb.o===0||inR.has(p.id))){const ph=(performance.now()/600)%1;ctx.strokeStyle=rgba(col(p.gb.o),.9-.6*ph);ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+6+ph*10,0,7);ctx.stroke();ctx.font='700 11px "IBM Plex Sans",sans-serif';label('Combate terrestre',x,y-r-14,'#ffb347')}
   if(p.megaDone&&o===0){ctx.strokeStyle=MEGAS[p.megaDone].col;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r+11,0,7);ctx.stroke()}
   if(typeof LEG_FEATS!=='undefined'&&(p.feats||[]).some(fk=>LEG_FEATS.has(fk))){ctx.save();ctx.strokeStyle='#f4c14e';ctx.lineWidth=2;ctx.shadowColor='#f4c14e';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,r+8.5,0,7);ctx.stroke();ctx.fillStyle='#f4c14e';ctx.font='700 11px Oxanium,sans-serif';ctx.fillText('★',x+r+8,y-r-4);ctx.restore()}
   if(isSel||isHov){ctx.save();const rr=r+11,a0=isSel?(performance.now()/2400)%(Math.PI*2):0;
@@ -960,7 +1271,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
    for(let q=0;q<4;q++){const a=a0+q*Math.PI/2;ctx.beginPath();ctx.arc(x,y,rr,a-.38,a+.38);ctx.stroke()}
    if(isSel){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1;for(let q=0;q<4;q++){const a=a0+q*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*(rr+2),y+Math.sin(a)*(rr+2));ctx.lineTo(x+Math.cos(a)*(rr+6),y+Math.sin(a)*(rr+6));ctx.stroke()}}
    ctx.restore()}
-  if(cam.z>.5||o===0||isSel||isHov||lens!=='pol'){ctx.font=(isSel?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(lt,x,y+r+18,lc);if(lens==='res'&&!gas)resRow(x,y+r+33,[['ore',p.dOre]])}}
+  plate(lt,x,y+r+15,lc,o>=0?col(o):null,isSel||isHov);if(lens==='res'&&!gas)resRow(x,y+r+36,[['ore',p.dOre]])}
  // fleets as stacks
  stacks=[];lastPos.clear();const gk=glideK(),gm=new Map(),staDraw=[];
  for(const s of G.ships){if(!visS.has(s.id))continue;if(SV&&!inSysV(s,gk))continue;if(isSta(s)){if(SV)staDraw.push(s);continue}const sy=shSys(s),anc=!SV&&sy!=null?'S'+sy:SV&&s.at!=null?'p'+s.at:null;const key=(anc||Math.round(s.x)+','+Math.round(s.y))+'|'+s.owner+'|'+(s.grp||0);if(!gm.has(key)){const g=[];g.anc=anc;gm.set(key,g)}gm.get(key).push(s)}
@@ -973,7 +1284,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
  for(const arr of gm.values()){const s0=arr[0],best=arr.slice().sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];let x,y,a=0;
   if(arr.anc){const A=arr.anc[0]==='p'?P(+arr.anc.slice(1)):SY(+arr.anc.slice(1)),i=oi[arr.anc]=(oi[arr.anc]??-1)+1,[px,py]=w2s(A.x,A.y),rr=(arr.anc[0]==='p'?pr(A):starPx(A)+6)+11*sc+5,an=-Math.PI/4+i*Math.min(1.15,2*Math.PI/on_[arr.anc]);x=px+Math.cos(an)*rr;y=py+Math.sin(an)*rr}
   else{[x,y]=w2s(s0.x,s0.y);const fk=Math.round(s0.x/6)+','+Math.round(s0.y/6),j=fo[fk]=(fo[fk]??-1)+1;if(j){const aj=j*2.1;x+=Math.cos(aj)*16*sc*Math.ceil(j/3);y+=Math.sin(aj)*16*sc*Math.ceil(j/3)}}
-  const wx=(x-cw/2)/cam.z+cam.x,wy=(y-ch/2)/cam.z+cam.y;for(const s of arr)lastPos.set(s.id,[wx,wy]);
+  const [wx,wy]=s2w(x,y);for(const s of arr)lastPos.set(s.id,[wx,wy]);
   const fr=gk<1&&glide.from.get(s0.id);if(fr){const wp=(MPATH.get(s0.id)||[]).filter(Boolean),pts=[[fr[0],fr[1]],...wp.slice(0,-1),[wx,wy]],q=lerpPath(pts,gk);[x,y]=w2s(q[0],q[1])}
   const dsh=arr.find(s=>s.dest!=null);if(dsh){const nx=routeOf(dsh).pts.find(q=>q&&Math.hypot(q[0]-dsh.x,q[1]-dsh.y)>.3);if(nx)a=Math.atan2(nx[1]-dsh.y,nx[0]-dsh.x)}
   const on=arr.some(s=>ids.has(s.id));
@@ -985,19 +1296,26 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   else{ctx.scale(sc,sc);ctx.fillStyle=c_;ctx.fill(SP[best.type]);ctx.lineWidth=1.3/sc;ctx.strokeStyle='rgba(4,6,14,.95)';ctx.stroke(SP[best.type])}
   ctx.restore();
   if(arr.length>1){const bx=x+11*sc,by=y-10*sc;ctx.fillStyle='#04060e';ctx.beginPath();ctx.arc(bx,by,7.5,0,7);ctx.fill();ctx.strokeStyle=col(s0.owner);ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(arr.length,bx,by+.5);ctx.textBaseline='alphabetic'}
+  // etiqueta de clase bajo la flota: qué naves son y si son de guerra, tropas o civiles
+  if(SV||on||cam.z>=1.1){const ct=compTxt(arr);ctx.font='700 9.5px "IBM Plex Sans",sans-serif';const tw=ctx.measureText(ct.t).width+8,tx=x+(arr.length>1?20:14)*sc,ty=y+(arr.length>1?4:0);
+   ctx.fillStyle='rgba(4,8,18,.82)';ctx.fillRect(tx,ty-6,tw,12);ctx.fillStyle=ROLEC[ct.r];ctx.fillRect(tx,ty-6,2,12);ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(ct.t,tx+5,ty+.5);ctx.textBaseline='alphabetic';ctx.font='700 10px "IBM Plex Sans",sans-serif'}
   if(arr.some(s=>s.adm)){ctx.font='700 11px "IBM Plex Sans",sans-serif';ctx.textAlign='center';label('★',x-11*sc,y-9*sc,'#f4c14e');ctx.font='700 10px "IBM Plex Sans",sans-serif'}
   stacks.push({x,y,ids:arr.map(s=>s.id),owner:s0.owner})}
  drawFx();
+ if(UOPT.fx==='alta'&&SV)drawVignette();
 }
+// animación ambiental (destellos, rutas, selección) a ~20 fps cuando los efectos están en alto
+let ambT=0;(function amb(t){requestAnimationFrame(amb);if(UOPT.fx!=='alta'||!G||document.hidden||t-ambT<50)return;ambT=t;if(document.querySelector('.ov:not([hidden])'))return;draw()})(0);
 function hit(sx,sy){let b=null,bd=15;for(const t of stacks){const d=Math.hypot(t.x-sx,t.y-sy);if(d<bd){bd=d;b={k:'st',t}}}if(b)return b;
  if(!sysV()){bd=20;for(const S of G.sys){const [x,y]=w2s(S.x,S.y),d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;b={k:'sys',id:S.id}}}return b}
  bd=20;for(const id of SY(SYSM).pl){const p=P(id),[x,y]=w2s(p.x,p.y),d=Math.hypot(x-sx,y-sy)-pr(p);if(d<bd){bd=d;b={k:'p',id:p.id}}}if(b)return b;
+ {const S=SY(SYSM),u=obU();if(S.ob&&sysKnown(S.id)){bd=u*2+8;S.ob.forEach((ob,i)=>{const q=obPos(S,ob),[x,y]=w2s(q.x,q.y),d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;b={k:'ob',id:obKey(S.id,i)}}});if(b)return b}}
  bd=13;for(const S of [SY(SYSM)]){const [cx,cy]=w2s(S.x,S.y);
-  if(Math.hypot(cx-sx,cy-sy)<Math.max(9,(3.2+2.2*STARS[S.cls].r)*Math.sqrt(cam.z)))return{k:'sys',id:S.id};
+  if(Math.hypot(cx-sx,cy-sy)<Math.max(9,sunR(S)))return{k:'sys',id:S.id};
   for(const j of jumpList(S.id)){const [x,y]=w2s(j.pt.x,j.pt.y),d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;b={k:'jp',from:S.id,id:j.id}}}}
  return b}
 const hKey=h=>!h?'':h.k==='st'?'st'+h.t.ids.join():h.k+(h.from??'')+'|'+h.id;
-function selectHit(h){view='sel';if(h.k==='p'){sel={k:'p',id:h.id};return}
+function selectHit(h){view='sel';if(h.k==='p'){sel={k:'p',id:h.id};return}if(h.k==='ob'){sel={k:'o',id:h.id};return}
  const ids=h.t.ids,cur=selIds(),same=cur.length===ids.length&&ids.every(i=>cur.includes(i));
  if(ids.length>1&&same&&sel.k==='g')sel={k:'s',id:ids[0]};
  else if(ids.length>1&&sel&&sel.k==='s'&&ids.includes(sel.id)){const n=ids.indexOf(sel.id)+1;sel=n<ids.length?{k:'s',id:ids[n]}:{k:'g',ids}}
@@ -1007,33 +1325,35 @@ function tap(x,y,btn){closeCtx();const h=hit(x,y),mv=movers();
   if(mv.length&&!mv.every(s=>s.at===pb)){if(btn===2){orderMove(mv,pb);render()}else openCtxSys(x,y,h.id);return}
   if(btn===2)return;if(!sysV())openSys(S.id);sel={k:'p',id:pb};view='sel';render();return}
  if(h&&h.k==='jp'){if(btn===2&&mv.length){orderMove(mv,primaryBody(h.id));render();return}openSys(h.id,true);return}
+ if(h&&h.k==='ob'){if(btn===2)return;selectHit(h);render();return}
  if(h&&h.k==='p'&&mv.length&&!mv.every(s=>s.at===h.id)){if(btn===2){orderMove(mv,h.id);render()}else openCtx(x,y,h.id);return}
  if(btn===2)return;
  if(!h){sel=null;if(view==='sel')view=null;render();return}
  selectHit(h);if(mobile())outl=false;render()}
 function tipFor(h){if(!h)return '';
- if(h.k==='sys'){const S=SY(h.id),v=sysSum(S),mv=movers();return `<b>${S.name}</b><br><span style="color:var(--dim)">${STARS[S.cls].n} · ${S.pl.length} cuerpo${S.pl.length>1?'s':''}</span><br>${v.known?S.pl.map(id=>{const p=P(id),k=G.known[id],o=p.owner===0?0:k?k.o:-1;return dot(o)+p.name+(isGas(p)?' · gas':'')}).join('<br>'):'Sin explorar'}<br><span class="${mv.length?'good':''}" style="${mv.length?'':'color:var(--dim)'}">${mv.length?'Clic: elegir destino · clic derecho: mover':sysV()?'Clic: seleccionar':'Clic: abrir el sistema'}</span>`}
+ if(h.k==='ob'){const S=SY(Math.floor(h.id/10)),ob=S.ob[h.id%10];return `<b>${SOBJ[ob.k].n}</b><br><span style="color:var(--dim)">${ob.o>=0?(ob.o===0?'Tu estación de extracción':'Estación de '+emp(ob.o)):'Sin explotar'} · ${yTxt(obYield(ob.o>=0?ob.o:0,ob.k))}/t</span>`}
+ if(h.k==='sys'){const S=SY(h.id),v=sysSum(S),mv=movers();return `<b>${S.name}</b>${svOf(S)&&v.known?`<br><span style="color:#ffc65a">${svOf(S).n} · ${svOf(S).d}</span>`:''}<br><span style="color:var(--dim)">${STARS[S.cls].n} · ${S.pl.length} cuerpo${S.pl.length>1?'s':''}</span><br>${v.known?S.pl.map(id=>{const p=P(id),k=G.known[id],o=p.owner===0?0:k?k.o:-1;return dot(o)+p.name+(isGas(p)?' · gas':'')}).join('<br>'):'Sin explorar'}<br><span class="${mv.length?'good':''}" style="${mv.length?'':'color:var(--dim)'}">${mv.length?'Clic: elegir destino · clic derecho: mover':sysV()?'Clic: seleccionar':'Clic: abrir el sistema'}</span>`}
  if(h.k==='jp'){const w=wormOf(h.from)===h.id;return `<b>${w?'Agujero de gusano':'Punto de salto'}</b><br>Hacia ${sysKnown(h.id)?SY(h.id).name:'un sistema sin explorar'}<br><span style="color:var(--dim)">Clic: ir a ese sistema${movers().length?' · clic derecho: enviar':''}</span>`}
  if(h.k==='st'){const ss=h.t.ids.map(id=>G.ships.find(s=>s.id===id)).filter(Boolean),o=h.t.owner;return `<b>${ss.length>1?'Flota de '+ss.length+' naves':o===0?ss[0].name:T[ss[0].type].n}</b><br>${dot(o)}${o===0?'Tuya':emp(o)}<br><span style="color:var(--dim)">${[...new Set(ss.map(s=>T[s.type].n))].join(', ')}</span>`}
  const p=P(h.id),k=G.known[p.id];
  if(p.owner!==0&&!k){let t=`<b>${p.name}</b> <span style="color:var(--dim)">· Sin explorar</span><br><span style="color:var(--dim)">Envía un explorador o nave cerca para descubrir si es habitable y sus recursos.</span>`;
-  const mv=movers();if(mv.length&&!mv.every(s=>s.at===p.id)){const tr=trip(mv,p);t+=`<br><span class="${tr.ok&&tr.sup?'good':'bad'}">Clic derecho: mover · ${tripTxt(tr)}</span>`}
+  const mv=movers();if(mv.length&&!mv.every(s=>s.at===p.id)){const tr=trip(mv,p);t+=`<br><span class="${tr.ok?'good':'bad'}">Clic derecho: mover · ${tripTxt(tr)}</span>`}
   return t}
  const o=p.owner===0?0:k.o,hb=Math.round(hab(p,0)*100),pt=PTYPES[p.ptype],kf=knownFeats(p);
- let t=`<b>${p.name}</b> <span style="color:var(--dim)">· ${pt.n}</span><br>${dot(o)}${isGas(p)?'No habitable · punto de suministro':o<0?'Libre':emp(o)}`;
+ let t=`<b>${p.name}</b> <span style="color:var(--dim)">· ${pt.n}</span><br>${dot(o)}${isGas(p)?'No habitable':o<0?'Libre':emp(o)}`;
  if(!isGas(p))t+=`<br>${p.temp}° · habitable para ti <span class="${hb>=60?'good':hb<25?'bad':'warn'}">${hb} %</span>`;
  if(p.owner===0&&p.spec)t+=`<br><span style="color:${SPECS[p.spec].col}">Enfoque: ${SPECS[p.spec].n}</span>`;
  if(kf.length)t+=`<br><span style="color:var(--dim)">${kf.map(x=>PFEATS[x].n).join(' · ')}</span>`;
  if(k&&k.o>=0)t+=`<br>${k.pop}k habitantes · defensas ${k.def}`;
- const mv=movers();if(mv.length&&!mv.every(s=>s.at===p.id)){const tr=trip(mv,p);t+=`<br><span class="${tr.ok&&tr.sup?'good':'bad'}">Clic derecho: mover · ${tripTxt(tr)}</span>`}
+ const mv=movers();if(mv.length&&!mv.every(s=>s.at===p.id)){const tr=trip(mv,p);t+=`<br><span class="${tr.ok?'good':'bad'}">Clic derecho: mover · ${tripTxt(tr)}</span>`}
  return t}
 function showTip(x,y){const t=$('#tip');const html=tipFor(hov);if(!html||!$('#ctx').hidden){t.hidden=true;return}t.innerHTML=html;t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.min(cw-w-8,x+16)+'px';t.style.top=Math.min(ch-h-8,y+16)+'px'}
 let zAcc=1;
 function zoomAt(sx,sy,f){
- if(SYSM!=null){const nz=sysZ*f;if(nz<.72){zAcc=1;leaveSys();return}sysZ=Math.min(3.2,nz);const fit=sysFit();const wx=(sx-cw/2)/cam.z+cam.x,wy=(sy-ch/2)/cam.z+cam.y;cam.z=fit*sysZ;cam.x=wx-(sx-cw/2)/cam.z;cam.y=wy-(sy-ch/2)/cam.z;clampSys();closeCtx();draw();drawMini();return}
+ if(SYSM!=null){const nz=sysZ*f;if(nz<.8&&sysZ<=.8)return;sysZ=Math.max(.8,Math.min(3.2,nz));const fit=sysFit();const [wx,wy]=s2w(sx,sy);cam.z=fit*sysZ;cam.x=wx-(sx-cw/2)/cam.z;cam.y=wy-(sy-ch/2)/(cam.z*tlt());clampSys();closeCtx();draw();drawMini();return}
  // en la galaxia, seguir acercando sobre una estrella abre su sistema
- if(f>1&&cam.z>=ZGAL*.999){zAcc*=f;if(zAcc>1.35){zAcc=1;const wx=(sx-cw/2)/cam.z+cam.x,wy=(sy-ch/2)/cam.z+cam.y;let b=null,bd=1e9;for(const S of G.sys){const d=Math.hypot(S.x-wx,S.y-wy);if(d<bd){bd=d;b=S}}if(b&&bd*cam.z<90)openSys(b.id)}return}
- zAcc=1;const wx=(sx-cw/2)/cam.z+cam.x,wy=(sy-ch/2)/cam.z+cam.y;cam.z=Math.min(ZGAL,Math.max(.3,cam.z*f));cam.x=wx-(sx-cw/2)/cam.z;cam.y=wy-(sy-ch/2)/cam.z;closeCtx();draw();drawMini()}
+ if(f>1&&cam.z>=ZGAL*.999)return;
+ zAcc=1;const [wx,wy]=s2w(sx,sy);cam.z=Math.min(ZGAL,Math.max(.3,cam.z*f));cam.x=wx-(sx-cw/2)/cam.z;cam.y=wy-(sy-ch/2)/(cam.z*tlt());closeCtx();draw();drawMini()}
 // dentro de un sistema la cámara no se aleja de la estrella
 function clampSys(){if(SYSM==null)return;const S=SY(SYSM),m=RJ*.9;cam.x=Math.max(S.x-m,Math.min(S.x+m,cam.x));cam.y=Math.max(S.y-m,Math.min(S.y+m,cam.y))}
 const ptr=new Map();let drag=null,pinch=null;
@@ -1045,7 +1365,7 @@ cv.addEventListener('pointermove',e=>{if(!G)return;const q=pos(e);
  if(!ptr.has(e.pointerId)){if(e.pointerType==='mouse'){const h=hit(q.x,q.y),ch_=hKey(h)!==hKey(hov);hov=h;if(ch_)draw();showTip(q.x,q.y)}return}
  ptr.set(e.pointerId,q);
  if(ptr.size===2&&pinch){const n=pd();zoomAt(n.x,n.y,n.d/pinch.d);pinch=n;return}
- if(drag&&drag.btn===0){const dx=q.x-drag.x,dy=q.y-drag.y;if(Math.hypot(dx,dy)>6&&!drag.moved){drag.moved=true;closeCtx();cv.style.cursor='grabbing'}if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampSys();draw();drawMini()}}});
+ if(drag&&drag.btn===0){const dx=q.x-drag.x,dy=q.y-drag.y;if(Math.hypot(dx,dy)>6&&!drag.moved){drag.moved=true;closeCtx();cv.style.cursor='grabbing'}if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/(cam.z*tlt());clampSys();draw();drawMini()}}});
 const up=e=>{if(!ptr.has(e.pointerId))return;const q=pos(e);if(e.type==='pointerup'&&drag&&!drag.moved&&ptr.size===1)tap(q.x,q.y,e.button);ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;drag=null;cv.style.cursor=''};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{if(hov){hov=null;draw()}$('#tip').hidden=true});
@@ -1060,7 +1380,7 @@ function drawMini(){if(!G||mini.offsetParent===null)return;const w=mini.clientWi
  mctx.setTransform(dpr,0,0,dpr,0,0);const k=w/W;mctx.fillStyle='#050811';mctx.fillRect(0,0,w,h);
  mctx.fillStyle=rgba(col(0),.08);mctx.beginPath();for(const [x,y,r] of sensors(0)){mctx.moveTo(x*k+r*k,y*k);mctx.arc(x*k,y*k,r*k,0,7)}mctx.fill('nonzero');
  for(const S of G.sys){const v=sysSum(S);mctx.fillStyle=v.o>=0?col(v.o):v.known?'#8d97b0':'#3a4460';mctx.beginPath();mctx.arc(S.x*k,S.y*k,v.o>=0?3:1.9,0,7);mctx.fill()}
- const vw=cw/cam.z*k,vh=ch/cam.z*k;mctx.strokeStyle='rgba(255,255,255,.75)';mctx.lineWidth=1;mctx.strokeRect(cam.x*k-vw/2,cam.y*k-vh/2,vw,vh)}
+ const vw=cw/cam.z*k,vh=ch/(cam.z*tlt())*k;mctx.strokeStyle='rgba(255,255,255,.75)';mctx.lineWidth=1;mctx.strokeRect(cam.x*k-vw/2,cam.y*k-vh/2,vw,vh)}
 let mdrag=false;const mjump=e=>{if(SYSM!=null){SYSM=null;cam.z=Math.min(cam.z,1.1)}const r=mini.getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*W;cam.y=(e.clientY-r.top)/r.height*H;closeCtx();draw();drawMini()};
 mini.addEventListener('pointerdown',e=>{if(!G)return;mdrag=true;mini.setPointerCapture(e.pointerId);mjump(e)});
 mini.addEventListener('pointermove',e=>{if(mdrag)mjump(e)});
@@ -1194,7 +1514,8 @@ function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;
  <g class="tfleet">${fl}</g></svg>`}
 function showTitle(){setAuto(false);evActive=false;evFold=false;$('#evdock').hidden=true;document.querySelectorAll('.ov').forEach(o=>o.hidden=true);titleArt();$('#tcont').hidden=!G;
  if(G)$('#tcontd').textContent=`${emp(0)} · turno ${G.turn}${G.over?' · partida terminada':''}`;const wk=weekly(),got=achGot();$('#tweekd').textContent=wk.r.n+(wk.rec&&wk.rec.best?` · tu mejor: ${wk.rec.best} pts`:'');$('#tachd').textContent=`${ACH.filter(a=>got[a.k]).length} de ${ACH.length}`;$('#titlec').hidden=false;(G?$('#tcont'):$('#tnew')).focus()}
-function openHelp(){const V=G?G.opt.vic:opt.vic;$('#helpi').textContent=(G?`${G.f.length>2?(G.f.length-1)+' imperios rivales compiten':'Un imperio rival compite'} contigo por ${G.planets.length} planetas.`:'Varios imperios rivales compiten contigo por los planetas de la galaxia.')+` Formas de ganar: ${Object.keys(VIC).filter(k=>V[k]).map(k=>VIC[k].n.toLowerCase()).join(', ')}. Consulta tu progreso en la puntuación de la barra superior.`;$('#help').hidden=false}
+function helpKeys(){const K=a=>`<kbd>${kn(a)}</kbd>`;$('#helpk').innerHTML=`${K('end')} fin del turno · ${K('auto')} avance automático · ${K('map')} abrir o cerrar el mapa galáctico · ${K('idle')} siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar o volver a la galaxia · ${K('up')}${K('left')}${K('down')}${K('right')} o flechas mover el mapa · ${K('zin')} ${K('zout')} zoom · ${K('home')} mundo natal · ${K('hold')} mantener posición · ${K('doc')} doctrinas · ${K('dip')} diplomacia/consejo · ${K('mkt')} mercado · ${K('sci')} ciencia · ${K('emp')} imperio · ${K('log')} diario · ${K('vic')} victoria · ${K('opt')} opciones · ${K('l1')}–${K('l6')} vistas del mapa. Puedes cambiar las teclas en <b>Opciones › Controles</b>.`}
+function openHelp(){helpKeys();const V=G?G.opt.vic:opt.vic;$('#helpi').textContent=(G?`${G.f.length>2?(G.f.length-1)+' imperios rivales compiten':'Un imperio rival compite'} contigo por ${G.planets.length} planetas.`:'Varios imperios rivales compiten contigo por los planetas de la galaxia.')+` Formas de ganar: ${Object.keys(VIC).filter(k=>V[k]).map(k=>VIC[k].n.toLowerCase()).join(', ')}. Consulta tu progreso en la puntuación de la barra superior.`;$('#help').hidden=false}
 $('#tcont').onclick=()=>{$('#titlec').hidden=true;render();if(G.over)showEnd();else showEvent()};
 $('#tnew').onclick=openSetup;$('#tweek').onclick=startWeekly;$('#tach').onclick=openAch;$('#tsaves').onclick=()=>openSaves();$('#thelp').onclick=openHelp;$('#tcred').onclick=()=>{$('#cred').hidden=false};
 $('#bsave').onclick=()=>openSaves();
@@ -1398,10 +1719,10 @@ $('#autoo').onclick=()=>{renderAutoOpts();$('#autoc').hidden=false};
 $('#autoc').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(b){auto.p[b.dataset.ap]=!auto.p[b.dataset.ap];saveAuto();renderAutoOpts();return}
  const s=e.target.closest('[data-as]');if(s){auto.spd=+s.dataset.as;saveAuto();renderAutoOpts();renderAuto();if(auto.on)schedule()}});
 // las naves se deslizan desde donde estaban hasta su nueva posición
-const lastPos=new Map(),GLIDE_T=1100;let glide=null;
+const lastPos=new Map();let GLIDE_T=1100;let glide=null;
 const glideK=()=>{if(!glide)return 1;const t=Math.min(1,(performance.now()-glide.t0)/glide.dur);return t*t*(3-2*t)};
 function gw(s){const k=glideK(),f=k<1&&glide.from.get(s.id);return f?[f[0]+(s.x-f[0])*k,f[1]+(s.y-f[1])*k]:[s.x,s.y]}
-function startGlide(from){if(!from.size||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function startGlide(from){if(!from.size||!GLIDE_T||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  glide={t0:performance.now(),dur:auto.on?Math.min(600,ASPD[auto.spd][0]*.55):GLIDE_T,from};
  const step=()=>{if(!glide)return;if(performance.now()-glide.t0>=glide.dur)glide=null;draw();if(glide)requestAnimationFrame(step)};requestAnimationFrame(step)}
 $('#bhelp').onclick=openHelp;$('#bmenu').onclick=showTitle;$('#bnew2').onclick=openSetup;$('#bcont2').onclick=()=>{if(G.over!=='win')return;G.over=null;G.endless=true;$('#endc').hidden=true;log('Sigues jugando tras la victoria: ya no hay más condiciones de victoria, pero tu imperio aún puede caer.','g');save();render()};$('#bmenu2').onclick=showTitle;
@@ -1468,10 +1789,11 @@ $('#findc').addEventListener('click',e=>{const ff=e.target.closest('[data-ff]');
  else{const sh=G.ships.find(x=>x.id===+id);if(sh){center(sh);sel={k:'s',id:sh.id};view='sel'}}
  playSfx('click');render()});
 document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&&e.target!==cv)closeCtx();
- const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ptab],[data-ltab],[data-doctab]');if(!t||t.disabled||t.tagName==='INPUT'||t.closest('.ov'))return;const d=t.dataset;
+ const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ptab],[data-ltab],[data-doctab],[data-ob]');if(!t||t.disabled||t.tagName==='INPUT'||t.closest('.ov'))return;const d=t.dataset;
  if(d.sp!=null){closeCtx();sel={k:'p',id:+d.sp};view='sel';if(t.closest('#outl,.list'))center(P(+d.sp));if(t.closest('.sysnav')&&sysV())center(P(+d.sp));if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.ss!=null){sel={k:'s',id:+d.ss};view='sel';const s=selShips()[0];if(s&&t.closest('#outl,.list'))center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.sg!=null){const gids=d.sg.split(',').map(Number).filter(id=>G.ships.some(x=>x.id===id));if(gids.length){sel=gids.length===1?{k:'s',id:gids[0]}:{k:'g',ids:gids};view='sel';const s=selShips()[0];if(s)center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}}
+ else if(d.ob!=null){sel={k:'o',id:+d.ob};view='sel';const S=SY(Math.floor(+d.ob/10));if(S&&SYSM!==S.id)openSys(S.id);playSfx('click');render()}
  else if(d.fold){fold[d.fold]=!fold[d.fold];playSfx('click');renderOutl()}
  else if(d.dtab){dipTab=d.dtab;playSfx('click');render()}
  else if(d.ptab){plTab=d.ptab;playSfx('click');render()}
@@ -1486,23 +1808,74 @@ document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&
  else act(d)});
 const pane=$('#pane');
 pane.addEventListener('input',e=>{const k=e.target.dataset.xf;if(k){const ss=selShips(),sh=ss.length===1?ss[0]:null;if(!sh||sh.at==null)return;const x=xf(sh);x[k]=+e.target.value;const lb=$('#xv-'+k);if(lb)lb.innerHTML=xvText(k,+e.target.value,sh,P(sh.at));const b=pane.querySelector('[data-a="un"]');if(b&&k==='col')b.textContent='Colonizar con '+e.target.value+'k';return}if(e.target.dataset.a!=='tax'||!sel)return;const p=P(sel.id);p.tax=+e.target.value;$('#taxh').textContent=`Impuestos ${p.tax} %`;$('#taxn').textContent=taxNote(p)});
-pane.addEventListener('change',e=>{if(e.target.dataset.a==='tax'){save();render()}else if(e.target.dataset.a==='mktp'){mktPid=+e.target.value;render()}});
-document.addEventListener('keydown',e=>{if(!G)return;const open=[...document.querySelectorAll('.ov')].filter(o=>!o.hidden);
+pane.addEventListener('change',e=>{const ds=e.target.dataset.dslot;if(ds&&DSG){const [k,i]=ds.split(':');DSG[k][+i]=e.target.value||null;const n=$('#pane [data-dsn]');if(n)DSG.n=n.value;renderSide();return}
+ if(e.target.dataset.a==='tax'){save();render()}else if(e.target.dataset.a==='mktp'){mktPid=+e.target.value;render()}});
+// tecla normalizada: la reasignación usa e.key en minúsculas
+const normK=e=>e.key===' '||e.key==='Spacebar'?' ':e.key.toLowerCase();
+document.addEventListener('keydown',e=>{
+ if(keyCap){e.preventDefault();e.stopPropagation();const k=normK(e);
+  if(k==='escape'){keyCap=null;renderOpts();return}
+  if(['shift','control','alt','meta','capslock','contextmenu'].includes(k))return;
+  const prev=keyAct(k);if(prev&&prev!==keyCap)KEYS[prev]=KEYS[keyCap];KEYS[keyCap]=k;keyCap=null;saveKeys();renderOpts();if(G)render();return}
+ if(!G)return;const open=[...document.querySelectorAll('.ov')].filter(o=>!o.hidden);
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){if(!open.length||open[0].id==='findc'){e.preventDefault();openFind()}return}
  if(e.key==='Escape'){if(open.length){if(open.some(o=>o.id==='evc')){setEvFold(true);return}open.forEach(o=>{if(o.id!=='racec'&&o.id!=='titlec')o.hidden=true})}else{closeCtx();if(!sel&&SYSM!=null){leaveSys();return}sel=null;view=null;render()}return}
- if(open.length||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
- const k=e.key.toLowerCase(),step=80/cam.z,ae=document.activeElement;
- if(k==='/'){e.preventDefault();openFind();return}
- if(k===' '){if(ae===document.body||ae===cv||ae===$('#endb')){e.preventDefault();nextTurn()}return}
- if(k==='enter'){if(ae===document.body||ae===cv){e.preventDefault();setAuto(!auto.on)}return}
- if(k==='tab'){e.preventDefault();alertAct('idle');return}
- const pan={arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]}[k];
- if(pan){e.preventDefault();cam.x+=pan[0]*step;cam.y+=pan[1]*step;clampSys();closeCtx();draw();drawMini();return}
- if(k==='+'||k==='=')zoomAt(cw/2,ch/2,1.25);else if(k==='-')zoomAt(cw/2,ch/2,.8);
- else if(k==='h'){center(home());draw();drawMini()}
- else if(k==='g'){if(movers().length)act({a:'hold'})}
- else if(k==='c'||k==='i'||k==='l'||k==='p'||k==='v'||k==='t'||k==='m'){const v={c:'sci',i:'emp',l:'log',p:'dip',v:'vic',t:'doc',m:'mkt'}[k];view=view===v?null:v;render()}
- else if(k==='1'||k==='2'||k==='3'||k==='4'||k==='5'||k==='6'){lens=['pol','hab','res','dip','feat','trade'][+k-1];render()}});
+ if(open.length||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=normK(e),step=80/cam.z,ae=document.activeElement,free=ae===document.body||ae===cv;
+ const a=keyAct(k)||{arrowleft:'left',arrowright:'right',arrowup:'up',arrowdown:'down'}[k]||(k==='='&&KEYS.zin==='+'?'zin':null);if(!a)return;
+ const PAN={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[a];
+ if(PAN){e.preventDefault();cam.x+=PAN[0]*step;cam.y+=PAN[1]*step;clampSys();closeCtx();draw();drawMini();return}
+ if(a==='end'){if(free||ae===$('#endb')){e.preventDefault();nextTurn()}return}
+ if(a==='auto'){if(free){e.preventDefault();setAuto(!auto.on)}return}
+ if(k==='tab'||k===' '||k==='enter'){if(!free)return;e.preventDefault()}
+ if(a==='find'){e.preventDefault();openFind()}
+ else if(a==='idle'){e.preventDefault();alertAct('idle')}
+ else if(a==='map')toggleMap();
+ else if(a==='zin')zoomAt(cw/2,ch/2,1.25);else if(a==='zout')zoomAt(cw/2,ch/2,.8);
+ else if(a==='home'){center(home());draw();drawMini()}
+ else if(a==='hold'){if(movers().length)act({a:'hold'})}
+ else if(a==='opt')openOpts();
+ else if(['sci','emp','log','dip','vic','doc','mkt','dsg'].includes(a)){view=view===a?null:a;render()}
+ else if(a[0]==='l'&&a.length===2){lens=['pol','hab','res','dip','feat','trade'][+a[1]-1];render()}});
+// M: de un sistema a la galaxia y de la galaxia al sistema bajo el ratón, al seleccionado o al último abierto
+function toggleMap(){if(SYSM!=null){leaveSys();return}
+ const sid=hov&&hov.k==='sys'?hov.id:sel&&sel.k==='p'?P(sel.id).sys:lastSys!=null?lastSys:home().sys;openSys(sid)}
+/* ---------- panel de opciones ---------- */
+let optTab='juego';
+function openOpts(){keyCap=null;optTab=optTab||'juego';renderOpts();$('#optc').hidden=false}
+function renderOpts(){const b=$('#optb');if(!b)return;
+ $('#optt').innerHTML=[['juego','Juego'],['graf','Gráficos'],['son','Sonido'],['ctl','Controles']].map(([k,n])=>`<button data-otab="${k}" aria-pressed="${optTab===k}">${n}</button>`).join('');
+ const seg=(key,list)=>`<div class="seg">${list.map(([v,n,d])=>`<button data-oset="${key}" data-v="${v}" aria-pressed="${UOPT[key]===v}">${n}${d?`<small>${d}</small>`:''}</button>`).join('')}</div>`;
+ const rng=(key,n)=>`<label class="orng"><span>${n}</span><input type="range" min="0" max="100" step="5" value="${Math.round(UOPT[key]*100)}" data-orng="${key}"><b>${Math.round(UOPT[key]*100)} %</b></label>`;
+ let h='';
+ if(optTab==='juego')h=`<h3 class="sub">Idioma del juego</h3><div class="seg langs" data-notr>${Object.entries(LANGS).map(([k,n])=>`<button data-lang="${k}" aria-pressed="${LANG===k}">${n}</button>`).join('')}</div>${LANG!=='es'?`<p class="note">La interfaz está traducida; algunos sucesos y textos largos siguen en español por ahora.</p>`:''}
+  <h3 class="sub">Animación del fin del turno</h3>${seg('anim',[['rapida','Rápida','0,5 s'],['normal','Normal','1 s'],['lenta','Lenta','1,8 s'],['off','Sin animación','']])}
+  <h3 class="sub">Desplazar el mapa con el borde de la pantalla</h3>${seg('edge',[[false,'No',''],[true,'Sí','al llevar el ratón al borde']])}
+  <p class="note">El avance automático tiene su propia velocidad en el botón de ajustes junto a «Auto».</p>`;
+ else if(optTab==='graf')h=`<h3 class="sub">Efectos visuales</h3>${seg('fx',[['alta','Altos','galaxia pintada, brillos y rutas animadas'],['baja','Bajos','más rápido en equipos modestos']])}
+  <h3 class="sub">Perspectiva del mapa</h3>${seg('incl',[[false,'Cenital','vista desde arriba'],[true,'Inclinada','la galaxia y los sistemas se ven en ángulo']])}
+  <h3 class="sub">Nombres en el mapa galáctico</h3>${seg('labels',[['todas','Todos los sistemas explorados',''],['importantes','Solo los habitados','']])}`;
+ else if(optTab==='son')h=`<h3 class="sub">Volumen</h3>${rng('sfxV','Efectos')}${rng('musV','Música')}<p class="note">Los botones de la barra superior activan o silencian la música y los efectos.</p>`;
+ else{h=`<p class="note">Pulsa una tecla para cambiarla y luego la nueva. <kbd>Esc</kbd> cancela. Si la tecla ya estaba en uso, las dos se intercambian. Las flechas siempre mueven el mapa.</p><div class="klist">`;
+  for(const [a,n] of KACT){if(a==='g'){h+=`<h3 class="sub">${n}</h3>`;continue}
+   h+=`<div class="krow"><span>${n}</span><button data-kb="${a}" class="${keyCap===a?'on':''}">${keyCap===a?'Pulsa una tecla…':keyLabel(KEYS[a])}</button></div>`}
+  h+=`</div><button data-kreset>Restablecer teclas</button>`}
+ b.innerHTML=h}
+function applyOpts(){GLIDE_T=ANIMT[UOPT.anim];if(G){tKey='';draw()}}
+$('#optc').addEventListener('click',e=>{const t=e.target.closest('button,input');if(!t)return;
+ if(t.dataset.otab){optTab=t.dataset.otab;keyCap=null;renderOpts();return}
+ if(t.dataset.lang){if(t.dataset.lang===LANG)return;UOPT.lang=t.dataset.lang;saveOpts();if(G)save();try{sessionStorage.setItem('imperios-vacio-reabrir',G&&!$('#titlec').hidden?'':'opt')}catch(e){}location.reload();return}
+ if(t.dataset.oset){const k=t.dataset.oset,v=t.dataset.v;UOPT[k]=v==='true'?true:v==='false'?false:v;saveOpts();applyOpts();renderOpts();playSfx('click');return}
+ if(t.dataset.kb){keyCap=keyCap===t.dataset.kb?null:t.dataset.kb;renderOpts();return}
+ if(t.hasAttribute('data-kreset')){KEYS=Object.assign({},KDEF);saveKeys();keyCap=null;renderOpts();if(G)render()}});
+$('#optc').addEventListener('input',e=>{const k=e.target.dataset.orng;if(!k)return;UOPT[k]=+e.target.value/100;e.target.nextElementSibling.textContent=e.target.value+' %';saveOpts();if(k==='musV'&&musOn)startMusic()});
+$('#optc').addEventListener('change',e=>{if(e.target.dataset.orng==='sfxV')playSfx('click')});
+$('#bopt').innerHTML=ico('tune')+'<span>Opciones</span>';$('#bopt').onclick=openOpts;$('#bopt').title='Opciones (tecla '+kn('opt')+')';$('#topt').onclick=openOpts;applyOpts();
+// desplazar con el borde de la pantalla
+let edgeV=null,edgeRaf=0;
+cv.addEventListener('pointermove',e=>{if(!UOPT.edge||e.pointerType!=='mouse'||!G)return;const q=pos(e),m=18,vx=q.x<m?-1:q.x>cw-m?1:0,vy=q.y<m?-1:q.y>ch-m?1:0;edgeV=vx||vy?[vx,vy]:null;
+ if(edgeV&&!edgeRaf){const st=()=>{if(!edgeV||!UOPT.edge){edgeRaf=0;return}cam.x+=edgeV[0]*9/cam.z;cam.y+=edgeV[1]*9/cam.z;clampSys();draw();drawMini();edgeRaf=requestAnimationFrame(st)};edgeRaf=requestAnimationFrame(st)}});
+cv.addEventListener('pointerleave',()=>{edgeV=null});
 addEventListener('resize',()=>{if(G){if(!mobile()&&!outl)outl=true;render()}});
 
 G=loadGame();
@@ -1511,7 +1884,18 @@ if(G){initMeta();for(const s of G.ships){if(s.cap===undefined)s.cap=null}genBg()
 if(/^https?:$/.test(location.protocol)){
  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','iconos/apple-touch-icon.png'],['icon','iconos/icono-192.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)}
  if('serviceWorker' in navigator&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+/* ---------- notas de parche ---------- */
+const PATKEY='imperios-vacio-parche';
+const patTx=o=>o[LANG]||o.es;
+function fmtDate(d){try{return new Date(d+'T12:00:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+function openPatches(){$('#patb').innerHTML=PATCHES.map((p,i)=>`<div class="patv${i?'':' cur'}"><h3>${tr('Versión {0}').replace('{0}',p.v)} · ${escH(patTx(p.t))}</h3><p class="pd">${fmtDate(p.d)}</p><ul>${p.i.map(x=>`<li>${escH(patTx(x))}</li>`).join('')}</ul></div>`).join('');
+ $('#patb').setAttribute('data-notr','');$('#patc').hidden=false;try{localStorage.setItem(PATKEY,PATCHES[0].v)}catch(e){}patBadge()}
+function patBadge(){let seen='';try{seen=localStorage.getItem(PATKEY)||''}catch(e){}const d=$('#tpatchd');if(!d)return;const nv=seen!==PATCHES[0].v;
+ d.textContent=nv?tr('Versión {0}').replace('{0}',PATCHES[0].v)+' · ★':tr('Versión {0}').replace('{0}',PATCHES[0].v);d.className=nv?'new':''}
+$('#tpatch').onclick=openPatches;patBadge();
+startI18n();
 showTitle();
+try{if(sessionStorage.getItem('imperios-vacio-reabrir')!=null){sessionStorage.removeItem('imperios-vacio-reabrir');openOpts()}}catch(e){}
 
 /* ---------- tooltips enriquecidos: convierten cualquier title en un cuadro propio y muestran desgloses ---------- */
 {const TT=$('#tt');let cur=null;
@@ -1531,7 +1915,7 @@ showTitle();
    return `<h4>Planetas y flota</h4>${row('Planetas',mp.length)}${row('Naves',`${sh.length} de ${cap} libres`,sh.length>cap?'bad':'')}<h5>Composición</h5>${Object.entries(by).map(([t,n])=>row(T[t].n,'×'+n)).join('')||'<p class="ttn">Sin naves.</p>'}<p class="ttn">Capacidad naval = 4 + 1 por planeta. Las naves por encima pagan un 3 % de su precio por turno; las estaciones pagan siempre.</p>`}
   if(k==='coh'){const n=(f.doc||[]).length;return `<h4>Cohesión</h4>${row('Acumulada',fmt(f.coh||0))}${row('Por turno',(cohRate(0)>=0?'+':'')+cohRate(0).toFixed(1))}${n<12?row('Siguiente rasgo',fmt(docCost(n))):''}${row('Rasgos adoptados',n+'/12')}<p class="ttn">Se gasta en Doctrinas y Edictos. Clic para abrir.</p>`}
   if(k==='score'){const r=ranking(),i=r.findIndex(x=>x.o===0),m=score(0);
-   return `<h4>Puntuación · puesto ${i+1}.º de ${r.length}</h4>${[['Planetas',m.pl],['Población',m.pop],['Ciencia',m.sci],['Flota',m.fl],['Economía',m.eco],['Reliquias',m.rel],['Amenazas',m.thr],['Socios',m.soc],['Objetivos',m.mis]].map(([a,b])=>row(a,fmt(b))).join('')}<div class="ttr tot"><span>Total</span><b>${fmt(m.tot)}</b></div>${G.opt.vic.score?`<p class="ttn">Turno ${G.turn} de ${G.opt.limit}.</p>`:''}`}
+   return `<h4>Puntuación · puesto ${i+1}.º de ${r.length}</h4>${[['Planetas',m.pl],['Población',m.pop],['Ciencia',m.sci],['Flota',m.fl],['Economía',m.eco],['Reliquias',m.rel],['Amenazas',m.thr],['Socios',m.soc],['Vasallos',m.vas||0],['Objetivos',m.mis]].map(([a,b])=>row(a,fmt(b))).join('')}<div class="ttr tot"><span>Total</span><b>${fmt(m.tot)}</b></div>${G.opt.vic.score?`<p class="ttn">Turno ${G.turn} de ${G.opt.limit}.</p>`:''}`}
   return ''}
  function hide(){TT.hidden=true;cur=null}
  function place(el){const r=el.getBoundingClientRect(),w=TT.offsetWidth,h=TT.offsetHeight,vw=innerWidth,vh=innerHeight;

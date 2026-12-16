@@ -24,6 +24,7 @@ def load_art():
 s = open('src/shell.html', encoding='utf-8').read()
 art_js = 'const ART=' + json.dumps(load_art(), separators=(',', ':')) + ';'
 s = s.replace('/*ART*/', art_js)
+s = s.replace('/*LOGIC*/', open('src/i18n.js', encoding='utf-8').read() + '\n' + open('src/parches.js', encoding='utf-8').read() + '\n/*LOGIC*/')
 for k, f in [('/*LOGIC*/', 'src/logic.js'), ('/*META*/', 'src/meta.js'), ('/*UI*/', 'src/ui.js')]:
     s = s.replace(k, open(f, encoding='utf-8').read())
 open('index.html', 'w', encoding='utf-8').write(s)

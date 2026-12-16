@@ -10,7 +10,12 @@ Marca con `[x]` lo que vayas terminando.
 - [x] 12 especies con temperatura ideal, tolerancia y rasgos.
 - [x] Economía: impuestos, población, minas, fábricas, laboratorios, defensas, astilleros y mineral por planeta; importación de mineral.
 - [x] Ciencia: 5 ramas de 6 niveles; desbloquea crucero, destructor y acorazado.
-- [x] 7 tipos de nave, flotas, reparación en planetas propios. El combustible se sustituyó por **suministro** (desgaste lejos de tus planetas y estaciones) y **mantenimiento** por turno.
+- [x] 7 tipos de nave, flotas, reparación en planetas propios. El combustible y el suministro se retiraron: solo queda el **mantenimiento** por turno.
+- [x] **Tipos de sistema**: estrella binaria, púlsar, nebulosa interior, tormentas iónicas, sistema metálico, disco protoplanetario, fulguraciones, nube de cometas y megaestructura en ruinas, cada uno con su aspecto y su efecto.
+- [x] **Objetos espaciales explotables**: cinturones, asteroides, cometas, nubes de deuterio, pecios y microagujeros negros en los sistemas, con estaciones de extracción.
+- [x] **Diseñador de naves**: plantillas con casco, armas, defensas y auxiliares; etiquetas de clase y función en listas y mapa.
+- [x] **Invasión planetaria**: guarnición en cada planeta, bombardeo con naves en asedio, desembarco de transportes de tropas y combate terrestre de varios turnos.
+- [x] **Estados vasallos**: exige vasallaje a un rival mucho más débil (cohesión), imponlo en un tratado de paz o acepta su juramento. Pagan tributo, luchan en tus guerras y se independizan si se hacen fuertes y te guardan rencor.
 - [x] Combate automático y conquista de planetas.
 - [x] 3 imperios de IA que colonizan, investigan y atacan.
 - [x] Diplomacia con el jugador: líderes con personalidad, opinión, paz y guerra, comercio, tributos, regalos.
@@ -127,7 +132,8 @@ Lo que hace que una partida tenga principio, nudo y final.
 - [ ] **Historial deshacer** del último movimiento dentro del turno. (S)
 - [ ] **Línea de tiempo de sucesos** filtrable en el registro. (S)
 - [ ] **Accesibilidad**: tamaño de texto ajustable, modo de alto contraste, colores para daltónicos en las facciones. (S) — Las gráficas ya distinguen cada imperio con un trazo propio y etiquetas, pero los colores de facción siguen siendo difíciles de separar para daltónicos (cian/verde y rosa/cian).
-- [ ] **Idiomas**: separar textos en un archivo para traducir al inglés. (M)
+- [x] **Idiomas**: interfaz en español, inglés, portugués, francés y alemán (`src/i18n.js`), elegible en Opciones; notas de parche traducidas en el menú.
+- [ ] **Idiomas (2.ª parte)**: traducir sucesos, cadenas, objetivos, registro, ayuda, nombres de especies y tecnologías. (M)
 
 ## 9. Audio, imagen y sensaciones
 

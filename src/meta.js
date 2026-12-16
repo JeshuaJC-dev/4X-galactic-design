@@ -54,11 +54,49 @@ function initMeta(){
  if(!G.battles)G.battles=[];
  for(const p of G.planets){if(!p.ptype)p.ptype=tempType(p.temp,p.id);if(p.dCry===undefined){const h=((p.id+1)*2654435761>>>0)%100;p.dCry=isGas(p)?1500:h<28?300+(h*17%600):0}if(!Array.isArray(p.feats))p.feats=[];if(p.spec===undefined)p.spec=null;if(p.terra===undefined)p.terra=false;if(p.exc===undefined)p.exc=null;if(p.excDone===undefined)p.excDone=false;if(p.mega===undefined)p.mega=null;if(p.megaDone===undefined)p.megaDone=null;if(!Array.isArray(p.queue))p.queue=[];if(p.lastShip===undefined)p.lastShip=null;if(p.bio===undefined)genSurface(p,p.owner>=0?()=>1:seeded(G.opt.seed+'|sup|'+p.id))}
  for(const s of G.ships)if(!s.lv||s.lv.fis==null)s.lv={fis:s.lv?Math.max(s.lv.arm||0,s.lv.prop||0):TL(s.owner,'fis'),ing:s.lv?(s.lv.def||0):TL(s.owner,'ing')};
+ genObs();
  if(!G.hist||G.hist.d.length!==G.f.length){G.hist={t:[],d:G.f.map(()=>({sc:[],pl:[],pop:[],fl:[],sci:[]}))};record()}}
 function record(){const h=G.hist;if(h.t[h.t.length-1]===G.turn)return;h.t.push(G.turn);
  G.f.forEach((f,o)=>{const d=h.d[o];if(!f.alive){for(const k in d)d[k].push(null);return}const ps=G.planets.filter(p=>p.owner===o);
   d.sc.push(score(o).tot);d.pl.push(ps.length);d.pop.push(Math.round(ps.reduce((a,p)=>a+p.pop,0)));d.fl.push(Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk+s.mhp*.1,0)));d.sci.push(techSum(o))})}
-function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.alive||!d.met)continue;const pe=PERS[RC(i).pers];
+/* ---------- vasallaje: imperios súbditos del jugador ---------- */
+// un vasallo paga tributo, entra en tus guerras, comparte sensores y fronteras y no puede atacarte; si deja de temerte y te guarda rencor, se independiza
+const VAS_TRIB=.2,VAS_COH=40,VAS_SC=.25;
+const isVas=i=>!!(i>0&&G.dip&&G.dip[i]&&G.dip[i].vas);
+const vassals=()=>rivals().filter(i=>G.f[i].alive&&isVas(i));
+const vasAccept=i=>{const d=G.dip[i],r=ratio(i);return r<=.25||(r<=.45&&(d.op+(d.trust||0)*.5)>=-10)};
+const vasDemandOk=i=>{const d=G.dip[i];return !!(d&&d.met&&G.f[i].alive&&d.state==='paz'&&!d.vas&&!d.emb&&(G.f[0].coh||0)>=VAS_COH)};
+const peaceVasOk=i=>G.turn-G.dip[i].since>=6&&ratio(i)<.45;
+const vasTrib=i=>Math.max(0,Math.round(G.planets.filter(p=>p.owner===i).reduce((a,p)=>a+income(p),0)*VAS_TRIB));
+// el vasallo acompaña tus guerras y firma la paz cuando tú la firmas
+function vasWars(i){for(const j of rivals()){if(j===i||!G.f[j].alive)continue;const ad=getAid(i,j);if(!ad)continue;
+ if(G.dip[j].state==='war'&&!isVas(j)){if(ad.state!=='war'){ad.state='war';ad.since=G.turn;ad.vw=1;ad.op=Math.min(ad.op,-30)}}
+ else if(ad.vw&&ad.state==='war'){ad.state='paz';ad.vw=0;ad.since=G.turn;ad.truce=G.turn+10;expelBorder(i,j)}}}
+function makeVassal(i,how){const d=G.dip[i];
+ Object.assign(d,{vas:true,state:'paz',trade:true,open:true,def:false,ally:false,guar:false,emb:false,claim:null,myClaim:null});d.since=G.turn;d.truce=G.turn+15;
+ vasWars(i);OWNV++;
+ addMem(i,how==='peace'?'Vasallaje impuesto en la paz':how==='offer'?'Se ofrecieron como vasallos':'Juraron vasallaje',how==='offer'?8:-10,0);
+ log(`${EmpA(i)} ${vb(i,'pasa','pasan')} a ser tu estado vasallo: te ${vb(i,'pagará','pagarán')} el ${Math.round(VAS_TRIB*100)} % de sus ingresos y ${vb(i,'luchará','lucharán')} en tus guerras.`,'g');
+ moment(`${EmpA(i)} ${vb(i,'jura','juran')} vasallaje a tu imperio.`,'g');G.stats.vas=(G.stats.vas||0)+1}
+function demandVassal(i){if(!vasDemandOk(i))return false;const d=G.dip[i];G.f[0].coh-=VAS_COH;d.ask=G.turn+5;
+ if(vasAccept(i)){makeVassal(i,'demand');return true}
+ addMem(i,'Exigiste su vasallaje',-20,-8);log(`${EmpA(i)} ${vb(i,'rechaza','rechazan')} someterse a tu imperio.`,'r');return false}
+function releaseVassal(i){const d=G.dip[i];if(!d||!d.vas)return false;d.vas=false;d.truce=G.turn+20;
+ addMem(i,'Les concediste la independencia',25,12);OWNV++;
+ for(const j of rivals()){const ad=getAid(i,j);if(ad&&ad.vw){ad.vw=0;if(ad.state==='war'){ad.state='paz';ad.since=G.turn;ad.truce=G.turn+10}}}
+ log(`Concedes la independencia a ${emp(i)}.`,'g');moment(`${EmpA(i)} ${vb(i,'recupera','recuperan')} su independencia por tu decisión.`,'g');return true}
+function stepVassal(i){const d=G.dip[i],f=G.f[i],pe=PERS[RC(i).pers];
+ d.state='paz';d.trade=true;d.open=true;d.emb=false;
+ d.op=Math.max(-100,Math.min(100,d.op+(pe.base-d.op)*.03+(d.trust||0)*.02-.25));
+ const t=Math.min(vasTrib(i),Math.floor(f.cr));d.vtr=t;if(t>0){f.cr-=t;G.f[0].cr+=t}
+ vasWars(i);
+ // independencia: si ya no te teme y te guarda rencor, rompe el vínculo
+ const r=ratio(i);
+ if(r>.75&&d.op<0&&Math.random()<.12){d.vas=false;d.truce=G.turn+5;OWNV++;addMem(i,'Rompieron el vasallaje',-15,-10);
+  for(const j of rivals()){const ad=getAid(i,j);if(ad&&ad.vw){ad.vw=0;if(ad.state==='war'){ad.state='paz';ad.since=G.turn;ad.truce=G.turn+10}}}
+  log(`${EmpA(i)} ${vb(i,'rompe','rompen')} el vasallaje y ${vb(i,'recupera','recuperan')} su independencia.`,'r');moment(`${EmpA(i)} se ${vb(i,'independiza','independizan')} de tu imperio.`,'r');
+  if(d.op<-40&&r>1)declare(i)}}
+function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.alive||!d.met)continue;if(d.vas){stepVassal(i);continue}const pe=PERS[RC(i).pers];
  const myPs=G.planets.filter(p=>p.owner===0),hisPs=G.planets.filter(p=>p.owner===i);
  const border=myPs.some(p=>hisPs.some(q=>dst(p,q)<220));
  if(d.claim!=null&&P(d.claim).owner!==0)d.claim=null;
@@ -81,13 +119,15 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
   if(d.trade&&!d.emb&&d.op<65&&(d.triCd||0)<G.turn&&Math.random()<.08){
    const foe=rivals().find(j=>j!==i&&G.f[j].alive&&G.dip[j]&&G.dip[j].met&&G.dip[j].state==='paz'&&G.dip[j].trade&&getAid(i,j)&&getAid(i,j).state==='war');
    if(foe){d.triCd=G.turn+25;G.dip[foe].triCd=G.turn+25;G.events.push({k:'tri_trade',o:i,foe});continue}}
+  // un imperio muy débil que te aprecia puede ofrecerse como vasallo
+  if(r<.3&&d.op>=25&&G.turn-d.since>=10&&(d.vasCd||0)<G.turn&&Math.random()<.05){d.vasCd=G.turn+30;G.events.push({k:'vasoffer',o:i});continue}
   if(d.fear<G.turn&&r>1.2&&Math.random()<pe.dem){G.events.push({k:'demand',o:i,n:Math.round(60+G.turn*3)});continue}
   if(!d.trade&&!d.emb&&d.op>0&&Math.random()<pe.trade){G.events.push({k:'tradeoffer',o:i});continue}
   if(!d.emb&&d.op>0&&Math.random()<pe.sci)G.events.push({k:'scioffer',o:i});
  }else if(G.turn-d.since>=15&&r<.75&&Math.random()<.15)G.events.push({k:'peaceoffer',o:i})}
  // Diplomacia entre IAs: guerras, paces y alianzas
  for(let i=1;i<G.f.length;i++){if(!G.f[i].alive)continue;for(let j=i+1;j<G.f.length;j++){if(!G.f[j].alive)continue;
-  const d=getAid(i,j);if(!d)continue;const pe1=PERS[RC(i).pers],pe2=PERS[RC(j).pers];
+  const d=getAid(i,j);if(!d)continue;if(d.vw||(isVas(i)&&isVas(j)))continue;const pe1=PERS[RC(i).pers],pe2=PERS[RC(j).pers];
   const brd=G.planets.some(p=>p.owner===i&&G.planets.some(q=>q.owner===j&&dst(p,q)<240));
   const nat=(pe1.base+pe2.base)/2;
   d.op+=(nat-d.op)*.04+(d.state==='ali'?1.2:0)-(brd?1.2:0)-(d.state==='war'?1.2:0);
@@ -101,7 +141,7 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
     d.state='war';d.since=G.turn;if(knows){log(`${emp(i)} y ${emp(j)} entran en guerra.`,'');moment(`${EmpA(i)} y ${empA(j)} entran en guerra.`)}
     // llamada defensiva al jugador si protege a alguno de los dos
     for(const [vic,atk] of [[i,j],[j,i]]){const dv=G.dip[vic],da=G.dip[atk];
-     if(dv&&da&&dv.met&&da.met&&da.state==='paz'&&(dv.def||dv.guar||dv.ally)&&!G.events.some(e=>e.k==='def_call'&&e.o===vic&&e.foe===atk)){
+     if(dv&&da&&dv.met&&da.met&&da.state==='paz'&&(dv.def||dv.guar||dv.ally||dv.vas)&&!G.events.some(e=>e.k==='def_call'&&e.o===vic&&e.foe===atk)){
       G.events.push({k:'def_call',o:vic,foe:atk})}}}
    else if(d.op>=28&&G.turn-d.since>=12&&Math.random()<.08){
     d.state='ali';d.since=G.turn;if(knows){log(`${emp(i)} y ${emp(j)} firman una alianza.`,'');moment(`${EmpA(i)} y ${empA(j)} forman una alianza.`)}}
@@ -183,7 +223,7 @@ const LAWS={
  defensa:{n:'Pacto de Defensa Mutua',d:'+25 % fuerza a las defensas planetarias en toda la galaxia.',fav:['diplomatico','mercader','cientifico'],opp:['agresivo']},
  carrera:{n:'Movilización Galáctica',d:'−15 % coste de naves de guerra y +10 % ataque, pero −10 % ingresos.',fav:['agresivo','expansionista'],opp:['diplomatico','mercader']}};
 function dipWeight(o){if(o<0||!G.f[o]||!G.f[o].alive)return 0;const s=score(o);return Math.max(1,Math.round((s.pl*1.2+s.pop+s.sci*1.1+s.fl*1.3+G.f[o].cr/120)*(hasRelic(o,'corona')?1.25:1)))}
-function councilTally(v){const r={yes:0,no:0,abs:0};for(const f of G.f){if(!f.alive)continue;const ch=v.votes[f.id];if(ch==='yes')r.yes+=dipWeight(f.id);else if(ch==='no')r.no+=dipWeight(f.id);else r.abs+=dipWeight(f.id)}return r}
+function councilTally(v){const r={yes:0,no:0,abs:0};for(const f of G.f){if(!f.alive)continue;const ch=isVas(f.id)&&v.votes[0]!=null?v.votes[0]:v.votes[f.id];if(ch==='yes')r.yes+=dipWeight(f.id);else if(ch==='no')r.no+=dipWeight(f.id);else r.abs+=dipWeight(f.id)}return r}
 function voteCouncil(ch){const v=G.council&&G.council.vote;if(!v)return false;v.votes[0]=ch;return true}
 function stepCouncil(){if(!G.council)G.council={founded:false,laws:[],vote:null,next:20};
  const aliveRiv=rivals().filter(i=>G.f[i].alive),metRiv=aliveRiv.filter(i=>G.dip&&G.dip[i]&&G.dip[i].met);
@@ -238,6 +278,7 @@ function makePeace(i,mode='white'){const d=G.dip[i];d.state='paz';d.since=G.turn
  let extra='';
  if(mode==='rep_win'){const cr=Math.min(peaceRepCr(i),Math.floor(G.f[i].cr+80)),cry=12;G.f[i].cr=Math.max(0,G.f[i].cr-cr);G.f[0].cr+=cr;G.f[0].cry=(G.f[0].cry||0)+cry;addMem(i,`Paz con reparaciones (${cr} cr)`, -5, 2);extra=` Cobras ${cr} cr y ${cry} cristal en reparaciones.`}
  else if(mode==='rep_buy'){const cr=peaceRepCr(i);G.f[0].cr=Math.max(0,G.f[0].cr-cr);G.f[i].cr+=cr;addMem(i,`Pagaste reparaciones de paz (${cr} cr)`,10,5);extra=` Pagas ${cr} cr de indemnización.`}
+ else if(mode==='vas'){makeVassal(i,'peace');extra=' Se convierte en tu estado vasallo.'}
  else if(mode==='cede'){const tg=peaceCedeTarget(i);if(tg){tg.owner=0;OWNV++;tg.def=0;tg.spec=null;tg.terra=false;tg.exc=null;tg.mega=null;tg.queue=[];if(G.f[i].gate&&G.f[i].gate.p===tg.id)G.f[i].gate=null;const sa=staAt(tg);if(sa&&sa.owner===i)sa.owner=0;d.myClaim=null;addMem(i,`Cedieron ${tg.name} en la paz`,-15,0);extra=` Te ceden el sistema ${tg.name}.`;moment(`Obtienes ${tg.name} en el tratado de paz con ${empA(i)}.`,'g')}}
  else addMem(i,'Tratado de paz firmado',5,4);
  expelBorder(0,i);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.${extra}`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
@@ -413,6 +454,9 @@ const EV={
  tradeoffer:{art:'dip',t:c=>`Propuesta de ${emp(c.o)}`,d:c=>`${RC(c.o).lead} propone un acuerdo comercial: ambos imperios ganaríais 15 créditos por turno.`,o:[
   {l:'Aceptar',h:'+15 créditos por turno y mejora su opinión',f:c=>{G.dip[c.o].trade=true;G.dip[c.o].op+=5;G.stats.trades=(G.stats.trades||0)+1;return 'Acuerdo comercial firmado.'}},
   {l:'Rechazar',h:'Empeora un poco su opinión',f:c=>{G.dip[c.o].op-=5;return 'Rechazas la oferta.'}}]},
+ vasoffer:{art:'dip',t:c=>`Juramento de ${emp(c.o)}`,d:c=>`${RC(c.o).lead}: «Vuestro poder no tiene rival en esta región. Os ofrecemos nuestra lealtad a cambio de vuestra protección.»`,o:[
+  {l:'Aceptar el vasallaje',h:c=>`Te pagarán el ${Math.round(VAS_TRIB*100)} % de sus ingresos (unos ${vasTrib(c.o)} cr/t) y lucharán en tus guerras`,f:c=>{if(!G.f[c.o].alive||G.dip[c.o].state!=='paz')return 'La oferta ya no es válida.';makeVassal(c.o,'offer');return 'Un nuevo estado vasallo se une a tu imperio.'}},
+  {l:'Rechazar',h:'Mejora un poco su opinión',f:c=>{G.dip[c.o].op+=5;return 'Les aseguras que su independencia está a salvo.'}}]},
  scioffer:{art:'dip',t:c=>`Propuesta de ${emp(c.o)}`,d:c=>`${RC(c.o).lead} propone intercambiar datos científicos: ambos imperios ganaríais 80 de investigación.`,o:[
   {l:'Aceptar',h:'+80 de investigación para ambos',f:c=>{G.f[0].rp+=80;G.f[c.o].rp+=80;G.dip[c.o].op+=5;return 'Intercambio completado. +80 de investigación.'}},
   {l:'Rechazar',h:'Ellos no ganan nada',f:()=>'Rechazas la oferta.'}]},
@@ -603,16 +647,17 @@ const techSum=o=>Object.values(G.f[o].tech).reduce((a,b)=>a+b,0);
 const nameOf=o=>o===0||(G.dip[o]&&G.dip[o].met)?empA(o):'un imperio desconocido';
 const NameOf=o=>{const s=nameOf(o);return s[0].toUpperCase()+s.slice(1)};
 // socios: imperios con acuerdo comercial en paz (con el jugador) o alianza (entre IAs)
-function partnersOf(o){const out=[];if(o===0){for(let i=1;i<G.f.length;i++)if(G.f[i].alive&&G.dip[i]&&G.dip[i].trade&&G.dip[i].state==='paz')out.push(i);return out}
+function partnersOf(o){const out=[];if(o===0){for(let i=1;i<G.f.length;i++)if(G.f[i].alive&&G.dip[i]&&G.dip[i].trade&&G.dip[i].state==='paz'&&!G.dip[i].vas)out.push(i);return out}
+ if(isVas(o))return out;
  if(G.f[0].alive&&G.dip[o]&&G.dip[o].trade&&G.dip[o].state==='paz')out.push(0);
  for(const x of G.f)if(x.id&&x.id!==o&&x.alive&&getAid(o,x.id)&&getAid(o,x.id).state==='ali')out.push(x.id);return out}
 function baseScore(o){const f=G.f[o],ps=G.planets.filter(p=>p.owner===o);
  const r={pl:ps.length*10,pop:Math.round(ps.reduce((a,p)=>a+p.pop,0)/10),sci:techSum(o)*18,fl:Math.round(G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk+s.mhp*.1,0)/4),
   eco:Math.round((ps.reduce((a,p)=>a+income(p),0)+(f.trd||0))/2),rel:(f.relics||[]).length*40,thr:(f.thr||0)*10,mis:o?0:(G.stats.mis||0)*5};
  r.base=r.pl+r.pop+r.sci+r.fl+r.eco+r.rel+r.thr+r.mis;return r}
-function score(o){const r=baseScore(o);r.soc=Math.round(partnersOf(o).reduce((a,i)=>a+baseScore(i).base,0)*.1);r.tot=r.base+r.soc;return r}
+function score(o){const r=baseScore(o);r.soc=Math.round(partnersOf(o).reduce((a,i)=>a+baseScore(i).base,0)*.1);r.vas=o===0?Math.round(vassals().reduce((a,i)=>a+baseScore(i).base,0)*VAS_SC):0;r.tot=r.base+r.soc+r.vas;return r}
 const ranking=()=>G.f.filter(f=>f.alive).map(f=>({o:f.id,s:score(f.id).tot})).sort((a,b)=>b.s-a.s);
-const dipCond=i=>{const d=G.dip[i];return{met:d.met,paz:d.state==='paz',trade:d.trade,op:d.op>=50}};
+const dipCond=i=>{const d=G.dip[i];if(d.vas)return{met:true,paz:true,trade:true,op:true};return{met:d.met,paz:d.state==='paz',trade:d.trade,op:d.op>=50}};
 const dipOk=()=>{const r=rivals().filter(i=>G.f[i].alive);return r.length>0&&r.every(i=>Object.values(dipCond(i)).every(Boolean))};
 function startGate(o,p){const f=G.f[o];if(f.gate||techSum(o)<TECH_MAX()||!p.yard||p.owner!==o||f.cr<GATE.cr||p.ore<GATE.ore)return false;
  f.cr-=GATE.cr;p.ore-=GATE.ore;f.gate={p:p.id,left:GATE.t};
@@ -626,7 +671,7 @@ function endGame(win,k,o){G.over=win?'win':'lose';G.end={k,o,t:G.turn};moment(wi
 function checkVictory(){const V=G.opt.vic;
  if(!G.f[0].alive)return endGame(false,'fall',-1);
  if(G.endless)return; // tras ganar, el jugador sigue sin más condiciones de victoria
- if(G.f.slice(1).every(f=>!f.alive))return endGame(true,'conq',0);
+ if(G.f.slice(1).every(f=>!f.alive||isVas(f.id)))return endGame(true,'conq',0);
  for(const f of G.f){if(!f.gate)continue;const p=P(f.gate.p);
   if(!f.alive||p.owner!==f.id){moment(f.id===0?`Pierdes la Puerta Estelar de ${p.name}.`:`Cae la Puerta Estelar de ${nameOf(f.id)}.`,f.id===0?'r':'g');log(f.id===0?`Has perdido ${p.name}: la Puerta Estelar queda abandonada.`:`La Puerta Estelar de ${nameOf(f.id)} en ${p.name} ha sido destruida.`,f.id===0?'r':'g',p.id);f.gate=null;continue}
   // un asedio sobre el planeta de la Puerta detiene la obra mientras dure

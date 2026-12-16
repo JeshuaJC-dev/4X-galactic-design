@@ -220,6 +220,57 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .ov[hidden]{display:none}
 .card{position:relative;background:repeating-linear-gradient(0deg,rgba(79,216,239,.025) 0 1px,transparent 1px 4px),linear-gradient(180deg,#0a1c2b,#040d16);border:1px solid var(--line2);border-top:2px solid var(--ac);border-radius:1px;clip-path:polygon(0 12px,12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);max-width:600px;width:100%;padding:22px 24px;max-height:92dvh;overflow:auto;font-size:14.5px;box-shadow:0 22px 64px rgba(0,0,0,.82),inset 0 1px 0 rgba(125,225,245,.28),inset 0 0 32px rgba(10,45,70,.25)}
 .card.wide{max-width:980px}
+.gbar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.08);margin:8px 0 6px}.gbar i{display:block;height:100%}.gbar i:last-child{flex:1}
+.ctag{display:inline-flex;align-items:center;font:700 9.5px/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em;padding:2px 4px;border-radius:3px;margin:0 5px 0 0;border:1px solid currentColor;color:var(--dim);white-space:nowrap;flex:none;vertical-align:middle}
+.ctag.r-war{color:#ff8a70;background:rgba(255,138,112,.1)}.ctag.r-tro{color:#ffb347;background:rgba(255,179,71,.12)}.ctag.r-civ{color:#8fb8dc;background:rgba(143,184,220,.1)}
+.ol .nm .ctag{margin-left:2px}.ol .nm .ctag+.ctag{margin-left:-2px}
+.rolel{margin:3px 0 0;font-size:12px;display:flex;align-items:center;gap:2px}.dsl{margin:8px 0 0}
+.tplr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--pan2);border:1px solid rgba(36,76,94,.45);border-radius:4px;padding:6px 8px}.tplr.on{border-color:var(--ac)}
+.tplr .nm{display:flex;align-items:center;gap:8px;min-width:0}.tplr .nm>span{display:grid;gap:1px;min-width:0}.tplr small{color:var(--dim);font-size:11.5px}.tplr .btns{display:flex;gap:4px;flex:none}.tplr .btns button{min-height:30px;padding:0 8px}
+.dslot{display:grid;gap:3px;margin:0 0 7px}.dslot small{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}.dslot select,.dslot input{width:100%;min-height:34px;background:var(--pan2);color:var(--tx);border:1px solid rgba(36,76,94,.7);border-radius:4px;padding:0 8px;font:inherit;font-size:13.5px}
+.dslot option:disabled{color:#667}.dsd{font-size:11.5px;color:var(--dim)}.dsged h3{margin-top:12px}
+.obnav{display:flex;flex-wrap:wrap;gap:4px;margin:-4px 0 8px}.obnav button{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 8px;font-size:12px;font-weight:500;position:relative}.obnav button.on{border-color:var(--ac);color:var(--ac)}.obnav button i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.obi{width:56px;height:56px;display:grid;place-items:center;background:var(--pan2);border-radius:12px;flex:none}
+.dsgh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:0 0 8px}.dsgh h2{margin:0;font-family:Oxanium,sans-serif;letter-spacing:.04em}
+.kw{color:#ff8a70}.kd{color:#6fb8ff}.ka{color:#ffc65a}
+.tplg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tplc{display:grid;gap:4px;align-content:start;text-align:left;padding:10px;background:linear-gradient(160deg,rgba(79,216,239,.07),rgba(11,28,45,.9) 55%);border:1px solid rgba(79,216,239,.22);border-radius:6px;font-weight:400;height:auto;min-height:0;position:relative;overflow:hidden}
+.tplc::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(79,216,239,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(79,216,239,.06) 1px,transparent 1px);background-size:12px 12px;pointer-events:none}
+.tplc>*{position:relative}.tplc b{font-size:14px}.tplc small{color:var(--dim);font-size:11.5px}.tplc.lock{opacity:.6}
+.tpa{height:64px;display:grid;place-items:center}.tps{display:flex;align-items:center;font-size:11.5px;color:var(--dim)}
+.tpl3{display:flex;flex-wrap:wrap;gap:3px}.tpb{display:flex;gap:4px;margin-top:4px}.tpb button{min-height:28px;padding:0 9px;font-size:12px}.tpb button:first-child{flex:1}
+.tnew{border-style:dashed;background:rgba(11,28,45,.5);justify-items:center;text-align:center;cursor:pointer}.tnew:hover:not(:disabled){border-color:var(--ac);background:rgba(79,216,239,.08)}
+.cpi{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;border:1px solid currentColor;flex:none}.cpi.kw{color:#ff8a70;background:rgba(255,138,112,.1)}.cpi.kd{color:#6fb8ff;background:rgba(111,184,255,.1)}.cpi.ka{color:#ffc65a;background:rgba(255,198,90,.1)}.tpl3 .cpi{width:18px;height:18px}
+.dsge{display:grid;gap:10px}
+.dsgn{width:100%;min-height:40px;background:var(--pan2);color:var(--tx);border:1px solid rgba(79,216,239,.35);border-radius:5px;padding:0 10px;font:600 16px Oxanium,sans-serif;letter-spacing:.03em}
+.hullt{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.hullt button{display:grid;justify-items:center;gap:2px;padding:6px 2px;height:auto;font-weight:500}.hullt button small{font-size:11px}.hullt button[aria-pressed="true"]{border-color:var(--ac);background:rgba(79,216,239,.12);color:var(--ac)}
+.bp{position:relative;border:1px solid rgba(79,216,239,.35);border-radius:8px;padding:10px 8px;background:radial-gradient(ellipse at 50% 50%,rgba(79,216,239,.14),rgba(6,16,30,.95) 70%);overflow:hidden}
+.bp::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(79,216,239,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(79,216,239,.09) 1px,transparent 1px);background-size:14px 14px;pointer-events:none}
+.bp>*{position:relative}.bpr{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;align-items:center}
+.bps{display:flex;align-items:center;justify-content:center;gap:14px;min-height:96px;margin:4px 0}.bps .shipi img,.bps>svg{filter:drop-shadow(0 0 10px rgba(79,216,239,.55))!important}
+.bpa{display:grid;gap:5px;justify-items:center}.bpl{font:700 9.5px 'IBM Plex Sans',sans-serif;text-transform:uppercase;letter-spacing:.1em;width:100%;text-align:center;margin-bottom:-1px}.bpr .bpl{width:auto;margin-right:4px}
+.sock{display:grid;justify-items:center;gap:1px;width:58px;min-height:50px;height:auto;padding:5px 2px;border-radius:6px;background:rgba(6,14,26,.85);font-weight:500}
+.sock small{font-size:10px;line-height:1.1}.sock.kw{color:#ff8a70;border-color:rgba(255,138,112,.45)}.sock.kd{color:#6fb8ff;border-color:rgba(111,184,255,.45)}.sock.ka{color:#ffc65a;border-color:rgba(255,198,90,.45)}
+.sock.empty{border-style:dashed;opacity:.75}.sock.empty span{font-size:18px;line-height:18px}.sock.on{box-shadow:0 0 0 2px currentColor,0 0 14px currentColor;background:rgba(20,34,52,.95)}
+.cpk{border:1px solid rgba(36,76,94,.6);border-radius:6px;background:rgba(11,28,45,.6);padding:8px}.cph{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.cph small{color:var(--dim)}
+.cpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.cpc{display:grid;grid-template-columns:24px 1fr;column-gap:7px;row-gap:1px;text-align:left;padding:7px;height:auto;font-weight:400;align-items:start}.cpc .cpi{grid-row:span 3}.cpc b{font-size:12.5px}.cpc small{font-size:11px;color:var(--dim);line-height:1.25}.cpc em{font-style:normal;font-size:10.5px;color:#c9b27a}
+.cpc.on{border-color:var(--ac);background:rgba(79,216,239,.1)}.cpc:disabled{opacity:.45}
+.dstat{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.sbar .sl{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}.sbar .sl b{color:var(--tx)}
+.sbar .st{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:3px}.sbar .st i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:linear-gradient(90deg,#2a9fc0,var(--ac))}.sbar .st em{position:absolute;top:-3px;width:2px;height:12px;background:#fff;opacity:.7;margin-left:-1px}
+.affr{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.affr>small{color:var(--dim);margin-right:2px}.aff{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:3px 6px;border-radius:4px;background:var(--pan2);color:var(--dim)}.aff b{color:inherit}.aff.good{color:var(--ok)}.aff.bad{color:var(--bad)}
+.dcost{display:flex;flex-wrap:wrap;gap:6px}.dcost span{display:grid;gap:1px;background:var(--pan2);border-radius:4px;padding:5px 9px;font-size:12.5px}.dcost small{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em}.dcost .warn{color:var(--warn)}
+@media (max-width:760px){.cpg{grid-template-columns:1fr}.sock{width:52px}}
+.svb{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 6px;padding:5px 9px;border-left:2px solid #ffc65a;background:rgba(255,198,90,.07);border-radius:0 4px 4px 0;font-size:12.5px}.svb b{color:#ffc65a}.svb span{color:var(--dim)}
+.otabs{margin:0 0 14px}.otabs button{min-height:36px}
+#optb{min-height:240px;margin-bottom:16px}#optb .seg{margin-bottom:6px}
+#bopt svg{display:none}@media(max-width:760px){#bopt svg{display:block}#bopt span{display:none}}
+.klist{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-bottom:12px}.klist h3{grid-column:1/-1;margin:10px 0 2px}
+.krow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:2px 0;border-bottom:1px solid rgba(79,216,239,.08)}
+.krow button{min-width:92px;min-height:30px;padding:2px 10px;font-family:Oxanium,sans-serif;font-weight:700;letter-spacing:.04em}
+.krow button.on{border-color:var(--ac);color:var(--ac);animation:kblink 1s infinite}@keyframes kblink{50%{background:#18223c}}
+.orng{display:grid;grid-template-columns:90px 1fr 56px;align-items:center;gap:12px;margin:8px 0}.orng b{text-align:right;font-weight:600}
+@media(max-width:760px){.klist{grid-template-columns:1fr}}
 .card h2{font-size:26px;margin-bottom:10px;padding:0;letter-spacing:.03em}
 .card ul{padding-left:20px;margin:0 0 16px}.card li{margin-bottom:5px}
 .card p{margin:0 0 14px}
@@ -275,6 +326,8 @@ kbd{font:600 11.5px 'IBM Plex Sans',sans-serif;background:var(--pan2);border:1px
 .tbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:380px}
 .tbtns button{min-height:46px;text-align:left;padding:6px 14px;font-size:15px;display:flex;flex-direction:column;justify-content:center;background:rgba(14,21,40,.82);backdrop-filter:blur(6px)}
 .tbtns #tcont,.tbtns #tnew,.tbtns #ttut,.tbtns #tweek{grid-column:1/-1;padding:6px 18px;font-size:16px}
+.tbtns #tcred{min-height:36px;font-size:14px}.tbtns #tpatch{min-height:36px;font-size:14px}.tbtns #tpatch small.new{color:var(--ac2,#ffd166);font-weight:600}
+.patl{max-height:min(62vh,560px);overflow:auto;padding-right:6px;margin:6px 0 14px}.patv{border-left:2px solid var(--ac);padding:2px 0 2px 12px;margin:0 0 16px}.patv h3{margin:0 0 2px;font-size:16px}.patv .pd{font-size:12px;color:var(--dim);margin:0 0 6px}.patv ul{margin:0;padding-left:18px}.patv li{margin:3px 0;font-size:14px;line-height:1.45}.patv.cur{border-left-color:#ffd166}.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
 .tbtns button.pri{background:var(--ac)}.tbtns small{font-weight:400;font-size:12px;opacity:.82}
 .tbtns button[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.tstars{animation:tdrift 90s linear infinite alternate}.tfleet{animation:tfly 14s ease-in-out infinite alternate}#tart .tcover{animation:tzoom 26s ease-in-out infinite alternate}
@@ -358,7 +411,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 <header id="top">
  <h1><button id="tcrest" data-nav="emp" title="Tu imperio (tecla I)" aria-label="Imperio"></button><span>Imperios del Vacío</span></h1>
  <div id="res"></div>
- <div class="tb"><button id="bmus" aria-pressed="false" title="Música ambiental espacial" aria-label="Música ambiental"></button><button id="bsfx" aria-pressed="true" title="Silenciar sonidos" aria-label="Sonido"></button><button id="bsave">Guardar</button><button id="bhelp">Ayuda</button><button id="bmenu">Menú</button></div>
+ <div class="tb"><button id="bmus" aria-pressed="false" title="Música ambiental espacial" aria-label="Música ambiental"></button><button id="bsfx" aria-pressed="true" title="Silenciar sonidos" aria-label="Sonido"></button><button id="bsave">Guardar</button><button id="bopt" title="Opciones (tecla O)" aria-label="Opciones">Opciones</button><button id="bhelp">Ayuda</button><button id="bmenu">Menú</button></div>
 </header>
 <div id="wrap">
  <canvas id="map" aria-label="Mapa galáctico"></canvas>
@@ -389,6 +442,8 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
    <button id="tsaves">Partidas guardadas</button>
    <button id="tach">Logros<small id="tachd"></small></button>
    <button id="thelp">Cómo jugar</button>
+   <button id="topt">Opciones</button>
+   <button id="tpatch">Parches<small id="tpatchd"></small></button>
    <button id="tcred">Créditos</button>
   </div>
  </div>
@@ -425,28 +480,39 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <p class="note">Código fuente: github.com/JeshuaJC-dev/4X-galactic-design</p>
  <button class="pri" data-close>Volver</button>
 </div></div>
+<div class="ov" id="patc" hidden><div class="card wide">
+ <h2>Notas de parche</h2>
+ <div class="patl" id="patb"></div>
+ <button class="pri" data-close>Volver</button>
+</div></div>
+<div class="ov" id="optc" hidden><div class="card">
+ <h2>Opciones</h2>
+ <div class="seg otabs" id="optt"></div>
+ <div id="optb"></div>
+ <button class="pri" data-close>Hecho</button>
+</div></div>
 <div class="ov" id="help" hidden><div class="card">
  <h2>Cómo jugar</h2>
  <p>Diriges un imperio joven. <span id="helpi"></span></p>
  <ul>
   <li><b>Órdenes y exploración.</b> Los sistemas lejanos empiezan <b>sin explorar</b>: su tipo, habitabilidad y recursos no se revelan hasta que entran en tus sensores. Selecciona una nave o una flota y toca un planeta para enviarla (clic derecho con ratón). Los exploradores pueden activar la <b>exploración automática</b> y los astilleros admiten <b>colas de construcción</b> y «repetir último».</li>
-  <li><b>Sistemas estelares.</b> Cada estrella tiene de uno a cuatro cuerpos en órbita. Pulsa una estrella (o acerca la rueda sobre ella) para abrir el mapa del sistema; los puntos de salto llevan al sistema vecino. El botón <b>Vista galáctica</b>, <kbd>Esc</kbd> o alejar el zoom te devuelven a la galaxia. Dentro de un sistema las naves avanzan despacio hasta un punto de salto y de ahí viajan por el hiperespacio. Las fronteras son por sistema: si otro imperio tiene una colonia o una estación en un sistema, nadie más puede colonizarlo, y las flotas armadas enemigas en sus planetas cortan el paso a las naves que lo cruzan.</li>
+  <li><b>Sistemas estelares.</b> Cada estrella tiene de uno a cuatro cuerpos en órbita. Pulsa una estrella (o usa la tecla del mapa) para abrir el mapa del sistema; los puntos de salto llevan al sistema vecino. El botón <b>Vista galáctica</b>, <kbd>Esc</kbd> o la tecla del mapa te devuelven a la galaxia. Muchos sistemas son de un <b>tipo especial</b> (estrella binaria, púlsar, nebulosa interior, tormentas iónicas, disco protoplanetario, megaestructura en ruinas…) que cambia su aspecto y da una ventaja o un inconveniente a todos sus planetas. Muchos esconden también <b>objetos espaciales</b> (cinturones de asteroides, cometas, nubes de deuterio, pecios…): si el sistema es tuyo, tócalos y construye una <b>estación de extracción</b> que te dará mineral, cristal, ciencia o créditos cada turno. Dentro de un sistema las naves avanzan despacio hasta un punto de salto y de ahí viajan por el hiperespacio. Las fronteras son por sistema: si otro imperio tiene una colonia o una estación en un sistema, nadie más puede colonizarlo, y las flotas armadas enemigas en sus planetas cortan el paso a las naves que lo cruzan.</li>
   <li><b>Avisos.</b> Abajo a la derecha aparece lo que necesita tu atención: naves sin órdenes, astilleros libres, investigación por elegir, amenazas.</li>
   <li><b>Planetas, rasgos y terraformación.</b> Cada planeta tiene un tipo (helado, oceánico, volcánico, yermo, gigante gaseoso…) y puede ocultar rasgos que se descubren al visitarlo. Los gigantes gaseosos no se colonizan, pero abastecen a cualquier nave en órbita. Puedes especializar cada colonia y, con Biología 3, terraformar su clima hacia tu temperatura ideal.</li>
   <li><b>Economía.</b> Impuestos y fábricas dan créditos; las minas, mineral, que se queda en cada planeta. Si te falta mineral en un planeta, puedes <b>importarlo</b> desde su panel pagando créditos. Las naves que superan tu <b>capacidad naval</b> (4 más 1 por planeta) y las estaciones cuestan un <b>mantenimiento</b> por turno (un 3 % de su precio; las estaciones, la mitad por nivel) que se descuenta de tus ingresos. Tus naves están <b>abastecidas</b> cerca de tus planetas y estaciones (más lejos con Propulsión y el módulo Muelle) o en órbita de un gigante gaseoso; fuera de esa zona pierden un 5 % de casco por turno, hasta un mínimo del 25 % (lente Recursos). Con impuestos por encima del 15 % la población baja.</li>
   <li><b>Ciencia.</b> Población y laboratorios investigan la rama elegida: mejores naves, industria, más planetas habitables y nuevos diseños.</li>
   <li><b>Objetivos, sucesos y amenazas.</b> Arriba a la izquierda tienes tres objetivos con recompensa. Las anomalías, sucesos y <b>cadenas de historia</b> en tres pasos te obligan a elegir. Además, <b>leviatanes del vacío</b> protegen planetas ricos y los <b>piratas</b> pueden levantar una base destruible en la frontera.</li>
   <li><b>Victoria.</b> Al empezar eliges las formas de ganar: conquista, dominio, ciencia (con la Puerta Estelar), diplomacia, economía o puntos. El botón de puntuación de la barra superior muestra tu progreso y el de tus rivales, que también pueden ganar.</li>
-  <li><b>Diplomacia.</b> Cada imperio tiene un líder con personalidad. Puedes comerciar, regalar, exigir tributo, firmar la paz o declarar la guerra. Los imperios rivales también negocian alianzas, paces y guerras entre sí.</li>
+  <li><b>Diplomacia.</b> Cada imperio tiene un líder con personalidad. Puedes comerciar, regalar, exigir tributo, firmar la paz o declarar la guerra. Si eres mucho más fuerte que un rival puedes convertirlo en tu <b>estado vasallo</b> (exigiéndolo con cohesión o en un tratado de paz): te paga el 20 % de sus ingresos y lucha en tus guerras, pero se independizará si se hace fuerte y te guarda rencor. Los imperios rivales también negocian alianzas, paces y guerras entre sí.</li>
   <li><b>Doctrinas, Edictos, Reliquias y Consejo.</b> Acumula <b>Cohesión</b> (tecla <kbd>T</kbd>) para adoptar Doctrinas, activar <b>Edictos</b> temporales y desbloquear una Senda de Ascensión. Excava <b>Ruinas antiguas</b> para conseguir <b>Reliquias</b> permanentes y vota leyes en el <b>Consejo Galáctico</b> (Diplomacia).</li>
   <li><b>Combate táctico, Megaproyectos y Crisis.</b> En Ciencia eliges tu <b>doctrina táctica</b> (Láser/Cinética/Misiles vs Escudos/Blindaje/Punto de defensa) para contrarrestar rivales. Con 15 niveles de ciencia desbloqueas <b>Megaproyectos</b> (Matriz de Sensores, Megaastillero, Recolector Estelar). En partida avanzada puede desatarse una <b>Crisis Galáctica</b> que exige coordinar a toda la galaxia.</li>
   <li><b>Geografía espacial y buscador.</b> Puedes jugar en <b>Espacio libre</b> o con <b>Rutas estelares</b>, aprovechar <b>nebulosas</b> y <b>agujeros de gusano</b>, y saltar al instante a cualquier planeta o flota con <kbd>Ctrl+F</kbd> (o <kbd>/</kbd>).</li>
   <li><b>Logros y desafío semanal.</b> Desde el menú principal ves tus logros y juegas el desafío de la semana: misma galaxia, especie y regla especial para todos, con tu mejor puntuación guardada. Si sirves el juego por web, puedes instalarlo y jugar sin conexión.</li>
   <li><b>Avance automático.</b> El botón <b>Auto</b> junto a «Fin del turno» pasa los turnos solo y se detiene cuando ocurre algo importante. Con el botón de ajustes eliges la velocidad y qué lo detiene.</li>
   <li><b>Superficie, estaciones y comercio.</b> Algunos planetas tienen <b>biosferas</b> (vida nativa con ventajas y desventajas: estúdiala, aprovéchala o errádicala) y <b>obstáculos</b> que restan población y espacio hasta despejarlos. Puedes construir <b>estaciones orbitales</b> con módulos, también en sistemas libres para reclamarlos. Tus planetas comercian con la capital o con una estación con <b>Lonja</b>; las naves enemigas en el camino cortan las rutas (lente <b>Comercio</b>, tecla <kbd>6</kbd>).</li>
-  <li><b>Combate y mejoras.</b> El combate se resuelve al coincidir en un planeta y genera un informe ronda a ronda (accesible desde los avisos o el Registro). Para ocupar un planeta poblado sin defensas necesitas además <b>transportes de tropas</b> en órbita (el panel del planeta dice cuántos). Cada flota tiene una <b>postura</b>: agresiva, defensiva, evasiva (se retira ante un enemigo muy superior) o <b>asedio</b> (bloquea el planeta, bombardea su población y edificios y desgasta sus defensas). Las naves ganan <b>experiencia</b> (veterana, élite) y puedes ponerles un <b>almirante</b>. Al investigar nuevas tecnologías, puedes modernizar tus naves antiguas en cualquier astillero propio pagando la diferencia.</li>
+  <li><b>Combate y mejoras.</b> El combate se resuelve al coincidir en un planeta y genera un informe ronda a ronda (accesible desde los avisos o el Registro). Para conquistar un planeta poblado hay que <b>invadirlo</b>: destruye sus defensas orbitales, expulsa sus naves y lleva <b>transportes de tropas</b>; luego pulsa <b>Desembarcar tropas</b> en el panel del planeta. Tus tropas combaten cada turno contra su <b>guarnición</b> (que crece con la población y las defensas y tiene ventaja de atrincheramiento) hasta que cae uno de los dos bandos. Bombardear antes con naves en postura de asedio desgasta la guarnición, y tus propios transportes pueden reforzar la de tus planetas. Cada flota tiene una <b>postura</b>: agresiva, defensiva, evasiva (se retira ante un enemigo muy superior) o <b>asedio</b> (bloquea el planeta, bombardea su población y edificios y desgasta sus defensas). Las naves ganan <b>experiencia</b> (veterana, élite) y puedes ponerles un <b>almirante</b>. Al investigar nuevas tecnologías, puedes modernizar tus naves antiguas en cualquier astillero propio pagando la diferencia.</li>
  </ul>
- <p><kbd>Espacio</kbd> fin del turno · <kbd>Intro</kbd> avance automático · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>T</kbd> doctrinas · <kbd>P</kbd> diplomacia/consejo · <kbd>M</kbd> mercado · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> diario/registro · <kbd>V</kbd> victoria · <kbd>1</kbd>–<kbd>6</kbd> vistas del mapa</p>
+ <p id="helpk"><kbd>Espacio</kbd> fin del turno · <kbd>Intro</kbd> avance automático · <kbd>Tab</kbd> siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar · <kbd>WASD</kbd> o flechas mover el mapa · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>H</kbd> mundo natal · <kbd>G</kbd> mantener posición · <kbd>T</kbd> doctrinas · <kbd>P</kbd> diplomacia/consejo · <kbd>M</kbd> mercado · <kbd>C</kbd> ciencia · <kbd>I</kbd> imperio · <kbd>L</kbd> diario/registro · <kbd>V</kbd> victoria · <kbd>1</kbd>–<kbd>6</kbd> vistas del mapa</p>
  <div class="btns"><button class="pri" data-close>Al mando</button><button id="ttuto">Repetir el tutorial</button></div>
 </div></div>
 <div class="ov" id="evc" hidden><div class="card"><div class="evbar"><span class="evtag" id="evtag">Suceso</span><div class="evacts"><button id="evgo" hidden>Ir al planeta</button><button id="evmin" title="Plegar para ver el mapa (Esc)">Plegar ▴</button></div></div><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
