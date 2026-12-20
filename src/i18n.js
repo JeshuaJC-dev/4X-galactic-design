@@ -4,7 +4,194 @@
 const LANGS={es:'Español',en:'English',pt:'Português',fr:'Français',de:'Deutsch'};
 const LANG=(()=>{try{const o=JSON.parse(localStorage.getItem('imperios-vacio-opciones'))||{};if(o.lang&&LANGS[o.lang])return o.lang}catch(e){}
  const n=(navigator.language||'es').slice(0,2).toLowerCase();return LANGS[n]?n:'es'})();
-const TRT=`Guardar|Save|Guardar|Sauvegarder|Speichern
+const TRT=`Fanático|Fanatic|Fanático|Fanatique|Fanatisch
+Investigación|Research|Investigação|Recherche|Forschung
+Asignación|Assignment|Atribuição|Affectation|Zuweisung
+Individual|Individual|Individual|Individuel|Individuell
+Almirantes|Admirals|Almirantes|Amiraux|Admiräle
+Militarista|Militarist|Militarista|Militariste|Militaristisch
+Pacifista|Pacifist|Pacifista|Pacifiste|Pazifistisch
+Xenófilo|Xenophile|Xenófilo|Xénophile|Xenophil
+Xenófobo|Xenophobe|Xenófobo|Xénophobe|Xenophob
+Materialista|Materialist|Materialista|Matérialiste|Materialistisch
+Espiritualista|Spiritualist|Espiritualista|Spiritualiste|Spiritualistisch
+Igualitario|Egalitarian|Igualitário|Égalitaire|Egalitär
+Autoritario|Authoritarian|Autoritário|Autoritaire|Autoritär
+Democrático|Democratic|Democrático|Démocratique|Demokratisch
+Oligárquico|Oligarchic|Oligárquico|Oligarchique|Oligarchisch
+Imperial|Imperial|Imperial|Impérial|Imperial
+Corporativo|Corporate|Corporativo|Corporatif|Korporativ
+Gestalt|Gestalt|Gestalt|Gestalt|Gestalt
+Academias abiertas|Open academies|Academias abertas|Académies ouvertes|Offene Akademien
+Arsenales ciudadanos|Citizen arsenals|Arsenais cidadãos|Arsenaux citoyens|Bürgerarsenale
+Cuerpos de mediación|Mediation corps|Corpos de mediação|Corps de médiation|Vermittlungskorps
+Casas de intercambio|Exchange houses|Casas de intercâmbio|Maisons d’échange|Austauschhäuser
+Custodios de frontera|Border custodians|Guardiões da fronteira|Gardiens des frontières|Grenzwächter
+Santuarios de memoria|Memory sanctuaries|Santuários da memória|Sanctuaires de mémoire|Gedächtnisheiligtümer
+Cooperativas orbitales|Orbital cooperatives|Cooperativas orbitais|Coopératives orbitales|Orbitale Genossenschaften
+Cuotas extractivas|Extraction quotas|Quotas de extração|Quotas d’extraction|Förderquoten
+Servicio cartográfico|Mapping service|Serviço cartográfico|Service cartographique|Kartografischer Dienst
+Escuelas de navegantes|Navigation schools|Escolas de navegação|Écoles de navigation|Navigationsschulen
+Pactos de colonos|Settler compacts|Pactos de colonos|Pactes de colons|Siedlerpakte
+Contratos de astillero|Shipyard contracts|Contratos de estaleiro|Contrats de chantier|Werftverträge
+Archivo administrativo|Administrative archive|Arquivo administrativo|Archives administratives|Verwaltungsarchiv
+Dividendos sociales|Social dividends|Dividendos sociais|Dividendes sociaux|Sozialdividenden
+Simbiosis coral|Choral symbiosis|Simbiose coral|Symbiose chorale|Chorsymbiose
+Redundancia neural|Neural redundancy|Redundância neural|Redondance neurale|Neuronale Redundanz
+Identidad política|Political identity|Identidade política|Identité politique|Politische Identität
+Gobierno|Government|Governo|Gouvernement|Regierung
+Facciones internas|Internal factions|Fações internas|Factions internes|Innere Fraktionen
+Consejo de líderes|Leadership council|Conselho de líderes|Conseil des dirigeants|Führungsrat
+Autoridad|Authority|Autoridade|Autorité|Autorität
+Cívicos|Civics|Cívicos|Civismes|Staatsprinzipien
+Éticas|Ethics|Éticas|Éthiques|Ethiken
+Colmena|Hive|Colmeia|Ruche|Schwarm
+Máquina|Machine|Máquina|Machine|Maschine
+Hay tres puntos de ética. Cada eje admite hasta dos puntos y excluye su opuesto.|There are three ethics points. Each axis allows two points and excludes its opposite.|Há três pontos de ética. Cada eixo aceita dois pontos e exclui o oposto.|Il y a trois points d’éthique. Chaque axe accepte deux points et exclut son opposé.|Es gibt drei Ethikpunkte. Jede Achse erlaubt zwei Punkte und schließt ihr Gegenteil aus.
+La conciencia Gestalt utiliza los tres puntos y no tiene facciones políticas.|Gestalt consciousness uses all three points and has no political factions.|A consciência Gestalt usa os três pontos e não tem fações políticas.|La conscience Gestalt utilise les trois points et n’a pas de factions politiques.|Das Gestaltbewusstsein nutzt alle drei Punkte und hat keine politischen Fraktionen.
+Elige dos cívicos compatibles. El tercer espacio requiere 15 niveles tecnológicos.|Choose two compatible civics. The third slot requires 15 technology levels.|Escolhe dois cívicos compatíveis. O terceiro espaço exige 15 níveis tecnológicos.|Choisissez deux civismes compatibles. Le troisième emplacement exige 15 niveaux technologiques.|Wähle zwei passende Staatsprinzipien. Der dritte Platz erfordert 15 Technologiestufen.
+Restablecer identidad|Reset identity|Repor identidade|Réinitialiser l’identité|Identität zurücksetzen
+Identidad incompleta o incompatible|Incomplete or incompatible identity|Identidade incompleta ou incompatível|Identité incomplète ou incompatible|Unvollständige oder unvereinbare Identität
+Reformar cívicos|Reform civics|Reformar cívicos|Réformer les civismes|Staatsprinzipien reformieren
+Reformar cuesta 100 de cohesión y tiene una espera de 20 turnos.|Reforming costs 100 cohesion and has a 20-turn cooldown.|Reformar custa 100 de coesão e tem uma espera de 20 turnos.|Une réforme coûte 100 de cohésion et impose un délai de 20 tours.|Eine Reform kostet 100 Zusammenhalt und hat 20 Runden Abklingzeit.
+Apoyo|Support|Apoio|Soutien|Unterstützung
+Aprobación|Approval|Aprovação|Approbation|Zustimmung
+Demandas|Demands|Exigências|Exigences|Forderungen
+En guerra|At war|Em guerra|En guerre|Im Krieg
+En paz|At peace|Em paz|En paix|Im Frieden
+Comercio exterior|Foreign trade|Comércio externo|Commerce extérieur|Außenhandel
+Fronteras cerradas|Closed borders|Fronteiras fechadas|Frontières fermées|Geschlossene Grenzen
+Laboratorios activos|Active laboratories|Laboratórios ativos|Laboratoires actifs|Aktive Labore
+Doctrinas adoptadas|Adopted doctrines|Doutrinas adotadas|Doctrines adoptées|Übernommene Doktrinen
+Impuestos moderados|Moderate taxes|Impostos moderados|Impôts modérés|Mäßige Steuern
+Reservas de mineral|Ore reserves|Reservas de minério|Réserves de minerai|Erzreserven
+Científico|Scientist|Cientista|Scientifique|Wissenschaftler
+Gobernador civil|Civil governor|Governador civil|Gouverneur civil|Ziviler Gouverneur
+Analítico|Analytical|Analítico|Analytique|Analytisch
+Organizador|Organizer|Organizador|Organisateur|Organisator
+Mediador|Mediator|Mediador|Médiateur|Vermittler
+Reclutar|Recruit|Recrutar|Recruter|Rekrutieren
+Destituir|Dismiss|Demitir|Révoquer|Entlassen
+Sin asignar|Unassigned|Sem atribuição|Non affecté|Nicht zugewiesen
+Reclutar cuesta 80 créditos. Cada líder mantiene 2 créditos por turno y gana experiencia al ejercer.|Recruitment costs 80 credits. Each leader costs 2 credits per turn and gains experience while serving.|Recrutar custa 80 créditos. Cada líder custa 2 créditos por turno e ganha experiência em funções.|Recruter coûte 80 crédits. Chaque dirigeant coûte 2 crédits par tour et gagne de l’expérience en fonction.|Rekrutierung kostet 80 Credits. Jeder Anführer kostet 2 Credits pro Runde und sammelt Erfahrung im Amt.
+Sucursales comerciales|Commercial branches|Sucursais comerciais|Succursales commerciales|Handelsniederlassungen
+Abrir sucursal|Open branch|Abrir sucursal|Ouvrir une succursale|Niederlassung eröffnen
+Una sucursal cuesta 180 créditos y requiere comercio y paz. Cada socio aporta un 5 % de sus ingresos y recibe un 2 % adicional, sin perder ingresos.|A branch costs 180 credits and requires trade and peace. Each partner yields 5% of its income and receives an extra 2%, without losing income.|Uma sucursal custa 180 créditos e exige comércio e paz. Cada parceiro rende 5% dos seus rendimentos e recebe mais 2%, sem perder rendimentos.|Une succursale coûte 180 crédits et exige commerce et paix. Chaque partenaire rapporte 5 % de ses revenus et reçoit 2 % supplémentaires, sans perte de revenus.|Eine Niederlassung kostet 180 Credits und erfordert Handel und Frieden. Jeder Partner liefert 5 % seiner Einnahmen und erhält 2 % zusätzlich, ohne Einnahmen zu verlieren.
+Cohesión política|Political cohesion|Coesão política|Cohésion politique|Politischer Zusammenhalt
+Mantenimiento civil|Civil upkeep|Manutenção civil|Entretien civil|Ziviler Unterhalt
+Fatiga administrativa|Administrative fatigue|Fadiga administrativa|Fatigue administrative|Verwaltungsbelastung
+Abre la ciencia en la barra superior y elige una carta en cada disciplina. Las tres ramas investigan a la vez. Los descubrimientos suben sus niveles y la dispersión aumenta sus costes.|Open science in the top bar and choose a card in each discipline. All three branches research at once. Discoveries raise their levels and sprawl increases their costs.|Abre a ciência na barra superior e escolhe uma carta em cada disciplina. Os três ramos investigam ao mesmo tempo. As descobertas aumentam os níveis e a dispersão aumenta os custos.|Ouvrez la science dans la barre supérieure et choisissez une carte par discipline. Les trois branches étudient simultanément. Les découvertes augmentent leurs niveaux et la dispersion accroît leurs coûts.|Öffne die Forschung in der oberen Leiste und wähle pro Disziplin eine Karte. Alle drei Zweige forschen gleichzeitig. Entdeckungen erhöhen ihre Stufen und Ausdehnung erhöht ihre Kosten.
+turno|turn|turno|tour|Runde
+turnos|turns|turnos|tours|Runden
+puntos|points|pontos|points|Punkte
+Nivel|Level|Nível|Niveau|Stufe
+Requiere|Requires|Requer|Nécessite|Erfordert
++25 % alcance de sensores y una cuarta carta tecnológica por rama|+25% sensor range and a fourth technology card per branch|+25% alcance de sensores e uma quarta carta tecnológica por ramo|+25 % de portée des capteurs et une quatrième carte technologique par branche|+25 % Sensorreichweite und eine vierte Technologiekarte pro Zweig
+Tecnología completada: {0}.|Technology completed: {0}.|Tecnologia concluída: {0}.|Technologie terminée, {0}.|Technologie abgeschlossen, {0}.
+Óptica orbital|Orbital optics|Óptica orbital|Optique orbitale|Orbitale Optik
+Láser coherente|Coherent laser|Laser coerente|Laser cohérent|Kohärenter Laser
+Fusión confinada|Confined fusion|Fusão confinada|Fusion confinée|Eingeschlossene Fusion
+Navegación relativista|Relativistic navigation|Navegação relativista|Navigation relativiste|Relativistische Navigation
+Interferometría espacial|Space interferometry|Interferometria espacial|Interférométrie spatiale|Weltrauminterferometrie
+Red de observatorios|Observatory network|Rede de observatórios|Réseau d’observatoires|Observatoriennetz
+Lentes de plasma|Plasma lenses|Lentes de plasma|Lentilles à plasma|Plasmalinsen
+Reactores de helio|Helium reactors|Reatores de hélio|Réacteurs à hélium|Heliumreaktoren
+Cartografía de saltos|Jump mapping|Cartografia de saltos|Cartographie des sauts|Sprungkartografie
+Matrices de escucha|Listening arrays|Matrizes de escuta|Réseaux d’écoute|Lauschanlagen
+Cómputo fotónico|Photonic computing|Computação fotónica|Calcul photonique|Photonisches Rechnen
+Haces de partículas|Particle beams|Feixes de partículas|Faisceaux de particules|Teilchenstrahlen
+Confinamiento de antimateria|Antimatter confinement|Confinamento de antimatéria|Confinement d’antimatière|Antimaterieeinschluss
+Motores de curvatura|Warp engines|Motores de curvatura|Moteurs de courbure|Krümmungsantriebe
+Tomografía estelar|Stellar tomography|Tomografia estelar|Tomographie stellaire|Stellare Tomografie
+Laboratorios de vacío|Vacuum laboratories|Laboratórios de vácuo|Laboratoires du vide|Vakuumlabore
+Lanzas de fotones|Photon lances|Lanças de fotões|Lances photoniques|Photonenlanzen
+Núcleos de punto cero|Zero-point cores|Núcleos de ponto zero|Cœurs du point zéro|Nullpunktkerne
+Geometría hiperespacial|Hyperspace geometry|Geometria hiperespacial|Géométrie hyperspatiale|Hyperraumgeometrie
+Sensores de neutrinos|Neutrino sensors|Sensores de neutrinos|Capteurs de neutrinos|Neutrinosensoren
+Red de cálculo cuántico|Quantum computing network|Rede de cálculo quântico|Réseau de calcul quantique|Quantenrechnernetz
+Artillería de singularidad|Singularity artillery|Artilharia de singularidade|Artillerie de singularité|Singularitätsartillerie
+Horizontes cautivos|Captive horizons|Horizontes cativos|Horizons captifs|Gefangene Horizonte
+Tránsito métrico|Metric transit|Trânsito métrico|Transit métrique|Metrischer Transit
+Observación del continuo|Continuum observation|Observação do contínuo|Observation du continuum|Kontinuumsbeobachtung
+Prospección profunda|Deep prospecting|Prospeção profunda|Prospection profonde|Tiefenprospektion
+Robótica industrial|Industrial robotics|Robótica industrial|Robotique industrielle|Industrierobotik
+Aleaciones orbitales|Orbital alloys|Ligas orbitais|Alliages orbitaux|Orbitale Legierungen
+Astilleros modulares|Modular shipyards|Estaleiros modulares|Chantiers modulaires|Modulare Werften
+Bastiones magnéticos|Magnetic bastions|Bastiões magnéticos|Bastions magnétiques|Magnetische Bastionen
+Taladros térmicos|Thermal drills|Brocas térmicas|Foreuses thermiques|Thermalbohrer
+Cadenas automatizadas|Automated assembly lines|Linhas automatizadas|Chaînes automatisées|Automatische Fertigung
+Cerámicas de impacto|Impact ceramics|Cerâmicas de impacto|Céramiques d’impact|Aufprallkeramik
+Diques de ensamblaje|Assembly docks|Docas de montagem|Docks d’assemblage|Montagedocks
+Escudos estratificados|Layered shields|Escudos estratificados|Boucliers stratifiés|Geschichtete Schilde
+Extracción resonante|Resonant extraction|Extração ressonante|Extraction résonante|Resonanzförderung
+Fabricación molecular|Molecular manufacturing|Fabrico molecular|Fabrication moléculaire|Molekulare Fertigung
+Estructuras celulares|Cellular structures|Estruturas celulares|Structures cellulaires|Zellstrukturen
+Construcción en enjambre|Swarm construction|Construção em enxame|Construction en essaim|Schwarmbau
+Fortificaciones adaptativas|Adaptive fortifications|Fortificações adaptativas|Fortifications adaptatives|Adaptive Befestigungen
+Minería del manto|Mantle mining|Mineração do manto|Extraction du manteau|Mantelbergbau
+Forjas autónomas|Autonomous forges|Forjas autónomas|Forges autonomes|Autonome Schmieden
+Blindaje regenerativo|Regenerative armor|Blindagem regenerativa|Blindage régénératif|Regenerative Panzerung
+Diques gravitatorios|Gravitational docks|Docas gravitacionais|Docks gravitationnels|Gravitationsdocks
+Bastiones de fase|Phase bastions|Bastiões de fase|Bastions de phase|Phasenbastionen
+Fractura planetaria|Planetary fracturing|Fratura planetária|Fracturation planétaire|Planetare Spaltung
+Forjas de materia|Matter forges|Forjas de matéria|Forges de matière|Materieschmieden
+Cascos metamórficos|Metamorphic hulls|Cascos metamórficos|Coques métamorphiques|Metamorphe Rümpfe
+Astilleros de continuo|Continuum shipyards|Estaleiros do contínuo|Chantiers du continuum|Kontinuumswerften
+Defensa de horizonte|Horizon defense|Defesa de horizonte|Défense d’horizon|Horizontverteidigung
+Cultivos orbitales|Orbital crops|Culturas orbitais|Cultures orbitales|Orbitale Landwirtschaft
+Hábitats sellados|Sealed habitats|Habitats selados|Habitats étanches|Versiegelte Habitate
+Protocolos comerciales|Trade protocols|Protocolos comerciais|Protocoles commerciaux|Handelsprotokolle
+Educación científica|Scientific education|Educação científica|Éducation scientifique|Wissenschaftliche Bildung
+Administración colonial|Colonial administration|Administração colonial|Administration coloniale|Kolonialverwaltung
+Medicina adaptativa|Adaptive medicine|Medicina adaptativa|Médecine adaptative|Adaptive Medizin
+Ciudades biosféricas|Biospheric cities|Cidades biosféricas|Cités biosphériques|Biosphärische Städte
+Mercados interestelares|Interstellar markets|Mercados interestelares|Marchés interstellaires|Interstellare Märkte
+Academias planetarias|Planetary academies|Academias planetárias|Académies planétaires|Planetare Akademien
+Censos interplanetarios|Interplanetary censuses|Censos interplanetários|Recensements interplanétaires|Interplanetare Volkszählung
+Terapias genómicas|Genomic therapies|Terapias genómicas|Thérapies génomiques|Genomtherapien
+Ecosistemas diseñados|Designed ecosystems|Ecossistemas concebidos|Écosystèmes conçus|Gestaltete Ökosysteme
+Contratos de tránsito|Transit contracts|Contratos de trânsito|Contrats de transit|Transitverträge
+Memoria colectiva|Collective memory|Memória coletiva|Mémoire collective|Kollektives Gedächtnis
+Institutos de coordinación|Coordination institutes|Institutos de coordenação|Instituts de coordination|Koordinationsinstitute
+Simbiosis dirigida|Directed symbiosis|Simbiose dirigida|Symbiose dirigée|Gelenkte Symbiose
+Ecologías sintéticas|Synthetic ecologies|Ecologias sintéticas|Écologies synthétiques|Synthetische Ökologien
+Redes de intercambio|Exchange networks|Redes de intercâmbio|Réseaux d’échange|Austauschnetze
+Inteligencia distribuida|Distributed intelligence|Inteligência distribuída|Intelligence distribuée|Verteilte Intelligenz
+Gobierno policéntrico|Polycentric governance|Governação policêntrica|Gouvernance polycentrique|Polyzentrische Verwaltung
+Evolución acelerada|Accelerated evolution|Evolução acelerada|Évolution accélérée|Beschleunigte Evolution
+Biosferas perpetuas|Perpetual biospheres|Biosferas perpétuas|Biosphères perpétuelles|Dauerhafte Biosphären
+Economía de abundancia|Abundance economy|Economia de abundância|Économie d’abondance|Überflusswirtschaft
+Conciencia expandida|Expanded consciousness|Consciência expandida|Conscience élargie|Erweitertes Bewusstsein
+Administración del continuo|Continuum administration|Administração do contínuo|Administration du continuum|Kontinuumsverwaltung
+Tres disciplinas investigan simultáneamente. Los puntos se reservan por rama.|Three disciplines research simultaneously. Points are stored per branch.|Três disciplinas investigam em simultâneo. Os pontos são guardados por ramo.|Trois disciplines étudient simultanément. Les points sont stockés par branche.|Drei Disziplinen forschen gleichzeitig. Punkte werden pro Zweig gespeichert.
+Dispersión del Imperio|Empire sprawl|Dispersão do Império|Dispersion impériale|Reichsausdehnung
+Capacidad administrativa|Administrative capacity|Capacidade administrativa|Capacité administrative|Verwaltungskapazität
+Coste de investigación|Research cost|Custo de investigação|Coût de recherche|Forschungskosten
+Cada colonia, sistema y población aumenta la dispersión. La administración amplía la capacidad.|Colonies, systems and population increase sprawl. Administration increases capacity.|Colónias, sistemas e população aumentam a dispersão. A administração aumenta a capacidade.|Colonies, systèmes et population augmentent la dispersion. L’administration accroît la capacité.|Kolonien, Systeme und Bevölkerung erhöhen die Ausdehnung. Verwaltung erhöht die Kapazität.
+Investigación automática segura|Safe automatic research|Investigação automática segura|Recherche automatique sûre|Sichere automatische Forschung
+La automatización evita tecnologías peligrosas. Cada tecnología peligrosa reduce la estabilidad en 2 puntos.|Automation avoids dangerous technologies. Each dangerous technology reduces stability by 2 points.|A automatização evita tecnologias perigosas. Cada tecnologia perigosa reduz a estabilidade em 2 pontos.|L’automatisation évite les technologies dangereuses. Chaque technologie dangereuse réduit la stabilité de 2 points.|Automatik vermeidet gefährliche Technologien. Jede gefährliche Technologie senkt die Stabilität um 2 Punkte.
+Elige una carta tecnológica|Choose a technology card|Escolhe uma carta tecnológica|Choisissez une carte technologique|Wähle eine Technologiekarte
+Catálogo y prerrequisitos|Catalog and prerequisites|Catálogo e pré-requisitos|Catalogue et prérequis|Katalog und Voraussetzungen
+Cada era requiere cuatro descubrimientos por era anterior y la tecnología precedente de su línea.|Each era requires four discoveries per previous era and the preceding technology in its line.|Cada era exige quatro descobertas por era anterior e a tecnologia anterior da sua linha.|Chaque ère exige quatre découvertes par ère précédente et la technologie précédente de sa lignée.|Jede Ära erfordert vier Entdeckungen pro vorheriger Ära und die vorherige Technologie ihrer Linie.
+Estándar|Standard|Padrão|Standard|Standard
+Clave|Key|Chave|Clé|Schlüssel
+Rara|Rare|Rara|Rare|Selten
+Peligrosa|Dangerous|Perigosa|Dangereuse|Gefährlich
+Era|Era|Era|Ère|Ära
+Siguiente nivel|Next level|Próximo nível|Niveau suivant|Nächste Stufe
+Bloqueada|Locked|Bloqueada|Verrouillée|Gesperrt
+en reserva|stored|em reserva|en réserve|gespeichert
+Imperios del Vacío|Void Empires|Impérios do Vazio|Empires du Vide|Imperien der Leere
+Bota {0} naves de guerra nuevas|Launch {0} new warships|Lança {0} novas naves de guerra|Lancez {0} nouveaux vaisseaux de guerre|Baue {0} neue Kriegsschiffe
+Completa {0} niveles de investigación|Complete {0} research levels|Conclui {0} níveis de investigação|Terminez {0} niveaux de recherche|Schließe {0} Forschungsstufen ab
+Veta de gas exótico:|Exotic gas deposit:|Jazida de gás exótico:|Gisement de gaz exotique :|Exotisches Gasvorkommen:
+Veta de materia oscura:|Dark matter deposit:|Jazida de matéria escura:|Gisement de matière noire :|Dunkle Materievorkommen:
+. Tus minas extraen un {0} % en gas exótico.|. Your mines extract {0}% as exotic gas.|. As tuas minas extraem {0}% em gás exótico.|. Vos mines extraient {0} % de gaz exotique.|. Deine Minen fördern {0} % als exotisches Gas.
+. Tus minas extraen un {0} % en materia oscura.|. Your mines extract {0}% as dark matter.|. As tuas minas extraem {0}% em matéria escura.|. Vos mines extraient {0} % de matière noire.|. Deine Minen fördern {0} % als dunkle Materie.
+de {0} planeta(s).|of {0} planet(s).|de {0} planeta(s).|de {0} planète(s).|von {0} Planet(en).
+No se pudo guardar la partida. Descarga una copia JSON desde Partidas guardadas.|Could not save the game. Download a JSON copy from Saved games.|Não foi possível guardar a partida. Descarrega uma cópia JSON em Partidas guardadas.|Impossible de sauvegarder la partie. Téléchargez une copie JSON depuis Parties sauvegardées.|Das Spiel konnte nicht gespeichert werden. Lade unter Spielstände eine JSON-Kopie herunter.
+Partidas guardadas|Saved games|Partidas guardadas|Parties sauvegardées|Spielstände
+Guardar|Save|Guardar|Sauvegarder|Speichern
 Opciones|Options|Opções|Options|Optionen
 Ayuda|Help|Ajuda|Aide|Hilfe
 Menú|Menu|Menu|Menu|Menü
@@ -32,6 +219,15 @@ Notas de parche|Patch notes|Notas de atualização|Notes de version|Patchnotes
 Versión {0}|Version {0}|Versão {0}|Version {0}|Version {0}
 Tu especie|Your species|A sua espécie|Votre espèce|Deine Spezies
 Galaxia y rivales|Galaxy and rivals|Galáxia e rivais|Galaxie et rivaux|Galaxie und Rivalen
+Escenario|Scenario|Cenário|Scénario|Szenario
+Partida libre|Free play|Jogo livre|Partie libre|Freies Spiel
+Configura la galaxia, los rivales y las reglas a tu gusto desde el turno 1.|Customize the galaxy, rivals and rules however you like from turn 1.|Configure a galáxia, os rivais e as regras ao seu gosto desde o turno 1.|Configurez la galaxie, les rivaux et les règles à votre guise dès le tour 1.|Konfiguriere Galaxie, Rivalen und Regeln ab Runde 1 frei nach Wunsch.
+Galaxia en guerra|Galaxy at War|Galáxia em guerra|Galaxie en guerre|Galaxie im Krieg
+Todos los imperios se conocen y están en guerra abierta desde el turno 1. Empiezas con flota de choque, Física 1 y +350 cr. Solo victorias militares.|All empires know each other and start at total war from turn 1. You begin with a strike fleet, Physics 1 and +350 cr. Military victories only.|Todos os impérios conhecem-se e começam em guerra aberta no turno 1. Começa com frota de ataque, Física 1 e +350 cr. Apenas vitórias militares.|Tous les empires se connaissent et sont en guerre totale dès le tour 1. Vous démarrez avec une flotte de choc, Physique 1 et +350 cr. Victoires militaires uniquement.|Alle Imperien kennen sich und führen ab Runde 1 totalen Krieg. Du startest mit einer Kampfflotte, Physik 1 und +350 Cr. Nur Militärsiege.
+Último bastión|Last Stand|Último bastião|Dernier bastion|Letztes Bollwerk
+La Crisis Galáctica irrumpe en el turno 12. Empiezas con tu capital fortificada (Escudo planetario), Ingeniería 2, 2 cruceros, 2 fragatas y +500 cr.|The Galactic Crisis strikes on turn 12. You start with a fortified capital (Planetary Shield), Engineering 2, 2 cruisers, 2 frigates and +500 cr.|A Crise Galáctica irrompe no turno 12. Começa com a capital fortificada (Escudo planetário), Engenharia 2, 2 cruzadores, 2 fragatas e +500 cr.|La Crise galactique frappe au tour 12. Vous commencez avec une capitale fortifiée (Bouclier planétaire), Ingénierie 2, 2 croiseurs, 2 frégates et +500 cr.|Die Galaktische Krise bricht in Runde 12 aus. Du startest mit befestigter Hauptwelt (Planetarer Schild), Technik 2, 2 Kreuzern, 2 Fregatten und +500 Cr.
+Carrera científica|Science Race|Corrida científica|Course scientifique|Wettlauf der Wissenschaft
+Todos empiezan con Ciencia nivel 3, Centro de investigación y +600 cr. Compite por levantar antes la Puerta Estelar o liderar al turno 120.|Everyone starts with level 3 Science, a Research Institute and +600 cr. Race to build the Stargate first or lead by turn 120.|Todos começam com Ciência nível 3, Centro de investigação e +600 cr. Dispute quem constrói primeiro o Portal Estelar ou lidera no turno 120.|Tous commencent avec Science niveau 3, un Institut de recherche et +600 cr. Construisez la Porte stellaire avant les autres ou menez au tour 120.|Alle starten mit Forschung Stufe 3, Forschungszentrum und +600 Cr. Baue zuerst das Sternentor oder führe in Runde 120.
 Formas de ganar|Ways to win|Formas de vencer|Façons de gagner|Siegbedingungen
 Galaxia concreta|Specific galaxy|Galáxia específica|Galaxie précise|Bestimmte Galaxie
 Semilla|Seed|Semente|Graine|Startwert
@@ -81,6 +277,26 @@ Registro|Log|Registo|Journal|Protokoll
 oferta|offer|oferta|offre|Angebot
 voto|vote|voto|vote|Abstimmung
 explorando|exploring|a explorar|exploration|erkundet
+colonizando|colonizing|a colonizar|colonisation|kolonisiert
+Colonización automática|Auto-colonize|Colonização automática|Colonisation automatique|Automatisch kolonisieren
+Detener colonización|Stop colonizing|Parar colonização|Arrêter colonisation|Kolonisierung stoppen
+Colonización automática activa: busca mundos habitables libres para colonizar.|Auto-colonize active: searching for free habitable worlds to colonize.|Colonização automática ativa: a procurar mundos habitáveis livres para colonizar.|Colonisation automatique active : recherche de mondes habitables libres à coloniser.|Automatische Kolonisierung aktiv: sucht nach freien bewohnbaren Welten.
+Todo|All|Tudo|Tout|Alle
+Avisos|Alerts|Avisos|Alertes|Hinweise
+Combate|Combat|Combate|Combat|Kampf
+Filtrar registro o turno (ej. T12)…|Filter log or turn (e.g. T12)…|Filtrar registo ou turno (ex. T12)…|Filtrer le journal ou le tour (ex. T12)…|Protokoll oder Runde filtern (z. B. T12)…
+No hay entradas que coincidan con este filtro.|No entries match this filter.|Nenhuma entrada corresponde a este filtro.|Aucune entrée ne correspond à ce filtre.|Keine Einträge passen zu diesem Filter.
+ruta auto|auto route|rota auto|route auto|Auto-Route
+Deshacer mov.|Undo move|Desfazer mov.|Annuler dép.|Zug rückg.
+Deshacer el último movimiento de este turno (Ctrl+Z)|Undo the last move this turn (Ctrl+Z)|Desfazer o último movimento deste turno (Ctrl+Z)|Annuler le dernier déplacement de ce tour (Ctrl+Z)|Letzte Bewegung dieser Runde rückgängig machen (Strg+Z)
+Ruta automática de mineral|Automatic mineral route|Rota automática de minério|Route automatique de minerai|Automatische Erzroute
+Lleva mineral de un planeta propio a otro cada viaje sin dar órdenes manuales.|Carries minerals from one of your planets to another each trip without manual orders.|Transporta minério de um planeta seu para outro em cada viagem sem ordens manuais.|Transporte du minerai d’une de vos planètes à une autre à chaque voyage sans ordres manuels.|Transportiert Erz automatisch zwischen zwei eigenen Planeten ohne manuelle Befehle.
+Origen|Origin|Origem|Origine|Herkunft
+Destino|Destination|Destino|Destination|Ziel
+Activar ruta|Start route|Ativar rota|Activer la route|Route starten
+Invertir|Reverse|Inverter|Inverser|Umkehren
+Cancelar ruta|Cancel route|Cancelar rota|Annuler la route|Route abbrechen
+Ruta automática activa: espera mineral en el origen para partir.|Automatic route active: waiting for minerals at origin to depart.|Rota automática ativa: à espera de minério na origem para partir.|Route automatique active : en attente de minerai à l’origine pour partir.|Automatische Route aktiv: wartet am Start auf Erz zum Abflug.
 sin órdenes|no orders|sem ordens|sans ordres|ohne Befehle
 en guardia|on guard|de guarda|en garde|in Bereitschaft
 Sin naves.|No ships.|Sem naves.|Aucun vaisseau.|Keine Schiffe.
@@ -95,6 +311,16 @@ Recursos|Resources|Recursos|Ressources|Ressourcen
 Diplo|Diplo|Diplo|Diplo|Diplo
 Rasgos|Traits|Traços|Traits|Merkmale
 Comercio|Trade|Comércio|Commerce|Handel
+Asteroides|Asteroids|Asteroides|Astéroïdes|Asteroiden
+Agujero negro|Black hole|Buraco negro|Trou noir|Schwarzes Loch
+Neutrones|Neutron star|Estrela de neutrões|Étoile à neutrons|Neutronenstern
+Especie nativa primitiva|Primitive native species|Espécie nativa primitiva|Espèce indigène primitive|Primitive einheimische Spezies
+Proteger (60 cr)|Protect (60 cr)|Proteger (60 cr)|Protéger (60 cr)|Schützen (60 Cr)
+Integrar (140 cr · 4 t)|Integrate (140 cr · 4 t)|Integrar (140 cr · 4 t)|Intégrer (140 cr · 4 t)|Integrieren (140 Cr · 4 R)
+Explotar (40 cr)|Exploit (40 cr)|Explorar (40 cr)|Exploiter (40 cr)|Ausbeuten (40 Cr)
+Comprar 150 min|Buy 150 min|Comprar 150 min|Acheter 150 min|150 Erz kaufen
+Vender 150 min|Sell 150 min|Vender 150 min|Vendre 150 min|150 Erz verkaufen
+Intercambio científico|Science exchange|Intercâmbio científico|Échange scientifique|Wissenschaftsaustausch
 Vista galáctica|Galaxy view|Vista galáctica|Vue galactique|Galaxieansicht
 Sistema|System|Sistema|Système|System
 Sistema {0}|System {0}|Sistema {0}|Système {0}|System {0}
@@ -111,6 +337,26 @@ Producen créditos|Produce credits|Produzem créditos|Produisent des crédits|Er
 +1 de ciencia|+1 science|+1 de ciência|+1 science|+1 Forschung
 Protegen el planeta|Protect the planet|Protegem o planeta|Protègent la planète|Schützen den Planeten
 Construir|Build|Construir|Construire|Bauen
+Edificios únicos · {0}/{1}|Unique buildings · {0}/{1}|Edifícios únicos · {0}/{1}|Bâtiments uniques · {0}/{1}|Einzigartige Gebäude · {0}/{1}
+1 ranura (2 a 80k pob., 3 a 180k).|1 slot (2 at 80k pop., 3 at 180k).|1 espaço (2 a 80k pop., 3 a 180k).|1 emplacement (2 à 80k pop., 3 à 180k).|1 Platz (2 ab 80k Bev., 3 ab 180k).
+2 ranuras (3 a 180k pob.).|2 slots (3 at 180k pop.).|2 espaços (3 a 180k pop.).|2 emplacements (3 à 180k pop.).|2 Plätze (3 ab 180k Bev.).
+Máximo de 3 ranuras desbloqueado.|Maximum of 3 slots unlocked.|Máximo de 3 espaços desbloqueado.|Maximum de 3 emplacements débloqué.|Maximum von 3 Plätzen freigeschaltet.
+Construido|Built|Construído|Construit|Gebaut
+Demoler|Demolish|Demolir|Démolir|Abreißen
+Demoler para liberar la ranura|Demolish to free the slot|Demolir para libertar o espaço|Démolir pour libérer l’emplacement|Abreißen, um den Platz freizugeben
+Sin ranuras|No slots|Sem espaços|Aucun emplacement|Keine Plätze
+Foro cívico|Civic Forum|Fórum cívico|Forum civique|Bürgerforum
++10 % estabilidad y +2,5 cohesión por turno.|+10 % stability and +2.5 cohesion per turn.|+10 % estabilidade e +2,5 coesão por turno.|+10 % stabilité et +2,5 cohésion par tour.|+10 % Stabilität und +2,5 Kohäsion pro Runde.
+Centro de investigación|Research Institute|Centro de investigação|Institut de recherche|Forschungszentrum
++25 % ciencia y +4 ciencia base en este planeta.|+25 % science and +4 base science on this planet.|+25 % ciência e +4 ciência base neste planeta.|+25 % science et +4 science de base sur cette planète.|+25 % Forschung und +4 Grundforschung auf diesem Planeten.
+Bolsa de comercio|Trade Exchange|Bolsa de comércio|Bourse commerciale|Handelsbörse
++15 % impuestos y +35 % valor comercial del planeta.|+15 % taxes and +35 % planetary trade value.|+15 % impostos e +35 % valor comercial do planeta.|+15 % impôts et +35 % valeur commerciale de la planète.|+15 % Steuern und +35 % Handelswert des Planeten.
+Escudo planetario|Planetary Shield|Escudo planetário|Bouclier planétaire|Planetarer Schild
++35 % defensas, +25 % límite, +30 % guarnición y mitad de desgaste por asedio.|+35 % defenses, +25 % cap, +30 % garrison and half siege wear.|+35 % defesas, +25 % limite, +30 % guarnição e metade do desgaste em cerco.|+35 % défenses, +25 % limite, +30 % garnison et moitié d’usure en siège.|+35 % Verteidigung, +25 % Limit, +30 % Garnison und halber Belagerungsschaden.
+Ascensor orbital|Orbital Elevator|Elevador orbital|Ascenseur orbital|Weltraumlift
++20 % minería y fábricas, y −10 % coste de naves en este planeta.|+20 % mining and factories, and −10 % ship cost on this planet.|+20 % mineração e fábricas, e −10 % custo de naves neste planeta.|+20 % mines et usines, et −10 % coût des vaisseaux sur cette planète.|+20 % Bergbau und Fabriken sowie −10 % Schiffskosten auf diesem Planeten.
+Arcología biosférica|Biosphere Arcology|Arcologia biosférica|Arcologie biosphérique|Biosphären-Arkologie
++25 % población máx., +20 % crecimiento y +8 % estabilidad.|+25 % max. population, +20 % growth and +8 % stability.|+25 % população máx., +20 % crescimento e +8 % estabilidade.|+25 % pop. max., +20 % croissance et +8 % stabilité.|+25 % max. Bevölkerung, +20 % Wachstum und +8 % Stabilität.
 Máx|Max|Máx|Max|Max
 Coste:|Cost:|Custo:|Coût :|Kosten:
 Coste|Cost|Custo|Coût|Kosten
@@ -120,7 +366,35 @@ Estabilidad|Stability|Estabilidade|Stabilité|Stabilität
 Impuestos|Taxes|Impostos|Impôts|Steuern
 Mineral|Minerals|Minério|Minerai|Erz
 Cristal|Crystal|Cristal|Cristal|Kristall
+Gas exótico|Exotic gas|Gás exótico|Gaz exotique|Exotisches Gas
+Materia oscura|Dark matter|Matéria escura|Matière noire|Dunkle Materie
+Falta gas exótico|Not enough exotic gas|Falta gás exótico|Gaz exotique insuffisant|Nicht genug exotisches Gas
+Falta materia oscura|Not enough dark matter|Falta matéria escura|Matière noire insuffisante|Nicht genug dunkle Materie
+Enorme|Huge|Enorme|Immense|Riesig
+150 planetas|150 planets|150 planetas|150 planètes|150 Planeten
+Centro logístico|Logistics Hub|Centro logístico|Centre logistique|Logistikzentrum
+Logística automática|Auto-logistics|Logística automática|Logistique auto|Auto-Logistik
+Detener logística|Stop logistics|Parar logística|Arrêter logistique|Logistik stoppen
+Mineral local|Local minerals|Minério local|Minerai local|Lokales Erz
+Disponible en red|Network available|Disponível na rede|Disponible sur réseau|Im Netz verfügbar
+Aislado|Isolated|Isolado|Isolé|Isoliert
+Red comercial y logística|Trade & logistics network|Rede comercial e logística|Réseau commercial et logistique|Handels- & Logistiknetz
 Ciencia|Science|Ciência|Science|Forschung
+Tecnologías raras · {0}/{1}|Rare technologies · {0}/{1}|Tecnologias raras · {0}/{1}|Technologies rares · {0}/{1}|Seltene Technologien · {0}/{1}
+Descubierta|Discovered|Descoberta|Découverte|Entdeckt
+Solo se descubren en anomalías espaciales y excavaciones de ruinas antiguas.|Only discovered through space anomalies and ancient ruin excavations.|Apenas descobertas em anomalias espaciais e escavações de ruínas antigas.|Découvertes uniquement via des anomalies spatiales et des fouilles de ruines antiques.|Nur durch Weltraumanomalien und Ausgrabungen antiker Ruinen entdeckbar.
+Propulsión de antimateria|Antimatter Propulsion|Propulsão de antimatéria|Propulsion antimatière|Antimaterie-Antrieb
++20 % velocidad de todas tus naves.|+20 % speed for all your ships.|+20 % velocidade de todas as suas naves.|+20 % de vitesse pour tous vos vaisseaux.|+20 % Geschwindigkeit für alle deine Schiffe.
+Nanomáquinas de casco|Hull Nanomachines|Nanomáquinas de casco|Nanomachines de coque|Rumpf-Nanomaschinen
+Todas tus naves reparan +8 % de casco cada turno en cualquier lugar.|All your ships repair +8 % hull every turn anywhere.|Todas as suas naves reparam +8 % de casco a cada turno em qualquer lugar.|Tous vos vaisseaux réparent +8 % de coque à chaque tour n’importe où.|Alle deine Schiffe reparieren jede Runde überall +8 % Rumpf.
+Cañones de plasma oscuro|Dark Plasma Cannons|Canhões de plasma escuro|Canons à plasma sombre|Dunkelplasma-Kanonen
++15 % ataque de todas tus naves de guerra.|+15 % attack for all your warships.|+15 % ataque de todas as suas naves de guerra.|+15 % d’attaque pour tous vos vaisseaux de guerre.|+15 % Angriff für alle deine Kriegsschiffe.
+Computación cuántica|Quantum Computing|Computação quântica|Informatique quantique|Quantencomputer
++15 % investigación en todo el imperio.|+15 % research across the entire empire.|+15 % investigação em todo o império.|+15 % de recherche dans tout l’empire.|+15 % Forschung im gesamten Imperium.
+Extractores de fase|Phase Extractors|Extratores de fase|Extracteurs de phase|Phasenextraktoren
++20 % minería y extracción de cristal en tus planetas.|+20 % mining and crystal extraction on your planets.|+20 % mineração e extração de cristal nos seus planetas.|+20 % de minage et d’extraction de cristal sur vos planètes.|+20 % Bergbau und Kristallabbau auf deinen Planeten.
+Escudos de punto cero|Zero-Point Shields|Escudos de ponto zero|Boucliers du point zéro|Nullpunkt-Schilde
++15 % casco de naves y +15 % defensas planetarias.|+15 % ship hull and +15 % planetary defenses.|+15 % casco de naves e +15 % defesas planetárias.|+15 % de coque de vaisseau et +15 % de défenses planétaires.|+15 % Schiffsrumpf und +15 % Planetenverteidigung.
 Cohesión|Cohesion|Coesão|Cohésion|Zusammenhalt
 Cohesión:|Cohesion:|Coesão:|Cohésion :|Zusammenhalt:
 Veta de mineral|Mineral deposit|Jazida de minério|Gisement de minerai|Erzvorkommen
@@ -130,6 +404,10 @@ Habitabilidad|Habitability|Habitabilidade|Habitabilité|Bewohnbarkeit
 No habitable|Uninhabitable|Inabitável|Inhabitable|Unbewohnbar
 Datos desconocidos|Unknown data|Dados desconhecidos|Données inconnues|Unbekannte Daten
 Sistema sin explorar|Unexplored system|Sistema inexplorado|Système inexploré|Unerforschtes System
+Sistema sin explorar (?)|Unexplored system (?)|Sistema inexplorado (?)|Système inexploré (?)|Unerforschtes System (?)
+Fuera del alcance de tus sensores.|Out of your sensor range.|Fora do alcance dos seus sensores.|Hors de portée de vos capteurs.|Außerhalb deiner Sensorreichweite.
+Planeta sin explorar|Unexplored planet|Planeta por explorar|Planète inexplorée|Unerforschter Planet
+Envía un explorador para cartografiarlo.|Send an explorer to chart it.|Envie um explorador para o cartografar.|Envoyez un éclaireur pour le cartografier.|Schicke einen Erkunder zur Kartierung.
 Sin colonizar|Uncolonized|Não colonizado|Non colonisé|Unbesiedelt
 En órbita|In orbit|Em órbita|En orbite|Im Orbit
 Estación orbital|Orbital station|Estação orbital|Station orbitale|Orbitalstation
@@ -337,6 +615,22 @@ Nanorrep.|Nanorep.|Nanorrep.|Nanorép.|Nanorep.
 Victoria y gráficas|Victory and charts|Vitória e gráficos|Victoire et graphiques|Sieg und Diagramme
 Juego|Game|Jogo|Jeu|Spiel
 Gráficos|Graphics|Gráficos|Graphismes|Grafik
+Accesibilidad|Accessibility|Acessibilidade|Accessibilité|Barrierefreiheit
+Tamaño del texto|Text size|Tamanho do texto|Taille du texte|Textgröße
+Muy grande|Very large|Muito grande|Très grand|Sehr groß
+predeterminado|default|predefinido|par défaut|Standard
++15 % más legible|+15 % easier to read|+15 % mais legível|+15 % plus lisible|+15 % besser lesbar
++30 % en paneles y botones|+30 % on panels and buttons|+30 % nos painéis e botões|+30 % sur les panneaux et boutons|+30 % in Fenstern und Schaltflächen
+Modo de alto contraste|High contrast mode|Modo de alto contraste|Mode contraste élevé|Hoher Kontrast
+fondos más opacos, bordes y textos más claros|more opaque backgrounds, clearer borders and text|fundos mais opacos, bordas e textos mais claros|fonds plus opaques, bordures et textes plus nets|deckendere Hintergründe, klarere Rahmen und Texte
+Colores para daltónicos|Colorblind-friendly colors|Cores para daltónicos|Couleurs pour daltoniens|Farbenblind-Palette
+colores originales de cada especie|original species colors|cores originais de cada espécie|couleurs d’origine de chaque espèce|ursprüngliche Speziesfarben
+paleta Okabe-Ito de alta distinción entre imperios|Okabe-Ito high-distinction empire palette|paleta Okabe-Ito de alta distinção entre impérios|palette Okabe-Ito à haute distinction entre empires|Okabe-Ito-Palette mit hohem Kontrast zwischen Imperien
+Los cambios se aplican al instante en el mapa, las gráficas y los paneles.|Changes apply immediately to the map, charts and panels.|As alterações aplicam-se de imediato no mapa, nos gráficos e nos painéis.|Les changements s’appliquent aussitôt à la carte, aux graphiques et aux panneaux.|Änderungen gelten sofort für Karte, Diagramme und Fenster.
+Guardado|Saving|Gravação|Sauvegarde|Speichern
+Modo hierro|Ironman mode|Modo ferro|Mode Homme de fer|Ironman-Modus
+un solo guardado, sin deshacer|single save, no undo|uma única gravação, sem desfazer|une seule sauvegarde, sans annuler|ein Spielstand, kein Rückgängig
+⛨ Modo hierro activo: un solo guardado automático por turno, sin ranuras, exportación ni deshacer.|⛨ Ironman mode active: single auto-save per turn, no slots, export or undo.|⛨ Modo ferro ativo: gravação automática única por turno, sem ranhuras, exportação nem desfazer.|⛨ Mode Homme de fer actif : sauvegarde auto unique par tour, sans emplacements, export ni annulation.|⛨ Ironman-Modus aktiv: ein automatischer Spielstand pro Runde, keine Slots, kein Export, kein Rückgängig.
 Controles|Controls|Controles|Commandes|Steuerung
 Idioma|Language|Idioma|Langue|Sprache
 Idioma del juego|Game language|Idioma do jogo|Langue du jeu|Spielsprache
@@ -499,6 +793,77 @@ fábricas|factories|fábricas|usines|Fabriken
 defensas|defenses|defesas|défenses|Verteidigung
 sin órdenes|no orders|sem ordens|sans ordres|ohne Befehle
 Tipografías: Oxanium e IBM Plex Sans, con licencia SIL Open Font.|Fonts: Oxanium and IBM Plex Sans, under the SIL Open Font license.|Tipos de letra: Oxanium e IBM Plex Sans, com licença SIL Open Font.|Polices : Oxanium et IBM Plex Sans, sous licence SIL Open Font.|Schriften: Oxanium und IBM Plex Sans, unter der SIL-Open-Font-Lizenz.
+Centro de mando|Command center|Centro de comando|Centre de commandement|Kommandozentrale
+Notificaciones|Notifications|Notificações|Notifications|Benachrichtigungen
+Descartar aviso|Dismiss alert|Descartar aviso|Ignorer l’alerte|Hinweis schließen
+Imperio y sectores|Empire and sectors|Império e setores|Empire et secteurs|Imperium und Sektoren
+Doctrinas|Doctrines|Doutrinas|Doctrines|Doktrinen
+Diseñador|Designer|Projetista|Concepteur|Designer
+Diario|Journal|Diário|Journal|Tagebuch
+Mercado galáctico y comercio mensual (tecla {0})|Galactic market and monthly trade (key {0})|Mercado galáctico e comércio mensal (tecla {0})|Marché galactique et commerce mensuel (touche {0})|Galaktischer Markt und Monatshandel (Taste {0})
+Guiños sci-fi (homenajes)|Sci-fi homages (easter eggs)|Homenagens sci-fi (easter eggs)|Clins d’œil sci-fi (hommages)|Sci-Fi-Hommagen (Easter Eggs)
+Gobernador activo|Governor active|Governador ativo|Gouverneur actif|Gouverneur aktiv
+⚙ Gobernador activo · {0}|⚙ Governor active · {0}|⚙ Governador ativo · {0}|⚙ Gouverneur actif · {0}|⚙ Gouverneur aktiv · {0}
+⚙ Gobernador inactivo · {0}|⚙ Governor inactive · {0}|⚙ Governador inativo · {0}|⚙ Gouverneur inactif · {0}|⚙ Gouverneur inaktiv · {0}
+En mando|In charge|No comando|Aux commandes|Im Amt
+Asignar|Assign|Designar|Assigner|Zuweisen
+⚙ Activo|⚙ Active|⚙ Ativo|⚙ Actif|⚙ Aktiv
+Manual|Manual|Manual|Manuel|Manuell
+Construcción manual · actívalo para delegar edificios y superficie|Manual construction · enable to delegate buildings and surface|Construção manual · ative para delegar edifícios e superfície|Construction manuelle · activez pour déléguer bâtiments et surface|Manueller Bau · aktivieren, um Gebäude und Oberfläche zu delegieren
+Gestiona según enfoque · reserva {0} cr|Manages by focus · reserve {0} cr|Gere conforme o foco · reserva {0} cr|Gère selon la spécialisation · réserve {0} cr|Verwaltet nach Fokus · Reserve {0} Cr
+Gobernador al mando|Governor in charge|Governador no comando|Gouverneur aux commandes|Gouverneur im Amt
+Gobernador asignado|Governor assigned|Governador designado|Gouverneur assigné|Gouverneur zugewiesen
+Respetando reserva|Respecting reserve|Respeitando reserva|Respect de la réserve|Reserve geschützt
+Capacidad completa|Full capacity|Capacidade máxima|Capacité maximale|Volle Kapazität
+Al día|Up to date|Em dia|À jour|Aktuell
+{0}/{1} colonias con gobernador|{0}/{1} colonies with governor|{0}/{1} colónias com governador|{0}/{1} colonies avec gouverneur|{0}/{1} Kolonien mit Gouverneur
+Reserva protegida:|Protected reserve:|Reserva protegida:|Réserve protégée :|Geschützte Reserve:
+Ni los gobernadores ni las compras mensuales bajarán tus créditos de esta cifra|Neither governors nor monthly purchases will drop your credits below this amount|Nem governadores nem compras mensais baixarão os seus créditos abaixo deste valor|Ni les gouverneurs ni les achats mensuels ne feront descendre vos crédits sous ce seuil|Weder Gouverneure noch Monatskäufe senken deine Credits unter diesen Wert
+Nuevas colonias: Auto|New colonies: Auto|Novas colónias: Auto|Nouvelles colonies : Auto|Neue Kolonien: Auto
+Nuevas colonias: Manual|New colonies: Manual|Novas colónias: Manual|Nouvelles colonies : Manuel|Neue Kolonien: Manuell
+Asigna gobernador y enfoque automático al fundar o conquistar una colonia|Automatically assigns a governor and focus when founding or conquering a colony|Atribui governador e foco automático ao fundar ou conquistar uma colónia|Assigne automatiquement un gouverneur et une spécialisation lors de la fondation ou conquête|Weist neuen oder eroberten Kolonien automatisch Gouverneur und Fokus zu
+Gobernar todas|Govern all|Governar todas|Tout gouverner|Alle verwalten
+Pausar todos|Pause all|Pausar todos|Tout suspendre|Alle pausieren
+Planetas y sectores ({0})|Planets and sectors ({0})|Planetas e setores ({0})|Planètes et secteurs ({0})|Planeten und Sektoren ({0})
+Guía de gobernadores|Governor guide|Guia de governadores|Guide des gouverneurs|Gouverneursleitfaden
+Ciencia y doctrina naval|Science and naval doctrine|Ciência e doutrina naval|Science et doctrine navale|Forschung und Flottendoktrin
+Hemiciclo · peso diplomático|Senate floor · diplomatic weight|Hemiciclo · peso diplomático|Hémicycle · poids diplomatique|Senat · diplomatisches Gewicht
+Diplomacia y Consejo Galáctico|Diplomacy and Galactic Council|Diplomacia e Conselho Galáctico|Diplomatie et Conseil galactique|Diplomatie und Galaktischer Rat
+Consejo Galáctico|Galactic Council|Conselho Galáctico|Conseil galactique|Galaktischer Rat
+Sala de embajadas: firma comercio o alianzas militares, exige vasallaje, coordina guerras o lanza operaciones de espionaje.|Embassy hall: sign trade or military alliances, demand vassalage, coordinate wars or launch espionage operations.|Sala de embaixadas: assine comércio ou alianças militares, exija vassalagem, coordene guerras ou lance espionagem.|Salle des ambassades : signez commerce ou alliances militaires, exigez la vassalité, coordonnez des guerres ou lancez de l’espionnage.|Botschaftssaal: Schließe Handels- oder Militärbündnisse, fordere Vasallenschaft, koordiniere Kriege oder starte Spionage.
+Comercio mensual automático|Automated monthly trade|Comércio mensal automático|Commerce mensuel automatique|Automatischer Monatshandel
+Comercio mensual auto.|Auto monthly trade|Comércio mensal auto.|Commerce mensuel auto.|Auto-Monatshandel
+Operaciones al contado|Spot market operations|Operações a pronto|Opérations au comptant|Soforthandel
+Inactiva|Inactive|Inativa|Inactive|Inaktiv
+Inactivo|Off|Inativo|Inactif|Aus
+Activa|Active|Ativa|Active|Aktiv
+Comprar /t|Buy /t|Comprar /t|Acheter /t|Kaufen /R
+Vender /t|Sell /t|Vender /t|Vendre /t|Verkaufen /R
+Cant./t|Qty/t|Qtd./t|Qté/t|Menge/R
+Precio máx.|Max price|Preço máx.|Prix max.|Max.-Preis
+Pago mín.|Min payout|Pago mín.|Gain min.|Min.-Erlös
+Hasta tener|Up to stock|Até ter|Jusqu’à avoir|Bis Bestand
+Conservar|Keep floor|Conservar|Conserver|Behalten
+En pausa (precio fuera de límite)|Paused (price out of limit)|Em pausa (preço fora do limite)|En pause (prix hors limite)|Pausiert (Preis außerhalb Limit)
+En pausa (tope de almacén)|Paused (stock limit reached)|Em pausa (limite de armazém)|En pause (seuil de stock)|Pausiert (Bestandslimit)
+En pausa (reserva protegida)|Paused (protected reserve)|Em pausa (reserva protegida)|En pause (réserve protégée)|Pausiert (Reserve geschützt)
+Oferta y demanda galáctica en tiempo real: tus operaciones y las de los imperios rivales mueven los precios; cada turno tienden un 8 % hacia su valor base.|Real-time galactic supply and demand: your trades and rival empires move prices; each turn prices drift 8% back toward their base value.|Oferta e procura galáctica em tempo real: as suas operações e as dos impérios rivais movem os preços; a cada turno voltam 8% ao valor base.|Offre et demande galactiques en temps réel : vos échanges et ceux des empires rivaux font bouger les prix ; chaque tour ils reviennent de 8 % vers leur base.|Galaktisches Angebot und Nachfrage in Echtzeit: Deine Geschäfte und rivalisierende Imperien bewegen die Preise; jede Runde kehren sie um 8 % zum Basiswert zurück.
+Modo segunda pantalla|Second-screen mode|Modo segundo ecrã|Mode second écran|Zweitbildschirm-Modus
+solo decisiones clave y amenazas|key decisions and threats only|apenas decisões-chave e ameaças|décisions clés et menaces uniquement|nur Schlüsselentscheidungen und Bedrohungen
+Atención completa|Full attention|Atenção total|Attention complète|Volle Aufmerksamkeit
+pausa también en naves libres|also pauses on idle ships|pausa também em naves livres|pause aussi sur les vaisseaux inactifs|pausiert auch bei untätigen Schiffen
+Informe de mando · T{0} → T{1}|Command report · T{0} → T{1}|Relatório de comando · T{0} → T{1}|Rapport de commandement · T{0} → T{1}|Kommandobriefing · R{0} → R{1}
+Pausa manual|Manual pause|Pausa manual|Pause manuelle|Manuelle Pause
+Tesoro|Treasury|Tesouro|Trésor|Schatzkammer
+Colonias|Colonies|Colónias|Colonies|Kolonien
+Entendido|Understood|Entendido|Compris|Verstanden
+Sectores|Sectors|Setores|Secteurs|Sektoren
+Clic para abrir Imperio y sectores.|Click to open Empire and sectors.|Clique para abrir Império e setores.|Cliquez pour ouvrir Empire et secteurs.|Klicken, um Imperium und Sektoren zu öffnen.
+Reserva protegida ({0} gob.)|Protected reserve ({0} gov.)|Reserva protegida ({0} gov.)|Réserve protégée ({0} gouv.)|Geschützte Reserve ({0} Gouv.)
+Sin combates recientes.|No recent battles.|Sem combates recentes.|Aucun combat récent.|Keine jüngsten Gefechte.
+Armada|Fleet|Armada|Flotte|Flotte
+Máx ({0})|Max ({0})|Máx ({0})|Max ({0})|Max ({0})
+Todo ({0})|All ({0})|Tudo ({0})|Tout ({0})|Alles ({0})
 {0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}`;
 const TRD={},TRP={};
 for(const l of Object.keys(LANGS))if(l!=='es'){TRD[l]=new Map();TRP[l]=[]}
