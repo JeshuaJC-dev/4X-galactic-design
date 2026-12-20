@@ -13,6 +13,17 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-20 · Claude — IA que conquista (0.9.3)
+
+- **Diagnóstico** (contadores inyectados en la simulación): la IA lanzaba ~245 ofensivas y cambiaba ~69 planetas de dueño por partida, pero repartía los ataques entre todos los rivales (los planetas iban y venían), tenía como mucho 3 transportes (una capital pide 11–17 en el turno 150) y un imperio sin planetas seguía vivo mientras le quedara una nave.
+- **Cambios en `ai()`** (logic.js): enemigo principal `f.foe` `{o,t}` (el rival hostil más débil y cercano por flota/distancia, revisado cada 30 turnos) al que se limitan los objetivos de ataque cuando hay alguno; transportes deseados según `troopsNeed` del objetivo de guerra o del planeta asediado (hasta 24, antes 3). **endTurn:** un imperio sin planetas muere salvo que lleve colonos (≥ `COL_MIN`); sus naves restantes se retiran del mapa. Vale también para el jugador.
+- **Probado y descartado** (comparando cada cambio por separado sobre la versión publicada, 60 partidas pequeñas + 30 medianas por variante): esperar a reunir las tropas antes de atacar, enviar solo parte de la flota, mandar los transportes solo a planetas ya despejados y una regla de escolta en combate. Ninguno mejoraba y varios empeoraban.
+- **Resultado** (equilibrio.js, 400 partidas, galaxia media, 6 imperios): la supervivencia baja de ~95 % a ~65 % (≈2 imperios eliminados por partida) y el mayor imperio acaba con ~45 % de los planetas (antes ~33 %). Sigue sin haber victorias por conquista en 200 turnos con 6 imperios; en galaxia pequeña con 3, ~12–17 %. La partida se decide antes: el ganador se asegura el primer puesto en el turno 115 de mediana (antes 151) y el líder del turno 150 gana el 76 %.
+- **Especies:** Grakk 1,4 %, Kessari 11,5 %, Solanos 11,9 % abajo; Syllar 27 %, Varuun 24 %, Ondari 22 %, Lumini 21 % arriba (esperado 16,7 %).
+- **Pruebas:** victorias 6/6, invasion, vasallos, guardados y jugar.js 150 turnos en galaxia grande sin errores.
+- **Pendiente:** nivelar especies (sobre todo Grakk); valorar si la partida se decide demasiado pronto ahora.
+- Grafo actualizado.
+
 ### 2026-12-20 · Claude — medición de cuándo se decide la partida
 
 - `tests/equilibrio.js` registra el líder de la puntuación en cada turno y muestra qué porcentaje de líderes de los turnos 10–175 acaban ganando, su ventaja sobre el segundo y el turno desde el que el ganador ya no pierde el primer puesto.

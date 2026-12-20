@@ -1363,10 +1363,14 @@ function ai(o){
  const cols=myS.filter(s=>s.type==='col'),cars=myS.filter(s=>s.type==='car'),free=G.planets.filter(p=>p.owner<0&&!isGas(p)&&!(sysOwner(p)>=0&&sysOwner(p)!==o));
  const colLim=pers==='expansionista'?4:3;
  let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
+ // transportes que quiere tener: los que pida su objetivo de guerra o el planeta que ya asedia (hasta 24)
+ let needTro=f.war&&P(f.war.tg).owner>=0?troopsNeed(P(f.war.tg),o):0;
+ for(const q of G.planets)if(q.owner>=0&&q.owner!==o&&hostile(o,q.owner)&&q.pop>=25&&myS.some(x=>x.at===q.id&&T[x.type].atk>0))needTro=Math.max(needTro,troopsNeed(q,o));
+ const wantTro=Math.min(24,Math.max(Math.min(3,1+Math.floor(nWar/5)),needTro+1));
  for(const y of mine.filter(p=>p.yard)){
   if(cols.length<Math.min(colLim,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
   else if(mine.length>=2&&cars.length<Math.max(1,Math.floor(mine.length/4))&&f.cr>260&&mine.some(p=>p.ore>300)&&y.ore<180){const ca=buildShip(y,'car');if(ca){ca.auto=true;cars.push(ca)}}
-  else if(G.turn>12&&nWar>=3&&nTro<Math.min(3,1+Math.floor(nWar/5))&&f.cr>T.tro.cr+60){if(buildShip(y,'tro'))nTro++}
+  else if(G.turn>12&&nWar>=3&&nTro<wantTro&&f.cr>T.tro.cr+60){if(buildShip(y,'tro'))nTro++}
   else if(G.turn>4){const best=['aco','des','cru','fra'].find(k=>unl(o,k)&&oreAvail(y)>=shipCost(y,k).ore&&(f.cry||0)>=shipCost(y,k).cry&&(f.gas||0)>=(shipCost(y,k).gas||0)&&(f.mo||0)>=(shipCost(y,k).mo||0))||'fra';if(!buildShip(y,best)&&G.turn%3===0&&f.cr>shipCost(y,'fra').cr*2)buildShip(y,'fra')}}
  // cargueros de la IA: usan logística automática
   for(const ca of cars){if(!ca.auto&&!ca.route)ca.auto=true;if(ca.auto)autoFreighter(ca)}
@@ -1429,12 +1433,19 @@ function ai(o){
  const atkR=pers==='agresivo'?1.15:(pers==='mercader'||pers==='diplomatico')?1.45:1.3;
  if(!f.war&&pool.length>=3){const c={x:pool.reduce((a,s)=>a+s.x,0)/pool.length,y:pool.reduce((a,s)=>a+s.y,0)/pool.length};
   const rallies=mine.filter(q=>!thr.some(x=>x.p===q));
-  const cand=G.planets.filter(p=>p.owner>=0&&hostile(o,p.owner)&&defOf(p)*atkR<power+40&&rallies.some(r=>reachFrom(r.id,p.id)));
+  let cand=G.planets.filter(p=>p.owner>=0&&hostile(o,p.owner)&&defOf(p)*atkR<power+40&&rallies.some(r=>reachFrom(r.id,p.id)));
+  // enemigo principal: el rival hostil más débil y cercano; se le persigue hasta acabar con él (se revisa cada 30 turnos)
+  const fp=i=>G.ships.filter(x=>x.owner===i&&T[x.type].atk>0&&!isSta(x)).reduce((a,x)=>a+shSt(x).atk,0);
+  if(!f.foe||!G.f[f.foe.o]||!G.f[f.foe.o].alive||!hostile(o,f.foe.o)||G.turn-f.foe.t>30){const my=fp(o)+1;let best=null,bv=9e9;
+   for(const x of G.f){if(x.id===o||!x.alive||!hostile(o,x.id))continue;const ps=G.planets.filter(p=>p.owner===x.id);if(!ps.length)continue;
+    const d=Math.min(...ps.map(p=>Math.min(...mine.map(q=>dst(p,q)),9e9))),v=fp(x.id)/my+d/600;if(v<bv){bv=v;best=x.id}}
+   f.foe=best==null?null:{o:best,t:f.foe&&f.foe.o===best?f.foe.t:G.turn}}
+  if(f.foe){const fc=cand.filter(p=>p.owner===f.foe.o);if(fc.length)cand=fc}
   const tg=nearest(c,cand,p=>defOf(p)*6-p.pop*.5);
   if(tg){const rally=nearest(tg,rallies.filter(q=>reachFrom(q.id,tg.id)));if(rally)f.war={tg:tg.id,rally:rally.id,t:G.turn}}}
  if(f.war){const tg=P(f.war.tg),rally=P(f.war.rally),at=pool.filter(s=>s.at===rally.id),gp=at.reduce((a,s)=>a+shSt(s).atk,0);
   if(at.length>=2&&gp>=defOf(tg)*atkR+10){for(const s of at){s.post='eva';sendToward(s,tg)}
-   const tr=tros.filter(t=>t.at===rally.id).slice(0,troopsNeed(tg));for(const t of tr)sendToward(t,tg);f.war=null}
+   const tr=tros.filter(t=>t.at===rally.id).slice(0,troopsNeed(tg,o));for(const t of tr)sendToward(t,tg);f.war=null}
   else{for(const s of pool)if(s.at!==rally.id){s.post='agr';sendToward(s,rally)}
    for(const t of tros)if(t.dest==null&&t.at!==rally.id&&P(t.at).owner===o)sendToward(t,rally)}}
 }
@@ -1539,7 +1550,9 @@ function endTurn(){
  for(const a of G.ships.filter(isSta)){a.hp=Math.min(a.mhp,a.hp+a.mhp*.1);if(a.mods.includes('mue'))for(const s of G.ships)if(s.owner===a.owner&&s.at===a.at&&!isSta(s)){s.hp=Math.min(s.mhp,s.hp+s.mhp*.25)}}
  for(const a of G.ships.filter(s=>s.adm&&s.adm.t==='log'))for(const s of G.ships)if(s.owner===a.owner&&(a.at!=null?s.at===a.at:s.at==null&&Math.abs(s.x-a.x)<1&&Math.abs(s.y-a.y)<1))s.hp=Math.min(s.mhp,s.hp+s.mhp*.1);
  const was=G.f.map(f=>f.alive);
- for(const f of G.f)f.alive=G.planets.some(p=>p.owner===f.id)||G.ships.some(s=>s.owner===f.id);
+ // un imperio sin planetas cae, salvo que aún lleve colonos para refundarse; sus naves restantes se dispersan
+ for(const f of G.f)f.alive=G.planets.some(p=>p.owner===f.id)||G.ships.some(s=>s.owner===f.id&&s.cargo&&s.cargo.pop>=COL_MIN);
+ if(G.f.some((f,i)=>was[i]&&!f.alive)){const dead=new Set(G.f.filter((f,i)=>was[i]&&!f.alive).map(f=>f.id));G.ships=G.ships.filter(s=>!dead.has(s.owner))}
  G.f.forEach((f,i)=>{if(i&&was[i]&&!f.alive){log(`${EmpA(i)} ${vb(i,'ha','han',1)} sido eliminad${ag(i)} de la galaxia.`,'g');moment(`${NameOf(i)} ${vb(i,'desaparece','desaparecen')} de la galaxia.`)}});
  {const np=G.planets.filter(p=>p.owner===0).length,mx=G.stats.maxPl||1;if(np>mx){for(const m of [2,5,10,20,30,50,75])if(mx<m&&np>=m)moment(m===2?'Fundas tu primera colonia.':`Tu imperio alcanza ${m} planetas.`,'g');G.stats.maxPl=np}}
  G.turn++;
