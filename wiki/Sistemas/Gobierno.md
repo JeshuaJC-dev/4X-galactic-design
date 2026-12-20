@@ -6,64 +6,64 @@ tags: [sistema]
 
 La identidad se configura al fundar el imperio y se mantiene al guardar y cargar. Los guardados anteriores reciben un perfil compatible con su especie.
 
-## Éticas y conciencia
+## Convicciones y conciencia
 
-Hay tres puntos de ética. Cada ética admite uno o dos puntos, con exclusión de su opuesta. Cada punto da un 4 % a su efecto, salvo Pacifista que suma 3 de estabilidad. La conciencia Gestalt emplea los tres puntos y no tiene facciones políticas. Colmena añade un 3 % de crecimiento y Máquina un 6 % de casco con una compensación de −3 % de crecimiento, además del efecto de su autoridad.
+Hay tres puntos de convicción. Cada convicción admite uno o dos puntos, con exclusión de su opuesta. Cada punto da un 4 % a su efecto, salvo Conciliador que suma 3 de estabilidad. La Mente unida emplea los tres puntos y no tiene facciones políticas. Coro añade un 3 % de crecimiento y Núcleo sintético un 6 % de casco con una compensación de −3 % de crecimiento, además del efecto de su autoridad.
 
-- Militarista mejora Ataque y excluye Pacifista.
-- Pacifista mejora Estabilidad y excluye Militarista.
-- Xenófilo mejora Comercio y excluye Xenófobo.
-- Xenófobo mejora Defensas planetarias y excluye Xenófilo.
-- Materialista mejora Ciencia y excluye Espiritualista.
-- Espiritualista mejora Cohesión y excluye Materialista.
-- Igualitario mejora Crecimiento y excluye Autoritario.
-- Autoritario mejora Minería y excluye Igualitario.
+- Marcial mejora Ataque y excluye Conciliador.
+- Conciliador mejora Estabilidad y excluye Marcial.
+- Cosmopolita mejora Comercio y excluye Aislacionista.
+- Aislacionista mejora Defensas planetarias y excluye Cosmopolita.
+- Racionalista mejora Ciencia y excluye Místico.
+- Místico mejora Cohesión y excluye Racionalista.
+- Comunal mejora Crecimiento y excluye Jerárquico.
+- Jerárquico mejora Minería y excluye Comunal.
 
 ## Autoridades
 
-- Democrático aporta un 3 % de Cohesión.
-- Oligárquico aporta un 3 % de Ciencia.
-- Imperial aporta un 3 % de Defensas planetarias.
-- Corporativo aporta un 3 % de Comercio.
-- Gestalt aporta un 3 % de Crecimiento.
+- Asamblea aporta un 3 % de Cohesión.
+- Tecnocracia aporta un 3 % de Ciencia.
+- Dinastía aporta un 3 % de Defensas planetarias.
+- Consorcio aporta un 3 % de Comercio.
+- Mente unida aporta un 3 % de Crecimiento.
 
-La autoridad democrática excluye Autoritario y la imperial excluye Igualitario. La autoridad Gestalt exige conciencia Colmena o Máquina.
+La Asamblea excluye Jerárquico y la Dinastía excluye Comunal. La Mente unida exige conciencia Coro o Núcleo sintético.
 
-## Cívicos
+## Pilares
 
-Se eligen dos cívicos iniciales y un tercero con 15 niveles tecnológicos. Reformar cuesta 100 de cohesión y exige 20 turnos entre reformas.
+Se eligen dos pilares iniciales y un tercero con 15 niveles tecnológicos. Reformar cuesta 100 de cohesión y exige 20 turnos entre reformas.
 
 ### Academias abiertas
 
-Efecto +6 % Ciencia. Exige Materialista. 
+Efecto +6 % Ciencia. Exige Racionalista. 
 
 ### Arsenales ciudadanos
 
-Efecto +6 % Ataque. Exige Militarista. 
+Efecto +6 % Ataque. Exige Marcial. 
 
 ### Cuerpos de mediación
 
-Efecto +5 estabilidad. Exige Pacifista. 
+Efecto +5 estabilidad. Exige Conciliador. 
 
 ### Casas de intercambio
 
-Efecto +6 % Comercio. Exige Xenófilo. 
+Efecto +6 % Comercio. Exige Cosmopolita. 
 
 ### Custodios de frontera
 
-Efecto +6 % Defensas planetarias. Exige Xenófobo. 
+Efecto +6 % Defensas planetarias. Exige Aislacionista. 
 
 ### Santuarios de memoria
 
-Efecto +6 % Cohesión. Exige Espiritualista. 
+Efecto +6 % Cohesión. Exige Místico. 
 
 ### Cooperativas orbitales
 
-Efecto +6 % Fábricas. Exige Igualitario. 
+Efecto +6 % Fábricas. Exige Comunal. 
 
 ### Cuotas extractivas
 
-Efecto +6 % Minería. Exige Autoritario. 
+Efecto +6 % Minería. Exige Jerárquico. 
 
 ### Servicio cartográfico
 
@@ -87,19 +87,19 @@ Efecto +15 capacidad administrativa. Sin restricción adicional.
 
 ### Dividendos sociales
 
-Efecto +6 % Impuestos. Exige autoridad Corporativo. 
+Efecto +6 % Impuestos. Exige autoridad Consorcio. 
 
 ### Simbiosis coral
 
-Efecto +6 % Crecimiento. Exige autoridad Gestalt. 
+Efecto +6 % Crecimiento. Exige autoridad Mente unida. 
 
 ### Redundancia neural
 
-Efecto +6 % Ciencia. Exige autoridad Gestalt. 
+Efecto +6 % Ciencia. Exige autoridad Mente unida. 
 
 ## Facciones internas
 
-El apoyo se calcula con población, orientación ética, laboratorios, minas e impuestos. Cada corriente tiene una demanda. Cumplirla produce una aprobación del 80 %, incumplirla un 25 %. Los efectos de cohesión y estabilidad se ponderan por apoyo. La afiliación individual de población queda para la Fase 4.
+El apoyo se calcula con población, convicción, laboratorios, minas e impuestos. Cada corriente tiene una demanda. Cumplirla produce una aprobación del 80 %, incumplirla un 25 %. Los efectos de cohesión y estabilidad se ponderan por apoyo. La afiliación individual de población queda para la Fase 4.
 
 ## Consejo de líderes
 

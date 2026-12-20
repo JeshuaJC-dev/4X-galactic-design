@@ -16,6 +16,33 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-20 · Claude — revisión, commits, nombres propios de gobierno y rendimiento
+
+**Cambios**
+- Revisado el trabajo de Codex y Antigravity contra el código: lo anotado coincide. Commits por bloques (infraestructura, variantes de planetas, imágenes de eventos, Rumbo 2.0 fases 1–3, documentación).
+- Nombres propios para la identidad política, que calcaba la terminología de otro juego. Solo cambian los textos visibles; los identificadores (`mil`, `ges`, `hive`, `machine`, `CIVICS`…) son los mismos, así que los guardados no se ven afectados. Éticas → convicciones (Marcial, Conciliador, Cosmopolita, Aislacionista, Racionalista, Místico, Comunal, Jerárquico); autoridades Asamblea, Tecnocracia, Dinastía, Consorcio y Mente unida; Colmena/Máquina → Coro/Núcleo sintético; cívicos → pilares; «Fanático» → «Ferviente». Los homenajes a franquicias no se tocaron, por decisión del usuario.
+- Error corregido: `crisis_after` tiene `d` como texto y `showEvent` lo llamaba como función (`E.d is not a function` al derrotar a la Crisis). `showEvent` acepta ahora las dos formas.
+- `applyOpts` repone `UOPT.anim='normal'` si el valor guardado no está en `ANIMT` (antes daba `GLIDE_T` NaN y gradientes con NaN en cada fotograma).
+- Rendimiento de la red logística: `logNet(o)` guarda el `Set` de planetas conectados en el resultado cacheado de `tradeNet`; `inLogNet`, `logPool` y `oreAvail` lo usan (antes era O(planetas × (planetas + naves))). La clave de caché de `tradeNet` se calcula en un solo recorrido. `canAfford` solo consulta la red si el mineral local no alcanza. Mismo resultado que antes.
+- Notas de parche 0.9.1.
+
+**Medidas** (galaxia grande, 5 rivales, efectos altos, Edge sin pantalla)
+- Dibujo: unos 1,3 ms por fotograma en galaxia y sistema, sin fotogramas largos al arrastrar.
+- Fin de turno hacia el turno 180 (350–800 naves): IA de 47 a 31 ms y `tradeNet` de 28 a 11 ms; total ≈ 90 ms. Lo que queda: paneles ≈ 26 ms (`renderSide` 11), `sysRoute` ≈ 9 ms (≈ 1.200 llamadas/turno) y guardado ≈ 7 ms.
+
+**Archivos**
+`src/logic.js`, `src/ui-inicio.js`, `src/ui-paneles.js`, `src/i18n.js`, `src/parches.js`, `wiki/_generador/build-wiki.js`, `wiki/`, `index.html` y este registro.
+
+**Verificación**
+- Pasaron victorias, gobierno, gobierno UI, ciencia, ciencia UI, guardados, plantillas, invasión, vasallos, caché e `idiomas.js en pt fr de` (quedan 2 textos en español que ya estaban: «En red logística (ancho restante:» y «Elige una investigación»).
+- `jugar.js 200` en galaxia grande con 5 rivales (192 turnos) y 50 turnos en móvil, sin errores.
+- Guía de Obsidian regenerada y grafo actualizado.
+
+**Pendientes**
+- Una vez apareció `Cannot read properties of undefined (reading 'x')` (4 veces, turno ~130, partida que terminó en derrota) y no se ha vuelto a reproducir en 8 partidas más. Sospecha: algo que centra la cámara o dibuja un planeta del jugador cuando ya no tiene ninguno.
+- La estructura de la identidad política (3 puntos, máximo 2, opuestos excluidos) sigue pareciéndose a la original; solo se cambiaron los nombres.
+- Equilibrio: la ciencia sigue dominando (85 %) y Lumini/Syllar superan el 50 %.
+
 ### 2026-12-20 · Codex — Fase 3 del Rumbo 2.0, identidad política y consejo civil
 
 **Cambios**

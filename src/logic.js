@@ -119,8 +119,8 @@ function stepScience(f){
 
 
 /* ---------- identidad política y consejo civil ---------- */
-const ETHICS={"mil": {"n": "Militarista", "opp": "pac", "effect": "atk"}, "pac": {"n": "Pacifista", "opp": "mil", "effect": "stab"}, "xen": {"n": "Xenófilo", "opp": "ais", "effect": "trade"}, "ais": {"n": "Xenófobo", "opp": "xen", "effect": "def"}, "mat": {"n": "Materialista", "opp": "esp", "effect": "sci"}, "esp": {"n": "Espiritualista", "opp": "mat", "effect": "coh"}, "igu": {"n": "Igualitario", "opp": "aut", "effect": "grow"}, "aut": {"n": "Autoritario", "opp": "igu", "effect": "mine"}};
-const AUTHORITIES={"dem": {"n": "Democrático", "effect": "coh"}, "oli": {"n": "Oligárquico", "effect": "sci"}, "imp": {"n": "Imperial", "effect": "def"}, "corp": {"n": "Corporativo", "effect": "trade"}, "ges": {"n": "Gestalt", "effect": "grow"}};
+const ETHICS={"mil": {"n": "Marcial", "opp": "pac", "effect": "atk"}, "pac": {"n": "Conciliador", "opp": "mil", "effect": "stab"}, "xen": {"n": "Cosmopolita", "opp": "ais", "effect": "trade"}, "ais": {"n": "Aislacionista", "opp": "xen", "effect": "def"}, "mat": {"n": "Racionalista", "opp": "esp", "effect": "sci"}, "esp": {"n": "Místico", "opp": "mat", "effect": "coh"}, "igu": {"n": "Comunal", "opp": "aut", "effect": "grow"}, "aut": {"n": "Jerárquico", "opp": "igu", "effect": "mine"}};
+const AUTHORITIES={"dem": {"n": "Asamblea", "effect": "coh"}, "oli": {"n": "Tecnocracia", "effect": "sci"}, "imp": {"n": "Dinastía", "effect": "def"}, "corp": {"n": "Consorcio", "effect": "trade"}, "ges": {"n": "Mente unida", "effect": "grow"}};
 const CIVICS={"academias": {"n": "Academias abiertas", "effect": "sci", "eth": "mat", "auth": null}, "arsenales": {"n": "Arsenales ciudadanos", "effect": "atk", "eth": "mil", "auth": null}, "mediacion": {"n": "Cuerpos de mediación", "effect": "stab", "eth": "pac", "auth": null}, "intercambio": {"n": "Casas de intercambio", "effect": "trade", "eth": "xen", "auth": null}, "custodios": {"n": "Custodios de frontera", "effect": "def", "eth": "ais", "auth": null}, "santuarios": {"n": "Santuarios de memoria", "effect": "coh", "eth": "esp", "auth": null}, "cooperativas": {"n": "Cooperativas orbitales", "effect": "fac", "eth": "igu", "auth": null}, "cuotas": {"n": "Cuotas extractivas", "effect": "mine", "eth": "aut", "auth": null}, "cartografia": {"n": "Servicio cartográfico", "effect": "scan", "eth": null, "auth": null}, "navegantes": {"n": "Escuelas de navegantes", "effect": "spd", "eth": null, "auth": null}, "colonos": {"n": "Pactos de colonos", "effect": "grow", "eth": null, "auth": null}, "astilleros": {"n": "Contratos de astillero", "effect": "ship", "eth": null, "auth": null}, "archivo": {"n": "Archivo administrativo", "effect": "admin", "eth": null, "auth": null}, "dividendos": {"n": "Dividendos sociales", "effect": "tax", "eth": null, "auth": "corp"}, "simbiosis": {"n": "Simbiosis coral", "effect": "grow", "eth": null, "auth": "ges"}, "redundancia": {"n": "Redundancia neural", "effect": "sci", "eth": null, "auth": "ges"}};
 const GOV_PROFILES=[{mil:0,xen:1,igu:2},{mil:2,aut:1},{gestalt:'hive'},{xen:1,aut:1,mat:1},{mat:2,pac:1},{mil:1,xen:1,igu:1},{esp:2,pac:1},{xen:2,igu:1},{mil:1,aut:2},{gestalt:'hive'},{mil:2,mat:1},{gestalt:'hive'}];
 function civicSlots(o){return techSum(o)>=15?3:2}
@@ -801,8 +801,11 @@ function segD(s,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=Math.max(0,M
 let tradeMemo={};
 function clearCaches(){tradeMemo={};laneCache={lanes:null,prev:{}}}
 function tradeNet(o){const f=G.f[o];if(!f||!f.alive)return {routes:[],hubs:[],tot:0,mult:1,cut:0};
- const mine=G.planets.filter(p=>p.owner===o),sts=G.ships.filter(s=>s.owner===o&&isSta(s)&&s.mods.includes('lon')),k=[G.opt.seed,G.turn,o,G.ships.length,mine.length,sts.length,tradePartners(o),mine.reduce((a,p)=>a+(p.spec?p.spec.charCodeAt(0):0)+(p.ub?p.ub.length*13:0),0),G.ships.reduce((a,s)=>a+(s.dest!=null),0)].join('|');
- if(!tradeMemo[o]||tradeMemo[o].k!==k){const cap=capitalOf(o),hubs=[];if(cap)hubs.push({p:cap,lon:sts.some(s=>s.at===cap.id),v:0});
+ // clave de caché en un solo recorrido (se consulta cientos de veces por turno a través de oreAvail)
+ let nm=0,ns=0,nd=0,sp=0;for(const p of G.planets)if(p.owner===o){nm++;sp+=(p.spec?p.spec.charCodeAt(0):0)+(p.ub?p.ub.length*13:0)}
+ for(const s of G.ships){if(s.dest!=null)nd++;if(s.owner===o&&T[s.type].fixed&&s.mods&&s.mods.includes('lon'))ns++}
+ const k=G.opt.seed+'|'+G.turn+'|'+o+'|'+G.ships.length+'|'+nm+'|'+ns+'|'+tradePartners(o)+'|'+sp+'|'+nd;
+ if(!tradeMemo[o]||tradeMemo[o].k!==k){const mine=G.planets.filter(p=>p.owner===o),sts=G.ships.filter(s=>s.owner===o&&isSta(s)&&s.mods.includes('lon'));const cap=capitalOf(o),hubs=[];if(cap)hubs.push({p:cap,lon:sts.some(s=>s.at===cap.id),v:0});
   for(const s of sts)if(!cap||s.at!==cap.id)hubs.push({p:P(s.at),lon:true,v:0});
   const foes=G.ships.filter(s=>T[s.type].atk>0&&s.owner!==o&&hostile(o,s.owner)),lanes=isLanes(),mult=1+.1*tradePartners(o),routes=[];
   const occ=new Set(foes.filter(s=>s.at!=null).map(s=>s.at)),fly=foes.filter(s=>s.at==null),blocked=q=>occ.has(q.id);
@@ -815,11 +818,13 @@ function tradeNet(o){const f=G.f[o];if(!f||!f.alive)return {routes:[],hubs:[],to
   const ok=routes.filter(r=>r.hub&&!r.cut);
   tradeMemo[o]={k,v:{routes,hubs,mult,tot:ok.reduce((a,r)=>a+r.v,0),cut:routes.filter(r=>r.cut).length}}}
  return tradeMemo[o].v}
-const inLogNet=p=>{if(!p||p.owner<0)return false;const r=tradeNet(p.owner).routes.find(x=>x.src===p);return !!(r&&r.hub&&!r.cut)};
+// el conjunto de planetas conectados se guarda junto al resultado de tradeNet: evita recorrer las rutas en cada consulta
+const logNet=o=>{const v=tradeNet(o);return v.net||(v.net=new Set(v.routes.filter(r=>r.hub&&!r.cut).map(r=>r.src.id)))};
+const inLogNet=p=>!!p&&p.owner>=0&&logNet(p.owner).has(p.id);
 const logCap=o=>120+TL(o,'ing')*45+G.planets.filter(p=>p.owner===o&&hasUb(p,'logistica')).length*80+G.ships.filter(s=>s.owner===o&&s.type==='car'&&(s.auto||s.route)).length*140;
 const logRem=o=>Math.max(0,logCap(o)-((G.f[o]&&G.f[o].logUsed)||0));
-const logPool=p=>{if(!inLogNet(p))return 0;return G.planets.filter(q=>q.owner===p.owner&&q!==p&&q.ore>0&&inLogNet(q)).reduce((a,q)=>a+Math.floor(q.ore),0)};
-const oreAvail=p=>p.ore+(inLogNet(p)?Math.min(logRem(p.owner),logPool(p)):0);
+const logPool=p=>{if(!inLogNet(p))return 0;const net=logNet(p.owner);let t=0;for(const q of G.planets)if(q!==p&&q.ore>0&&q.owner===p.owner&&net.has(q.id))t+=Math.floor(q.ore);return t};
+const oreAvail=p=>{if(!inLogNet(p))return p.ore;const pool=logPool(p);return p.ore+(pool>0?Math.min(logRem(p.owner),pool):0)};
 function spendOre(p,amt){
  if(amt<=0)return true;
  const loc=Math.min(p.ore,amt);p.ore-=loc;let rem=amt-loc;
@@ -979,7 +984,7 @@ function unload(s,p,np,no){
 // ajusta la carga de la nave en un planeta propio hasta «to» unidades a bordo (carga o descarga)
 function setCargo(s,p,k,to){if(p.owner!==s.owner||isGas(p))return 0;const cur=s.cargo[k];to=Math.max(0,Math.floor(+to)||0);
  if(to>cur)return take(s,p,k,to-cur);const g=Math.min(cur,cur-to);s.cargo[k]-=g;p[k]+=g;return -g}
-const canAfford=(p,c)=>G.f[p.owner].cr>=c.cr&&oreAvail(p)>=c.ore&&(G.f[p.owner].cry||0)>=(c.cry||0)&&(G.f[p.owner].gas||0)>=(c.gas||0)&&(G.f[p.owner].mo||0)>=(c.mo||0);
+const canAfford=(p,c)=>G.f[p.owner].cr>=c.cr&&(p.ore>=c.ore||oreAvail(p)>=c.ore)&&(G.f[p.owner].cry||0)>=(c.cry||0)&&(G.f[p.owner].gas||0)>=(c.gas||0)&&(G.f[p.owner].mo||0)>=(c.mo||0);
 function buildStr(p,k,n){const c=strCost(p.owner,k),f=G.f[p.owner];let d=0;for(let i=0;i<n;i++){const lim=k==='def'?capDef(p):cap(p),cur=k==='def'?Math.ceil(p.def):p[k];if(cur>=lim||!canAfford(p,c))break;f.cr-=c.cr;spendOre(p,c.ore);p[k]++;d++}return d}
 function buildShip(p,key){const c=shipCost(p,key);if(!canBuildHere(p)||!unl(p.owner,key)||!canAfford(p,c))return null;G.f[p.owner].cr-=c.cr;spendOre(p,c.ore);if(c.cry)G.f[p.owner].cry-=c.cry;if(c.gas)G.f[p.owner].gas-=c.gas;if(c.mo)G.f[p.owner].mo-=c.mo;p.built=(p.built|0)+1;const tp=kTpl(p.owner,key);p.lastShip=tp?key:kType(key);return addShip(p.owner,kType(key),p,snapDs(tp))}
 function queueShip(p,type){if(!p.yard||!unl(p.owner,type))return false;if(!p.queue)p.queue=[];if(p.queue.length>=8)return false;p.queue.push(type);p.lastShip=kTpl(p.owner,type)?type:kType(type);return true}

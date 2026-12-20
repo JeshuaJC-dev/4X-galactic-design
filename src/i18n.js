@@ -9,19 +9,21 @@ Investigación|Research|Investigação|Recherche|Forschung
 Asignación|Assignment|Atribuição|Affectation|Zuweisung
 Individual|Individual|Individual|Individuel|Individuell
 Almirantes|Admirals|Almirantes|Amiraux|Admiräle
-Militarista|Militarist|Militarista|Militariste|Militaristisch
-Pacifista|Pacifist|Pacifista|Pacifiste|Pazifistisch
-Xenófilo|Xenophile|Xenófilo|Xénophile|Xenophil
-Xenófobo|Xenophobe|Xenófobo|Xénophobe|Xenophob
-Materialista|Materialist|Materialista|Matérialiste|Materialistisch
-Espiritualista|Spiritualist|Espiritualista|Spiritualiste|Spiritualistisch
-Igualitario|Egalitarian|Igualitário|Égalitaire|Egalitär
-Autoritario|Authoritarian|Autoritário|Autoritaire|Autoritär
-Democrático|Democratic|Democrático|Démocratique|Demokratisch
-Oligárquico|Oligarchic|Oligárquico|Oligarchique|Oligarchisch
+Marcial|Martial|Marcial|Martial|Kriegerisch
+Conciliador|Conciliatory|Conciliador|Conciliant|Versöhnlich
+Cosmopolita|Cosmopolitan|Cosmopolita|Cosmopolite|Weltoffen
+Aislacionista|Isolationist|Isolacionista|Isolationniste|Abschottend
+Racionalista|Rationalist|Racionalista|Rationaliste|Rationalistisch
+Místico|Mystic|Místico|Mystique|Mystisch
+Comunal|Communal|Comunal|Communautaire|Gemeinschaftlich
+Jerárquico|Hierarchical|Hierárquico|Hiérarchique|Hierarchisch
+Asamblea|Assembly|Assembleia|Assemblée|Versammlung
+Tecnocracia|Technocracy|Tecnocracia|Technocratie|Technokratie
 Imperial|Imperial|Imperial|Impérial|Imperial
-Corporativo|Corporate|Corporativo|Corporatif|Korporativ
-Gestalt|Gestalt|Gestalt|Gestalt|Gestalt
+Dinastía|Dynasty|Dinastia|Dynastie|Dynastie
+Ferviente|Fervent|Fervoroso|Fervent|Glühend
+Consorcio|Consortium|Consórcio|Consortium|Konsortium
+Mente unida|United mind|Mente unida|Esprit uni|Vereinter Geist
 Academias abiertas|Open academies|Academias abertas|Académies ouvertes|Offene Akademien
 Arsenales ciudadanos|Citizen arsenals|Arsenais cidadãos|Arsenaux citoyens|Bürgerarsenale
 Cuerpos de mediación|Mediation corps|Corpos de mediação|Corps de médiation|Vermittlungskorps
@@ -43,16 +45,16 @@ Gobierno|Government|Governo|Gouvernement|Regierung
 Facciones internas|Internal factions|Fações internas|Factions internes|Innere Fraktionen
 Consejo de líderes|Leadership council|Conselho de líderes|Conseil des dirigeants|Führungsrat
 Autoridad|Authority|Autoridade|Autorité|Autorität
-Cívicos|Civics|Cívicos|Civismes|Staatsprinzipien
+Pilares|Pillars|Pilares|Piliers|Säulen
 Éticas|Ethics|Éticas|Éthiques|Ethiken
-Colmena|Hive|Colmeia|Ruche|Schwarm
-Máquina|Machine|Máquina|Machine|Maschine
-Hay tres puntos de ética. Cada eje admite hasta dos puntos y excluye su opuesto.|There are three ethics points. Each axis allows two points and excludes its opposite.|Há três pontos de ética. Cada eixo aceita dois pontos e exclui o oposto.|Il y a trois points d’éthique. Chaque axe accepte deux points et exclut son opposé.|Es gibt drei Ethikpunkte. Jede Achse erlaubt zwei Punkte und schließt ihr Gegenteil aus.
-La conciencia Gestalt utiliza los tres puntos y no tiene facciones políticas.|Gestalt consciousness uses all three points and has no political factions.|A consciência Gestalt usa os três pontos e não tem fações políticas.|La conscience Gestalt utilise les trois points et n’a pas de factions politiques.|Das Gestaltbewusstsein nutzt alle drei Punkte und hat keine politischen Fraktionen.
-Elige dos cívicos compatibles. El tercer espacio requiere 15 niveles tecnológicos.|Choose two compatible civics. The third slot requires 15 technology levels.|Escolhe dois cívicos compatíveis. O terceiro espaço exige 15 níveis tecnológicos.|Choisissez deux civismes compatibles. Le troisième emplacement exige 15 niveaux technologiques.|Wähle zwei passende Staatsprinzipien. Der dritte Platz erfordert 15 Technologiestufen.
+Coro|Chorus|Coro|Chœur|Chor
+Núcleo sintético|Synthetic core|Núcleo sintético|Noyau synthétique|Synthetischer Kern
+Hay tres puntos de convicción. Cada eje admite hasta dos puntos y excluye su opuesto.|There are three conviction points. Each axis allows two points and excludes its opposite.|Há três pontos de convicção. Cada eixo aceita dois pontos e exclui o oposto.|Il y a trois points de conviction. Chaque axe accepte deux points et exclut son opposé.|Es gibt drei Überzeugungspunkte. Jede Achse erlaubt zwei Punkte und schließt ihr Gegenteil aus.
+La Mente unida utiliza los tres puntos y no tiene facciones políticas.|The United mind uses all three points and has no political factions.|A Mente unida usa os três pontos e não tem fações políticas.|L’Esprit uni utilise les trois points et n’a pas de factions politiques.|Der Vereinte Geist nutzt alle drei Punkte und hat keine politischen Fraktionen.
+Elige dos pilares compatibles. El tercer espacio requiere 15 niveles tecnológicos.|Choose two compatible pillars. The third slot requires 15 technology levels.|Escolhe dois pilares compatíveis. O terceiro espaço exige 15 níveis tecnológicos.|Choisissez deux piliers compatibles. Le troisième emplacement exige 15 niveaux technologiques.|Wähle zwei passende Säulen. Der dritte Platz erfordert 15 Technologiestufen.
 Restablecer identidad|Reset identity|Repor identidade|Réinitialiser l’identité|Identität zurücksetzen
 Identidad incompleta o incompatible|Incomplete or incompatible identity|Identidade incompleta ou incompatível|Identité incomplète ou incompatible|Unvollständige oder unvereinbare Identität
-Reformar cívicos|Reform civics|Reformar cívicos|Réformer les civismes|Staatsprinzipien reformieren
+Reformar pilares|Reform pillars|Reformar pilares|Réformer les piliers|Säulen reformieren
 Reformar cuesta 100 de cohesión y tiene una espera de 20 turnos.|Reforming costs 100 cohesion and has a 20-turn cooldown.|Reformar custa 100 de coesão e tem uma espera de 20 turnos.|Une réforme coûte 100 de cohésion et impose un délai de 20 tours.|Eine Reform kostet 100 Zusammenhalt und hat 20 Runden Abklingzeit.
 Apoyo|Support|Apoio|Soutien|Unterstützung
 Aprobación|Approval|Aprovação|Approbation|Zustimmung
