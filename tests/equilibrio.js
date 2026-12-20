@@ -10,10 +10,8 @@ const code = src('logic.js') + '\n' + src('meta.js').replace(/const hostile=[^;]
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 save=()=>{};showEnd=()=>{};updVis=()=>{};diplo=()=>{};stepCouncil=()=>{};stepThreats=()=>{};stepChains=()=>{};stepCrisis=()=>{};empireEvent=()=>{};checkMissions=()=>false;arrive=()=>{};log=()=>{};moment=()=>{};
 const simEnd=(k,o)=>{G.over='sim';G.end={k,o,t:G.turn}};
-checkVictory=function(){const V=G.opt.vic,alive=G.f.filter(f=>f.alive);
+checkVictory=function(){const alive=G.f.filter(f=>f.alive);
  if(alive.length===1)return simEnd('conq',alive[0].id);
- for(const f of G.f){if(!f.gate)continue;const p=P(f.gate.p);if(!f.alive||p.owner!==f.id){f.gate=null;continue}if(besieged(p))continue;if(--f.gate.left<=0)return simEnd('sci',f.id)}
- if(V.dom){const need=domNeed();for(const f of alive)if(G.planets.filter(p=>p.owner===f.id).length>=need)return simEnd('dom',f.id)}
  if(G.turn>G.opt.limit)return simEnd('score',ranking()[0].o)};
 function startInfo(){const R=2*Math.sqrt(W*H/G.planets.length);
  return G.f.map(f=>{const h=G.planets.find(p=>p.owner===f.id),near=G.planets.filter(p=>p.owner<0&&dst(p,h)<=R);
@@ -27,7 +25,7 @@ return{simGame,RACES,SHAPES};`;
 const api = new Function('document', 'localStorage', code)({ querySelector: () => null }, { getItem: () => null, setItem() {} });
 
 const N = +(process.argv[2] || 200);
-const base = Object.assign({ size: 'm', rivals: 5, diff: 'normal', limit: 200, vic: { conq: true, dom: true, sci: true, score: true, dip: false, eco: false } }, JSON.parse(process.argv[3] || '{}'));
+const base = Object.assign({ size: 'm', rivals: 5, diff: 'normal', limit: 200, vic: { conq: true, score: true } }, JSON.parse(process.argv[3] || '{}'));
 const shapes = base.shape ? [base.shape] : Object.keys(api.SHAPES);
 const R = api.RACES.map(r => ({ n: r.n, games: 0, wins: 0, place: 0, alive: 0, planets: 0, good: 0, ok: 0, cap: 0 }));
 const slot = Array.from({ length: base.rivals + 1 }, () => ({ games: 0, wins: 0, place: 0, alive: 0, good: 0, rival: 0 }));

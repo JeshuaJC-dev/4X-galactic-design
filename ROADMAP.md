@@ -37,7 +37,7 @@ Implementado con ocho éticas, tres puntos de elección, cinco autoridades, conc
 
 ### Fase 6 · Precursores, Situaciones, Ritmo 4–6 h y Base Multijugador
 - [ ] **4 Civilizaciones Precursores originales, barra de Situaciones y Crisis de Mitad de Partida**: Primer Contacto por fases, situaciones de déficit/rebelión y *Gran Kan Pirata / Despertar Autómata*. (L)
-- [ ] **Calibración de campaña de 4–6 horas (~240–300 turnos)**: ajuste integral con `tests/equilibrio.js` para repartir victorias entre conquista, dominio, ciencia, diplomacia/federación y puntos. (M)
+- [ ] **Calibración de campaña de 4–6 horas (~240–300 turnos)**: ajuste integral con `tests/equilibrio.js` para que la conquista sea viable y la victoria por puntos no la decida siempre la misma estrategia o especie. (M)
 - [ ] **Motor determinista basado en comandos (`dispatch`)**: encapsular todas las órdenes en acciones serializables y PRNG en `G.rng`, dejando `logic + meta` listos para servidor autoritativo multijugador. (M)
 
 ---
@@ -66,7 +66,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 - [x] **Pantalla de inicio** con imagen de portada, "Continuar", "Nueva partida", "Cómo jugar" y créditos. (S) — La portada se dibuja con código hasta que exista `assets/portada`.
 - [x] **Opciones de partida**: tamaño de galaxia (pequeña 30, media 54, grande 90 planetas), número de rivales (1–5), dificultad (la IA recibe bonos o penalizaciones), semilla para repetir una galaxia, forma de la galaxia (disco, espiral, anillo, cúmulos). (M)
-- [x] **Varias formas de ganar**, elegibles al empezar: (M)
+- [x] **Formas de ganar** (simplificadas en la 0.9.2 a **conquista** y **puntos**, como en la gran estrategia clásica; el límite de turnos se elige al empezar: 100, 200, 300, 400 o sin límite). Historial de la versión anterior: (M)
   - Conquista: eliminar a todos los rivales (ya existe).
   - Dominio: controlar el 60 % de los planetas.
   - Científica: completar todas las ramas y construir un megaproyecto ("Puerta Estelar") en 10 turnos.

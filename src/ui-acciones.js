@@ -12,8 +12,6 @@ function getAlerts(){const f=G.f[0],a=[];
  if(G.market&&G.market.offer)a.push({k:'mkt',t:`Mercado: ${G.market.offer.n} (${G.market.offer.left} t)`,c:'r',i:'star'});
  const col_=myS().filter(s=>s.at!=null&&s.cargo.pop>0&&P(s.at).owner<0&&!isGas(P(s.at)));if(col_.length)a.push({k:'col',t:`Puedes colonizar ${P(col_[0].at).name}`,c:'r',i:'pl',list:col_});
  const id=idleList();if(id.length)a.push({k:'idle',t:`${id.length} nave${id.length>1?'s':''} sin órdenes`,i:'ship',list:id});
- const rg=G.f.filter(x=>x.id&&x.alive&&x.gate);if(rg.length)a.unshift({k:'gate',t:`Puerta Estelar rival: se abre en ${Math.min(...rg.map(x=>x.gate.left))} t`,c:'b',i:'gate',list:rg.map(x=>P(x.gate.p))});
- if(f.gate)a.push({k:'mygate',t:`Tu Puerta Estelar: ${f.gate.left} t`,c:'r',i:'gate',list:[P(f.gate.p)]});
  if(G.crisis&&G.crisis.active&&G.crisis.p!=null)a.unshift({k:'cri',t:`CRISIS activa: Nexo en ${P(G.crisis.p).name}`,c:'b',i:'warn',list:[P(G.crisis.p)]});
  const uns=myP().filter(p=>stab(p)<30);if(uns.length)a.push({k:'stab',t:`Inestabilidad en ${uns[0].name}${uns.length>1?' y '+(uns.length-1)+' más':''}`,c:'b',i:'warn',list:uns});
  const y=myP().filter(p=>canBuildHere(p)&&!(p.queue&&p.queue.length)&&(!p.gov||p.spec==='astillero')&&canAfford(p,shipCost(p,'exp')));if(y.length)a.push({k:'yard',t:`${y.length} astillero${y.length>1?'s':''} libre${y.length>1?'s':''}`,i:'flag',list:y});
@@ -114,7 +112,6 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'gocon':view='dip';dipTab='con';break;
   case 'stats':openStats();return;
   case 'find':openFind();return;
-  case 'gate':if(p&&p.owner===0&&startGate(0,p)){playSfx('alert');fillMissions()}break;
   case 'ctxmove':closeCtx();if(mv.length){orderMove(mv,+d.id);playSfx('click')}break;
   case 'cancel':for(const x of mv){x.auto=false;x.route=null;x.goal=null;x.dest=null;x.cap=null}break;
   case 'undomove':undoMove();return;

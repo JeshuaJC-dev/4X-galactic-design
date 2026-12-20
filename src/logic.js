@@ -685,12 +685,14 @@ const LEGEND_OPT={off:'Desactivados',on:'Activos'};
 const IRON_OPT={off:'Normal',on:'Modo hierro'};
 const SCENARIOS={
  guerra:{n:'Galaxia en guerra',col:'#ff6b5b',d:'Todos los imperios se conocen y están en guerra abierta desde el turno 1. Empiezas con flota de choque, Física 1 y +350 cr. Solo victorias militares.',
-  o:{size:'m',rivals:4,diff:'normal',crisis:'off',vic:{conq:true,dom:true,sci:false,dip:false,eco:false,score:false}}},
+  o:{size:'m',rivals:4,diff:'normal',crisis:'off',vic:{conq:true,score:false}}},
  bastion:{n:'Último bastión',col:'#f4c14e',d:'La Crisis Galáctica irrumpe en el turno 12. Empiezas con tu capital fortificada (Escudo planetario), Ingeniería 2, 2 cruceros, 2 fragatas y +500 cr.',
-  o:{size:'m',rivals:3,diff:'dificil',crisis:'on',vic:{conq:true,dom:true,sci:true,dip:true,eco:true,score:true}}},
- carrera:{n:'Carrera científica',col:'#a68bff',d:'Todos empiezan con Ciencia nivel 3, Centro de investigación y +600 cr. Compite por levantar antes la Puerta Estelar o liderar al turno 120.',
-  o:{size:'m',rivals:4,diff:'normal',crisis:'off',limit:120,vic:{conq:true,dom:false,sci:true,dip:false,eco:false,score:true}}}};
-const DEFVIC={conq:true,dom:true,sci:true,dip:true,eco:true,score:true};
+  o:{size:'m',rivals:3,diff:'dificil',crisis:'on',vic:{conq:true,score:true}}},
+ carrera:{n:'Carrera científica',col:'#a68bff',d:'Todos empiezan con Ciencia nivel 3, Centro de investigación y +600 cr. Compite por liderar la puntuación en el turno 120.',
+  o:{size:'m',rivals:4,diff:'normal',crisis:'off',limit:120,vic:{conq:true,score:true}}}};
+// solo dos formas de ganar: conquista (siempre) y puntos al llegar al límite de turnos (opcional)
+const DEFVIC={conq:true,score:true};
+const normVic=v=>({conq:true,score:!v||v.score!==false});
 const DEFOPT={size:'m',shape:'disco',lanes:'rutas',crisis:'on',legend:'off',iron:'off',scen:'',rivals:3,diff:'normal',seed:'',limit:200,vic:DEFVIC};
 const isIron=()=>!!(G&&G.opt&&G.opt.iron==='on');
 /* ---------- sistemas estelares: cada estrella tiene de 1 a 4 cuerpos en órbita ---------- */
@@ -893,7 +895,7 @@ function applyScenario(k,homes){
  for(const f of G.f)initScience(f);
  clearCaches()}
 function newGame(race,opt){
- opt=Object.assign({},DEFOPT,opt,{lanes:'rutas'});opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;opt.rivals=Math.max(1,Math.min(RACES.length-1,+opt.rivals||3));if(!opt.seed)opt.seed=newSeed();
+ opt=Object.assign({},DEFOPT,opt,{lanes:'rutas'});opt.vic=normVic(opt.vic);opt.limit=+opt.limit||200;opt.rivals=Math.max(1,Math.min(RACES.length-1,+opt.rivals||3));if(!opt.seed)opt.seed=newSeed();
  const sz=SIZES[opt.size]||SIZES.m;W=sz.w;H=sz.h;RNG=seeded(opt.seed+'|'+opt.size+'|'+opt.shape+'|'+opt.rivals);
  const gen=shapeGen(opt.shape,opt.rivals+1),spts=[];let tries=0,dmin=opt.shape==='cumulos'?92:104;
  while(spts.length<sz.ns&&tries<20000){tries++;if(tries%3000===0)dmin*=.92;let [x,y]=gen();x=Math.max(55,Math.min(W-55,x));y=Math.max(55,Math.min(H-55,y));if(spts.some(p=>Math.hypot(p.x-x,p.y-y)<dmin))continue;spts.push({x,y})}
@@ -1129,7 +1131,7 @@ function autoSpecFor(p){if(!p||isGas(p))return null;
  if(p.ptype==='continental'||p.ptype==='arido')return 'industrial';
  return null}
 function stepGovernors(){const f=G&&G.f[0];if(!f||!f.alive||isTuto())return{bld:0,prj:0};
- const wantGate=G.opt.vic.sci&&!f.gate&&techSum(0)>=TECH_MAX(),res=Math.max(f.govRes??300,wantGate?GATE.cr:0);
+ const res=f.govRes??300;
  const cols=G.planets.filter(p=>p.owner===0&&p.gov&&!isGas(p)).sort((a,b)=>stab(a)-stab(b)||b.pop-a.pop);
  let bld=0,prj=0;
  const W={minero:{mines:.55,fac:.95,labs:1.8},industrial:{mines:.95,fac:.55,labs:1.7},cientifico:{mines:1.1,fac:1,labs:.58},fortaleza:{mines:1,fac:1,labs:1.6},astillero:{mines:.8,fac:.85,labs:1.7}};
@@ -1350,11 +1352,9 @@ function ai(o){
    else if((p.feats||[]).includes('ruinas')||(p.feats||[]).includes('hogar')||(cnt('cientifico')<2&&p.labs>=6))p.spec='cientifico';
    else if(p.dOre>1200&&cnt('minero')<2)p.spec='minero';
    else if(p.fac>=12&&cnt('industrial')<2)p.spec='industrial'}}
- const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=TECH_MAX(),gp=wantGate?mine.filter(p=>p.yard).sort((a,b)=>b.ore-a.ore)[0]:null;
- if(gp&&f.cr>=GATE.cr&&oreAvail(gp)>=GATE.ore)startGate(o,gp);
- // si sobra dinero (y no está ahorrando para la Puerta Estelar), compra recursos en el mercado galáctico; si le faltan créditos y sobra mineral, exporta
+ // si sobra dinero, compra recursos en el mercado galáctico; si le faltan créditos y sobra mineral, exporta
  if(f.cr<240){const rp=mine.filter(p=>p.ore>850).sort((a,b)=>b.ore-a.ore)[0];if(rp)mktSell('ore',120,rp.id,o)}
- if(!wantGate||f.gate){
+ {
   if(f.cr>900&&(f.cry||0)<60)buyCry(o,Math.min(35,Math.floor((f.cr-800)/Math.max(1,mktPrice('cry',false)))));
   if(f.cr>1100&&(f.gas||0)<40)buyGas(o,Math.min(22,Math.floor((f.cr-950)/Math.max(1,mktPrice('gas',false)))));
   if(f.cr>1500&&(f.mo||0)<25)buyMo(o,Math.min(12,Math.floor((f.cr-1300)/Math.max(1,mktPrice('mo',false)))));
@@ -1363,8 +1363,7 @@ function ai(o){
  const cols=myS.filter(s=>s.type==='col'),cars=myS.filter(s=>s.type==='car'),free=G.planets.filter(p=>p.owner<0&&!isGas(p)&&!(sysOwner(p)>=0&&sysOwner(p)!==o));
  const colLim=pers==='expansionista'?4:3;
  let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
- // mientras ahorra para la Puerta Estelar solo construye naves con lo que le sobra
- for(const y of mine.filter(p=>p.yard&&(!wantGate||(p!==gp&&f.cr>GATE.cr+400)))){
+ for(const y of mine.filter(p=>p.yard)){
   if(cols.length<Math.min(colLim,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
   else if(mine.length>=2&&cars.length<Math.max(1,Math.floor(mine.length/4))&&f.cr>260&&mine.some(p=>p.ore>300)&&y.ore<180){const ca=buildShip(y,'car');if(ca){ca.auto=true;cars.push(ca)}}
   else if(G.turn>12&&nWar>=3&&nTro<Math.min(3,1+Math.floor(nWar/5))&&f.cr>T.tro.cr+60){if(buildShip(y,'tro'))nTro++}
@@ -1381,15 +1380,15 @@ function ai(o){
  if(f.cr>260)for(const p of mine.filter(p=>p.bio)){const bi=BIOS[p.bio],bad=Object.values(bi.b).every(v=>v<1)&&!(bi.st>0);
   if(bad&&p.bioSt==='con'&&canBio(p,'err')){bioAct(p,'err');break}if(canBio(p,'est')){bioAct(p,'est');break}if(!bad&&f.cr>500&&canBio(p,'apr')){bioAct(p,'apr');break}}
  if(f.cr>200)for(const p of mine.filter(p=>p.prim&&p.prim.st==='nat')){primAct(p,pers==='agresivo'?'exp':pers==='cientifico'?'pro':'int');break}
- if(!wantGate&&TL(o,'bio')>=TERRA_REQ&&f.cr>850){const tp=mine.find(p=>!p.terra&&needsTerra(p,o)&&(Math.abs(p.temp-RC(o).temp)>=20||(p.feats||[]).includes('toxica'))&&canTerra(p));if(tp)buildTerra(tp)}
- if(!wantGate&&f.cr>350){const ep=mine.find(p=>canExc(p));if(ep)startExc(ep)}
- if(!wantGate&&f.cr>520){const up=mine.find(p=>p.pop>=55&&(p.ub||[]).length<ubMax(p));
+ if(TL(o,'bio')>=TERRA_REQ&&f.cr>850){const tp=mine.find(p=>!p.terra&&needsTerra(p,o)&&(Math.abs(p.temp-RC(o).temp)>=20||(p.feats||[]).includes('toxica'))&&canTerra(p));if(tp)buildTerra(tp)}
+ if(f.cr>350){const ep=mine.find(p=>canExc(p));if(ep)startExc(ep)}
+ if(f.cr>520){const up=mine.find(p=>p.pop>=55&&(p.ub||[]).length<ubMax(p));
   if(up){const pref=up.spec==='cientifico'?['centro','arcologia','monumento']:up.spec==='astillero'||up.spec==='minero'||up.spec==='industrial'?['ascensor','bolsa','escudo']:up.spec==='fortaleza'?['escudo','ascensor','monumento']:pers==='cientifico'?['centro','arcologia','monumento']:pers==='mercader'?['bolsa','ascensor','arcologia']:pers==='agresivo'?['ascensor','escudo','monumento']:['bolsa','centro','arcologia','monumento'];
    const uk=pref.find(k=>canUb(up,k))||Object.keys(UBLD).find(k=>canUb(up,k));if(uk)buildUb(up,uk)}}
- if(!wantGate&&techSum(o)>=MEGA_REQ&&f.cr>1500){const mp=mine.find(p=>p.yard&&!p.mega&&!p.megaDone);if(mp){const mk=['recolector','megaast','matriz'].find(k=>canMega(mp,k));if(mk)startMega(mp,mk)}}
+ if(techSum(o)>=MEGA_REQ&&f.cr>1500){const mp=mine.find(p=>p.yard&&!p.mega&&!p.megaDone);if(mp){const mk=['recolector','megaast','matriz'].find(k=>canMega(mp,k));if(mk)startMega(mp,mk)}}
  const w=k=>k==='labs'?(pers==='cientifico'?1.35:2):k==='fac'?(pers==='mercader'?.78:1):1;
- const reserve=wantGate?GATE.cr:G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
- for(const p of mine){if(p===gp&&p.ore<GATE.ore)continue;let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
+ const reserve=G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
+ for(const p of mine){let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
   if(p.def<Math.min(capDef(p),G.turn/2)&&f.cr>80)buildStr(p,'def',2)}
  const taken=new Set(cols.filter(c=>c.goal!=null||c.dest!=null).map(c=>c.goal??c.dest));
  const sendToward=(s,tg)=>sendShipPath(s,tg.id);
@@ -1404,15 +1403,7 @@ function ai(o){
  for(const s of idle){const pl=P(s.at);if(pl.owner===o&&pl.yard&&f.cr>280&&upgradeDiff(s)>=2)upgradeShip(s,pl)}
  // almirantes
  if(f.cr>550&&war.length>=5&&admCount(o)<maxAdm(o)){const c=war.filter(s=>!s.adm).sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];if(c)recruitAdm(c,RC(o).pers==='agresivo'?'ofe':'ten')}
- const gates=G.f.filter(x=>x.alive&&x.gate&&hostile(o,x.id)).sort((a,b)=>a.gate.left-b.gate.left);
  const criShip=G.crisis&&G.crisis.active?G.ships.find(s=>s.type==='cri_q'&&s.at!=null):null;
- if(f.gate){const gp0=P(f.gate.p);for(const s of idle)if(s.at!==gp0.id){s.post='agr';sendToward(s,gp0)}return}
- if(gates.length&&idle.length>=2){const tg=P(gates[0].gate.p);for(const s of idle)if(s.at!==tg.id){s.post='agr';sendToward(s,tg)}else s.post='ase';
-  // con tropas, para poder ocupar el planeta de la Puerta y detenerla
-  const have=G.ships.filter(x=>x.owner===o&&T[x.type].troop&&(x.at===tg.id||x.goal===tg.id||x.dest===tg.id)).length;
-  for(const t of myS.filter(t=>T[t.type].troop&&t.dest==null&&t.at!=null&&t.at!==tg.id).sort((a,b)=>dst(a,tg)-dst(b,tg)).slice(0,Math.max(0,troopsNeed(tg)-have)))sendToward(t,tg);
-  if(f.cr>T.tro.cr+40&&have+myS.filter(t=>T[t.type].troop).length<troopsNeed(tg)){const y=nearest(tg,mine.filter(q=>canBuildHere(q)&&canAfford(q,shipCost(q,'tro'))));if(y)buildShip(y,'tro')}
-  return}
  if(criShip&&idle.length>=3){const tg=P(criShip.at);for(const s of idle)if(s.at!==tg.id){s.post='agr';sendToward(s,tg)}return}
  const foeAt=(p,r)=>G.ships.filter(x=>T[x.type].atk>0&&hostile(o,x.owner)&&(r?dst(x,p)<=r:x.at===p.id)).reduce((a,x)=>a+shSt(x).atk,0);
  const p_def=p=>p.def*2*(1+.12*TL(p.owner,'ing'))*pm(p,'def');

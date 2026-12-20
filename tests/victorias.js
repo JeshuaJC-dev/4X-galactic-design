@@ -1,21 +1,22 @@
 // Comprueba cada forma de ganar o perder modificando la partida guardada.
 // Uso: node tests/victorias.js [escenario] [prefijo de capturas]
-// Sin escenario, ejecuta todos. Escenarios: eco, dom, dip2, sci, aigate, conq, fall.
+// Sin escenario, ejecuta todos. Escenarios: score, scorelose, conq, vasconq, fall, legado.
+// Solo hay dos formas de ganar: conquista (eliminar o vasallizar a todos) y puntos al llegar al límite de turnos.
 const { chromium } = require('playwright-core');
 const path = require('path');
 const SC = {
-  eco: G => { G.f[0].cr = 20000; },
-  dom: G => { const n = Math.ceil(G.planets.length * .6); let k = 0; for (const p of G.planets) if (p.owner < 0 && k < n) { p.owner = 0; p.pop = 50; k++; } },
-  sci: G => { G.f[0].tech = { fis: 8, ing: 8, bio: 8 }; G.f[0].res = null; G.f[0].cr = 5000; const h = G.planets.find(p => p.owner === 0); h.ore = 2000; },
-  aigate: G => { G.f[1].tech = { fis: 8, ing: 8, bio: 8 }; G.f[1].res = null; G.f[1].cr = 5000; const h = G.planets.find(p => p.owner === 1 && p.yard); h.ore = 3000; },
-  dip2: G => { G.f[0].cr = 7000; for (let i = 1; i < G.f.length; i++) Object.assign(G.dip[i], { met: true, state: 'paz', trade: true, op: 80 }); },
+  score: G => { G.opt.limit = G.turn; let k = 0; for (const p of G.planets) if (p.owner < 0 && k < 12) { p.owner = 0; p.pop = 80; k++; } },
+  scorelose: G => { G.opt.limit = G.turn; let k = 0; for (const p of G.planets) if (p.owner < 0 && k < 14) { p.owner = 1; p.pop = 90; k++; } },
   conq: G => { for (const p of G.planets) if (p.owner > 0) { p.owner = -1; p.pop = 0; } G.ships = G.ships.filter(s => s.owner === 0); },
+  vasconq: G => { for (let i = 1; i < G.f.length; i++) Object.assign(G.dip[i], { met: true, state: 'paz', vas: true, op: 80 }); },
   fall: G => { for (const p of G.planets) if (p.owner === 0) { p.owner = 1; } G.ships = G.ships.filter(s => s.owner !== 0); },
+  // guardado de una versión anterior: con las seis victorias y una Puerta Estelar a medio construir
+  legado: G => { G.opt.vic = { conq: true, dom: true, sci: true, dip: true, eco: true, score: true }; G.f[0].cr = 100; G.f[0].gate = { p: G.planets.find(p => p.owner === 0).id, left: 9 }; },
 };
 (async () => {
   const file = path.join(__dirname, '..', 'index.html');
   const [only, shot, mobile] = process.argv.slice(2);
-  const EXPECT = { eco: ['win', 'eco'], dom: ['win', 'dom'], dip2: ['win', 'dip'], sci: ['win', 'sci'], aigate: ['lose', 'sci'], conq: ['win', 'conq'], fall: ['lose', 'fall'] };
+  const EXPECT = { score: ['win', 'score'], scorelose: ['lose', 'score'], conq: ['win', 'conq'], vasconq: ['win', 'conq'], fall: ['lose', 'fall'], legado: [null, null] };
   let fails = 0;
   for (const scen of only ? [only] : Object.keys(EXPECT)) {
   const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
@@ -32,15 +33,11 @@ const SC = {
   await resolve();
   await page.evaluate(src => { const G = JSON.parse(localStorage.getItem('imperios-vacio-v2')); (0, eval)('(' + src + ')')(G); localStorage.setItem('imperios-vacio-v2', JSON.stringify(G)); }, SC[scen].toString());
   await page.goto(url); await page.click('#tcont'); await resolve();
-  if (scen === 'sci') { const id = await page.evaluate(() => JSON.parse(localStorage.getItem('imperios-vacio-v2')).planets.find(p => p.owner === 0).id); await page.click(`[data-sp="${id}"]`); await page.click('[data-ptab="mas"]'); await page.click('[data-a="gate"]'); }
-  let t = 0, sawGate = false; const trace = [];
-  for (; t < 30; t++) {
+  let t = 0;
+  for (; t < (scen === 'legado' ? 3 : 30); t++) {
     await resolve();
     if (await page.locator('#endc').isVisible()) break;
     if (t === 2 && shot) { await page.keyboard.press('v'); await page.waitForTimeout(100); await page.screenshot({ path: shot + '-panel.png' }); await page.keyboard.press('v'); }
-    if (await page.locator('.al[data-al="gate"]').count()) sawGate = true;
-    trace.push(await page.evaluate(() => { const G = JSON.parse(localStorage.getItem('imperios-vacio-v2')); return G.vic.dip + ':' + G.dip.slice(1).map(d => Math.round(d.op) + d.state[0] + (d.trade ? 't' : '')).join(','); }));
-    if (scen === 'dip2') { const ops = await page.evaluate(() => JSON.parse(localStorage.getItem('imperios-vacio-v2')).dip.map(d => d && d.op)); await page.keyboard.press('p'); for (let i = 1; i < ops.length; i++) if (ops[i] < 62) await page.click(`[data-a="dgift"][data-id="${i}"]`); await page.keyboard.press('p'); }
     await page.click('#endb');
   }
   await page.waitForTimeout(200);
@@ -51,11 +48,12 @@ const SC = {
     const b = await page.locator('#endc .stch svg').boundingBox(); await page.mouse.move(b.x + b.width * .6, b.y + 60);
     await page.locator('#endc .card').screenshot({ path: shot + '-carta.png' });
   }
-  const st = await page.evaluate(() => { const G = JSON.parse(localStorage.getItem('imperios-vacio-v2')); return { turn: G.turn, over: G.over, end: G.end, vic: G.vic, gates: G.f.map(f => f.gate) }; });
+  const st = await page.evaluate(() => { const G = JSON.parse(localStorage.getItem('imperios-vacio-v2')); return { turn: G.turn, over: G.over || null, end: G.end, vic: G.opt.vic, cr: G.f[0].cr, gates: G.f.map(f => f.gate || null) }; });
   const txt = await page.locator('#endc').isVisible() ? (await page.locator('#endt').textContent()) + ' | ' + (await page.locator('#endp').textContent()) : null;
-  const ok = EXPECT[scen] && st.over === EXPECT[scen][0] && st.end && st.end.k === EXPECT[scen][1] && !errors.length;
+  const ok = !errors.length && (scen === 'legado' ? !st.over && st.gates.every(g => !g) && Object.keys(st.vic).sort().join() === 'conq,score' && st.cr >= 3000 : st.over === EXPECT[scen][0] && st.end && st.end.k === EXPECT[scen][1]);
   if (!ok) fails++;
-  console.log(ok ? 'OK   ' : 'FALLA', scen, JSON.stringify({ turnsAfter: t, over: st.over, end: st.end, txt, errors }));
+  if (process.env.DBG) console.log(await page.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('imperios-vacio-v2')).dip)));
+  console.log(ok ? 'OK   ' : 'FALLA', scen, JSON.stringify({ turnsAfter: t, over: st.over, end: st.end, vic: st.vic, txt, errors }));
   await browser.close();
   }
   if (fails) process.exitCode = 1;

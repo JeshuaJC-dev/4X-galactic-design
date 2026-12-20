@@ -7,7 +7,7 @@ const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[
  ['iron','Guardado',Object.entries(IRON_OPT).map(([k,v])=>[k,v,k==='on'?'un solo guardado, sin deshacer':''])],
  ['rivals','Imperios rivales',[1,2,3,4,5,6,7].map(n=>[n,String(n)])],
  ['diff','Dificultad',Object.entries(DIFF).map(([k,v])=>[k,v.n])]];
-opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;
+opt.vic=normVic(opt.vic);opt.limit=+opt.limit||200;
 const CUST_COLS=['#4fd8ef','#ff6b5b','#f4c14e','#7be08f','#a68bff','#ff8fd0','#ff9340','#efe6cf'];
 const CUST_TRAITS=[
  {id:'atk+',k:'atk',v:1.18,c:2,l:'+18 % ataque (2 pts)'},
@@ -45,8 +45,7 @@ function renderSetup(){renderRaces();renderIdentitySetup();
  $('#scens').innerHTML=`<button class="scen" data-scen="" aria-pressed="${!opt.scen}" style="--sc:var(--ac)"><b>Partida libre</b><small>Configura la galaxia, los rivales y las reglas a tu gusto desde el turno 1.</small></button>`+
   Object.entries(SCENARIOS).map(([k,v])=>`<button class="scen" data-scen="${k}" aria-pressed="${opt.scen===k}" style="--sc:${v.col}"><b>${v.n}</b><small>${v.d}</small></button>`).join('');
  $('#opts').innerHTML=OPTS.map(([k,n,vs])=>`<div class="og"><h3>${n}</h3><div class="seg" role="group" aria-label="${n}">${vs.map(([v,l,sub])=>`<button data-o="${k}" data-v="${v}" aria-pressed="${String(opt[k])===String(v)}">${l}${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>${k==='diff'?`<p class="note">${DIFF[opt.diff].d}</p>`:''}</div>`).join('');
- $('#vics').innerHTML=Object.entries(VIC).map(([k,v])=>`<button class="vt" data-vic="${k}" aria-pressed="${!!opt.vic[k]}" ${k==='conq'?'disabled':''}><b>${v.n}</b><small>${k==='eco'?`Acumula ${fmt(({s:8000,m:12000,l:16000})[opt.size])} créditos (según el tamaño de la galaxia).`:v.d}</small></button>`).join('')+
-  (opt.vic.score?`<div class="og"><h3>Límite de turnos</h3><div class="seg" role="group" aria-label="Límite de turnos">${[100,200,300].map(n=>`<button data-o="limit" data-v="${n}" aria-pressed="${opt.limit===n}">${n} turnos</button>`).join('')}</div></div>`:'');
+ $('#vics').innerHTML=`<p class="note vfull">${tr('Ganas por conquista al eliminar o someter a todos los rivales. Si hay límite de turnos, al llegar a él gana el imperio con más puntos.')}</p><div class="og"><h3>Límite de turnos</h3><div class="seg" role="group" aria-label="Límite de turnos">${[100,200,300,400].map(n=>`<button data-o="limit" data-v="${n}" aria-pressed="${opt.vic.score&&opt.limit===n}">${n} turnos</button>`).join('')}<button data-o="limit" data-v="0" aria-pressed="${!opt.vic.score}">Sin límite<small>solo conquista</small></button></div></div>`;
  $('#setwarn').hidden=!(G&&!G.over)}
 
 let identityDraft=null;
@@ -75,9 +74,9 @@ $('#customb').addEventListener('click',e=>{const cc=e.target.closest('[data-cc]'
  const ct=e.target.closest('[data-ct]');if(ct){const id=ct.dataset.ct,tr=CUST_TRAITS.find(x=>x.id===id);if(cust.ts.includes(id))cust.ts=cust.ts.filter(x=>x!==id);else{cust.ts=cust.ts.filter(x=>CUST_TRAITS.find(y=>y.id===x)?.k!==tr.k);cust.ts.push(id)}renderCustom()}});
 $('#customb').addEventListener('input',e=>{if(e.target.id==='cn')cust.n=e.target.value;else if(e.target.id==='ce')cust.emp=e.target.value;else if(e.target.id==='ctemp'){cust.temp=+e.target.value;const el=$('#ctempl');if(el)el.textContent=`${cust.temp}° (${climate(cust.temp)})`}});
 $('#scens').addEventListener('click',e=>{const b=e.target.closest('[data-scen]');if(!b)return;const k=b.dataset.scen;opt.scen=k;
- if(k&&SCENARIOS[k]){const so=SCENARIOS[k].o;Object.assign(opt,so);if(so.vic)opt.vic=Object.assign({},DEFVIC,so.vic,{conq:true})}renderSetup()});
+ if(k&&SCENARIOS[k]){const so=SCENARIOS[k].o;Object.assign(opt,so);opt.vic=normVic(so.vic)}renderSetup()});
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;opt[k]=k==='rivals'?+b.dataset.v:b.dataset.v;renderSetup()});
-$('#vics').addEventListener('click',e=>{const b=e.target.closest('[data-vic]');if(b){opt.vic[b.dataset.vic]=!opt.vic[b.dataset.vic];renderSetup();return}const l=e.target.closest('[data-o=limit]');if(l){opt.limit=+l.dataset.v;renderSetup()}});
+$('#vics').addEventListener('click',e=>{const l=e.target.closest('[data-o=limit]');if(l){const n=+l.dataset.v;opt.vic.score=n>0;if(n)opt.limit=n;renderSetup()}});
 $('#seedr').onclick=()=>{$('#seedi').value=newSeed()};
 $('#bfound').onclick=()=>{const first=!G;if(pickRace==='custom'&&custPts()<0)return;opt.seed=$('#seedi').value.trim().toUpperCase().slice(0,16);try{localStorage.setItem(OPTKEY,JSON.stringify(Object.assign({},opt,{seed:''})))}catch(e){}
  const runOpt=pickRace==='custom'?Object.assign({},opt,{custom:buildCustomRace()}):opt;
@@ -188,7 +187,7 @@ const WEEKLY=[
  {n:'Rutas estrechas',d:'Rutas estelares y tres rivales difíciles.',o:{lanes:'rutas',diff:'dificil',rivals:3}},
  {n:'Arcas vacías',d:'Empiezas con la mitad de créditos y cuatro rivales.',o:{rivals:4},fx:()=>{G.f[0].cr=Math.round(G.f[0].cr/2)}},
  {n:'Anillo de fuego',d:'Galaxia en anillo con dos rivales brutales.',o:{shape:'anillo',diff:'brutal',rivals:2}},
- {n:'Tiempos de hierro',d:'Sin Crisis; solo se gana por conquista, dominio o puntos.',o:{crisis:'off',rivals:4,vic:{conq:true,dom:true,sci:false,dip:false,eco:false,score:true}}},
+ {n:'Tiempos de hierro',d:'Sin Crisis y con cuatro rivales.',o:{crisis:'off',rivals:4}},
  {n:'Contrarreloj',d:'La partida termina en el turno 120.',o:{limit:120,rivals:4}},
  {n:'Cúmulos',d:'Galaxia en cúmulos con rutas estelares.',o:{shape:'cumulos',lanes:'rutas',rivals:4}}];
 function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
@@ -272,7 +271,7 @@ $('#ttut').onclick=startTutorial;$('#ttuto').onclick=()=>{$('#help').hidden=true
 
 /* ---------- avance automático ---------- */
 const AUTOKEY='imperios-vacio-auto',ASPD=[[2000,'1×'],[1000,'2×'],[500,'4×']];
-const APAUSE={comb:['Combates en los que participas',1],thr:['Naves enemigas cerca de tus planetas',1],idle:['Naves que se quedan sin órdenes',1],col:['Un planeta listo para colonizar',1],res:['Hay que elegir investigación',1],gate:['Puertas Estelares',1],yard:['Astilleros libres',0]};
+const APAUSE={comb:['Combates en los que participas',1],thr:['Naves enemigas cerca de tus planetas',1],idle:['Naves que se quedan sin órdenes',1],col:['Un planeta listo para colonizar',1],res:['Hay que elegir investigación',1],yard:['Astilleros libres',0]};
 const auto={on:false,spd:0,p:{}};
 try{const d=JSON.parse(localStorage.getItem(AUTOKEY));if(d){auto.spd=d.spd|0;auto.p=d.p||{}}}catch(e){}
 auto.spd=Math.min(ASPD.length-1,Math.max(0,auto.spd));for(const k in APAUSE)if(typeof auto.p[k]!=='boolean')auto.p[k]=!!APAUSE[k][1];
@@ -320,7 +319,7 @@ function nextTurn(){if(!G||G.over)return;if(evActive){setEvFold(false);return}co
  const fight=auto.p.comb&&fresh.find(l=>/^Batalla en /.test(l.m));
  if(fight){setAuto(false,fight.m.replace(/\.$/,''));return}
  const now=alertSnap(),al=getAlerts();
- for(const k in now){const pk=k==='mygate'?'gate':k;if(!auto.p[pk])continue;const old=autoSnap[k];
+ for(const k in now){const pk=k;if(!auto.p[pk])continue;const old=autoSnap[k];
   if(!old||[...now[k]].some(x=>!old.has(x))){setAuto(false,al.find(a=>a.k===k).t,k);return}}
  autoSnap=now;schedule()}
 $('#autob').onclick=()=>setAuto(!auto.on);
@@ -331,7 +330,7 @@ function renderAutoOpts(){const isWork=!auto.p.idle&&!auto.p.col&&!auto.p.yard&&
  $('#autov').innerHTML=ASPD.map(([ms,n],i)=>`<button data-as="${i}" aria-pressed="${auto.spd===i}">${n} <small>${String(ms/1000).replace('.',',')} s</small></button>`).join('')}
 $('#autoo').onclick=()=>{renderAutoOpts();$('#autoc').hidden=false};
 $('#autoc').addEventListener('click',e=>{const pr=e.target.closest('[data-apreset]');
- if(pr){const w=pr.dataset.apreset==='work';Object.assign(auto.p,{comb:true,thr:true,res:true,gate:true,idle:!w,col:!w,yard:false});saveAuto();renderAutoOpts();return}
+ if(pr){const w=pr.dataset.apreset==='work';Object.assign(auto.p,{comb:true,thr:true,res:true,idle:!w,col:!w,yard:false});saveAuto();renderAutoOpts();return}
  const b=e.target.closest('[data-ap]');if(b){auto.p[b.dataset.ap]=!auto.p[b.dataset.ap];saveAuto();renderAutoOpts();return}
  const s=e.target.closest('[data-as]');if(s){auto.spd=+s.dataset.as;saveAuto();renderAutoOpts();renderAuto();if(auto.on)schedule()}});
 // las naves se deslizan desde donde estaban hasta su nueva posición
@@ -386,13 +385,11 @@ function openFind(){if(!G)return;setAuto(false);findFilter='all';$('#findc').hid
 function renderFind(q){const s=String(q||'').trim().toLowerCase(),res=[];
  if(findFilter!=='ship')for(const p of G.planets){const kn=p.owner===0||!!G.known[p.id];if(!kn&&!sysKnown(p.sys))continue;
   const isLeg=kn&&typeof LEG_FEATS!=='undefined'&&(p.feats||[]).some(fk=>LEG_FEATS.has(fk));
-  const hasGate=kn&&G.f.some(f=>f.alive&&f.gate&&f.gate.p===p.id);
   if(findFilter==='leg'&&!isLeg)continue;
-  if(findFilter==='gate'&&!hasGate)continue;
   if(findFilter==='my'&&p.owner!==0)continue;
-  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',isLeg?'legendario':'',hasGate?'puerta estelar':'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:''].join(' ').toLowerCase();
-  if(!s||tags.includes(s)){const sub=(isLeg?'★ Legendario · ':'')+(hasGate?'Puerta Estelar · ':'')+(!kn?'Sin explorar':p.owner===0?`${PTYPES[p.ptype].n} · tuyo · ${fmt(p.pop)}k`:p.owner>0?`${PTYPES[p.ptype].n} · ${emp(p.owner)}`:`${PTYPES[p.ptype].n} · ${isGas(p)?'gas':Math.round(hab(p,0)*100)+'% hab.'}`);
-   res.push({k:'p',id:p.id,o:kn?p.owner:-1,name:p.name,sub,pri:hasGate?-1:isLeg?-.5:p.owner===0?0:kn?1:2})}}
+  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',isLeg?'legendario':'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:''].join(' ').toLowerCase();
+  if(!s||tags.includes(s)){const sub=(isLeg?'★ Legendario · ':'')+(!kn?'Sin explorar':p.owner===0?`${PTYPES[p.ptype].n} · tuyo · ${fmt(p.pop)}k`:p.owner>0?`${PTYPES[p.ptype].n} · ${emp(p.owner)}`:`${PTYPES[p.ptype].n} · ${isGas(p)?'gas':Math.round(hab(p,0)*100)+'% hab.'}`);
+   res.push({k:'p',id:p.id,o:kn?p.owner:-1,name:p.name,sub,pri:isLeg?-.5:p.owner===0?0:kn?1:2})}}
  if(findFilter==='all'||findFilter==='ship')for(const sh of myS()){const tags=(sh.name+' '+T[sh.type].n+(sh.at!=null?' '+P(sh.at).name:'')).toLowerCase();
   if(!s||tags.includes(s))res.push({k:'s',id:sh.id,o:0,type:sh.type,name:sh.name,sub:`${T[sh.type].n} · ${sh.at!=null?P(sh.at).name:'en vuelo'}`,pri:0.5})}
  res.sort((a,b)=>a.pri-b.pri||a.name.localeCompare(b.name,'es'));

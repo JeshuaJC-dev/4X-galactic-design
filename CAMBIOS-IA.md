@@ -13,6 +13,16 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-20 · Claude — solo conquista y puntos (0.9.2)
+
+- **Decisión del usuario:** se retiran las victorias de dominio, ciencia (Puerta Estelar), diplomacia y economía. Quedan conquista (eliminar o vasallizar a todos, siempre activa) y puntos al llegar al límite de turnos (100/200/300/400 o sin límite).
+- **Código:** `VIC` solo tiene `conq` y `score`; `normVic` (logic.js) normaliza `G.opt.vic`. Eliminados `GATE`, `startGate`, `domNeed`, `ecoGoal`, `dipOk`, `dipCond` y toda la lógica de Puerta de la IA, avisos, mapa, buscador, pausa automática y panel. `initMeta` migra guardados: normaliza victorias y devuelve 3.900 cr por cada Puerta a medio construir. El sabotaje ya no apunta a la Puerta. La tarjeta de conquista cuenta vasallos.
+- **Menú:** el bloque de victorias es ahora un texto y el selector de límite de turnos con «Sin límite».
+- **Archivos:** src/logic.js, meta.js, ui-acciones.js, ui-inicio.js, ui-mapa.js, ui-paneles.js, shell.html, i18n.js, parches.js; tests/victorias.js (escenarios nuevos: score, scorelose, conq, vasconq, fall, legado) y tests/equilibrio.js; AGENTS.md y ROADMAP.md.
+- **Pruebas:** victorias.js 6/6, jugar.js 120 turnos en galaxia grande sin errores, idiomas.js en (solo los 2 textos ya conocidos). equilibrio.js 600 partidas: 100 % por puntos (la IA no conquista a nadie en 200 turnos); por especie de 5,5 % (Grakk) a 30 % (Ondari), esperado 16,7 %.
+- **Pendiente:** que la IA conquiste de verdad (ahora ninguna partida acaba por conquista) y nivelar especies para la victoria por puntos (Ondari, Myrr, Syllar, Lumini arriba; Grakk, Tharn, Kessari abajo).
+- Grafo y guía de Obsidian actualizados.
+
 ### 2026-12-20 · Claude — revisión, commits, nombres propios de gobierno y rendimiento
 
 **Cambios**

@@ -407,7 +407,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .vt::before{content:'';position:absolute;left:12px;top:11px;width:16px;height:16px;border-radius:4px;border:2px solid var(--line)}
 .vt[aria-pressed=true]{border-color:var(--ac);background:#18223c}.vt[aria-pressed=true]::before{background:var(--ac);border-color:var(--ac);box-shadow:inset 0 0 0 3px #18223c}
 .vt:disabled{opacity:.8;cursor:default}
-.vics .og{grid-column:1/-1}
+.vics .og,.vics .vfull{grid-column:1/-1}
 /* estadísticas */
 .endp{font-size:16px;max-width:720px}
 #endt.good{color:var(--ok)}#endt.bad{color:var(--bad)}
@@ -603,7 +603,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 <div class="ov" id="evc" hidden><div class="card"><div class="evbar"><span class="evtag" id="evtag">Suceso</span><div class="evacts"><button id="evgo" hidden>Ir al planeta</button><button id="evmin" title="Plegar para ver el mapa (Esc)">Plegar ▴</button></div></div><div id="evart"></div><h2 id="evt"></h2><p id="evd"></p><div id="evo"></div></div></div>
 <div class="ov" id="batc" hidden><div class="card wide" id="batb"></div></div>
 <div class="ov" id="savec" hidden><div class="card" id="saveb"></div></div>
-<div class="ov" id="findc" hidden><div class="card"><h2>Buscador galáctico</h2><input id="findi" class="findi" type="search" placeholder="Nombre de planeta, rasgo, legendario, puerta o nave…" autocomplete="off" spellcheck="false"><div class="tabs" id="findf" style="margin:8px 0"><button data-ff="all" aria-pressed="true">Todos</button><button data-ff="leg">★ Legendarios</button><button data-ff="gate">Puertas</button><button data-ff="my">Mis planetas</button><button data-ff="ship">Mis flotas</button></div><div id="findl" class="findl"></div><div class="btns" style="margin-top:12px"><button data-close>Cerrar</button></div></div></div>
+<div class="ov" id="findc" hidden><div class="card"><h2>Buscador galáctico</h2><input id="findi" class="findi" type="search" placeholder="Nombre de planeta, rasgo, legendario o nave…" autocomplete="off" spellcheck="false"><div class="tabs" id="findf" style="margin:8px 0"><button data-ff="all" aria-pressed="true">Todos</button><button data-ff="leg">★ Legendarios</button><button data-ff="my">Mis planetas</button><button data-ff="ship">Mis flotas</button></div><div id="findl" class="findl"></div><div class="btns" style="margin-top:12px"><button data-close>Cerrar</button></div></div></div>
 <div class="ov" id="endc" hidden><div class="card wide"><p class="kick" style="margin-bottom:4px">Fin de la partida</p><h2 id="endt"></h2><p id="endp" class="endp"></p><div class="btns"><button class="pri" id="bnew2">Nueva partida</button><button id="bcont2" hidden>Seguir jugando</button><button data-close>Ver el mapa</button><button id="bmenu2">Menú principal</button></div><div id="ends"></div></div></div>
 <div class="ov" id="statc" hidden><div class="card wide"><h2>Gráficas de la partida</h2><div id="statb"></div><div class="btns" style="margin-top:16px"><button class="pri" data-close>Volver al mapa</button></div></div></div>
 <script>
@@ -840,7 +840,7 @@ Todos los imperios se conocen y están en guerra abierta desde el turno 1. Empie
 Último bastión|Last Stand|Último bastião|Dernier bastion|Letztes Bollwerk
 La Crisis Galáctica irrumpe en el turno 12. Empiezas con tu capital fortificada (Escudo planetario), Ingeniería 2, 2 cruceros, 2 fragatas y +500 cr.|The Galactic Crisis strikes on turn 12. You start with a fortified capital (Planetary Shield), Engineering 2, 2 cruisers, 2 frigates and +500 cr.|A Crise Galáctica irrompe no turno 12. Começa com a capital fortificada (Escudo planetário), Engenharia 2, 2 cruzadores, 2 fragatas e +500 cr.|La Crise galactique frappe au tour 12. Vous commencez avec une capitale fortifiée (Bouclier planétaire), Ingénierie 2, 2 croiseurs, 2 frégates et +500 cr.|Die Galaktische Krise bricht in Runde 12 aus. Du startest mit befestigter Hauptwelt (Planetarer Schild), Technik 2, 2 Kreuzern, 2 Fregatten und +500 Cr.
 Carrera científica|Science Race|Corrida científica|Course scientifique|Wettlauf der Wissenschaft
-Todos empiezan con Ciencia nivel 3, Centro de investigación y +600 cr. Compite por levantar antes la Puerta Estelar o liderar al turno 120.|Everyone starts with level 3 Science, a Research Institute and +600 cr. Race to build the Stargate first or lead by turn 120.|Todos começam com Ciência nível 3, Centro de investigação e +600 cr. Dispute quem constrói primeiro o Portal Estelar ou lidera no turno 120.|Tous commencent avec Science niveau 3, un Institut de recherche et +600 cr. Construisez la Porte stellaire avant les autres ou menez au tour 120.|Alle starten mit Forschung Stufe 3, Forschungszentrum und +600 Cr. Baue zuerst das Sternentor oder führe in Runde 120.
+Todos empiezan con Ciencia nivel 3, Centro de investigación y +600 cr. Compite por liderar la puntuación en el turno 120.|Everyone starts with level 3 Science, a Research Institute and +600 cr. Compete to lead the score on turn 120.|Todos começam com Ciência nível 3, Centro de investigação e +600 cr. Dispute a liderança da pontuação no turno 120.|Tous commencent avec Science niveau 3, un Institut de recherche et +600 cr. Visez la tête du classement au tour 120.|Alle starten mit Forschung Stufe 3, Forschungszentrum und +600 Cr. Führe die Wertung in Runde 120 an.
 Formas de ganar|Ways to win|Formas de vencer|Façons de gagner|Siegbedingungen
 Galaxia concreta|Specific galaxy|Galáxia específica|Galaxie précise|Bestimmte Galaxie
 Semilla|Seed|Semente|Graine|Startwert
@@ -1340,6 +1340,15 @@ Seguir practicando|Keep practicing|Continuar a praticar|Continuer à s’entraî
 Volver al menú|Back to menu|Voltar ao menu|Retour au menu|Zurück zum Menü
 Sin resultados.|No results.|Sem resultados.|Aucun résultat.|Keine Ergebnisse.
 Límite de turnos|Turn limit|Limite de turnos|Limite de tours|Rundenlimit
+Ganas por conquista al eliminar o someter a todos los rivales. Si hay límite de turnos, al llegar a él gana el imperio con más puntos.|You win by conquest when every rival is eliminated or subjugated. With a turn limit, the empire with the most points wins when it is reached.|Você vence por conquista ao eliminar ou submeter todos os rivais. Com limite de turnos, ao alcançá-lo vence o império com mais pontos.|Vous gagnez par conquête en éliminant ou en soumettant tous les rivaux. Avec une limite de tours, l'empire qui a le plus de points l'emporte à son terme.|Du gewinnst durch Eroberung, wenn alle Rivalen vernichtet oder unterworfen sind. Mit Rundenlimit gewinnt bei Erreichen das Imperium mit den meisten Punkten.
+Elimina o somete como vasallos a todos los imperios rivales. Siempre activa.|Eliminate every rival empire or make it your vassal. Always active.|Elimine ou torne vassalos todos os impérios rivais. Sempre ativa.|Éliminez tous les empires rivaux ou faites-en vos vassaux. Toujours active.|Vernichte alle rivalisierenden Imperien oder mache sie zu Vasallen. Immer aktiv.
+Ten la mejor puntuación de la galaxia al llegar al límite de turnos.|Have the best score in the galaxy when the turn limit is reached.|Tenha a melhor pontuação da galáxia ao atingir o limite de turnos.|Ayez le meilleur score de la galaxie à la limite de tours.|Habe bei Erreichen des Rundenlimits die beste Wertung der Galaxis.
+Sin límite|No limit|Sem limite|Sans limite|Kein Limit
+Rivales eliminados o sometidos|Rivals eliminated or subjugated|Rivais eliminados ou submetidos|Rivaux éliminés ou soumis|Rivalen vernichtet oder unterworfen
+solo conquista|conquest only|só conquista|conquête seule|nur Eroberung
+Sin Crisis y con cuatro rivales.|No Crisis and four rivals.|Sem Crise e com quatro rivais.|Sans Crise et avec quatre rivaux.|Keine Krise und vier Rivalen.
+Destruye el 40 % de las defensas de su planeta más fortificado. 35 % riesgo.|Destroys 40% of the defenses of their most fortified planet. 35% risk.|Destrói 40 % das defesas do planeta mais fortificado. 35 % de risco.|Détruit 40 % des défenses de leur planète la plus fortifiée. 35 % de risque.|Zerstört 40 % der Verteidigung ihres stärksten Planeten. 35 % Risiko.
+Nombre de planeta, rasgo, legendario o nave…|Planet name, trait, legendary or ship…|Nome de planeta, traço, lendário ou nave…|Nom de planète, trait, légendaire ou vaisseau…|Planetenname, Merkmal, legendär oder Schiff…
 Creador de imperio propio|Custom empire creator|Criador de império próprio|Créateur d’empire personnalisé|Eigener Imperiumseditor
 Imperio propio|Custom empire|Império próprio|Empire personnalisé|Eigenes Imperium
 Nombre de la especie|Species name|Nome da espécie|Nom de l’espèce|Name der Spezies
@@ -1503,6 +1512,7 @@ function startI18n(){document.documentElement.lang=LANG;if(LANG==='es')return;tr
 
 /* ---------- notas de parche: la más reciente primero. Añade una entrada nueva cada vez que se publique una versión ---------- */
 const PATCHES=[
+ {"v":"0.9.2","d":"2026-12-20","t":{"es":"Dos formas de ganar","en":"Two ways to win","pt":"Duas formas de vencer","fr":"Deux façons de gagner","de":"Zwei Wege zum Sieg"},"i":[{"es":"Ahora solo se gana por conquista (elimina o somete como vasallos a todos los rivales) o por puntos (la mejor puntuación al llegar al límite de turnos). Se retiran las victorias de dominio, ciencia, diplomacia y economía.","en":"You now win only by conquest (eliminate every rival or make it your vassal) or by points (the best score when the turn limit is reached). Domination, science, diplomatic and economic victories have been removed.","pt":"Agora só se vence por conquista (elimine ou submeta como vassalos todos os rivais) ou por pontos (a melhor pontuação ao atingir o limite de turnos). As vitórias por domínio, ciência, diplomacia e economia foram retiradas.","fr":"On gagne désormais uniquement par conquête (éliminez tous les rivaux ou faites-en vos vassaux) ou aux points (meilleur score à la limite de tours). Les victoires par domination, science, diplomatie et économie sont retirées.","de":"Man gewinnt jetzt nur noch durch Eroberung (alle Rivalen vernichten oder zu Vasallen machen) oder nach Punkten (beste Wertung beim Rundenlimit). Dominanz-, Wissenschafts-, Diplomatie- und Wirtschaftssiege entfallen."},{"es":"Al crear la partida eliges el límite de turnos: 100, 200, 300, 400 o sin límite (solo conquista).","en":"When creating a game you choose the turn limit: 100, 200, 300, 400 or no limit (conquest only).","pt":"Ao criar a partida você escolhe o limite de turnos: 100, 200, 300, 400 ou sem limite (só conquista).","fr":"À la création de la partie, vous choisissez la limite de tours : 100, 200, 300, 400 ou sans limite (conquête seule).","de":"Beim Erstellen der Partie wählst du das Rundenlimit: 100, 200, 300, 400 oder kein Limit (nur Eroberung)."},{"es":"La Puerta Estelar desaparece. En las partidas guardadas, una Puerta a medio construir devuelve sus créditos y el resto de la partida sigue igual.","en":"The Stargate is gone. In saved games, a half-built Stargate refunds its credits and everything else stays the same.","pt":"O Portal Estelar desaparece. Nas partidas salvas, um Portal a meio construir devolve os seus créditos e o resto da partida continua igual.","fr":"La Porte stellaire disparaît. Dans les parties sauvegardées, une Porte en construction rembourse ses crédits et le reste ne change pas.","de":"Das Sternentor entfällt. In gespeicherten Partien erstattet ein halb gebautes Tor seine Credits, alles andere bleibt gleich."}]},
  {"v":"0.9.1","d":"2026-12-20","t":{"es":"Turnos más ágiles y correcciones","en":"Faster turns and fixes","pt":"Turnos mais ágeis e correções","fr":"Tours plus fluides et corrections","de":"Schnellere Züge und Korrekturen"},"i":[{"es":"Los turnos de las partidas avanzadas son más rápidos: la red logística ya no recalcula sus rutas cada vez que se comprueba un coste.","en":"Late-game turns are faster: the logistics network no longer recalculates its routes every time a cost is checked.","pt":"Os turnos das partidas avançadas são mais rápidos: a rede logística já não recalcula as rotas sempre que se verifica um custo.","fr":"Les tours en fin de partie sont plus rapides : le réseau logistique ne recalcule plus ses routes à chaque vérification de coût.","de":"Züge im späten Spiel sind schneller: Das Logistiknetz berechnet seine Routen nicht mehr bei jeder Kostenprüfung neu."},{"es":"Corregido el suceso de las secuelas de la Crisis Galáctica, que no se podía mostrar al derrotar al Nexo.","en":"Fixed the Galactic Crisis aftermath event, which could not be shown after defeating the Nexus.","pt":"Corrigido o evento das consequências da Crise Galáctica, que não podia ser mostrado ao derrotar o Nexo.","fr":"Correction de l’événement des séquelles de la Crise galactique, qui ne pouvait pas s’afficher après la défaite du Nexus.","de":"Das Ereignis zu den Folgen der Galaktischen Krise wird nach dem Sieg über den Nexus wieder korrekt angezeigt."},{"es":"Una opción de animación guardada con un valor no válido vuelve a la velocidad normal en lugar de estropear los efectos del mapa.","en":"A saved animation option with an invalid value now returns to normal speed instead of breaking map effects.","pt":"Uma opção de animação guardada com um valor inválido volta à velocidade normal em vez de estragar os efeitos do mapa.","fr":"Une option d’animation enregistrée avec une valeur invalide revient à la vitesse normale au lieu de casser les effets de la carte.","de":"Eine gespeicherte Animationsoption mit ungültigem Wert wird auf normale Geschwindigkeit zurückgesetzt, statt die Karteneffekte zu stören."}]},
  {"v":"0.9.0","d":"2026-12-20","t":{"es":"Identidad y gobierno","en":"Identity and government","pt":"Identidade e governo","fr":"Identité et gouvernement","de":"Identität und Regierung"},"i":[{"es":"Identidad política al fundar imperios con tres puntos de convicción, cinco autoridades, la Mente unida y 16 pilares. Las reformas permiten incorporar un tercer pilar tras 15 niveles tecnológicos.","en":"Political identity at empire creation with three conviction points, five authorities, the United mind and 16 pillars. Reforms allow a third pillar after 15 technology levels.","pt":"Identidade política ao fundar impérios com três pontos de convicção, cinco autoridades, a Mente unida e 16 pilares. As reformas permitem um terceiro pilar após 15 níveis tecnológicos.","fr":"Identité politique à la fondation avec trois points de conviction, cinq autorités, l’Esprit uni et 16 piliers. Les réformes permettent un troisième pilier après 15 niveaux technologiques.","de":"Politische Identität bei der Reichsgründung mit drei Überzeugungspunkten, fünf Autoritäten, dem Vereinten Geist und 16 Säulen. Reformen erlauben nach 15 Technologiestufen eine dritte Säule."},{"es":"Facciones internas con apoyo demográfico y demandas que afectan cohesión y estabilidad. Científicos y gobernadores civiles con nivel, rasgos, experiencia y asignaciones, junto a los almirantes en el consejo.","en":"Internal factions with demographic support and demands affecting cohesion and stability. Scientists and civil governors with levels, traits, experience and assignments join admirals in the council.","pt":"Fações internas com apoio demográfico e exigências que afetam a coesão e estabilidade. Cientistas e governadores civis com níveis, traços, experiência e atribuições juntam-se aos almirantes no conselho.","fr":"Factions internes avec soutien démographique et exigences influençant cohésion et stabilité. Scientifiques et gouverneurs civils avec niveaux, traits, expérience et affectations rejoignent les amiraux au conseil.","de":"Innere Fraktionen mit demografischer Unterstützung und Forderungen beeinflussen Zusammenhalt und Stabilität. Wissenschaftler und zivile Gouverneure mit Stufen, Eigenschaften, Erfahrung und Zuweisungen ergänzen die Admiräle im Rat."},{"es":"Sucursales corporativas con ingresos compartidos, suspendidas al romperse el comercio o empezar una guerra. Migración compatible de guardados anteriores y panel de Gobierno adaptado a móvil.","en":"Corporate branches share revenue and suspend operations when trade ends or war begins. Compatible migration of older saves and a mobile-ready Government panel.","pt":"Sucursais corporativas partilham rendimentos e suspendem operações sem comércio ou em guerra. Migração compatível de partidas antigas e painel de Governo adaptado a telemóvel.","fr":"Les succursales corporatives partagent les revenus et suspendent leurs activités sans commerce ou en guerre. Migration compatible des sauvegardes et panneau Gouvernement adapté au mobile.","de":"Korporative Niederlassungen teilen Einnahmen und pausieren bei Handelsabbruch oder Krieg. Kompatible Migration älterer Spielstände und mobilfähiges Regierungsfenster."}]},
  {"v":"0.8.0","d":"2026-12-20","t":{"es":"Rumbo 2.0 y ciencia paralela","en":"Roadmap 2.0 and parallel research","pt":"Rumo 2.0 e ciência paralela","fr":"Cap 2.0 et recherche parallèle","de":"Kurs 2.0 und parallele Forschung"},"i":[{"es":"Física, Ingeniería y Sociedad investigan simultáneamente con 75 cartas tecnológicas en cinco eras, rarezas, efectos y catálogo de prerrequisitos. La dispersión imperial aumenta los costes y las tecnologías administrativas amplían la capacidad.","en":"Physics, Engineering and Society research simultaneously with 75 technology cards across five eras, rarities, effects and a prerequisite catalog. Empire sprawl raises costs and administrative technologies increase capacity.","pt":"Física, Engenharia e Sociedade investigam em simultâneo com 75 cartas tecnológicas em cinco eras, raridades, efeitos e catálogo de pré-requisitos. A dispersão imperial aumenta os custos e as tecnologias administrativas ampliam a capacidade.","fr":"Physique, Ingénierie et Société étudient simultanément avec 75 cartes technologiques réparties en cinq ères, raretés, effets et catalogue des prérequis. La dispersion impériale augmente les coûts et les technologies administratives renforcent la capacité.","de":"Physik, Ingenieurwesen und Gesellschaft forschen gleichzeitig mit 75 Technologiekarten in fünf Ären, Seltenheiten, Effekten und einem Voraussetzungskatalog. Reichsausdehnung erhöht die Kosten und Verwaltungstechnologien erhöhen die Kapazität."},{"es":"Guardados anteriores compatibles, ofertas tecnológicas persistentes y automatización científica que deja las tecnologías peligrosas para una decisión manual.","en":"Compatible older saves, persistent technology offers and research automation that leaves dangerous technologies for a manual decision.","pt":"Compatibilidade com partidas antigas, ofertas tecnológicas persistentes e automatização científica que deixa tecnologias perigosas para uma decisão manual.","fr":"Compatibilité avec les anciennes sauvegardes, offres technologiques persistantes et recherche automatique réservant les technologies dangereuses à une décision manuelle.","de":"Kompatible ältere Spielstände, beständige Technologieangebote und Forschungsautomatik mit manueller Entscheidung über gefährliche Technologien."},{"es":"Ventanas de mando amplias, gobernadores planetarios, órdenes de mercado automáticas, notificaciones e informes del modo segunda pantalla.","en":"Wide command windows, planetary governors, automatic market orders, notifications and second-screen reports.","pt":"Janelas de comando amplas, governadores planetários, ordens automáticas de mercado, notificações e relatórios de segundo ecrã.","fr":"Grandes fenêtres de commandement, gouverneurs planétaires, ordres de marché automatiques, notifications et rapports du mode second écran.","de":"Große Befehlsfenster, Planetengouverneure, automatische Marktaufträge, Benachrichtigungen und Berichte im Zweitbildschirmmodus."},{"es":"Red logística y cargueros automáticos, tres variantes visuales por tipo de planeta y universo original por defecto con los homenajes opcionales.","en":"Logistics network and automatic freighters, three visual variants per planet type and an original universe by default with optional tributes.","pt":"Rede logística e cargueiros automáticos, três variantes visuais por tipo de planeta e universo original por predefinição com homenagens opcionais.","fr":"Réseau logistique et cargos automatiques, trois variantes visuelles par type de planète et univers original par défaut avec hommages facultatifs.","de":"Logistiknetz und automatische Frachter, drei visuelle Varianten je Planetentyp und standardmäßig ein eigenes Universum mit optionalen Hommagen."}]},
@@ -2237,12 +2247,14 @@ const LEGEND_OPT={off:'Desactivados',on:'Activos'};
 const IRON_OPT={off:'Normal',on:'Modo hierro'};
 const SCENARIOS={
  guerra:{n:'Galaxia en guerra',col:'#ff6b5b',d:'Todos los imperios se conocen y están en guerra abierta desde el turno 1. Empiezas con flota de choque, Física 1 y +350 cr. Solo victorias militares.',
-  o:{size:'m',rivals:4,diff:'normal',crisis:'off',vic:{conq:true,dom:true,sci:false,dip:false,eco:false,score:false}}},
+  o:{size:'m',rivals:4,diff:'normal',crisis:'off',vic:{conq:true,score:false}}},
  bastion:{n:'Último bastión',col:'#f4c14e',d:'La Crisis Galáctica irrumpe en el turno 12. Empiezas con tu capital fortificada (Escudo planetario), Ingeniería 2, 2 cruceros, 2 fragatas y +500 cr.',
-  o:{size:'m',rivals:3,diff:'dificil',crisis:'on',vic:{conq:true,dom:true,sci:true,dip:true,eco:true,score:true}}},
- carrera:{n:'Carrera científica',col:'#a68bff',d:'Todos empiezan con Ciencia nivel 3, Centro de investigación y +600 cr. Compite por levantar antes la Puerta Estelar o liderar al turno 120.',
-  o:{size:'m',rivals:4,diff:'normal',crisis:'off',limit:120,vic:{conq:true,dom:false,sci:true,dip:false,eco:false,score:true}}}};
-const DEFVIC={conq:true,dom:true,sci:true,dip:true,eco:true,score:true};
+  o:{size:'m',rivals:3,diff:'dificil',crisis:'on',vic:{conq:true,score:true}}},
+ carrera:{n:'Carrera científica',col:'#a68bff',d:'Todos empiezan con Ciencia nivel 3, Centro de investigación y +600 cr. Compite por liderar la puntuación en el turno 120.',
+  o:{size:'m',rivals:4,diff:'normal',crisis:'off',limit:120,vic:{conq:true,score:true}}}};
+// solo dos formas de ganar: conquista (siempre) y puntos al llegar al límite de turnos (opcional)
+const DEFVIC={conq:true,score:true};
+const normVic=v=>({conq:true,score:!v||v.score!==false});
 const DEFOPT={size:'m',shape:'disco',lanes:'rutas',crisis:'on',legend:'off',iron:'off',scen:'',rivals:3,diff:'normal',seed:'',limit:200,vic:DEFVIC};
 const isIron=()=>!!(G&&G.opt&&G.opt.iron==='on');
 /* ---------- sistemas estelares: cada estrella tiene de 1 a 4 cuerpos en órbita ---------- */
@@ -2445,7 +2457,7 @@ function applyScenario(k,homes){
  for(const f of G.f)initScience(f);
  clearCaches()}
 function newGame(race,opt){
- opt=Object.assign({},DEFOPT,opt,{lanes:'rutas'});opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;opt.rivals=Math.max(1,Math.min(RACES.length-1,+opt.rivals||3));if(!opt.seed)opt.seed=newSeed();
+ opt=Object.assign({},DEFOPT,opt,{lanes:'rutas'});opt.vic=normVic(opt.vic);opt.limit=+opt.limit||200;opt.rivals=Math.max(1,Math.min(RACES.length-1,+opt.rivals||3));if(!opt.seed)opt.seed=newSeed();
  const sz=SIZES[opt.size]||SIZES.m;W=sz.w;H=sz.h;RNG=seeded(opt.seed+'|'+opt.size+'|'+opt.shape+'|'+opt.rivals);
  const gen=shapeGen(opt.shape,opt.rivals+1),spts=[];let tries=0,dmin=opt.shape==='cumulos'?92:104;
  while(spts.length<sz.ns&&tries<20000){tries++;if(tries%3000===0)dmin*=.92;let [x,y]=gen();x=Math.max(55,Math.min(W-55,x));y=Math.max(55,Math.min(H-55,y));if(spts.some(p=>Math.hypot(p.x-x,p.y-y)<dmin))continue;spts.push({x,y})}
@@ -2681,7 +2693,7 @@ function autoSpecFor(p){if(!p||isGas(p))return null;
  if(p.ptype==='continental'||p.ptype==='arido')return 'industrial';
  return null}
 function stepGovernors(){const f=G&&G.f[0];if(!f||!f.alive||isTuto())return{bld:0,prj:0};
- const wantGate=G.opt.vic.sci&&!f.gate&&techSum(0)>=TECH_MAX(),res=Math.max(f.govRes??300,wantGate?GATE.cr:0);
+ const res=f.govRes??300;
  const cols=G.planets.filter(p=>p.owner===0&&p.gov&&!isGas(p)).sort((a,b)=>stab(a)-stab(b)||b.pop-a.pop);
  let bld=0,prj=0;
  const W={minero:{mines:.55,fac:.95,labs:1.8},industrial:{mines:.95,fac:.55,labs:1.7},cientifico:{mines:1.1,fac:1,labs:.58},fortaleza:{mines:1,fac:1,labs:1.6},astillero:{mines:.8,fac:.85,labs:1.7}};
@@ -2902,11 +2914,9 @@ function ai(o){
    else if((p.feats||[]).includes('ruinas')||(p.feats||[]).includes('hogar')||(cnt('cientifico')<2&&p.labs>=6))p.spec='cientifico';
    else if(p.dOre>1200&&cnt('minero')<2)p.spec='minero';
    else if(p.fac>=12&&cnt('industrial')<2)p.spec='industrial'}}
- const wantGate=G.opt.vic.sci&&!f.gate&&techSum(o)>=TECH_MAX(),gp=wantGate?mine.filter(p=>p.yard).sort((a,b)=>b.ore-a.ore)[0]:null;
- if(gp&&f.cr>=GATE.cr&&oreAvail(gp)>=GATE.ore)startGate(o,gp);
- // si sobra dinero (y no está ahorrando para la Puerta Estelar), compra recursos en el mercado galáctico; si le faltan créditos y sobra mineral, exporta
+ // si sobra dinero, compra recursos en el mercado galáctico; si le faltan créditos y sobra mineral, exporta
  if(f.cr<240){const rp=mine.filter(p=>p.ore>850).sort((a,b)=>b.ore-a.ore)[0];if(rp)mktSell('ore',120,rp.id,o)}
- if(!wantGate||f.gate){
+ {
   if(f.cr>900&&(f.cry||0)<60)buyCry(o,Math.min(35,Math.floor((f.cr-800)/Math.max(1,mktPrice('cry',false)))));
   if(f.cr>1100&&(f.gas||0)<40)buyGas(o,Math.min(22,Math.floor((f.cr-950)/Math.max(1,mktPrice('gas',false)))));
   if(f.cr>1500&&(f.mo||0)<25)buyMo(o,Math.min(12,Math.floor((f.cr-1300)/Math.max(1,mktPrice('mo',false)))));
@@ -2915,8 +2925,7 @@ function ai(o){
  const cols=myS.filter(s=>s.type==='col'),cars=myS.filter(s=>s.type==='car'),free=G.planets.filter(p=>p.owner<0&&!isGas(p)&&!(sysOwner(p)>=0&&sysOwner(p)!==o));
  const colLim=pers==='expansionista'?4:3;
  let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
- // mientras ahorra para la Puerta Estelar solo construye naves con lo que le sobra
- for(const y of mine.filter(p=>p.yard&&(!wantGate||(p!==gp&&f.cr>GATE.cr+400)))){
+ for(const y of mine.filter(p=>p.yard)){
   if(cols.length<Math.min(colLim,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
   else if(mine.length>=2&&cars.length<Math.max(1,Math.floor(mine.length/4))&&f.cr>260&&mine.some(p=>p.ore>300)&&y.ore<180){const ca=buildShip(y,'car');if(ca){ca.auto=true;cars.push(ca)}}
   else if(G.turn>12&&nWar>=3&&nTro<Math.min(3,1+Math.floor(nWar/5))&&f.cr>T.tro.cr+60){if(buildShip(y,'tro'))nTro++}
@@ -2933,15 +2942,15 @@ function ai(o){
  if(f.cr>260)for(const p of mine.filter(p=>p.bio)){const bi=BIOS[p.bio],bad=Object.values(bi.b).every(v=>v<1)&&!(bi.st>0);
   if(bad&&p.bioSt==='con'&&canBio(p,'err')){bioAct(p,'err');break}if(canBio(p,'est')){bioAct(p,'est');break}if(!bad&&f.cr>500&&canBio(p,'apr')){bioAct(p,'apr');break}}
  if(f.cr>200)for(const p of mine.filter(p=>p.prim&&p.prim.st==='nat')){primAct(p,pers==='agresivo'?'exp':pers==='cientifico'?'pro':'int');break}
- if(!wantGate&&TL(o,'bio')>=TERRA_REQ&&f.cr>850){const tp=mine.find(p=>!p.terra&&needsTerra(p,o)&&(Math.abs(p.temp-RC(o).temp)>=20||(p.feats||[]).includes('toxica'))&&canTerra(p));if(tp)buildTerra(tp)}
- if(!wantGate&&f.cr>350){const ep=mine.find(p=>canExc(p));if(ep)startExc(ep)}
- if(!wantGate&&f.cr>520){const up=mine.find(p=>p.pop>=55&&(p.ub||[]).length<ubMax(p));
+ if(TL(o,'bio')>=TERRA_REQ&&f.cr>850){const tp=mine.find(p=>!p.terra&&needsTerra(p,o)&&(Math.abs(p.temp-RC(o).temp)>=20||(p.feats||[]).includes('toxica'))&&canTerra(p));if(tp)buildTerra(tp)}
+ if(f.cr>350){const ep=mine.find(p=>canExc(p));if(ep)startExc(ep)}
+ if(f.cr>520){const up=mine.find(p=>p.pop>=55&&(p.ub||[]).length<ubMax(p));
   if(up){const pref=up.spec==='cientifico'?['centro','arcologia','monumento']:up.spec==='astillero'||up.spec==='minero'||up.spec==='industrial'?['ascensor','bolsa','escudo']:up.spec==='fortaleza'?['escudo','ascensor','monumento']:pers==='cientifico'?['centro','arcologia','monumento']:pers==='mercader'?['bolsa','ascensor','arcologia']:pers==='agresivo'?['ascensor','escudo','monumento']:['bolsa','centro','arcologia','monumento'];
    const uk=pref.find(k=>canUb(up,k))||Object.keys(UBLD).find(k=>canUb(up,k));if(uk)buildUb(up,uk)}}
- if(!wantGate&&techSum(o)>=MEGA_REQ&&f.cr>1500){const mp=mine.find(p=>p.yard&&!p.mega&&!p.megaDone);if(mp){const mk=['recolector','megaast','matriz'].find(k=>canMega(mp,k));if(mk)startMega(mp,mk)}}
+ if(techSum(o)>=MEGA_REQ&&f.cr>1500){const mp=mine.find(p=>p.yard&&!p.mega&&!p.megaDone);if(mp){const mk=['recolector','megaast','matriz'].find(k=>canMega(mp,k));if(mk)startMega(mp,mk)}}
  const w=k=>k==='labs'?(pers==='cientifico'?1.35:2):k==='fac'?(pers==='mercader'?.78:1):1;
- const reserve=wantGate?GATE.cr:G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
- for(const p of mine){if(p===gp&&p.ore<GATE.ore)continue;let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
+ const reserve=G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
+ for(const p of mine){let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
   if(p.def<Math.min(capDef(p),G.turn/2)&&f.cr>80)buildStr(p,'def',2)}
  const taken=new Set(cols.filter(c=>c.goal!=null||c.dest!=null).map(c=>c.goal??c.dest));
  const sendToward=(s,tg)=>sendShipPath(s,tg.id);
@@ -2956,15 +2965,7 @@ function ai(o){
  for(const s of idle){const pl=P(s.at);if(pl.owner===o&&pl.yard&&f.cr>280&&upgradeDiff(s)>=2)upgradeShip(s,pl)}
  // almirantes
  if(f.cr>550&&war.length>=5&&admCount(o)<maxAdm(o)){const c=war.filter(s=>!s.adm).sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];if(c)recruitAdm(c,RC(o).pers==='agresivo'?'ofe':'ten')}
- const gates=G.f.filter(x=>x.alive&&x.gate&&hostile(o,x.id)).sort((a,b)=>a.gate.left-b.gate.left);
  const criShip=G.crisis&&G.crisis.active?G.ships.find(s=>s.type==='cri_q'&&s.at!=null):null;
- if(f.gate){const gp0=P(f.gate.p);for(const s of idle)if(s.at!==gp0.id){s.post='agr';sendToward(s,gp0)}return}
- if(gates.length&&idle.length>=2){const tg=P(gates[0].gate.p);for(const s of idle)if(s.at!==tg.id){s.post='agr';sendToward(s,tg)}else s.post='ase';
-  // con tropas, para poder ocupar el planeta de la Puerta y detenerla
-  const have=G.ships.filter(x=>x.owner===o&&T[x.type].troop&&(x.at===tg.id||x.goal===tg.id||x.dest===tg.id)).length;
-  for(const t of myS.filter(t=>T[t.type].troop&&t.dest==null&&t.at!=null&&t.at!==tg.id).sort((a,b)=>dst(a,tg)-dst(b,tg)).slice(0,Math.max(0,troopsNeed(tg)-have)))sendToward(t,tg);
-  if(f.cr>T.tro.cr+40&&have+myS.filter(t=>T[t.type].troop).length<troopsNeed(tg)){const y=nearest(tg,mine.filter(q=>canBuildHere(q)&&canAfford(q,shipCost(q,'tro'))));if(y)buildShip(y,'tro')}
-  return}
  if(criShip&&idle.length>=3){const tg=P(criShip.at);for(const s of idle)if(s.at!==tg.id){s.post='agr';sendToward(s,tg)}return}
  const foeAt=(p,r)=>G.ships.filter(x=>T[x.type].atk>0&&hostile(o,x.owner)&&(r?dst(x,p)<=r:x.at===p.id)).reduce((a,x)=>a+shSt(x).atk,0);
  const p_def=p=>p.def*2*(1+.12*TL(p.owner,'ing'))*pm(p,'def');
@@ -3229,6 +3230,8 @@ function initMeta(){
  if(!G.pirates)G.pirates={base:null,nextRaid:0,truce:0,slain:0,spawned:false};
  if(!G.chains)G.chains={active:null,done:{}};
  if(!G.opt.vic){G.opt.vic=Object.assign({},DEFVIC);G.opt.limit=Math.max(200,Math.ceil((G.turn+50)/50)*50)}
+ // 0.9.2: solo quedan conquista y puntos; la Puerta Estelar a medio construir devuelve sus créditos
+ G.opt.vic=normVic(G.opt.vic);for(const f of G.f)if(f.gate){f.cr+=3900;f.gate=null}
  if(!G.vic)G.vic={dip:0};
  if(!G.stats)G.stats={kills:0,conq:0,ev:0,mis:0};
  if(!G.missions){G.missions=[];fillMissions()}
@@ -3465,7 +3468,7 @@ function makePeace(i,mode='white'){const d=G.dip[i];d.state='paz';d.since=G.turn
  if(mode==='rep_win'){const cr=Math.min(peaceRepCr(i),Math.floor(G.f[i].cr+80)),cry=12;G.f[i].cr=Math.max(0,G.f[i].cr-cr);G.f[0].cr+=cr;G.f[0].cry=(G.f[0].cry||0)+cry;addMem(i,`Paz con reparaciones (${cr} cr)`, -5, 2);extra=` Cobras ${cr} cr y ${cry} cristal en reparaciones.`}
  else if(mode==='rep_buy'){const cr=peaceRepCr(i);G.f[0].cr=Math.max(0,G.f[0].cr-cr);G.f[i].cr+=cr;addMem(i,`Pagaste reparaciones de paz (${cr} cr)`,10,5);extra=` Pagas ${cr} cr de indemnización.`}
  else if(mode==='vas'){makeVassal(i,'peace');extra=' Se convierte en tu estado vasallo.'}
- else if(mode==='cede'){const tg=peaceCedeTarget(i);if(tg){tg.owner=0;OWNV++;tg.def=0;tg.spec=null;tg.terra=false;tg.exc=null;tg.mega=null;tg.queue=[];if(G.f[i].gate&&G.f[i].gate.p===tg.id)G.f[i].gate=null;const sa=staAt(tg);if(sa&&sa.owner===i)sa.owner=0;d.myClaim=null;addMem(i,`Cedieron ${tg.name} en la paz`,-15,0);extra=` Te ceden el sistema ${tg.name}.`;moment(`Obtienes ${tg.name} en el tratado de paz con ${empA(i)}.`,'g')}}
+ else if(mode==='cede'){const tg=peaceCedeTarget(i);if(tg){tg.owner=0;OWNV++;tg.def=0;tg.spec=null;tg.terra=false;tg.exc=null;tg.mega=null;tg.queue=[];const sa=staAt(tg);if(sa&&sa.owner===i)sa.owner=0;d.myClaim=null;addMem(i,`Cedieron ${tg.name} en la paz`,-15,0);extra=` Te ceden el sistema ${tg.name}.`;moment(`Obtienes ${tg.name} en el tratado de paz con ${empA(i)}.`,'g')}}
  else addMem(i,'Tratado de paz firmado',5,4);
  expelBorder(0,i);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.${extra}`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
 const peaceOk=i=>{const d=G.dip[i];return G.turn-d.since>=8&&(d.op>-30||ratio(i)<.8)};
@@ -3511,7 +3514,7 @@ function tradeSciBuy(i){if(!canBuySci(i))return false;const d=G.dip[i];G.f[0].cr
 const SPY_OPS={
  red:{n:'Red de espías',cr:120,coh:25,d:'Revela todos sus planetas y flotas durante 12 turnos.'},
  robo:{n:'Robar ciencia',cr:160,coh:35,d:'Obtiene 120–240 de investigación (más si va por delante). 25 % riesgo de ser descubierto.'},
- sabo:{n:'Sabotear defensas',cr:180,coh:40,d:'Destruye el 40 % de las defensas de su planeta más fortificado (o su Puerta Estelar). 35 % riesgo.'},
+ sabo:{n:'Sabotear defensas',cr:180,coh:40,d:'Destruye el 40 % de las defensas de su planeta más fortificado. 35 % riesgo.'},
  disc:{n:'Sembrar discordia',cr:150,coh:35,d:'Resta 35 de opinión entre este rival y otro imperio (puede romper alianzas o provocar guerras).'}};
 function canSpy(i,k){const op=SPY_OPS[k],d=G.dip[i];return !!(op&&d&&d.met&&G.f[i].alive&&G.f[0].cr>=op.cr&&(G.f[0].coh||0)>=op.coh&&(d.spyCd||0)<=G.turn)}
 function runSpyOp(i,k){if(!canSpy(i,k))return null;const op=SPY_OPS[k],d=G.dip[i];
@@ -3520,8 +3523,8 @@ function runSpyOp(i,k){if(!canSpy(i,k))return null;const op=SPY_OPS[k],d=G.dip[i
  if(k==='robo'){const diff=Math.max(0,techSum(i)-techSum(0)),gain=120+Math.min(120,diff*25);G.f[0].rp+=gain;
   const caught=Math.random()<.25;if(caught)d.op=Math.max(-100,d.op-20);
   const msg=`Espías roban +${gain} de investigación a ${emp(i)}${caught?' (descubiertos: −20 opinión)':''}.`;log(msg,caught?'r':'g');return msg}
- if(k==='sabo'){const ps=G.planets.filter(p=>p.owner===i);const gp=G.f[i].gate&&P(G.f[i].gate.p);
-  const tg=gp||ps.sort((a,b)=>b.def-a.def)[0];
+ if(k==='sabo'){const ps=G.planets.filter(p=>p.owner===i);
+  const tg=ps.sort((a,b)=>b.def-a.def)[0];
   if(!tg){const msg=`Sin objetivos que sabotear en ${emp(i)}.`;log(msg);return msg}
   const lost=Math.max(1,Math.ceil(tg.def*.4));tg.def=Math.max(0,tg.def-lost);
   const caught=Math.random()<.35;if(caught)d.op=Math.max(-100,d.op-25);
@@ -3832,15 +3835,8 @@ function checkMissions(){if(!G.missions)return;let done=false;
 
 /* ---------- victorias y puntuación ---------- */
 const VIC={
- conq:{n:'Conquista',v:'Victoria por conquista',d:'Elimina a todos los imperios rivales. Siempre activa.'},
- dom:{n:'Dominio',v:'Victoria por dominio',d:'Controla el 50 % de los planetas de la galaxia. Los rivales también pueden lograrla.'},
- sci:{n:'Científica',v:'Victoria científica',d:'Completa las tres ramas de ciencia y termina la Puerta Estelar en uno de tus astilleros (17 turnos). Los rivales intentarán detenerla.'},
- dip:{n:'Diplomática',v:'Victoria diplomática',d:'Mantén la paz, el comercio y una opinión amistosa con todos los imperios supervivientes durante 20 turnos seguidos.'},
- eco:{n:'Económica',v:'Victoria económica',d:'Acumula una gran reserva de créditos.'},
- score:{n:'Por puntos',v:'Victoria por puntos',d:'Ten la mejor puntuación al llegar al límite de turnos.'}};
-const GATE={cr:3900,ore:950,t:17},DIPT=20,DOMF=.5;
-const ecoGoal=()=>({s:8000,m:12000,l:16000,xl:22000})[G.opt.size]||12000;
-const domNeed=()=>Math.ceil(G.planets.filter(p=>!isGas(p)).length*DOMF);
+ conq:{n:'Conquista',v:'Victoria por conquista',d:'Elimina o somete como vasallos a todos los imperios rivales. Siempre activa.'},
+ score:{n:'Por puntos',v:'Victoria por puntos',d:'Ten la mejor puntuación de la galaxia al llegar al límite de turnos.'}};
 const techSum=o=>Object.values(G.f[o].tech).reduce((a,b)=>a+b,0);
 const nameOf=o=>o===0||(G.dip[o]&&G.dip[o].met)?empA(o):'un imperio desconocido';
 const NameOf=o=>{const s=nameOf(o);return s[0].toUpperCase()+s.slice(1)};
@@ -3855,38 +3851,20 @@ function baseScore(o){const f=G.f[o],ps=G.planets.filter(p=>p.owner===o);
  r.base=r.pl+r.pop+r.sci+r.fl+r.eco+r.rel+r.thr+r.mis;return r}
 function score(o){const r=baseScore(o);r.soc=Math.round(partnersOf(o).reduce((a,i)=>a+baseScore(i).base,0)*.1);r.vas=o===0?Math.round(vassals().reduce((a,i)=>a+baseScore(i).base,0)*VAS_SC):0;r.tot=r.base+r.soc+r.vas;return r}
 const ranking=()=>G.f.filter(f=>f.alive).map(f=>({o:f.id,s:score(f.id).tot})).sort((a,b)=>b.s-a.s);
-const dipCond=i=>{const d=G.dip[i];if(d.vas)return{met:true,paz:true,trade:true,op:true};return{met:d.met,paz:d.state==='paz',trade:d.trade,op:d.op>=50}};
-const dipOk=()=>{const r=rivals().filter(i=>G.f[i].alive);return r.length>0&&r.every(i=>Object.values(dipCond(i)).every(Boolean))};
-function startGate(o,p){const f=G.f[o];if(f.gate||techSum(o)<TECH_MAX()||!p.yard||p.owner!==o||f.cr<GATE.cr||oreAvail(p)<GATE.ore)return false;
- f.cr-=GATE.cr;spendOre(p,GATE.ore);f.gate={p:p.id,left:GATE.t};
- moment(o===0?`Comienzas la Puerta Estelar en ${p.name}.`:`${NameOf(o)} ${vb(o,'comienza','comienzan')} una Puerta Estelar en ${p.name}.`,o===0?'g':'r');
- if(o===0){log(`Comienza la construcción de la Puerta Estelar en ${p.name}. Se abrirá en ${GATE.t} turnos.`,'g',p.id);
-  for(const i of rivals()){const d=G.dip[i];if(!G.f[i].alive||!d.met)continue;d.op-=25;if(d.state==='paz'&&G.turn>d.truce&&((PERS[RC(i).pers].base<=5&&ratio(i)>.65)||d.op<-20))declare(i)}}
- else{seen(p);G.events.push({t:'Una Puerta Estelar rival',d:`Tus astrónomos detectan una estructura colosal en órbita de ${p.name}: ${nameOf(o)} ${vb(o,'está','están')} construyendo una Puerta Estelar. Si la termina, ${vb(o,'ganará','ganarán')} la partida.`,r:`Tienes ${GATE.t} turnos para conquistar ${p.name} y detener el proyecto.`});log(`${NameOf(o)} ${vb(o,'construye','construyen')} una Puerta Estelar en ${p.name}.`,'r',p.id);
-  for(const j of rivals())if(j!==o&&G.f[j].alive){const ad=getAid(o,j);if(ad&&ad.state!=='ali'){ad.op-=30;ad.state='war';ad.since=G.turn}}}
- return true}
 function endGame(win,k,o){G.over=win?'win':'lose';G.end={k,o,t:G.turn};moment(win?(VIC[k]?VIC[k].v:'Victoria')+'.':k==='fall'?'Tu imperio cae.':`Derrota: ${nameOf(o)} ${vb(o,'gana','ganan')} la partida.`,win?'g':'r');log(win?`${VIC[k]?VIC[k].v:'Victoria'}: ${empA(0)} ${vb(0,'triunfa','triunfan')}.`:k==='fall'?'Tu imperio ha caído.':`Derrota: ${nameOf(o)} ${vb(o,'gana','ganan')} la partida.`,win?'g':'r')}
 function checkVictory(){const V=G.opt.vic;
  if(!G.f[0].alive)return endGame(false,'fall',-1);
  if(G.endless)return; // tras ganar, el jugador sigue sin más condiciones de victoria
  if(G.f.slice(1).every(f=>!f.alive||isVas(f.id)))return endGame(true,'conq',0);
- for(const f of G.f){if(!f.gate)continue;const p=P(f.gate.p);
-  if(!f.alive||p.owner!==f.id){moment(f.id===0?`Pierdes la Puerta Estelar de ${p.name}.`:`Cae la Puerta Estelar de ${nameOf(f.id)}.`,f.id===0?'r':'g');log(f.id===0?`Has perdido ${p.name}: la Puerta Estelar queda abandonada.`:`La Puerta Estelar de ${nameOf(f.id)} en ${p.name} ha sido destruida.`,f.id===0?'r':'g',p.id);f.gate=null;continue}
-  // un asedio sobre el planeta de la Puerta detiene la obra mientras dure
-  if(besieged(p)){if(!f.gate.sg&&(f.id===0||G.known[p.id]))log(f.id===0?`¡${p.name} está bajo asedio! La Puerta Estelar no avanza hasta que lo liberes.`:`El asedio de ${p.name} detiene la Puerta Estelar de ${nameOf(f.id)}.`,f.id===0?'r':'g',p.id);f.gate.sg=1;continue}
-  f.gate.sg=0;if(--f.gate.left<=0)return endGame(f.id===0,'sci',f.id)}
- if(V.dom){const need=domNeed();for(const f of G.f)if(f.alive&&G.planets.filter(p=>p.owner===f.id).length>=need)return endGame(f.id===0,'dom',f.id)}
- if(V.eco&&G.f[0].cr>=ecoGoal())return endGame(true,'eco',0);
- if(V.dip){const was=G.vic.dip;G.vic.dip=dipOk()?was+1:0;if(was&&!G.vic.dip)log('Se rompe la armonía diplomática: el recuento de la victoria diplomática vuelve a cero.','r');if(G.vic.dip>=DIPT)return endGame(true,'dip',0)}
  if(V.score&&G.turn>G.opt.limit){const r=ranking();return endGame(r[0].o===0,'score',r[0].o)}}
 const endKind=()=>(G.end||{}).k||(G.over==='win'?'conq':'fall');
 function endText(){const w=G.over==='win',e=G.end||{},o=e.o,t=e.t||G.turn,me=empA(0),Me=EmpA(0);
  const nameOf=x=>empA(x),NameOf=x=>EmpA(x);
  switch(endKind()){
-  case 'conq':return `${Me} ${vb(0,'ha','han')} eliminado a ${G.f.length>2?'todos sus rivales':'su único rival'} en ${t} turnos. La galaxia entera responde ahora ante ti.`;
+  case 'conq':return `${Me} ${vb(0,'ha','han')} ${G.f.slice(1).some(f=>f.alive)?'sometido':'eliminado'} a ${G.f.length>2?'todos sus rivales':'su único rival'} en ${t} turnos. La galaxia entera responde ahora ante ti.`;
   case 'dom':return w?`${Me} ${vb(0,'controla','controlan')} ${G.planets.filter(p=>p.owner===0).length} de los ${G.planets.filter(p=>!isGas(p)).length} planetas habitables en el turno ${t}. Ningún imperio puede desafiar ya tu hegemonía.`:`${NameOf(o)} ${vb(o,'controla','controlan',1)} el 50 % de los planetas habitables en el turno ${t}. Tu imperio sobrevive, pero ya no decide su destino.`;
   case 'sci':return w?`La Puerta Estelar se abre en el turno ${t}. ${Me} ${vb(0,'da','dan')} el salto a otras galaxias y ${vb(0,'deja','dejan')} atrás a sus rivales.`:`${NameOf(o)} ${vb(o,'ha','han',1)} abierto su Puerta Estelar en el turno ${t} y ${vb(o,'ha','han',1)} dado el salto a otras galaxias. Tu imperio queda atrás.`;
-  case 'dip':return `Tras ${DIPT} turnos de paz, comercio y amistad, los imperios de la galaxia reconocen a ${me} como guía de una nueva federación.`;
+  case 'dip':return `Tras 20 turnos de paz, comercio y amistad, los imperios de la galaxia reconocen a ${me} como guía de una nueva federación.`;
   case 'eco':return `${Me} ${vb(0,'reúne','reúnen')} ${fmt(G.f[0].cr)} créditos en el turno ${t}. Su riqueza compra la lealtad de la galaxia entera.`;
   case 'score':{const r=ranking(),mine=(r.find(x=>x.o===0)||{s:0}).s;return w?`Al llegar el turno ${G.opt.limit}, ${me} ${vb(0,'tiene','tienen')} la mejor puntuación de la galaxia: ${fmt(mine)} puntos.`:`Al llegar el turno ${G.opt.limit}, ${nameOf(o)} te ${vb(o,'supera','superan',1)} en puntuación: ${fmt(r[0].s)} puntos contra tus ${fmt(mine)}.`}
   default:return `${Me} ${vb(0,'ha','han')} caído en el turno ${t}. Sus últimos mundos están en manos enemigas.`}}
@@ -4297,7 +4275,7 @@ function planetHTML(p){
   ast+=`<p class="note" style="margin:0 0 8px">Tienes <b>${rc('cr',fmt(fcr))}</b> y <b>${rc('ore',fmt(oreAvail(p)))}</b> disponibles (${fmt(p.ore)} locales). El mantenimiento solo se paga por las naves que superen tu capacidad naval (${navCap(0)}); las estaciones pagan siempre.</p>${(()=>{const tp=(G.f[0].tpls||[]);return `<h3>Tus plantillas</h3>${tp.length?`<div class="shl">${tp.map(t=>shipCard(p,t.h+'@'+t.id,q,qFull)).join('')}</div>`:'<p class="note">Aún no tienes plantillas de naves de guerra.</p>'}<div class="acts" style="margin:6px 0 4px"><button data-v="dsg">Abrir el diseñador de naves (${kn('dsg')})</button></div><h3>Diseños estándar</h3>`})()}<div class="shl">${BUILDABLE.map(id=>shipCard(p,id,q,qFull)).join('')}</div>`;
   if(p.lastShip&&unl(0,p.lastShip))ast+=`<div class="acts" style="margin-top:8px"><button data-a="qrep" ${qFull&&(!canBuildHere(p)||!canAfford(p,shipCost(p,p.lastShip)))?'disabled':''}>Repetir último (${escH(kName(0,p.lastShip))})</button>${q.length>1?'<button data-a="qclr">Vaciar cola</button>':''}</div>`;
   if(q.length)ast+=`<h3>Cola de construcción (${q.length}/8)</h3><div class="qlist">${q.map((k,i)=>{const c=shipCost(p,k);return `<div class="qi"><span><small style="color:var(--dim)">#${i+1}</small>${shipSvg(kType(k),col(0),18)}<b>${escH(kName(0,k))}</b> <small style="color:var(--dim)">${rc('cr',c.cr)}${rc('ore',c.ore)}${c.cry?rc('cry',c.cry):''}${c.gas?rc('gas',c.gas):''}${c.mo?rc('mo',c.mo):''}</small></span><button data-a="qdel" data-i="${i}" aria-label="Quitar de la cola">×</button></div>`}).join('')}</div>`}
- const mas=surfHTML(p)+excHTML(p)+terraHTML(p)+megaHTML(p)+gateHTML(p);
+ const mas=surfHTML(p)+excHTML(p)+terraHTML(p)+megaHTML(p);
  const tabs=[['res','Resumen',resumen],['edi','Edificios',edif],['ast','Astillero'+(p.queue&&p.queue.length?' ('+p.queue.length+')':''),ast],['mas','Más'+(mas?'':''),mas||'<p class="note">Este planeta no tiene superficie especial, ruinas ni proyectos disponibles ahora mismo. Los megaproyectos aparecen cuando tienes astillero y suficiente ciencia.</p>']];
  if(!tabs.some(t=>t[0]===plTab))plTab='res';
  return head+`<div class="tabs ptabs">${tabs.map(([k,n])=>`<button data-ptab="${k}" aria-pressed="${plTab===k}">${n}</button>`).join('')}</div>`+tabs.find(t=>t[0]===plTab)[2]}
@@ -4485,10 +4463,6 @@ function empHTML(){const f=G.f[0],mine=myP(),tot=k=>mine.reduce((a,p)=>a+p[k],0)
   <h3>Guía de gobernadores</h3>
   <div class="tech"><p class="note" style="margin:0">Un <b>Gobernador planetario</b> construye minas, fábricas, laboratorios, defensas y edificios únicos siguiendo la <b>especialización</b> de la colonia, despeja obstáculos, estudia biosferas provechosas e inicia excavaciones o terraformaciones cuando el tesoro supera tu <b>reserva protegida (${fmt(gRes)} cr)</b>.</p></div>
  </div></div>`}
-function gateHTML(p){if(!G.opt.vic.sci||!p.yard)return '';const f=G.f[0];
- if(f.gate)return f.gate.p===p.id?`<h3>Puerta Estelar</h3><p class="res">En construcción: se abrirá en ${f.gate.left} turno${f.gate.left>1?'s':''}. Si pierdes ${p.name}, se pierde el proyecto.</p>`:'';
- const lv=techSum(0),ok=lv>=TECH_MAX();
- return `<h3>Puerta Estelar · victoria científica</h3><div class="tile"><b>Megaproyecto: Puerta Estelar</b><small>${ok?`${costH(GATE)} · ${GATE.t} turnos. Al terminarla ganas la partida, pero los rivales lo sabrán.`:`Requiere completar las tres ramas de ciencia (${lv}/${TECH_MAX()} niveles).`}</small><div class="btns"><button data-a="gate" ${ok&&canAfford(p,GATE)?'':'disabled'}>Iniciar la construcción</button></div></div>`}
 function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)),me=score(0),riv=rivals().filter(i=>G.f[i].alive);
  const meter=(v,g)=>`<div class="meter"><i style="width:${Math.min(100,v/g*100)}%"></i></div>`;
  const bestBy=fn=>riv.map(i=>({i,v:fn(i)})).sort((a,b)=>b.v-a.v)[0];
@@ -4498,16 +4472,9 @@ function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)
  <p class="note">10 por planeta, 1 por cada 10k habitantes, 18 por nivel de ciencia, la fuerza de tu flota, la mitad de tus ingresos por turno, 40 por reliquia, 10 por nave de la Crisis o leviatán abatido, el 10 % de la puntuación de tus socios, el 25 % de la de tus vasallos y 5 por objetivo cumplido.</p>`;
  const cards=[];
  const card=(k,body)=>`<div class="tech"><div class="th"><b>${VIC[k].n}</b></div><p class="note" style="margin:2px 0 8px">${VIC[k].d}</p>${body}</div>`;
- if(V.conq){const n=G.f.length-1,el=n-riv.length;cards.push(card('conq',`<div class="ml"><span>Rivales eliminados</span><span>${el} de ${n}</span></div>${meter(el,n)}`))}
- if(V.dom){const need=domNeed(),pc=o=>G.planets.filter(p=>p.owner===o).length,mine=pc(0),b=bestBy(pc);cards.push(card('dom',`<div class="ml"><span>Tus planetas</span><span>${mine} de ${need}</span></div>${meter(mine,need)}${b?`<p class="note${b.v>=need*.75?' bad':''}">Rival más extendido: ${nameOf(b.i)}, con ${b.v} planetas.</p>`:''}`))}
- if(V.sci){const f=G.f[0],lv=techSum(0),b=bestBy(techSum),rg=riv.filter(i=>G.f[i].gate);
-  cards.push(card('sci',`${f.gate?`<p class="res">Tu Puerta Estelar en ${P(f.gate.p).name} se abrirá en ${f.gate.left} turno${f.gate.left>1?'s':''}.</p>`:`<div class="ml"><span>Niveles de ciencia</span><span>${lv} de ${TECH_MAX()}</span></div>${meter(lv,TECH_MAX())}${lv>=TECH_MAX()?'<p class="note good">Ya puedes iniciar la Puerta Estelar en cualquiera de tus astilleros.</p>':''}`}
-  ${rg.map(i=>`<p class="note bad">${NameOf(i)} construye una Puerta Estelar en ${P(G.f[i].gate.p).name}: se abrirá en ${G.f[i].gate.left} turnos.</p>`).join('')}${b&&!rg.length?`<p class="note">Rival más avanzado: ${nameOf(b.i)}, con ${b.v} niveles.</p>`:''}`))}
- if(V.dip){const yes=(c,t)=>`<span class="${c?'good':'bad'}">${c?'✓':'✗'} ${t}</span>`;
-  cards.push(card('dip',`<div class="ml"><span>Turnos de armonía</span><span>${G.vic.dip} de ${DIPT}</span></div>${meter(G.vic.dip,DIPT)}<p class="note">La opinión tiende a volver a su nivel natural: el comercio y los regalos la mantienen alta.</p><div class="list" style="margin-top:8px">${riv.map(i=>{const c=dipCond(i);return `<div class="dipc"><b>${G.dip[i].met?RC(i).emp:'Imperio desconocido'}</b><small>${yes(c.met,'contacto')} ${yes(c.paz,'paz')} ${yes(c.trade,'comercio')} ${yes(c.op,'opinión amistosa')}</small></div>`}).join('')}</div>`))}
- if(V.eco){const g=ecoGoal(),c=G.f[0].cr;cards.push(card('eco',`<div class="ml"><span>Créditos acumulados</span><span>${fmt(c)} de ${fmt(g)}</span></div>${meter(c,g)}`))}
+ if(V.conq){const n=G.f.length-1,el=n-riv.filter(i=>!isVas(i)).length;cards.push(card('conq',`<div class="ml"><span>${tr('Rivales eliminados o sometidos')}</span><span>${el} de ${n}</span></div>${meter(el,n)}`))}
  if(V.score){const i=r.findIndex(x=>x.o===0);cards.push(card('score',`<div class="ml"><span>Tu puesto</span><span>${i+1}.º de ${r.length}</span></div>${meter(G.turn,G.opt.limit)}<p class="note">${i===0?'Vas en cabeza.':`Te faltan ${fmt(r[0].s-r[i].s)} puntos para alcanzar a ${nameOf(r[0].o)}.`}</p>`))}
- return `<div class="cmd2w"><div>${left}</div><div><h3 style="margin-top:0">Formas de ganar activas</h3><div style="display:grid;gap:8px">${cards.join('')}</div></div></div>`}
+ return `<div class="cmd2w"><div>${left}</div><div><h3 style="margin-top:0">Formas de ganar</h3><div style="display:grid;gap:8px">${cards.join('')}</div></div></div>`}
 function scienceEffect(c){return c.effect==='admin'?`+${Math.round(c.bonus*200)} ${tr('Capacidad administrativa')}`:`${c.effect==='ship'?'−':'+'}${Math.round(c.bonus*100)} % ${tr(BL[c.effect]||c.effect)}`}
 function scienceIcon(c){const n=c.track+3;return `<svg class="sci-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" opacity=".4"/><path d="${Array.from({length:n},(_,i)=>{const a=i*Math.PI*2/n;return(i?'L':'M')+(24+15*Math.cos(a)).toFixed(2)+' '+(24+15*Math.sin(a)).toFixed(2)}).join(' ')}Z" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(16 14)" fill="none" stroke="currentColor" stroke-width="1.3">${ICON[c.branch]}</g><rect x="31" y="30" width="13" height="14" rx="3" fill="#071725"/><text x="37" y="41" text-anchor="middle" fill="currentColor" font-size="11">${c.era}</text></svg>`}
 function sciHTML(){const f=G.f[0],s=f.science,rates=scienceProduction(0),sp=empireSprawl(0);
@@ -4732,7 +4699,6 @@ function logHTML(){const bs=(G.battles||[]).slice(0,6);
   for(const p of myP().filter(x=>x.mega))sits.push(`<div class="sit"><div><b style="color:${MEGAS[p.mega.k].col}">${MEGAS[p.mega.k].n} (${p.name})</b><small>Faltan ${p.mega.left} t para completar</small></div><button data-sp="${p.id}">Ver</button></div>`);
   for(const p of myP().filter(x=>stab(x)<40))sits.push(`<div class="sit"><div><b class="bad">Estabilidad baja en ${p.name} (${stab(p)} %)</b><small>Baja impuestos, refuerza defensas o activa Ley Marcial</small></div><button data-sp="${p.id}">Ver</button></div>`);
   for(const p of myP().filter(x=>x.terra)){const rate=hasAsc(0,'biologica')?10:5;sits.push(`<div class="sit"><div><b>Terraformando ${p.name}</b><small>${p.temp}° → ${RC(0).temp}° (~${Math.max(1,Math.ceil(Math.abs(RC(0).temp-p.temp)/rate))} t)</small></div><button data-sp="${p.id}">Ver</button></div>`)}
-  for(const f of G.f.filter(x=>x.alive&&x.gate))sits.push(`<div class="sit"><div><b>Puerta Estelar (${f.id===0?'tuya':nameOf(f.id)})</b><small>${P(f.gate.p).name} · ${f.gate.left} t restantes</small></div><button data-p="${f.gate.p}">Ver</button></div>`);
   const pb=G.ships.find(s=>s.type==='pbase');
   if(pb&&pb.at!=null)sits.push(`<div class="sit"><div><b style="color:${col(PIR)}">Base pirata en ${P(pb.at).name}</b><small>Botín al destruirla: 400 cr y 100 ciencia</small></div><button data-p="${pb.at}">Ver</button></div>`);
   const mons=G.ships.filter(s=>s.type==='mon');
@@ -4781,8 +4747,6 @@ function getAlerts(){const f=G.f[0],a=[];
  if(G.market&&G.market.offer)a.push({k:'mkt',t:`Mercado: ${G.market.offer.n} (${G.market.offer.left} t)`,c:'r',i:'star'});
  const col_=myS().filter(s=>s.at!=null&&s.cargo.pop>0&&P(s.at).owner<0&&!isGas(P(s.at)));if(col_.length)a.push({k:'col',t:`Puedes colonizar ${P(col_[0].at).name}`,c:'r',i:'pl',list:col_});
  const id=idleList();if(id.length)a.push({k:'idle',t:`${id.length} nave${id.length>1?'s':''} sin órdenes`,i:'ship',list:id});
- const rg=G.f.filter(x=>x.id&&x.alive&&x.gate);if(rg.length)a.unshift({k:'gate',t:`Puerta Estelar rival: se abre en ${Math.min(...rg.map(x=>x.gate.left))} t`,c:'b',i:'gate',list:rg.map(x=>P(x.gate.p))});
- if(f.gate)a.push({k:'mygate',t:`Tu Puerta Estelar: ${f.gate.left} t`,c:'r',i:'gate',list:[P(f.gate.p)]});
  if(G.crisis&&G.crisis.active&&G.crisis.p!=null)a.unshift({k:'cri',t:`CRISIS activa: Nexo en ${P(G.crisis.p).name}`,c:'b',i:'warn',list:[P(G.crisis.p)]});
  const uns=myP().filter(p=>stab(p)<30);if(uns.length)a.push({k:'stab',t:`Inestabilidad en ${uns[0].name}${uns.length>1?' y '+(uns.length-1)+' más':''}`,c:'b',i:'warn',list:uns});
  const y=myP().filter(p=>canBuildHere(p)&&!(p.queue&&p.queue.length)&&(!p.gov||p.spec==='astillero')&&canAfford(p,shipCost(p,'exp')));if(y.length)a.push({k:'yard',t:`${y.length} astillero${y.length>1?'s':''} libre${y.length>1?'s':''}`,i:'flag',list:y});
@@ -4883,7 +4847,6 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'gocon':view='dip';dipTab='con';break;
   case 'stats':openStats();return;
   case 'find':openFind();return;
-  case 'gate':if(p&&p.owner===0&&startGate(0,p)){playSfx('alert');fillMissions()}break;
   case 'ctxmove':closeCtx();if(mv.length){orderMove(mv,+d.id);playSfx('click')}break;
   case 'cancel':for(const x of mv){x.auto=false;x.route=null;x.goal=null;x.dest=null;x.cap=null}break;
   case 'undomove':undoMove();return;
@@ -5092,7 +5055,6 @@ function drawGal(){const tn=lens==='trade'?tradeNet(0):null;
   let tag=null,tc=null;
   if(G.crisis&&G.crisis.active&&G.crisis.p!=null&&P(G.crisis.p).sys===S.id){tag='Nexo de la Crisis';tc=col(CRI)}
   else if(G.pirates&&G.pirates.base!=null&&P(G.pirates.base).sys===S.id&&G.known[G.pirates.base]&&G.ships.some(s=>s.type==='pbase'&&s.at===G.pirates.base)){tag='Base pirata';tc=col(PIR)}
-  else{const gt=G.f.find(f=>f.gate&&P(f.gate.p).sys===S.id&&(f.id===0||G.known[f.gate.p]));if(gt){tag='Puerta Estelar · '+gt.gate.left+' t';tc='#f4c14e'}}
   if(tag){ctx.font='700 11px "IBM Plex Sans",sans-serif';label(tag,x,y-r-16,tc)}
   if(selHere||isHov)selMarks(x,y,r+16,selHere);
   if((cam.z>.5&&(UOPT.labels==='todas'||v.o>=0))||v.mine||selHere||isHov){ctx.font=(selHere?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(lt,x,y+r+24,lc)}}}
@@ -5371,7 +5333,6 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
    if(fc){ctx.strokeStyle=fc;ctx.lineWidth=2.5;if(hf.length&&!kf.length&&wp==null)ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.stroke();ctx.setLineDash([]);lc=fc;
     if(kf.length)lt+=' · '+PFEATS[badF||kf[0]].n+(kf.length>1?' +':'');else if(wp!=null)lt+=' · gusano';else if(hf.length)lt+=' · ?'}else lc='rgba(145,155,180,.55)'}
   else{if(!gas&&p.dOre>0){const w=1+Math.min(6,p.dOre/350);ctx.strokeStyle=RESC.ore;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r+3+w/2,0,7);ctx.stroke()}lc='rgba(220,228,245,.85)'}
-  const gt=G.f.find(f=>f.gate&&f.gate.p===p.id);if(gt&&(gt.id===0||G.known[p.id])){ctx.strokeStyle='#f4c14e';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.arc(x,y,r+15,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11px "IBM Plex Sans",sans-serif';label('Puerta Estelar · '+gt.gate.left+' t',x,y-r-20,'#f4c14e')}
   if(G.pirates&&G.pirates.base===p.id&&G.ships.some(s=>s.type==='pbase'&&s.at===p.id)&&G.known[p.id]){ctx.strokeStyle=col(PIR);ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(x,y,r+14,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11px "IBM Plex Sans",sans-serif';label('Base pirata',x,y-r-19,col(PIR))}
   if(G.crisis&&G.crisis.active&&G.crisis.p===p.id){ctx.strokeStyle=col(CRI);ctx.lineWidth=2.5;ctx.setLineDash([6,3]);ctx.beginPath();ctx.arc(x,y,r+16,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11.5px "IBM Plex Sans",sans-serif';label('Nexo de la Crisis',x,y-r-21,col(CRI))}
   if(o>=0&&(o===0||inR.has(p.id))&&besieged(p)){ctx.strokeStyle='#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([2,4]);ctx.beginPath();ctx.arc(x,y,r+8,0,7);ctx.stroke();ctx.setLineDash([])}
@@ -5570,7 +5531,7 @@ const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[
  ['iron','Guardado',Object.entries(IRON_OPT).map(([k,v])=>[k,v,k==='on'?'un solo guardado, sin deshacer':''])],
  ['rivals','Imperios rivales',[1,2,3,4,5,6,7].map(n=>[n,String(n)])],
  ['diff','Dificultad',Object.entries(DIFF).map(([k,v])=>[k,v.n])]];
-opt.vic=Object.assign({},DEFVIC,opt.vic,{conq:true});opt.limit=+opt.limit||200;
+opt.vic=normVic(opt.vic);opt.limit=+opt.limit||200;
 const CUST_COLS=['#4fd8ef','#ff6b5b','#f4c14e','#7be08f','#a68bff','#ff8fd0','#ff9340','#efe6cf'];
 const CUST_TRAITS=[
  {id:'atk+',k:'atk',v:1.18,c:2,l:'+18 % ataque (2 pts)'},
@@ -5608,8 +5569,7 @@ function renderSetup(){renderRaces();renderIdentitySetup();
  $('#scens').innerHTML=`<button class="scen" data-scen="" aria-pressed="${!opt.scen}" style="--sc:var(--ac)"><b>Partida libre</b><small>Configura la galaxia, los rivales y las reglas a tu gusto desde el turno 1.</small></button>`+
   Object.entries(SCENARIOS).map(([k,v])=>`<button class="scen" data-scen="${k}" aria-pressed="${opt.scen===k}" style="--sc:${v.col}"><b>${v.n}</b><small>${v.d}</small></button>`).join('');
  $('#opts').innerHTML=OPTS.map(([k,n,vs])=>`<div class="og"><h3>${n}</h3><div class="seg" role="group" aria-label="${n}">${vs.map(([v,l,sub])=>`<button data-o="${k}" data-v="${v}" aria-pressed="${String(opt[k])===String(v)}">${l}${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>${k==='diff'?`<p class="note">${DIFF[opt.diff].d}</p>`:''}</div>`).join('');
- $('#vics').innerHTML=Object.entries(VIC).map(([k,v])=>`<button class="vt" data-vic="${k}" aria-pressed="${!!opt.vic[k]}" ${k==='conq'?'disabled':''}><b>${v.n}</b><small>${k==='eco'?`Acumula ${fmt(({s:8000,m:12000,l:16000})[opt.size])} créditos (según el tamaño de la galaxia).`:v.d}</small></button>`).join('')+
-  (opt.vic.score?`<div class="og"><h3>Límite de turnos</h3><div class="seg" role="group" aria-label="Límite de turnos">${[100,200,300].map(n=>`<button data-o="limit" data-v="${n}" aria-pressed="${opt.limit===n}">${n} turnos</button>`).join('')}</div></div>`:'');
+ $('#vics').innerHTML=`<p class="note vfull">${tr('Ganas por conquista al eliminar o someter a todos los rivales. Si hay límite de turnos, al llegar a él gana el imperio con más puntos.')}</p><div class="og"><h3>Límite de turnos</h3><div class="seg" role="group" aria-label="Límite de turnos">${[100,200,300,400].map(n=>`<button data-o="limit" data-v="${n}" aria-pressed="${opt.vic.score&&opt.limit===n}">${n} turnos</button>`).join('')}<button data-o="limit" data-v="0" aria-pressed="${!opt.vic.score}">Sin límite<small>solo conquista</small></button></div></div>`;
  $('#setwarn').hidden=!(G&&!G.over)}
 
 let identityDraft=null;
@@ -5638,9 +5598,9 @@ $('#customb').addEventListener('click',e=>{const cc=e.target.closest('[data-cc]'
  const ct=e.target.closest('[data-ct]');if(ct){const id=ct.dataset.ct,tr=CUST_TRAITS.find(x=>x.id===id);if(cust.ts.includes(id))cust.ts=cust.ts.filter(x=>x!==id);else{cust.ts=cust.ts.filter(x=>CUST_TRAITS.find(y=>y.id===x)?.k!==tr.k);cust.ts.push(id)}renderCustom()}});
 $('#customb').addEventListener('input',e=>{if(e.target.id==='cn')cust.n=e.target.value;else if(e.target.id==='ce')cust.emp=e.target.value;else if(e.target.id==='ctemp'){cust.temp=+e.target.value;const el=$('#ctempl');if(el)el.textContent=`${cust.temp}° (${climate(cust.temp)})`}});
 $('#scens').addEventListener('click',e=>{const b=e.target.closest('[data-scen]');if(!b)return;const k=b.dataset.scen;opt.scen=k;
- if(k&&SCENARIOS[k]){const so=SCENARIOS[k].o;Object.assign(opt,so);if(so.vic)opt.vic=Object.assign({},DEFVIC,so.vic,{conq:true})}renderSetup()});
+ if(k&&SCENARIOS[k]){const so=SCENARIOS[k].o;Object.assign(opt,so);opt.vic=normVic(so.vic)}renderSetup()});
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;opt[k]=k==='rivals'?+b.dataset.v:b.dataset.v;renderSetup()});
-$('#vics').addEventListener('click',e=>{const b=e.target.closest('[data-vic]');if(b){opt.vic[b.dataset.vic]=!opt.vic[b.dataset.vic];renderSetup();return}const l=e.target.closest('[data-o=limit]');if(l){opt.limit=+l.dataset.v;renderSetup()}});
+$('#vics').addEventListener('click',e=>{const l=e.target.closest('[data-o=limit]');if(l){const n=+l.dataset.v;opt.vic.score=n>0;if(n)opt.limit=n;renderSetup()}});
 $('#seedr').onclick=()=>{$('#seedi').value=newSeed()};
 $('#bfound').onclick=()=>{const first=!G;if(pickRace==='custom'&&custPts()<0)return;opt.seed=$('#seedi').value.trim().toUpperCase().slice(0,16);try{localStorage.setItem(OPTKEY,JSON.stringify(Object.assign({},opt,{seed:''})))}catch(e){}
  const runOpt=pickRace==='custom'?Object.assign({},opt,{custom:buildCustomRace()}):opt;
@@ -5751,7 +5711,7 @@ const WEEKLY=[
  {n:'Rutas estrechas',d:'Rutas estelares y tres rivales difíciles.',o:{lanes:'rutas',diff:'dificil',rivals:3}},
  {n:'Arcas vacías',d:'Empiezas con la mitad de créditos y cuatro rivales.',o:{rivals:4},fx:()=>{G.f[0].cr=Math.round(G.f[0].cr/2)}},
  {n:'Anillo de fuego',d:'Galaxia en anillo con dos rivales brutales.',o:{shape:'anillo',diff:'brutal',rivals:2}},
- {n:'Tiempos de hierro',d:'Sin Crisis; solo se gana por conquista, dominio o puntos.',o:{crisis:'off',rivals:4,vic:{conq:true,dom:true,sci:false,dip:false,eco:false,score:true}}},
+ {n:'Tiempos de hierro',d:'Sin Crisis y con cuatro rivales.',o:{crisis:'off',rivals:4}},
  {n:'Contrarreloj',d:'La partida termina en el turno 120.',o:{limit:120,rivals:4}},
  {n:'Cúmulos',d:'Galaxia en cúmulos con rutas estelares.',o:{shape:'cumulos',lanes:'rutas',rivals:4}}];
 function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
@@ -5835,7 +5795,7 @@ $('#ttut').onclick=startTutorial;$('#ttuto').onclick=()=>{$('#help').hidden=true
 
 /* ---------- avance automático ---------- */
 const AUTOKEY='imperios-vacio-auto',ASPD=[[2000,'1×'],[1000,'2×'],[500,'4×']];
-const APAUSE={comb:['Combates en los que participas',1],thr:['Naves enemigas cerca de tus planetas',1],idle:['Naves que se quedan sin órdenes',1],col:['Un planeta listo para colonizar',1],res:['Hay que elegir investigación',1],gate:['Puertas Estelares',1],yard:['Astilleros libres',0]};
+const APAUSE={comb:['Combates en los que participas',1],thr:['Naves enemigas cerca de tus planetas',1],idle:['Naves que se quedan sin órdenes',1],col:['Un planeta listo para colonizar',1],res:['Hay que elegir investigación',1],yard:['Astilleros libres',0]};
 const auto={on:false,spd:0,p:{}};
 try{const d=JSON.parse(localStorage.getItem(AUTOKEY));if(d){auto.spd=d.spd|0;auto.p=d.p||{}}}catch(e){}
 auto.spd=Math.min(ASPD.length-1,Math.max(0,auto.spd));for(const k in APAUSE)if(typeof auto.p[k]!=='boolean')auto.p[k]=!!APAUSE[k][1];
@@ -5883,7 +5843,7 @@ function nextTurn(){if(!G||G.over)return;if(evActive){setEvFold(false);return}co
  const fight=auto.p.comb&&fresh.find(l=>/^Batalla en /.test(l.m));
  if(fight){setAuto(false,fight.m.replace(/\.$/,''));return}
  const now=alertSnap(),al=getAlerts();
- for(const k in now){const pk=k==='mygate'?'gate':k;if(!auto.p[pk])continue;const old=autoSnap[k];
+ for(const k in now){const pk=k;if(!auto.p[pk])continue;const old=autoSnap[k];
   if(!old||[...now[k]].some(x=>!old.has(x))){setAuto(false,al.find(a=>a.k===k).t,k);return}}
  autoSnap=now;schedule()}
 $('#autob').onclick=()=>setAuto(!auto.on);
@@ -5894,7 +5854,7 @@ function renderAutoOpts(){const isWork=!auto.p.idle&&!auto.p.col&&!auto.p.yard&&
  $('#autov').innerHTML=ASPD.map(([ms,n],i)=>`<button data-as="${i}" aria-pressed="${auto.spd===i}">${n} <small>${String(ms/1000).replace('.',',')} s</small></button>`).join('')}
 $('#autoo').onclick=()=>{renderAutoOpts();$('#autoc').hidden=false};
 $('#autoc').addEventListener('click',e=>{const pr=e.target.closest('[data-apreset]');
- if(pr){const w=pr.dataset.apreset==='work';Object.assign(auto.p,{comb:true,thr:true,res:true,gate:true,idle:!w,col:!w,yard:false});saveAuto();renderAutoOpts();return}
+ if(pr){const w=pr.dataset.apreset==='work';Object.assign(auto.p,{comb:true,thr:true,res:true,idle:!w,col:!w,yard:false});saveAuto();renderAutoOpts();return}
  const b=e.target.closest('[data-ap]');if(b){auto.p[b.dataset.ap]=!auto.p[b.dataset.ap];saveAuto();renderAutoOpts();return}
  const s=e.target.closest('[data-as]');if(s){auto.spd=+s.dataset.as;saveAuto();renderAutoOpts();renderAuto();if(auto.on)schedule()}});
 // las naves se deslizan desde donde estaban hasta su nueva posición
@@ -5949,13 +5909,11 @@ function openFind(){if(!G)return;setAuto(false);findFilter='all';$('#findc').hid
 function renderFind(q){const s=String(q||'').trim().toLowerCase(),res=[];
  if(findFilter!=='ship')for(const p of G.planets){const kn=p.owner===0||!!G.known[p.id];if(!kn&&!sysKnown(p.sys))continue;
   const isLeg=kn&&typeof LEG_FEATS!=='undefined'&&(p.feats||[]).some(fk=>LEG_FEATS.has(fk));
-  const hasGate=kn&&G.f.some(f=>f.alive&&f.gate&&f.gate.p===p.id);
   if(findFilter==='leg'&&!isLeg)continue;
-  if(findFilter==='gate'&&!hasGate)continue;
   if(findFilter==='my'&&p.owner!==0)continue;
-  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',isLeg?'legendario':'',hasGate?'puerta estelar':'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:''].join(' ').toLowerCase();
-  if(!s||tags.includes(s)){const sub=(isLeg?'★ Legendario · ':'')+(hasGate?'Puerta Estelar · ':'')+(!kn?'Sin explorar':p.owner===0?`${PTYPES[p.ptype].n} · tuyo · ${fmt(p.pop)}k`:p.owner>0?`${PTYPES[p.ptype].n} · ${emp(p.owner)}`:`${PTYPES[p.ptype].n} · ${isGas(p)?'gas':Math.round(hab(p,0)*100)+'% hab.'}`);
-   res.push({k:'p',id:p.id,o:kn?p.owner:-1,name:p.name,sub,pri:hasGate?-1:isLeg?-.5:p.owner===0?0:kn?1:2})}}
+  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',isLeg?'legendario':'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:''].join(' ').toLowerCase();
+  if(!s||tags.includes(s)){const sub=(isLeg?'★ Legendario · ':'')+(!kn?'Sin explorar':p.owner===0?`${PTYPES[p.ptype].n} · tuyo · ${fmt(p.pop)}k`:p.owner>0?`${PTYPES[p.ptype].n} · ${emp(p.owner)}`:`${PTYPES[p.ptype].n} · ${isGas(p)?'gas':Math.round(hab(p,0)*100)+'% hab.'}`);
+   res.push({k:'p',id:p.id,o:kn?p.owner:-1,name:p.name,sub,pri:isLeg?-.5:p.owner===0?0:kn?1:2})}}
  if(findFilter==='all'||findFilter==='ship')for(const sh of myS()){const tags=(sh.name+' '+T[sh.type].n+(sh.at!=null?' '+P(sh.at).name:'')).toLowerCase();
   if(!s||tags.includes(s))res.push({k:'s',id:sh.id,o:0,type:sh.type,name:sh.name,sub:`${T[sh.type].n} · ${sh.at!=null?P(sh.at).name:'en vuelo'}`,pri:0.5})}
  res.sort((a,b)=>a.pri-b.pri||a.name.localeCompare(b.name,'es'));
