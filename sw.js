@@ -1,7 +1,7 @@
 // Service worker de Imperios del Vacío: guarda el juego para jugar sin conexión.
 // La página (index.html) se pide primero a la red y solo usa la copia guardada si no hay conexión, así las versiones nuevas se ven al recargar.
 // El resto de archivos se sirven de la copia guardada y se actualizan en segundo plano.
-const CACHE = 'imperios-v3';
+const CACHE = 'imperios-v6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './iconos/icono-192.png', './iconos/icono-512.png', './iconos/icono-maskable-512.png', './iconos/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -9,7 +9,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('imperios-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true }).then(hit => {
-    const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r }).catch(() => hit);
+    const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r }).catch(() => hit || Response.error());
     return hit || net;
   })));
 });

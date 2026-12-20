@@ -21,11 +21,17 @@ def load_art():
         art[stem] = f'data:{mime};base64,{b64}'
     return art
 
-s = open('src/shell.html', encoding='utf-8').read()
+def read_text(path):
+    with open(path, encoding='utf-8') as fp:
+        return fp.read()
+
+ui_files = ['ui-base.js', 'ui-paneles.js', 'ui-acciones.js', 'ui-mapa.js', 'ui-inicio.js']
+s = read_text('src/shell.html')
 art_js = 'const ART=' + json.dumps(load_art(), separators=(',', ':')) + ';'
 s = s.replace('/*ART*/', art_js)
-s = s.replace('/*LOGIC*/', open('src/i18n.js', encoding='utf-8').read() + '\n' + open('src/parches.js', encoding='utf-8').read() + '\n/*LOGIC*/')
-for k, f in [('/*LOGIC*/', 'src/logic.js'), ('/*META*/', 'src/meta.js'), ('/*UI*/', 'src/ui.js')]:
-    s = s.replace(k, open(f, encoding='utf-8').read())
-open('index.html', 'w', encoding='utf-8').write(s)
+s = s.replace('/*LOGIC*/', read_text('src/i18n.js') + '\n' + read_text('src/parches.js') + '\n' + read_text('src/logic.js'))
+s = s.replace('/*META*/', read_text('src/meta.js'))
+s = s.replace('/*UI*/', '\n'.join(read_text('src/' + f) for f in ui_files))
+with open('index.html', 'w', encoding='utf-8') as fp:
+    fp.write(s)
 print(f'index.html generado ({os.path.getsize("index.html") // 1024} KB)')

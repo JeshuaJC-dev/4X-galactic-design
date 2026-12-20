@@ -1,0 +1,42 @@
+name: Verificar juego
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+jobs:
+  pruebas:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Comprobar compilación
+        run: |
+          python build.py
+          git diff --exit-code -- index.html
+      - name: Instalar pruebas
+        working-directory: tests
+        run: npm install
+      - name: Probar mecánicas y navegador
+        working-directory: tests
+        run: |
+          $tests = @('victorias.js','vasallos.js','invasion.js','plantillas.js','guardados.js','cache.js','ciencia.js','ciencia-ui.js','gobierno.js','gobierno-ui.js')
+          foreach ($test in $tests) {
+            node $test
+            if ($LASTEXITCODE -ne 0) { throw "Falló $test" }
+          }
+          node jugar.js 50
+          if ($LASTEXITCODE -ne 0) { throw 'Falló escritorio' }
+          node -e "process.argv=['node','jugar.js','15','{}','','movil'];require('./jugar.js')"
+          if ($LASTEXITCODE -ne 0) { throw 'Falló móvil' }
+
+      - name: Comprobar idiomas
+        working-directory: tests
+        run: |
+          node idiomas.js en pt fr de
+          if ($LASTEXITCODE -ne 0) { throw 'Falló idiomas' }

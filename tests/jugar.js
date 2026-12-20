@@ -36,6 +36,8 @@ const path = require('path');
   // cerrar ayuda inicial
   for (const sel of ['#help [data-close]']) if (await page.locator(sel).isVisible()) await page.click(sel);
   if (shot) await page.screenshot({ path: shot + '-mapa.png' });
+  // Tiempo síncrono del botón de turno, incluida la actualización de interfaz.
+  const timings = [];
   const N = +turns;
   let t = 0;
   for (; t < N; t++) {
@@ -45,7 +47,10 @@ const path = require('path');
       await b.click();
     }
     if (await page.locator('#endc').isVisible()) break;
-    await page.click('#endb');
+    if (process.env.PERF) timings.push(await page.evaluate(() => {
+      const t = performance.now(); document.querySelector('#endb').click(); return performance.now() - t;
+    }));
+    else await page.click('#endb');
   }
   const st = await page.evaluate(() => {
     const G = JSON.parse(localStorage.getItem('imperios-vacio-v2'));
@@ -57,7 +62,12 @@ const path = require('path');
     await page.screenshot({ path: shot + '-final.png' });
     if (await page.locator('#endc').isVisible()) await page.locator('#endc .card').screenshot({ path: shot + '-fin.png' });
   }
-  console.log(JSON.stringify({ played: t, ...st, errors }, null, 0));
+  const perf = process.env.PERF ? {
+    samples: timings.length,
+    averageMs: timings.length ? +(timings.reduce((a,b)=>a+b,0)/timings.length).toFixed(2) : null,
+    maxMs: timings.length ? +Math.max(...timings).toFixed(2) : null
+  } : undefined;
+  console.log(JSON.stringify({ played: t, ...st, perf, errors }, null, 0));
   if (errors.length) process.exitCode = 1;
   await browser.close();
 })().catch(e => { console.error('FALLO', e); process.exit(1); });

@@ -17,7 +17,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verificar:
+    uses: ./.github/workflows/verificar.yml
   publicar:
+    needs: verificar
     if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
     runs-on: ubuntu-latest
     environment:
