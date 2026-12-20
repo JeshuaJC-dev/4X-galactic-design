@@ -61,7 +61,7 @@ Que se note el tamaño: el explorador pequeño y fino, el acorazado enorme y rob
 | `especie-tharn` ✓ | Nómadas volcánicos, piel oscura con brillos de lava |
 | `especie-jesuitas` ✓ | Eruditos y misioneros con hábito espacial |
 | `especie-ondari` ✓ | Anfibios de mundos oceánicos |
-| `especie-grakk` ✓ | Gigantes minerales de mundos volcánicos |
+| `especie-grakk` ✓ | Gigantes minerales de mundos volcánicos *(cambiar icono/retrato más adelante)* |
 | `especie-syllar` ✓ | Mente colectiva telepática bioluminiscente |
 | `especie-varuun` ✓ | Nómadas espaciales de flotas generacionales |
 | `especie-myrr` ✓ | Red fúngica simbiótica |

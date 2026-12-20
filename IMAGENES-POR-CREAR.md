@@ -99,7 +99,7 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 | [x] | `especie-tharn.png` | Humanoide de piel oscura con grietas que brillan como lava, con ropa nómada de viaje y gafas protectoras. |
 | [x] | `especie-jesuitas.png` | Erudito y misionero humano con hábito espacial oscuro de ribete marfil y broche geométrico de astrolabio. |
 | [x] | `especie-ondari.png` | Anfibio humanoide de mundos oceánicos, piel azul cobalto y crestas finas, con túnica elegante de mercader. |
-| [x] | `especie-grakk.png` | Gigante mineral de mundos volcánicos, rostro y hombros de placas de roca bronce y vetas metálicas, ojos ámbar. |
+| [x] | `especie-grakk.png` | Gigante mineral de mundos volcánicos, rostro y hombros de placas de roca bronce y vetas metálicas, ojos ámbar. *(Pendiente: cambiar el icono/retrato de esta especie más adelante).* |
 | [x] | `especie-syllar.png` | Ser telepático de mente colectiva, piel azul pizarra con filamentos neuronales bioluminiscentes verde lima. |
 | [x] | `especie-varuun.png` | Nómada espacial curtido de flotas generacionales, implantes de astillero en la sien y traje de vuelo con ribete turquesa. |
 | [x] | `especie-myrr.png` | Ser fúngico simbiótico con placas de hongo carmesí en cabeza y hombros y filamentos de micelio pálido. |
@@ -134,16 +134,16 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 
 | ✓ | Archivo | Descripción para pegar |
 |---|---|---|
-| [ ] | `evento-viltrum.png` | Guerreros humanoides de uniforme blanco y plata flotando en órbita sobre un planeta majestuoso con anillos de luz dorada, estelas sónicas en la atmósfera, escala épica. |
-| [ ] | `evento-cyberpunk.png` | Megaciudad futurista lluviosa de noche con rascacielos gigantescos, hologramas cian y magenta, vehículos voladores y neones reflejados en las calles húmedas. |
+| [x] | `evento-viltrum.png` | Guerreros humanoides de uniforme blanco y plata flotando en órbita sobre un planeta majestuoso con anillos de luz dorada, estelas sónicas en la atmósfera, escala épica. |
+| [x] | `evento-cyberpunk.png` | Megaciudad futurista lluviosa de noche con rascacielos gigantescos, hologramas cian y magenta, vehículos voladores y neones reflejados en las calles húmedas. |
 | [x] | `evento-paradis.png` | Una ciudad costera rodeada por tres murallas gigantescas concéntricas vistas desde lo alto al atardecer, con nubes de vapor elevándose tras el horizonte marino. |
-| [ ] | `evento-kyber.png` | Una colosal estación esférica metálica en construcción en órbita, con un enorme plato cóncavo iluminado por un haz verde esmeralda de energía cristalina. |
-| [ ] | `evento-halo.png` | Un inmenso anillo artificial flotando en el espacio profundo junto a un planeta azul, con océanos, montañas y estructuras metálicas brillando en su cara interior. |
-| [ ] | `evento-arrakis.png` | Un desierto infinito de dunas doradas bajo un sol abrasador, con polvo brillante flotando en el aire y la silueta colosal de una criatura serpenteante emergiendo de la arena. |
-| [ ] | `evento-vegeta.png` | Un planeta rocoso rojizo de gravedad extrema con cráteres profundos y cápsulas esféricas brillantes despegando hacia el espacio entre relámpagos de energía. |
-| [ ] | `evento-cadia.png` | Un mundo fortaleza cubierto de bastiones colosales, baterías antiaéreas disparando hacia un cielo violeta tormentoso y murallas de acero intactas bajo asedio. |
-| [ ] | `evento-pandora.png` | Una selva alienígena nocturna bioluminiscente con árboles gigantescos de raíces luminosas, montañas flotantes entre la niebla y vetas de cristal brillante. |
-| [ ] | `evento-ciudadela.png` | Una gigantesca estación espacial elegante de brazos simétricos abiertos en torno a un núcleo iluminado, con decenas de naves de distintas especies acercándose en paz. |
+| [x] | `evento-kyber.png` | Una colosal estación esférica metálica en construcción en órbita, con un enorme plato cóncavo iluminado por un haz verde esmeralda de energía cristalina. |
+| [x] | `evento-halo.png` | Un inmenso anillo artificial flotando en el espacio profundo junto a un planeta azul, con océanos, montañas y estructuras metálicas brillando en su cara interior. |
+| [x] | `evento-arrakis.png` | Un desierto infinito de dunas doradas bajo un sol abrasador, con polvo brillante flotando en el aire y la silueta colosal de una criatura serpenteante emergiendo de la arena. |
+| [x] | `evento-vegeta.png` | Un planeta rocoso rojizo de gravedad extrema con cráteres profundos y cápsulas esféricas brillantes despegando hacia el espacio entre relámpagos de energía. |
+| [x] | `evento-cadia.png` | Un mundo fortaleza cubierto de bastiones colosales, baterías antiaéreas disparando hacia un cielo violeta tormentoso y murallas de acero intactas bajo asedio. |
+| [x] | `evento-pandora.png` | Una selva alienígena nocturna bioluminiscente con árboles gigantescos de raíces luminosas, montañas flotantes entre la niebla y vetas de cristal brillante. |
+| [x] | `evento-ciudadela.png` | Una gigantesca estación espacial elegante de brazos simétricos abiertos en torno a un núcleo iluminado, con decenas de naves de distintas especies acercándose en paz. |
 
 ---
 
@@ -162,9 +162,34 @@ Sustituirán a los iconos de la barra superior y de la vista **Recursos** del ma
 
 ---
 
-## Nota de revisión de `assets/`
+## 9. Novedades de la versión 0.8 (opcionales)
 
-- Los archivos `assets/especie-grakk.png` y `assets/evento-socorro.png` ya existen pero aún no tienen versión `.webp` (ejecuta `node tests/optimizar-assets.js` cuando añadas el siguiente lote para reducir el tamaño de `index.html`).
+El juego ya muestra iconos y gráficos propios en estas mecánicas, pero puedes crear ilustraciones dedicadas si quieres ampliar la galería:
+
+### Secuelas de la Crisis (1 imagen, 1024 × 576 px, 16:9)
+
+| ✓ | Archivo | Descripción para pegar |
+|---|---|---|
+| [ ] | `evento-crisis-secuela.png` | Restos gigantescos de una flota alienígena flotando en órbita sobre un planeta iluminado, mientras naves constructoras reparan estaciones espaciales bajo un cielo estrellado sereno. |
+
+### Edificios únicos planetarios (6 imágenes, 256 × 256 px, fondo transparente o tarjeta oscura)
+
+| ✓ | Archivo | Descripción para pegar |
+|---|---|---|
+| [ ] | `edificio-foro.png` | Gran cúpula cívica futurista iluminada con luz dorada cálida y pilares geométricos rodeando una plaza orbital. |
+| [ ] | `edificio-centro.png` | Observatorio científico futurista con cúpulas de cristal violeta, antenas de largo alcance y haces holográficos de datos. |
+| [ ] | `edificio-bolsa.png` | Complejo de torres comerciales espaciales con anillos de atraque iluminados en cian y líneas de tráfico orbital. |
+| [ ] | `edificio-escudo.png` | Generador de escudo planetario hexagonal blindado proyectando una cúpula de energía verde translúcida hacia el cielo. |
+| [ ] | `edificio-ascensor.png` | Base colosal de un ascensor orbital anclada al suelo con un cable luminoso elevándose verticalmente hacia el espacio. |
+| [ ] | `edificio-arcologia.png` | Enorme pirámide ecológica biosférica con terrazas verdes, cascadas interiores y cúpula de cristal turquesa. |
+
+### Especies nativas primitivas (1 imagen, 1024 × 576 px, 16:9)
+
+| ✓ | Archivo | Descripción para pegar |
+|---|---|---|
+| [ ] | `evento-nativos.png` | Una tribu alienígena primitiva contemplando con asombro desde una colina boscosa una nave exploradora aterrizada en la distancia al amanecer. |
+
+---
 
 ## Después
 

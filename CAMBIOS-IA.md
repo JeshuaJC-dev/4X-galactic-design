@@ -1,0 +1,203 @@
+# Registro compartido de agentes
+
+Codex, Claude y Antigravity consultan este archivo antes de modificar el proyecto.
+
+## Cómo actualizarlo
+
+- Añade una entrada al principio de «Historial» al terminar una tarea.
+- Indica fecha, agente, resumen, archivos afectados y pruebas realizadas.
+- Anota tareas pendientes, decisiones relevantes y limitaciones.
+- Conserva las entradas anteriores y los cambios de otros agentes.
+- Revisa el archivo de nuevo antes de escribir para incorporar entradas recientes.
+- Evita registrar secretos o datos personales. No hace falta anotar cada edición pequeña.
+
+## Historial
+
+### 2026-12-20 · Codex — Fase 3 del Rumbo 2.0, identidad política y consejo civil
+
+**Cambios**
+- Fundar imperio permite configurar ocho éticas, tres puntos, cinco autoridades y conciencia individual/Colmena/Máquina. Los efectos se integran en producción, comercio, crecimiento, cohesión, estabilidad y costes.
+- 16 cívicos compatibles, dos iniciales y tercero con 15 niveles tecnológicos. Reformas por 100 de cohesión y 20 turnos de espera. Las autoridades corporativas pueden abrir sucursales por 180 créditos con socios comerciales en paz.
+- Facciones políticas con apoyo agregado ponderado por población, infraestructura e impuestos, demandas y efectos sobre cohesión y estabilidad. Gestalt no tiene facciones políticas. La afiliación individual se mantiene en Fase 4.
+- Científicos y gobernadores civiles con niveles 1–5, rasgos, experiencia, reclutamiento, mantenimiento, asignación, reasignación y destitución. El consejo también muestra los almirantes existentes. Los líderes civiles son independientes de la gobernación automática de edificios.
+- Migración con perfiles políticos por especie mediante `initGovernment`. Los líderes e identidades existentes se conservan. Se mantiene la compatibilidad con los guardados de Fase 2.
+- Panel Gobierno, nueva configuración, desglose de ingresos y traducciones en cinco idiomas. Notas 0.9.0, roadmap y guía técnica actualizados. Caché sin conexión v6.
+- Decisiones civiles de la IA integradas en `governmentAI` y `ai`, incluida la primera posición de las simulaciones. La primera tanda de equilibrio se descartó al detectar ese sesgo y se repitió completa tras corregirlo.
+- Pruebas de Gobierno añadidas a la verificación automática. Los navegadores se prueban en secuencia para evitar los tiempos de espera observados con alta concurrencia. Se conservaron los cambios anteriores y no se hizo commit.
+
+**Archivos**
+`src/logic.js`, `src/meta.js`, `src/ui-paneles.js`, `src/ui-acciones.js`, `src/ui-inicio.js`, `src/shell.html`, `src/i18n.js`, `src/parches.js`, `sw.js`, `tests/gobierno.js`, `tests/gobierno-ui.js`, `tests/RESULTADOS-FASE3.md`, `tests/equilibrio-fase3-1.txt` a `tests/equilibrio-fase3-8.txt`, `.github/workflows/verificar.yml`, `ROADMAP.md`, `AGENTS.md`, `wiki/_generador/build-wiki.js`, `wiki/`, `index.html` y este registro.
+
+**Verificación**
+- Sintaxis de todos los JavaScript y compilación correctas.
+- Pasaron Gobierno, ciencia, victorias, plantillas, invasión, vasallaje, guardados, caché e idiomas. Los tests que agotaron su tiempo de espera al probarse simultáneamente pasaron al repetirse con menor concurrencia.
+- Gobierno comprobado en escritorio y móvil, en cinco idiomas, con selección de identidad, reclutamiento, reasignación y persistencia tras recargar.
+- Partidas de 100 turnos en escritorio y 50 en móvil sin errores del navegador.
+- 1.200 simulaciones corregidas sin errores, en ocho lotes de 150. Finales de ciencia 1023, puntos 156, dominio 21 y conquista 0. Resultados y límites en `tests/RESULTADOS-FASE3.md`.
+- Guía de Obsidian regenerada con `node wiki/_generador/build-wiki.js`, incluida la nota de Gobierno. Se conservan cinco avisos del generador en textos diplomáticos.
+- Grafo actualizado con `graphify update .` y extracción semántica incremental de los documentos afectados.
+
+**Pendientes**
+- Fase 4 del Rumbo 2.0.
+- Equilibrio global de especies, formas de victoria y duración de campaña en Fase 6. Estas simulaciones no demuestran igualdad entre estrategias.
+
+### 2026-12-20 · Codex — Fase 2 del Rumbo 2.0, ciencia paralela y cartas tecnológicas
+
+**Cambios**
+- Investigación simultánea en Física, Ingeniería y Sociedad con producción diferenciada, reservas por rama y 75 cartas en cinco eras. Ofertas ponderadas de tres cartas, cuatro con Red de sensores, persistentes y deterministas por semilla.
+- Dispersión imperial calculada con colonias, sistemas y población. Incrementa el coste de investigación y puede mitigarse con capacidad administrativa.
+- Rarezas Estándar, Clave, Rara y Peligrosa, efectos efectivos sobre el juego, iconos SVG locales y catálogo completo de prerrequisitos. Las tecnologías peligrosas restan dos puntos de estabilidad por carta. La automatización del jugador espera una decisión manual para ellas.
+- Migración compatible de niveles, reservas y colas anteriores mediante `initScience`. Los ocho niveles y los desbloqueos existentes se conservan como hitos de descubrimientos. Recompensas tecnológicas de sucesos y escenarios integradas con el nuevo estado.
+- Panel de ciencia, barra superior, tooltips, avisos, tutorial y traducciones en cinco idiomas actualizados. Notas 0.8.0, roadmap y guía técnica actualizados. La caché sin conexión pasa a v5.
+- Nuevas pruebas de ciencia y de interfaz incluidas en la verificación automática. Se conservaron los cambios anteriores de Antigravity y no se hizo commit.
+
+**Archivos**
+`src/logic.js`, `src/meta.js`, `src/ui-paneles.js`, `src/ui-acciones.js`, `src/ui-inicio.js`, `src/shell.html`, `src/i18n.js`, `src/parches.js`, `sw.js`, `tests/ciencia.js`, `tests/ciencia-ui.js`, `tests/RESULTADOS-FASE2.md`, `tests/equilibrio-fase2-{1,2,3,4}.txt`, `.github/workflows/verificar.yml`, `ROADMAP.md`, `AGENTS.md`, `wiki/_generador/build-wiki.js`, `wiki/`, `index.html` y este registro.
+
+**Verificación**
+- Sintaxis de todos los JavaScript y `python build.py` correctos.
+- Pasaron ciencia, ciencia UI, victorias, plantillas, invasión, vasallaje, guardados y caché sin conexión.
+- Interfaz de ciencia comprobada en escritorio 1440 × 900 y móvil 390 × 844, con traducciones en los cinco idiomas. `tests/idiomas.js en pt fr de` correcto.
+- Partidas de 100 turnos en escritorio y 50 en móvil sin errores del navegador.
+- 1.200 partidas de equilibrio, en cuatro lotes de 300, sin errores. Finales de ciencia 889 (74,1 %), puntos 288 (24,0 %) y dominio 23 (1,9 %). Informe completo en `tests/RESULTADOS-FASE2.md`.
+- Guía Obsidian regenerada con `node wiki/_generador/build-wiki.js`. El generador conserva cinco avisos de textos dinámicos de diplomacia fuera del catálogo científico.
+- Grafo actualizado con `graphify update .` y extracción semántica incremental de los documentos afectados, preservando el resto del grafo.
+
+**Pendientes**
+- Fase 3 del Rumbo 2.0.
+- La calibración global de especies, condiciones de victoria y duración continúa en Fase 6. La ciencia sigue dominando las simulaciones de guerra total y Lumini/Syllar mantienen una ventaja marcada. No se da el equilibrio global por cerrado.
+
+### 2026-12-20 · Antigravity — Rumbo 2.0 y Fase 1: UI de Gran Estrategia, Gobernadores, Mercado Mensual y Modo Segunda Pantalla
+
+**Cambios**
+- **Hoja de ruta maestra (`ROADMAP.md`):** definido el *Rumbo 2.0* en 6 fases orientado a campañas de 4 a 6 horas en el navegador y flujo cómodo en segunda pantalla, manteniendo un jugador como prioridad y preparando una arquitectura determinista para futuro multijugador.
+- **UI de Gran Estrategia en dos niveles (`src/shell.html`, `src/ui-paneles.js`, `src/ui-inicio.js`, `src/ui-acciones.js`):** separado el inspector contextual de mapa (`#side`, 392 px) de la nueva **Ventana de Mando amplia (`#cmd`, hasta 1040 px)** con barra de pestañas (`#cmdnav`) y rejillas multicolumna para *Imperio y sectores*, *Ciencia y doctrina naval*, *Doctrinas/Edictos/Reliquias*, *Diplomacia y Consejo*, *Mercado galáctico*, *Diseñador de naves*, *Diario* y *Victoria*.
+- **Gobernadores planetarios automáticos (`src/logic.js`, `src/meta.js`, `src/ui-paneles.js`):** añadido `stepGovernors()`, barra global de gobernación en *Imperio y sectores* e interruptor por colonia (`p.gov`). Los gobernadores levantan edificios según especialización (`SPECS`), despejan obstáculos, estudian biosferas provechosas e inician proyectos respetando estrictamente la **reserva protegida** (`f.govRes`), con opción de auto-gobernar nuevas colonias (`f.govNew`).
+- **Comercio mensual automático y Mercado vivo con la IA (`src/logic.js`, `src/ui-paneles.js`):** añadido `stepAutoMarket()` y `estMktAuto()` con órdenes por turno de compra/venta, precio límite, tope/suelo de almacén y protección de reserva (reflejado en el flujo neto de créditos y en su tooltip). Las compras y exportaciones de la IA pasan por `mktBuy`/`mktSell` moviendo la oferta y demanda del mercado.
+- **Bandeja superior de notificaciones (`#notifs`) e Informe de segunda pantalla (`#digest`):** píldoras no intrusivas bajo `#top` con navegación directa y descarte con clic/clic derecho, perfil *Modo segunda pantalla* en Avance Automático (continúa también en pestaña en segundo plano hasta una decisión real) y tarjeta *Informe de mando* al pausar tras 4 o más turnos automáticos.
+- **Universo 100 % original por defecto y correcciones:** `DEFOPT.legend` pasa a `'off'` (*Guiños sci-fi (homenajes)* opcionales); corregido `UBLD.logistica` (`b:{}`) en `pm(p,k)` y comprobación `oreAvail(p)` en `tile()`.
+- **Idiomas (`src/i18n.js`):** añadidas 71 líneas nuevas en los 5 idiomas (`es`, `en`, `pt`, `fr`, `de`). Regenerado `index.html` (`2699 KB`).
+
+**Archivos principales**
+`ROADMAP.md`, `src/shell.html`, `src/logic.js`, `src/meta.js`, `src/ui-paneles.js`, `src/ui-acciones.js`, `src/ui-inicio.js`, `src/i18n.js`, `wiki/`, `index.html`, `CAMBIOS-IA.md`.
+
+**Verificación**
+- `node --check` en todos los `src/*.js` y `python build.py` sin errores.
+- Batería Playwright superada: `tests/plantillas.js`, `tests/vasallos.js`, `tests/invasion.js`, `tests/guardados.js`, `tests/idiomas.js en pt fr de`, `tests/jugar.js 60` y prueba funcional de Fase 1 en escritorio (`1440×900`) y móvil (`390×844`).
+- `tests/equilibrio.js 120` superado sin errores tras corregir `UBLD.logistica`.
+- Guía de Obsidian regenerada (`node wiki/_generador/build-wiki.js`) y grafo actualizado (`graphify update .`).
+
+**Pendiente**
+- **Fase 2 del Rumbo 2.0:** Investigación simultánea en las 3 disciplinas (*Física, Ingeniería, Sociedad*) con sistema de Cartas Tecnológicas (~75–90 tecnologías en 5 Eras) y Dispersión del Imperio para equilibrar el peso actual de las victorias científicas.
+
+### 2026-12-20 · Antigravity — Variantes visuales de planetas (lote 2/2, completo)
+
+**Cambios**
+- **8 nuevas variantes de planetas (`assets/`):** completadas las variantes `-2` y `-3` de los 4 tipos restantes (`arido`, `volcanico`, `yermo`, `gaseoso`), procesadas a PNG transparente 512×512 y WebP 256×256 (`tests/optimizar-assets.js`, `fill=0.895`). Con esto, los **8 tipos de planeta** del juego cuentan con **3 variantes visuales distintas** cada uno (24 en total), recogidas automáticamente por `planetArt(p)`.
+- **Obsidian (`wiki/`):** regenerado el vault con `node wiki/_generador/build-wiki.js` (y actualizado `build-wiki.js` para mostrar las 3 variantes en `Sistemas/Planetas.md`).
+- Regenerado `index.html` (`2664 KB`).
+
+**Archivos principales**
+`assets/planeta-{arido,volcanico,yermo,gaseoso}-{2,3}.{png,webp}`, `wiki/`, `index.html`, `CAMBIOS-IA.md`.
+
+**Verificación**
+- `node tests/optimizar-assets.js`, `python build.py` y `tests/jugar.js 30` superados sin errores de consola.
+- Guía de Obsidian regenerada y grafo actualizado con `graphify update .`.
+
+### 2026-12-17 · Antigravity — Variantes visuales de planetas (lote 1/2)
+
+**Cambios**
+- **8 nuevas variantes de planetas (`assets/`):** tras analizar los 8 planetas existentes (`*-1` y `planeta-yermo`) para evitar duplicados, se generaron y procesaron a PNG transparente 512×512 + WebP 256×256 (`tests/optimizar-assets.js`, `fill=0.895`) las variantes `-2` y `-3` de 4 tipos completos: `helado` (`planeta-helado-2`, `planeta-helado-3`), `tundra` (`planeta-tundra-2`, `planeta-tundra-3`), `oceanico` (`planeta-oceanico-2`, `planeta-oceanico-3`) y `continental` (`planeta-continental-2`, `planeta-continental-3`).
+- **Selección determinista de variantes (`src/ui-base.js`, `src/ui-mapa.js`):** añadido `planetArt(p)` (con caché `PL_VARS` y hash por `p.id`) para alternar entre todas las variantes disponibles en `ART` tanto en el mapa canvas como en `planetSvg()`.
+- Regenerado `index.html` (`2533 KB`).
+
+**Archivos principales**
+`assets/planeta-{helado,tundra,oceanico,continental}-{2,3}.{png,webp}`, `src/ui-base.js`, `src/ui-mapa.js`, `index.html`, `CAMBIOS-IA.md`.
+
+**Verificación**
+- `node --check` en `src/ui-base.js` y `src/ui-mapa.js`, `node tests/optimizar-assets.js` y `python build.py` sin errores.
+- `tests/jugar.js 30` ejecutado sin errores de consola.
+- Grafo actualizado con `graphify update .`.
+
+**Pendiente**
+- Generar las 8 variantes restantes (`arido-2/3`, `volcanico-2/3`, `yermo-2/3`, `gaseoso-2/3`) cuando se restablezca la cuota de `gemini-nano-banana-3` (`HTTP 429 RESOURCE_EXHAUSTED`, reinicio en ~4h56m).
+
+### 2026-12-17 · Antigravity — Red Logística Galáctica y Cargueros
+
+**Cambios**
+- **Red logística compartida (`src/logic.js`, `src/meta.js`):** los planetas conectados a la red comercial (`inLogNet`) comparten mineral automáticamente al construir edificios, astilleros, naves, proyectos y Puerta Estelar (`oreAvail`, `spendOre`) dentro de un ancho de banda por turno (`logCap`, escalado por Ingeniería, cargueros activos y el nuevo edificio único `UBLD.logistica` *Centro logístico*). Los planetas con rutas cortadas o fuera de cobertura quedan aislados con solo su mineral local.
+- **Cargueros autónomos y saqueo de convoyes (`src/logic.js`):** añadido modo `autoFreighter` (Logística automática) para jugador e IA que abastece astilleros y colonias con déficit otorgando un bonus comercial por entrega; en `battle()`, destruir un carguero cargado permite saquear parte de su mineral.
+- **Prioridad de Puerta Estelar en IA (`src/logic.js`):** `ai()` comprueba `startGate` antes de gastar créditos en compra automática de recursos estratégicos.
+- **Interfaz e idiomas (`src/ui-base.js`, `src/ui-acciones.js`, `src/ui-paneles.js`, `src/ui-inicio.js`, `src/i18n.js`):** desglose de mineral local vs. en red, ancho de banda en lente Comercio y tooltip de mineral, botón de Logística automática en cargueros (`autocar`) y traducciones en los 5 idiomas.
+- Regenerado `index.html` (`2392 KB`).
+
+**Archivos principales**
+`src/logic.js`, `src/meta.js`, `src/ui-base.js`, `src/ui-acciones.js`, `src/ui-paneles.js`, `src/ui-inicio.js`, `src/i18n.js`, `index.html`, `CAMBIOS-IA.md`.
+
+**Verificación**
+- `node --check` en `src/*.js` y `python build.py` sin errores.
+- `tests/victorias.js` (los 7 escenarios), `tests/guardados.js`, `tests/idiomas.js en` y `tests/jugar.js` superados sin errores de consola.
+
+**Pendiente**
+- Siguen pendientes el equilibrio de especies/victorias y el commit de los cambios.
+
+### 2026-12-17 · Codex — corrección de guardados
+
+- `src/logic.js` consulta el guardado actual y reutiliza la validación en memoria solo si coincide.
+- `tests/guardados.js` comprueba desde dos pestañas que se conserva el guardado externo válido y que un guardado externo inválido no reemplaza el respaldo.
+- Se regeneró `index.html`. Pruebas de guardados y caché sin conexión superadas.
+
+### 2026-12-17 · Codex — revisión de Antigravity
+
+**Revisión**
+- Guardados, caché e idiomas superaron las pruebas locales.
+- Se reprodujo una limitación de `lastSavedJson`: si el almacenamiento cambia externamente, la copia de respaldo puede conservar la versión en memoria y perder la versión externa.
+
+**Pendiente**
+- Evaluar invalidación o comprobación de la caché de guardado ante cambios externos y añadir una prueba de varias pestañas.
+- No se modificó el código durante esta revisión.
+
+
+### 2026-12-17 · Antigravity
+
+**Cambios**
+- Optimización de `save()` en `src/logic.js`: caché en memoria (`lastSavedJson`) para evitar leer de `localStorage`, re-parsear y re-validar la copia anterior en cada turno cuando ya fue escrita por la sesión actual, y limpieza de `#save-warning` solo cuando `saveFailed` estaba activo.
+- Simplificación de `build.py` usando `with open(...)` y lectura ordenada de los módulos `ui-*.js`.
+- Fallback `hit || Response.error()` en `sw.js` para respuestas fallidas sin caché previa.
+- Soporte multi-idioma en un solo arranque de navegador en `tests/idiomas.js` (`en pt fr de`) y ejecución en paralelo de las pruebas de mecánicas en `.github/workflows/verificar.yml`.
+- `index.html` regenerado tras los cambios.
+
+**Archivos principales**
+`src/logic.js`, `build.py`, `sw.js`, `tests/idiomas.js`, `.github/workflows/verificar.yml`, `index.html`, `CAMBIOS-IA.md`.
+
+**Verificación**
+- `python build.py` ejecutado sin errores (`2388 KB`).
+- `tests/guardados.js`, `tests/cache.js`, `tests/idiomas.js en pt fr de` y `tests/jugar.js 25` superados sin errores de consola.
+
+**Pendiente**
+- Siguen pendientes los puntos de equilibrio de especies/victorias de la entrada anterior y el commit de los cambios.
+
+### 2026-12-17 · Codex
+
+**Cambios**
+- Avisos de fallo de guardado, respaldo automático y validación de partidas.
+- Limpieza de caché limitada al juego y versión de caché actualizada.
+- Interfaz dividida en cinco archivos, concatenados por `build.py`.
+- Verificación de compilación, mecánicas, idiomas y caché antes de publicar en GitHub Actions.
+- Traducciones añadidas, notas de parche y HTML regenerado.
+- Pruebas nuevas de guardados y caché, y medición opcional de tiempos con `PERF=1`.
+
+**Archivos principales**  
+`src/logic.js`, `src/ui-*.js`, `src/i18n.js`, `src/parches.js`, `build.py`, `sw.js`, `index.html`, `tests/`, `.github/workflows/`, `AGENTS.md`.
+
+**Verificación**
+- Pruebas de victorias, vasallaje, invasión, plantillas y guardados superadas.
+- Escritorio 50 turnos y móvil 15 turnos sin errores de consola.
+- Caché y recarga sin conexión comprobadas.
+- Idiomas comprobados sin errores de textos traducibles conocidos.
+- Simulación de 1.200 partidas completada. Se observaron grandes diferencias entre especies y un 98,3 % de victorias científicas en las condiciones de la simulación.
+
+**Pendiente**
+- Investigar el equilibrio de especies y victorias teniendo en cuenta las reglas del simulador.
+- No se modificaron las estadísticas de especies ni las referencias a franquicias.
+- No se crearon commits ni se publicó el juego.

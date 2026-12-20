@@ -1,3 +1,20 @@
+## Coordinación entre agentes
+
+Varios agentes (Claude, Codex, Antigravity) trabajan en este proyecto por turnos. Cada uno solo conoce lo que hizo él, así que `CAMBIOS-IA.md` y el grafo son la memoria compartida.
+
+**Antes de tocar nada:**
+
+1. Lee `CAMBIOS-IA.md` y revisa las entradas recientes de los demás agentes: qué cambiaron, qué dejaron pendiente y qué decisiones tomaron.
+2. Contrasta esos cambios con `git status` y `git diff`. Si algo anotado no coincide con el código, o hay cambios sin anotar, dilo antes de seguir.
+3. Para entender la estructura, consulta primero `graphify-out/GRAPH_REPORT.md` y `graphify-out/graph.json` antes de explorar archivos a mano.
+
+**Al terminar cada tarea (siempre):**
+
+1. Añade una entrada al principio del historial de `CAMBIOS-IA.md` con fecha, agente, cambios, archivos, pruebas y pendientes. Conserva el historial de los demás agentes.
+2. Actualiza el grafo ejecutando `graphify update .` en la raíz del proyecto (no necesita LLM). Si el comando no está en el PATH, usa `C:\Users\Mpvin\AppData\Roaming\uv\tools\graphifyy\Scripts\python.exe -m graphify update .`. Si añadiste o cambiaste documentos o imágenes, pasa `/graphify . --update` desde tu asistente.
+3. Si tocaste razas, eventos, reglas, `ROADMAP.md` o los `.md` del proyecto, regenera la guía de Obsidian con `node wiki/_generador/build-wiki.js` (la carpeta `wiki/` se genera sola: no la edites a mano).
+4. Anota en la entrada que el grafo (y la guía, si la regeneraste) quedaron actualizados.
+
 # Guía para agentes de IA
 
 Lee esto antes de tocar el código.
@@ -11,7 +28,7 @@ Lee esto antes de tocar el código.
 | `src/meta.js` | Diplomacia (`PERS`, `hostile`, `diplo`, `declare`, `makePeace`), Consejo Galáctico (`LAWS`, `dipWeight`, `stepCouncil`), sucesos con decisiones (`EV`, `ANOMK`, `EMPK`, `arrive`, `empireEvent`) y objetivos (`MIS`, `fillMissions`, `checkMissions`). |
 | `src/i18n.js` | Idiomas (`LANGS`, `LANG`): diccionario `TRT` (una línea por texto: `español|inglés|portugués|francés|alemán`, con huecos `{0}`), `tr(texto)` y `startI18n()`, que traduce la interfaz al vuelo con un `MutationObserver`. `label`/`plate` del mapa pasan por `tr`. Lo que no esté en el diccionario sale en español; un elemento con `data-notr` no se traduce. |
 | `src/parches.js` | Notas de parche (`PATCHES`, la más reciente primero, con el texto en los 5 idiomas). Se ven en el botón «Parches» del menú principal. |
-| `src/ui.js` | Interfaz: barra superior, lista lateral, panel contextual, avisos, notificaciones, menú contextual, mapa en canvas, minimapa, atajos de teclado. |
+| `src/ui-*.js` | Interfaz, concatenada en orden por build.py: barra superior, lista lateral, panel contextual, avisos, notificaciones, menú contextual, mapa en canvas, minimapa, atajos de teclado. |
 | `manifest.webmanifest`, `sw.js`, `iconos/` | Web instalable: solo se cargan cuando el juego se sirve por http(s) y no en localhost. Si cambias qué archivos hay, sube la versión de `CACHE` en `sw.js`. `.github/workflows/pages.yml` publica en GitHub Pages. |
 | `build.py` | Incrusta `assets/*.webp` (o `.png`) en `ART` y concatena `src/` en `index.html`. Ejecútalo tras cada cambio. Usa `node tests/optimizar-assets.js` tras añadir nuevos PNG en `assets/`. |
 
@@ -99,3 +116,21 @@ Si tocas especies (`RACES`), economía, ciencia o la generación de la galaxia (
 Los textos con un imperio como sujeto deben concordar: usa `empA(o)` (con artículo), `vb(o,'singular','plural')` y `ag(o)` para el género (los Clanes Tharn son plural y el Gremio Solano, masculino).
 
 Las especies (`RACES`) se identifican por su posición: añade las nuevas siempre al final para no romper partidas guardadas, con su artículo en la lista `art`, su líder en `meta.js` y su emblema en `emblem()`. Rasgos disponibles en `b`: `tax`, `atk`, `sci`, `grow`, `mine`, `spd`, `scan`, `hp` (casco), `def` (defensas planetarias), `pop` (población máxima), `fac` (fábricas), `ship` (coste de naves, menos de 1 abarata), `trade` (comercio) y `stab` (puntos de estabilidad, se suma).
+
+## Ciencia paralela (Rumbo 2.0, Fase 2)
+
+- `SCI_CARDS` contiene 75 tecnologías en cinco eras. Los identificadores dependen de la posición en `SCI_NAMES`, así que no reordenes sus entradas en versiones con guardados existentes. `SCI_LEVELS` convierte el número de descubrimientos de cada rama en los niveles de `f.tech` que usan los desbloqueos existentes.
+- `f.science` guarda `{v:2,done[],active:{fis,ing,bio},bank:{fis,ing,bio},offers:{fis,ing,bio},draw:{fis,ing,bio},auto}`. `initScience` migra los niveles antiguos y su cola sin perder la reserva `f.rp`, que se reparte entre las tres ramas al avanzar turno.
+- `scienceProduction`, `empireSprawl` y `scienceCost` calculan producción diferenciada y costes con dispersión. Las ofertas son deterministas por semilla, facción, rama y número de sorteo. No se regeneran al cargar.
+- Usa `chooseScience` para elegir cartas y `grantScienceLevel` para recompensas de nivel de sucesos. `stepScience` procesa las tres ramas y `autoScience` hace las elecciones automáticas. El jugador debe aceptar manualmente las tecnologías peligrosas, que restan dos puntos de estabilidad por carta.
+- Pruebas específicas con `node tests/ciencia.js` y `node tests/ciencia-ui.js`.
+
+## Identidad política y consejo civil (Fase 3)
+
+- Cada facción guarda en `f.gov` su identidad `{v:1,ethics,authority,gestalt,civics,leaders,branches,reform,serial}`. `initGovernment` migra guardados. Las identidades iniciales del jugador se guardan en `G.opt.identity` y se validan con `validIdentity` antes de aplicarlas.
+- `ETHICS`, `AUTHORITIES` y `CIVICS` son catálogos con identificadores estables. Hay tres puntos de ética, un máximo de dos por ética y exclusión de opuestos. Gestalt ocupa los tres puntos y permite Colmena o Máquina. Los dos cívicos iniciales pasan a tres al acumular 15 niveles tecnológicos.
+- `governmentBonus` conecta ética, autoridad y cívicos con los cálculos existentes. Las reformas de cívicos cuestan 100 de cohesión y tienen 20 turnos de espera. No alteres identidades de partidas existentes al cambiar los perfiles iniciales `GOV_PROFILES`.
+- `factionReport` calcula apoyo ponderado por población, infraestructura e impuestos, y aprobación por una demanda de cada orientación. La cohesión y estabilidad reciben su efecto mediante `factionCohesion` y `factionStability`. Gestalt no tiene facciones políticas. No hay todavía afiliación individual de cada población.
+- Los líderes civiles guardan `{id,n,role,target,xp,trait}`. Sus funciones públicas son `recruitCivil`, `assignCivil` y `dismissCivil`. Un científico ocupa una rama y un gobernador civil un planeta propio, con una sola persona por puesto. La gobernación automática de edificios `p.gov` es independiente del gobernador civil. Cada líder cuesta 80 créditos al reclutar y 2 por turno, con nivel máximo 5. Organizador acelera la experiencia un 20 %, Analítico mejora investigación y Mediador mejora estabilidad al gobernar.
+- `openBranch` exige autoridad corporativa, comercio y paz con el socio. `branchIncome` suspende el rendimiento si dejan de cumplirse las condiciones, sin borrar la sucursal. `stepGovernment` procesa experiencia y economía civil de jugador e IA.
+- Pruebas específicas con `node tests/gobierno.js` y `node tests/gobierno-ui.js`.

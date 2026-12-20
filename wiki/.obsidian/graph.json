@@ -1,0 +1,44 @@
+{
+  "colorGroups": [
+    {
+      "query": "tag:#raza",
+      "color": {
+        "a": 1,
+        "rgb": 5232879
+      }
+    },
+    {
+      "query": "tag:#evento",
+      "color": {
+        "a": 1,
+        "rgb": 16040270
+      }
+    },
+    {
+      "query": "tag:#sistema",
+      "color": {
+        "a": 1,
+        "rgb": 10914815
+      }
+    },
+    {
+      "query": "tag:#índice",
+      "color": {
+        "a": 1,
+        "rgb": 16739163
+      }
+    },
+    {
+      "query": "tag:#inicio",
+      "color": {
+        "a": 1,
+        "rgb": 16777215
+      }
+    }
+  ],
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "nodeSizeMultiplier": 1.2,
+  "linkDistance": 160
+}
