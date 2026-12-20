@@ -17,10 +17,12 @@ function startInfo(){const R=2*Math.sqrt(W*H/G.planets.length);
  return G.f.map(f=>{const h=G.planets.find(p=>p.owner===f.id),near=G.planets.filter(p=>p.owner<0&&dst(p,h)<=R);
   const others=G.planets.filter(p=>p.owner>=0&&p.owner!==f.id);
   return{race:f.race,good:near.filter(p=>hab(p,f.id)>=.6).length,ok:near.filter(p=>hab(p,f.id)>=.3).length,cap:Math.round(near.reduce((a,p)=>a+maxPop(p,f.id)*(hab(p,f.id)>0),0)),rival:Math.round(Math.min(...others.map(p=>dst(p,h))))}})}
-function simGame(race,opt){newGame(race,opt);for(const f of G.f){f.cr=450;f.res=null}const start=startInfo();const elim=G.f.map(()=>null);
- while(!G.over){if(G.f[0].alive)ai(0);endTurn();G.f.forEach((f,i)=>{if(!f.alive&&elim[i]==null)elim[i]=G.turn})}
+function simGame(race,opt){newGame(race,opt);for(const f of G.f){f.cr=450;f.res=null}const start=startInfo();const elim=G.f.map(()=>null),lead=[],gap=[];
+ while(!G.over){if(G.f[0].alive)ai(0);endTurn();G.f.forEach((f,i)=>{if(!f.alive&&elim[i]==null)elim[i]=G.turn});
+  // líder de la puntuación al final de cada turno y su ventaja sobre el segundo (en %)
+  if(!G.over){const r=ranking();lead.push(r[0].o);gap.push(r[1]?Math.round(100*(r[0].s-r[1].s)/Math.max(1,r[1].s)):100)}}
  const r=ranking(),place=G.f.map(f=>{const i=r.findIndex(x=>x.o===f.id);return i<0?null:i+1});
- return{start,end:G.end,elim,place,score:G.f.map(f=>f.alive?score(f.id).tot:0),planets:G.f.map(f=>G.planets.filter(p=>p.owner===f.id).length)}}
+ return{start,end:G.end,elim,lead,gap,place,score:G.f.map(f=>f.alive?score(f.id).tot:0),planets:G.f.map(f=>G.planets.filter(p=>p.owner===f.id).length)}}
 return{simGame,RACES,SHAPES};`;
 const api = new Function('document', 'localStorage', code)({ querySelector: () => null }, { getItem: () => null, setItem() {} });
 
@@ -30,11 +32,16 @@ const shapes = base.shape ? [base.shape] : Object.keys(api.SHAPES);
 const R = api.RACES.map(r => ({ n: r.n, games: 0, wins: 0, place: 0, alive: 0, planets: 0, good: 0, ok: 0, cap: 0 }));
 const slot = Array.from({ length: base.rivals + 1 }, () => ({ games: 0, wins: 0, place: 0, alive: 0, good: 0, rival: 0 }));
 const kinds = {}, byGood = {};
+// cuándo se decide la partida: el líder del turno T, ¿acaba ganando?
+const CK = [10, 25, 50, 75, 100, 125, 150, 175], ck = CK.map(() => ({ n: 0, same: 0, gap: 0 })), lockT = [], changes = [];
 const t0 = Date.now();
 for (let g = 0; g < N; g++) {
   const opt = Object.assign({}, base, { shape: shapes[g % shapes.length], seed: 'EQ' + g + '-' + Math.random().toString(36).slice(2, 7) });
   const res = api.simGame(g % api.RACES.length, opt);
-  kinds[res.end.k] = (kinds[res.end.k] || 0) + 1; if(process.env.DEBUG)console.log(JSON.stringify(res.end), res.planets.join(','), res.score.join(','));
+  kinds[res.end.k] = (kinds[res.end.k] || 0) + 1;
+  CK.forEach((T, j) => { if (res.lead.length >= T) { ck[j].n++; ck[j].same += res.lead[T - 1] === res.end.o; ck[j].gap += res.gap[T - 1]; } });
+  let lk = res.lead.length; while (lk > 0 && res.lead[lk - 1] === res.end.o) lk--; lockT.push(lk + 1);
+  changes.push(res.lead.reduce((a, x, i) => a + (i > 0 && x !== res.lead[i - 1]), 0)); if(process.env.DEBUG)console.log(JSON.stringify(res.end), res.planets.join(','), res.score.join(','));
   // puesto: los eliminados quedan detrás de los vivos, ordenados por turno de eliminación
   const order = res.start.map((_, i) => i).sort((a, b) => (res.place[a] ?? 99) - (res.place[b] ?? 99) || (res.elim[b] ?? 0) - (res.elim[a] ?? 0));
   res.start.forEach((s, i) => {
@@ -53,3 +60,8 @@ console.log('Por hueco inicial (0 = jugador, se coloca primero)');
 console.table(Object.fromEntries(slot.map((y, i) => [i, { victorias: pct(y.wins, y.games), 'puesto medio': avg(y.place, y.games), sobrevive: pct(y.alive, y.games), 'buenos cerca': avg(y.good, y.games), 'rival más cercano': avg(y.rival, y.games) }])));
 console.log('Según planetas buenos cerca del mundo natal (6 = 6 o más)');
 console.table(Object.fromEntries(Object.entries(byGood).map(([k, v]) => [k, { casos: v.n, victorias: pct(v.wins, v.n), 'puesto medio': avg(v.place, v.n) }])));
+
+console.log('\nCuándo se decide la partida (líder de la puntuación en el turno T que acaba ganando)');
+console.table(Object.fromEntries(CK.map((T, j) => [T, { partidas: ck[j].n, 'el líder gana': pct(ck[j].same, ck[j].n), 'ventaja media sobre el 2.º': avg(ck[j].gap, ck[j].n) + ' %' }])));
+const ls = lockT.slice().sort((a, b) => a - b), q = p => ls[Math.min(ls.length - 1, Math.floor(p * ls.length))];
+console.log('Turno desde el que el ganador ya no pierde el primer puesto: mediana ' + q(.5) + ' · 25 % ' + q(.25) + ' · 75 % ' + q(.75) + ' · cambios de líder por partida ' + avg(changes.reduce((a, b) => a + b, 0), changes.length));

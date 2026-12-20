@@ -13,6 +13,12 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-20 · Claude — medición de cuándo se decide la partida
+
+- `tests/equilibrio.js` registra el líder de la puntuación en cada turno y muestra qué porcentaje de líderes de los turnos 10–175 acaban ganando, su ventaja sobre el segundo y el turno desde el que el ganador ya no pierde el primer puesto.
+- Resultado (galaxia media, 6 imperios, IA contra IA): con límite 200 (300 partidas), el líder del turno 100 gana el 50 % y el del 175 el 74 %; el ganador se asegura el primer puesto en el turno 151 de mediana (cuartiles 88–185), con 18,7 cambios de líder por partida. Con límite 300 (150 partidas), mediana 223 (138–271). La partida no se decide pronto y el momento decisivo escala con el límite (~75 % de la partida).
+- Sin cambios en el juego. Grafo actualizado.
+
 ### 2026-12-20 · Claude — solo conquista y puntos (0.9.2)
 
 - **Decisión del usuario:** se retiran las victorias de dominio, ciencia (Puerta Estelar), diplomacia y economía. Quedan conquista (eliminar o vasallizar a todos, siempre activa) y puntos al llegar al límite de turnos (100/200/300/400 o sin límite).
