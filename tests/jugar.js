@@ -20,11 +20,13 @@ const path = require('path');
   if (shot) await page.screenshot({ path: shot + '-titulo.png' });
   await page.click('#tnew');
   for (const [k, v] of Object.entries(opts)) {
+    await page.click(`[data-nstep="${k === 'race' ? 1 : 2}"]`);
     if (k === 'race') await page.click(`.rc[data-r="${v}"]`);
     else if (k === 'seed') await page.fill('#seedi', v);
     else if (k === 'vic' || k === 'limit') continue;
     else await page.click(`[data-o="${k}"][data-v="${v}"]`);
   }
+  await page.click('[data-nstep="2"]');
   if (opts.vic) for (const [k, on] of Object.entries(opts.vic)) {
     const b = page.locator(`[data-vic="${k}"]`);
     if ((await b.getAttribute('aria-pressed')) !== String(on)) await b.click();

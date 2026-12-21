@@ -7,8 +7,23 @@ const {chromium}=require('playwright-core');
   page.on('pageerror',e=>errors.push(e.message));await page.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
   await page.goto('file:///'+path.resolve(__dirname,'..','index.html').replace(/\\/g,'/'));
   await page.evaluate(lang=>localStorage.setItem('imperios-vacio-opciones',JSON.stringify({lang})),lang);await page.reload();
-  await page.click('#tnew');await page.fill('#seedi','GOBUI');
+  await page.click('#tnew');assert.equal(await page.locator('#bnext').isVisible(),true);await page.click('#bnext');await page.fill('#seedi','GOBUI');await page.click('#bnext');assert(await page.locator('#bnext').isHidden());
   assert.equal(await page.locator('#identity-setup [data-eth]').count(),8);
+  if(lang==='es'){
+    assert((await page.locator('#identity-setup .pol-summary').innerText()).includes('+10 % ingresos de comercio'));
+    await page.locator('.pol-catalog summary').first().click();
+    assert((await page.locator('[data-civic="arsenales"]').innerText()).includes('Requiere la convicción Marcial'));
+    assert(await page.locator('[data-civic="arsenales"]').isDisabled());
+    await page.click('[data-eth="xen"]');
+    assert((await page.locator('[data-eth="xen"] strong').innerText()).includes('+8 % ingresos de comercio'));
+    assert((await page.locator('.pol-status').innerText()).includes('Reparte exactamente tres puntos'));
+    await page.click('[data-govreset]');
+    await page.locator('.pol-catalog summary').first().click();
+    assert(await page.locator('[data-civic="arsenales"]').isVisible());
+    await page.locator('#identity-setup h3').first().scrollIntoViewIfNeeded();
+    await page.screenshot({path:path.join(__dirname,'identidad-ayuda-'+(mobile?'movil':'escritorio')+'.png')});
+  }
+
   await page.locator('[data-eth="igu"]').click();assert(await page.locator('#bfound').isDisabled());
   await page.click('[data-govreset]');assert(await page.locator('#bfound').isEnabled());
   if(mobile){

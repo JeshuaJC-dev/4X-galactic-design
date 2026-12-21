@@ -12,7 +12,7 @@ const path = require('node:path');
    await page.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
    await page.goto('file:///'+path.resolve(__dirname,'..','index.html').replace(/\\/g,'/'));
    await page.evaluate(lang=>localStorage.setItem('imperios-vacio-opciones',JSON.stringify({lang})),lang);
-   await page.reload();await page.click('#tnew');await page.fill('#seedi','CIENCIAUI');await page.click('#bfound');
+   await page.reload();await page.click('#tnew');await page.click('[data-nstep="2"]');await page.fill('#seedi','CIENCIAUI');await page.click('#bfound');
    if(await page.locator('#help').isVisible())await page.click('#help [data-close]');
    await page.locator('#res [data-v="sci"]').click();
    assert.equal(await page.locator('.science-branch').count(),3);

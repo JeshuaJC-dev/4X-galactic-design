@@ -388,6 +388,7 @@ function buyMarket(){const o=G.market&&G.market.offer;if(!o||G.f[0].cr<o.cr)retu
 /* ---------- events with decisions ---------- */
 const randTech=pre=>{const ks=Object.keys(TECH).filter(k=>TL(0,k)<MAXL);if(!ks.length){G.f[0].rp+=100;return pre+' +100 de investigación.'}const k=ks[Math.random()*ks.length|0];grantScienceLevel(0,k);return `${pre} ${TECH[k].n} sube al nivel ${TL(0,k)}.`};
 const hurt=(s,f)=>{if(s)s.hp=Math.max(1,s.hp-s.mhp*f)};
+function electTxt(w){if(!w)return 'Las elecciones se anulan.';const t=`${w.n} (${ETHICS[w.k].n}) gana las elecciones con el ${w.p} % de los votos.`;if(G.f[0].gov.ruler)moment(w.re?`${w.n} renueva su mandato.`:`${w.n} gana las elecciones.`,'g');return w.re?t+' Renueva su mandato.':t}
 const homeP=()=>G.planets.filter(p=>p.owner===0).sort((a,b)=>b.pop-a.pop)[0];
 const metAI=()=>rivals().filter(i=>G.dip[i].met&&G.f[i].alive);
 const armed=c=>c.s&&T[c.s.type].atk>0;
@@ -478,6 +479,13 @@ const EV={
  scioffer:{art:'dip',t:c=>`Propuesta de ${emp(c.o)}`,d:c=>`${RC(c.o).lead} propone intercambiar datos científicos: ambos imperios ganaríais 80 de investigación.`,o:[
   {l:'Aceptar',h:'+80 de investigación para ambos',f:c=>{G.f[0].rp+=80;G.f[c.o].rp+=80;G.dip[c.o].op+=5;return 'Intercambio completado. +80 de investigación.'}},
   {l:'Rechazar',h:'Ellos no ganan nada',f:()=>'Rechazas la oferta.'}]},
+ eleccion:{art:'dip',t:'Elecciones generales',d:c=>`Tus ciudadanos eligen gobernante para los próximos 20 turnos. Cada candidato representa a una facción y, si gana, su prioridad recibe un bono mientras gobierne. Si cumples su demanda, su partido tendrá más fácil la reelección.`,o:[
+  ...[0,1,2].map(i=>({l:c=>c.e.c[i]?`Apoyar a ${c.e.c[i].n}`:'Sin candidato',h:c=>c.e.c[i]?`${ETHICS[c.e.c[i].k].n} · ${c.e.c[i].v} % en las encuestas · campaña de 100 cr, +20 puntos en las urnas`:'',ok:c=>!!c.e.c[i]&&G.f[0].cr>=100,f:c=>{G.f[0].cr-=100;return electTxt(electRuler(0,c.e.c,i))}})),
+  {l:'Dejar que el pueblo decida',h:'Sin coste',f:c=>electTxt(electRuler(0,c.e.c,-1))},
+  {l:'Suspender las elecciones',h:'Pasas a Dictadura con 30 de opresión: sin facciones ni elecciones, pero con disturbios si la opresión crece',f:()=>{setAuthority(0,'dic');moment('Suspendes las elecciones y gobiernas por decreto.','r');return 'Las urnas se cierran. Ahora gobiernas por decreto.'}}]},
+ golpe:{art:'dip',t:'Golpe de Estado',d:'La inestabilidad se ha prolongado demasiado. Un grupo de almirantes rodea la sede del gobierno y exige el poder.',o:[
+  {l:'Aceptar la Junta militar',h:'Gobierna una Junta militar: +8 % ataque y +3 % defensas, −5 % impuestos y sin elecciones durante al menos 30 turnos',f:()=>{setAuthority(0,'jun');moment('Una Junta militar toma el poder.','r');return 'Los almirantes asumen el gobierno.'}},
+  {l:'Resistir',h:'Cuesta 100 de cohesión y −10 de estabilidad durante 10 turnos',ok:()=>G.f[0].coh>=100,f:()=>{G.f[0].coh-=100;G.f[0].gov.resist=G.turn+10;G.f[0].gov.unrest=0;return 'Las tropas leales sofocan el golpe, pero el país queda herido.'}}]},
  war:{art:'dip',t:c=>`${emp(c.o)} te declara la guerra`,d:c=>`${RC(c.o).lead}: «${RC(c.o).wq}» Sus naves de guerra atacarán tus planetas.`,o:[
   {l:'Preparar las defensas',h:'Refuerza tus planetas fronterizos y busca aliados en el panel de diplomacia',f:()=>'Tu imperio entra en guerra.'}]},
  peaceoffer:{art:'dip',t:c=>`${emp(c.o)} pide la paz`,d:c=>`${RC(c.o).lead}: «Esta guerra no nos conviene a ninguno. Propongo un alto el fuego.»`,o:[

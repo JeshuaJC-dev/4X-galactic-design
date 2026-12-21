@@ -10,7 +10,7 @@ const path = require('path');
   page.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) errors.push(m.text()); });
   await page.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
   await page.goto('file:///' + path.resolve(__dirname, '..', 'index.html').replace(/\\/g, '/'));
-  await page.click('#tnew'); await page.fill('#seedi', 'VASALLOS'); await page.click('#bfound');
+  await page.click('#tnew'); await page.click('[data-nstep="2"]'); await page.fill('#seedi', 'VASALLOS'); await page.click('#bfound');
   if (await page.locator('#help').isVisible()) await page.click('#help [data-close]');
   const resolve = async () => { for (let k = 0; k < 30 && await page.locator('#evc').isVisible(); k++) await page.locator('#evo button:not(:disabled)').first().click(); };
   for (let i = 0; i < 12; i++) { await resolve(); await page.click('#endb'); }

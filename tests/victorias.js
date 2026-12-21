@@ -26,7 +26,7 @@ const SC = {
   await page.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
   const url = 'file:///' + path.resolve(file).replace(/\\/g, '/');
   await page.goto(url);
-  await page.click('#tnew'); await page.fill('#seedi', 'ESCENA'); await page.click('#bfound');
+  await page.click('#tnew'); await page.click('[data-nstep="2"]'); await page.fill('#seedi', 'ESCENA'); await page.click('#bfound');
   if (await page.locator('#help').isVisible()) await page.click('#help [data-close]');
   const resolve = async () => { for (let k = 0; k < 30 && await page.locator('#evc').isVisible(); k++) await page.locator('#evo button:not(:disabled)').first().click(); };
   for (let i = 0; i < 12; i++) { await resolve(); await page.click('#endb'); }

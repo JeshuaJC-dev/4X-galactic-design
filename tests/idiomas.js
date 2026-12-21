@@ -27,7 +27,7 @@ if (!LANGS.length) LANGS.push('en');
       await page.click('#optc [data-close]');
       await page.screenshot({ path: path.join(__dirname, `idioma-${L}-portada.png`) });
       await page.click('#tpatch'); await page.screenshot({ path: path.join(__dirname, `idioma-${L}-parches.png`) }); await page.click('#patc [data-close]');
-      await page.click('#tnew'); await page.fill('#seedi', 'IDIOMAS'); await page.click('#bfound');
+      await page.click('#tnew'); await page.click('[data-nstep="2"]'); await page.fill('#seedi', 'IDIOMAS'); await page.click('#bfound');
       if (await page.locator('#help').isVisible()) await page.click('#help [data-close]');
       const resolve = async () => { for (let k = 0; k < 30 && await page.locator('#evc').isVisible(); k++) await page.locator('#evo button:not(:disabled)').first().click(); };
       for (let i = 0; i < 8; i++) { await resolve(); await page.click('#endb'); }

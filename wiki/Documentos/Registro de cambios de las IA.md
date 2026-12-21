@@ -16,6 +16,77 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-21 · Claude — regímenes políticos (República, Dictadura, Supremacía, Junta militar)
+
+**Cambios** (petición del usuario: elecciones y dictaduras con nombres reales, sin referencias nazis)
+- `AUTHORITIES` gana `rep` República (+3 % impuestos, elecciones), `dic` Dictadura (+15 % fábricas, +12 % minas, −3 % crecimiento, sin facciones, opresión), `sup` Supremacía (+3 % ataque, +5 % cohesión en guerra, incompatible con Cosmopolita) y `jun` Junta militar (+8 % ataque, +3 % defensas, −5 % impuestos; solo por golpe). Propiedades `no`, `elec`, `fx`; `validIdentity` e `identityIssues` usan `no` en vez de casos fijos. La Asamblea también celebra elecciones.
+- **Elecciones** cada 20 turnos: candidatos de las tres facciones con más apoyo, voto ponderado por apoyo y demanda cumplida; el gobernante da +8 % a la prioridad de su convicción (+5 estabilidad si es Conciliador) y su gestión pesa en la reelección. Suceso `eleccion` con campaña (100 cr, +20 puntos), dejar votar o suspenderlas (pasa a Dictadura).
+- **Dictadura**: opresión que sube cada turno; estabilidad −0,3 por punto por encima de 30; disturbios (producción a la mitad 5 turnos) por encima de 40 en planetas con estabilidad < 35; rebelión (planeta libre y despoblado, nunca la capital) por encima de 70 con estabilidad < 20. Acciones: policía secreta, propaganda, purga y transición a la República.
+- **Supremacía**: los planetas conquistados a otras especies quedan sometidos (+25 % producción, −20 estabilidad, disturbios y rebeliones) o en asimilación (−25 %, −5, 25 turnos). La opinión de las IA conocidas baja 2 cada 10 turnos.
+- **Golpe de Estado**: con estabilidad media < 35 durante 8 turnos (regímenes civiles), 12 %/turno; suceso `golpe` (aceptar la Junta o resistir con 100 de cohesión). La Junta puede convocar elecciones tras 30 turnos.
+- IA: perfiles por defecto (`defaultIdentity`) usan ahora República, Dictadura y Supremacía según sus convicciones (Grakk Dictadura, Varuun Supremacía, Kessari Dinastía, etc.); gestiona opresión, sometidos y elecciones. Las identidades de partidas guardadas no cambian.
+- Interfaz: sección «Régimen» en Gobierno (`regimeHTML`), autoridades en 4×2 en la creación, emblemas nuevos, ~75 textos traducidos, notas 0.9.4 retituladas «Regímenes políticos», sección nueva en `AGENTS.md`.
+
+**Archivos**
+`src/logic.js`, `src/meta.js`, `src/ui-paneles.js`, `src/ui-acciones.js`, `src/ui-inicio.js`, `src/shell.html`, `src/i18n.js`, `src/parches.js`, `tests/regimenes.js` (nuevo), `AGENTS.md`, `index.html`, `wiki/`.
+
+**Pruebas**
+- `regimenes.js` (nuevo), `gobierno.js`, `gobierno-ui.js` (5 idiomas), `ciencia.js`, `victorias.js`, `idiomas.js en/de` (los 2 textos de siempre), `jugar.js` 120–150 turnos sin errores. Paneles revisados a 1440 × 900.
+- Equilibrio, 600 partidas (m, 6 imperios) frente a 600 de la versión anterior: victorias por especie entre 13,0 % (Grakk) y 24,5 % (Humanos); antes 11,0–24,8 %. Tras la primera versión Grakk caía al 4,5 % y Varuun subía al 24 %; se suavizaron Dictadura (crecimiento −3 %, opresión +0,3/turno, castigo solo por encima de 30) y Supremacía (sin +5 % ataque extra, cohesión en guerra +5 %).
+- El hueco 0 del simulador gana ~5 % también en la versión anterior: es una peculiaridad del simulador, no de este cambio. En el simulador el imperio 0 no resuelve sus sucesos de elecciones ni golpes.
+- En 24 partidas IA no hubo golpes ni rebeliones de la IA (mantiene la opresión ~53 con propaganda): el drama recae sobre todo en el jugador.
+
+**Pendientes**
+- Que el usuario lo juegue. Posibles ampliaciones: golpes y rebeliones más frecuentes en la IA, planetas rebeldes que formen un imperio nuevo, reacción diplomática a las dictaduras de la IA.
+
+### 2026-12-21 · Claude — nueva partida en tres pasos
+
+**Cambios**
+- La ventana `#racec` es ahora un asistente: 1 Imperio (especie y creador propio), 2 Galaxia (escenario, opciones, límite de turnos y semilla), 3 Identidad política. Barra de pasos `#nsteps` con resumen de cada paso y salto libre (`data-nstep`), pie fijo con Volver, Anterior (`#bprev`), Siguiente (`#bnext`) y Fundar imperio (`#bfound`, visible en todos los pasos y destacado en el último). Cabecera y pie fijos; solo se desplaza `#nbody`.
+- `setupStep`, `renderSteps` y `goStep` en `ui-inicio.js`; `openSetup` vuelve siempre al paso 1. Textos nuevos en `TRT`: Galaxia, Anterior, Siguiente, Pasos. Línea añadida a las notas 0.9.4.
+- Pruebas que rellenan la semilla o la identidad pasan antes por su paso (`jugar.js`, `gobierno-ui.js`, `ciencia-ui.js`, `idiomas.js`, `invasion.js`, `plantillas.js`, `vasallos.js`, `victorias.js`).
+
+**Pruebas**
+- gobierno-ui (5 idiomas, escritorio y móvil), ciencia-ui, guardados, plantillas, vasallos, invasion, victorias, idiomas en (los 2 textos de siempre) y jugar.js 30 turnos con especie elegida: sin errores. Revisados los tres pasos a 1440 × 900.
+- Nota: `jugar.js` con la opción `vic` sigue buscando `[data-vic]`, que ya no existe desde la 0.9.3 (no se usa en las pruebas actuales).
+- Grafo actualizado y guía regenerada.
+
+### 2026-12-21 · Claude — pantalla de identidad con emblemas
+
+**Cambios**
+- Revisada la entrada de Codex (identidad explicada, sin subir): coincide con `git diff`. Se conserva toda su explicación y estructura (`data-eth`, `.pol-summary`, `.pol-catalog`, `.pol-status`).
+- Rediseño visual de la identidad política al crear imperio, pensado para escritorio: emblemas hexagonales SVG con color propio para cada conciencia, convicción, autoridad y pilar (`POL_IC`, `POL_COL`, `polEmb` en `ui-paneles.js`); convicciones opuestas enfrentadas en ejes con un rombo central y barras de puntos (dorado «Ferviente»); medidor de rombos de puntos usados y pilares; autoridades en cinco columnas; pilares en fichas con icono; resumen de efectos en chapas con icono; barra final con el «escudo» de la identidad elegida. La ventana de nueva partida se ensancha a 1180 px solo cuando contiene la identidad.
+- Los pilares compatibles pero sin hueco se ven menos apagados que los incompatibles (`pol-wait`). El panel de Gobierno en partida usa los mismos emblemas.
+- Una línea más en las notas 0.9.4, en los cinco idiomas. Sin textos nuevos de interfaz ni cambios de reglas o guardados.
+
+**Archivos**
+`src/ui-inicio.js`, `src/ui-paneles.js`, `src/shell.html`, `src/parches.js`, `index.html`, `wiki/` y este registro.
+
+**Pruebas**
+- `tests/gobierno-ui.js` (5 idiomas, escritorio y móvil), `tests/gobierno.js` y `jugar.js 40` sin errores. Revisado a 1440 × 900 en el navegador (individual y Coro).
+- Grafo actualizado con `graphify update .` y guía de Obsidian regenerada.
+
+### 2026-12-21 · Codex — explicación de la identidad política
+
+**Cambios**
+- Configuración organizada en cuatro pasos con descripciones visibles de conciencia, convicciones, autoridad y pilares. Se conserva la terminología propia publicada por Claude.
+- Convicciones opuestas agrupadas, explicación del ciclo de puntos, bonos acumulados según puntos elegidos y avisos específicos de puntos, pilares e incompatibilidades de autoridad.
+- Resumen de bonos de toda la identidad, excluyendo especie y tecnologías para que su alcance sea claro. El texto explica cómo se combinan con esas otras fuentes.
+- Requisitos de pilares visibles y catálogo desplegable para los incompatibles. Los pilares disponibles indican cuándo hay que desmarcar otro para hacer sitio.
+- Gobierno explica la identidad actual, apoyo y aprobación de facciones, usos de cohesión y efecto de estabilidad. Distingue pilares vigentes y reforma pendiente, con cohesión disponible y espera restante.
+- Ayuda adaptada a escritorio y móvil, traducida a los cinco idiomas. Notas 0.9.4. No cambian reglas, equilibrio, identificadores ni guardados.
+
+**Archivos**
+`src/ui-inicio.js`, `src/ui-paneles.js`, `src/shell.html`, `src/i18n.js`, `src/parches.js`, `tests/gobierno-ui.js`, `wiki/_generador/build-wiki.js`, `wiki/`, `index.html` y este registro.
+
+**Pruebas**
+- Gobierno y su interfaz correctos en los cinco idiomas, con escritorio 1440 × 900 y móvil 390 × 844. Se comprueban total de comercio, bono de dos puntos, avisos de presupuesto, requisitos de pilares y persistencia de configuración y líderes.
+- Partida de 50 turnos sin errores del navegador. Sintaxis y compilación correctas.
+- Guía Obsidian regenerada y grafo actualizado mediante `graphify update .` y extracción semántica incremental. Permanecen los avisos previos del generador en textos diplomáticos.
+
+**Pendientes**
+- Comprobar la comprensión con el uso manual del usuario. La ayuda describe las reglas existentes.
+
 ### 2026-12-21 · Claude — versión publicada 0.9.3
 
 - A petición del usuario, las notas de parche 0.9.2 (solo conquista y puntos), 0.9.3 (IA que conquista) y 0.9.4 (especies igualadas) se unen en una sola entrada **0.9.3 «Conquista, puntos y especies igualadas»** en `src/parches.js`. Las entradas de este registro conservan sus números internos; la versión publicada es la 0.9.3. Referencias a la 0.9.2 en AGENTS.md, ROADMAP.md y meta.js cambiadas a 0.9.3.

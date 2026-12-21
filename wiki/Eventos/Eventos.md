@@ -4,7 +4,7 @@ tags: [índice]
 ---
 # Eventos
 
-El juego tiene **61 eventos** con decisiones. Cada nota muestra la imagen del evento, lo que ocurre y las opciones con su riesgo.
+El juego tiene **63 eventos** con decisiones. Cada nota muestra la imagen del evento, lo que ocurre y las opciones con su riesgo.
 
 ## Anomalías
 
@@ -124,6 +124,8 @@ Planetas únicos con su propio suceso.
 - Propuesta comercial (tradeoffer)
 - Juramento de vasallaje (vasoffer)
 - Propuesta científica (scioffer)
+- Elecciones generales (eleccion)
+- Golpe de Estado (golpe)
 - Declaración de guerra (war)
 - Petición de paz (peaceoffer)
 - Presión comercial (tri_trade)

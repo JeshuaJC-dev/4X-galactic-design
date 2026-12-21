@@ -120,7 +120,8 @@ function stepScience(f){
 
 /* ---------- identidad política y consejo civil ---------- */
 const ETHICS={"mil": {"n": "Marcial", "opp": "pac", "effect": "atk"}, "pac": {"n": "Conciliador", "opp": "mil", "effect": "stab"}, "xen": {"n": "Cosmopolita", "opp": "ais", "effect": "trade"}, "ais": {"n": "Aislacionista", "opp": "xen", "effect": "def"}, "mat": {"n": "Racionalista", "opp": "esp", "effect": "sci"}, "esp": {"n": "Místico", "opp": "mat", "effect": "coh"}, "igu": {"n": "Comunal", "opp": "aut", "effect": "grow"}, "aut": {"n": "Jerárquico", "opp": "igu", "effect": "mine"}};
-const AUTHORITIES={"dem": {"n": "Asamblea", "effect": "coh"}, "oli": {"n": "Tecnocracia", "effect": "sci"}, "imp": {"n": "Dinastía", "effect": "def"}, "corp": {"n": "Consorcio", "effect": "trade"}, "ges": {"n": "Mente unida", "effect": "grow"}};
+const AUTHORITIES={"dem": {"n": "Asamblea", "effect": "coh", "no": "aut", "elec": true}, "oli": {"n": "Tecnocracia", "effect": "sci"}, "imp": {"n": "Dinastía", "effect": "def", "no": "igu"}, "corp": {"n": "Consorcio", "effect": "trade"}, "ges": {"n": "Mente unida", "effect": "grow"},
+ "rep": {"n": "República", "effect": "tax", "elec": true}, "dic": {"n": "Dictadura", "effect": "fac", "fx": {"mine": .12, "fac": .12, "grow": -.03}}, "sup": {"n": "Supremacía", "effect": "atk", "no": "xen"}, "jun": {"n": "Junta militar", "effect": "def", "coup": true, "fx": {"atk": .08, "tax": -.05}}};
 const CIVICS={"academias": {"n": "Academias abiertas", "effect": "sci", "eth": "mat", "auth": null}, "arsenales": {"n": "Arsenales ciudadanos", "effect": "atk", "eth": "mil", "auth": null}, "mediacion": {"n": "Cuerpos de mediación", "effect": "stab", "eth": "pac", "auth": null}, "intercambio": {"n": "Casas de intercambio", "effect": "trade", "eth": "xen", "auth": null}, "custodios": {"n": "Custodios de frontera", "effect": "def", "eth": "ais", "auth": null}, "santuarios": {"n": "Santuarios de memoria", "effect": "coh", "eth": "esp", "auth": null}, "cooperativas": {"n": "Cooperativas orbitales", "effect": "fac", "eth": "igu", "auth": null}, "cuotas": {"n": "Cuotas extractivas", "effect": "mine", "eth": "aut", "auth": null}, "cartografia": {"n": "Servicio cartográfico", "effect": "scan", "eth": null, "auth": null}, "navegantes": {"n": "Escuelas de navegantes", "effect": "spd", "eth": null, "auth": null}, "colonos": {"n": "Pactos de colonos", "effect": "grow", "eth": null, "auth": null}, "astilleros": {"n": "Contratos de astillero", "effect": "ship", "eth": null, "auth": null}, "archivo": {"n": "Archivo administrativo", "effect": "admin", "eth": null, "auth": null}, "dividendos": {"n": "Dividendos sociales", "effect": "tax", "eth": null, "auth": "corp"}, "simbiosis": {"n": "Simbiosis coral", "effect": "grow", "eth": null, "auth": "ges"}, "redundancia": {"n": "Redundancia neural", "effect": "sci", "eth": null, "auth": "ges"}};
 const GOV_PROFILES=[{mil:0,xen:1,igu:2},{mil:2,aut:1},{gestalt:'hive'},{xen:1,aut:1,mat:1},{mat:2,pac:1},{mil:1,xen:1,igu:1},{esp:2,pac:1},{xen:2,igu:1},{mil:1,aut:2},{gestalt:'hive'},{mil:2,mat:1},{gestalt:'hive'}];
 function civicSlots(o){return techSum(o)>=15?3:2}
@@ -130,11 +131,11 @@ function validIdentity(g,slots=2){
  if(g.gestalt){if(!['hive','machine'].includes(g.gestalt)||g.authority!=='ges'||Object.values(g.ethics).some(v=>v!==0))return false}
  else {if(g.authority==='ges'||Object.keys(g.ethics).some(k=>!ETHICS[k])||Object.values(g.ethics).some(v=>!Number.isInteger(v)||v<0||v>2)||Object.values(g.ethics).reduce((a,b)=>a+b,0)!==3)return false;
   if(Object.keys(ETHICS).some(k=>g.ethics[k]>0&&g.ethics[ETHICS[k].opp]>0))return false;
-  if(g.authority==='dem'&&g.ethics.aut||g.authority==='imp'&&g.ethics.igu)return false}
+  const no=AUTHORITIES[g.authority].no;if(no&&g.ethics[no])return false}
  return g.civics.every(id=>civicCompatible(id,g));
 }
 function defaultIdentity(race){const profile=GOV_PROFILES[race%GOV_PROFILES.length],gestalt=profile.gestalt||null,ethics=gestalt?{}:Object.fromEntries(Object.entries(profile).filter(([,v])=>v>0));
- const g={v:1,ethics,gestalt,authority:gestalt?'ges':race===3?'corp':ethics.igu?'dem':ethics.aut===2?'imp':'oli',civics:[],leaders:[],branches:[],reform:-100,serial:0};
+ const g={v:1,ethics,gestalt,authority:gestalt?'ges':race===3?'corp':ethics.igu===2?'dem':ethics.igu?'rep':ethics.aut===2?'dic':ethics.mil===2?(ethics.aut?'imp':'sup'):'oli',civics:[],leaders:[],branches:[],reform:-100,serial:0};
  g.civics=Object.keys(CIVICS).filter(id=>civicCompatible(id,g)).slice(0,2);return g;
 }
 function initGovernment(f){if(!f.gov||!validIdentity(f.gov,f.gov.civics?.length)||f.gov.civics.length<2||f.gov.civics.length>3){const custom=f.id===0&&G.opt.identity;f.gov=custom&&validIdentity(custom)?Object.assign(defaultIdentity(f.race),JSON.parse(JSON.stringify(custom))):defaultIdentity(f.race)}
@@ -147,6 +148,9 @@ function governmentBonus(o,key){const g=G?.f[o]?.gov;if(!g)return 0;let sum=0;
  if(AUTHORITIES[g.authority].effect===key)sum+=.03;
  if(g.gestalt==='machine'&&key==='hp')sum+=.06;if(g.gestalt==='machine'&&key==='grow')sum-=.03;if(g.gestalt==='hive'&&key==='grow')sum+=.03;
  for(const id of g.civics)if(CIVICS[id].effect===key)sum+=key==='stab'?5:key==='admin'?15:.06;
+ const A=AUTHORITIES[g.authority];if(A.fx&&A.fx[key])sum+=A.fx[key];
+ if(A.elec&&g.ruler&&ETHICS[g.ruler.k]?.effect===key)sum+=key==='stab'?5:RULER_B;
+ if(g.authority==='sup'&&key==='coh'&&typeof hostile==='function'&&G.f.some(x=>x.alive&&x.id!==o&&hostile(o,x.id)))sum+=.05;
  return sum;
 }
 function leaderLevel(l){return Math.min(5,1+Math.floor(Math.sqrt(Math.max(0,l.xp)/20)))}
@@ -169,7 +173,7 @@ function reformCivics(o,ids){const f=G.f[o],g=f.gov;if(!f.alive||f.coh<100||G.tu
  if(ids.length===g.civics.length&&ids.every(id=>g.civics.includes(id)))return false;
  f.coh-=100;g.civics=[...ids];g.reform=G.turn;clearCaches();return true;
 }
-function factionReport(o){const f=G.f[o],g=f.gov;if(!g||g.gestalt)return [];
+function factionReport(o){const f=G.f[o],g=f.gov;if(!g||g.gestalt||g.authority==='dic')return [];
  const ps=G.planets.filter(p=>p.owner===o),pop=ps.reduce((a,p)=>a+p.pop,0),wars=G.f.some(x=>x.alive&&x.id!==o&&hostile(o,x.id)),trade=tradePartners(o)>0;
  const conditions={mil:wars,pac:!wars,xen:trade,ais:o===0?!G.dip?.some(d=>d&&(d.open||d.ally)):!G.f.some(x=>x.id!==o&&getAid(o,x.id)?.state==='ali'),mat:ps.some(p=>p.labs>=8),esp:(f.doc||[]).length>=3,igu:ps.every(p=>p.tax<=10),aut:ps.reduce((a,p)=>a+p.ore,0)>=200};
  const demands={mil:'En guerra',pac:'En paz',xen:'Comercio exterior',ais:'Fronteras cerradas',mat:'Laboratorios activos',esp:'Doctrinas adoptadas',igu:'Impuestos moderados',aut:'Reservas de mineral'};
@@ -186,9 +190,71 @@ function branchIncome(o){let value=0;for(const f of G.f)for(const target of f.go
 function civilUpkeep(o){return (G.f[o].gov?.leaders.length||0)*2}
 function stepGovernment(){const before=G.f[0].cr;for(const f of G.f){if(!f.alive)continue;const g=f.gov;for(const l of g.leaders){if(l.role==='gov'&&P(l.target)?.owner!==f.id)l.target=null;if(l.target!==null)l.xp+=l.trait==='organizador'?1.2:1}
  f.cr=Math.max(0,f.cr+branchIncome(f.id)-civilUpkeep(f.id));
+ stepRegime(f);
  }return G.f[0].cr-before}
+/* ---------- regímenes: elecciones, dictadura, supremacía y golpes de Estado ---------- */
+const ELEC_EVERY=20,RULER_B=.08,OPP_MAX=100,COUP_T=8,JUN_MIN=30;
+const RULER_NAMES=['Aren','Neris','Tovan','Selka','Orin','Velis','Daren','Iria','Kael','Mirra','Sabek','Luthe'],RULER_LAST=['Vessk','Ilan','Moradi','Tesh','Calder','Renn','Aldra','Okoro','Sarn','Delvi'];
+const govOf=o=>G.f[o]?.gov,hasElections=o=>!!AUTHORITIES[govOf(o)?.authority]?.elec&&!govOf(o).gestalt;
+/* candidatos: las tres facciones con más apoyo; el gobernante saliente arrastra su gestión */
+function electionCands(o){const g=govOf(o),R=seeded(G.opt.seed+'|elec|'+o+'|'+G.turn);
+ const c=factionReport(o).filter(x=>x.support>0).sort((a,b)=>b.support-a.support).slice(0,3).map(x=>{let v=x.support*100*(x.met?1.15:.85);
+  if(g.ruler&&g.ruler.k===x.k)v*=g.ruler.ok>=g.ruler.d/2?1.25:.75;
+  return {k:x.k,n:g.ruler&&g.ruler.k===x.k?g.ruler.n:RULER_NAMES[Math.floor(R()*RULER_NAMES.length)]+' '+RULER_LAST[Math.floor(R()*RULER_LAST.length)],v}});
+ const tot=c.reduce((a,x)=>a+x.v,0)||1;c.forEach(x=>x.v=Math.max(1,Math.round(x.v/tot*100)));return c}
+function electRuler(o,c,boost){const g=govOf(o);if(!c||!c.length||!hasElections(o))return null;
+ const pool=c.map((x,i)=>({...x,v:x.v+(i===boost?20:0)})),tot=pool.reduce((a,x)=>a+x.v,0);let r=Math.random()*tot,w=pool[pool.length-1];
+ for(const x of pool){r-=x.v;if(r<=0){w=x;break}}
+ const re=!!(g.ruler&&g.ruler.n===w.n);g.ruler={n:w.n,k:w.k,t:G.turn,ok:0,d:0};clearCaches();
+ return {n:w.n,k:w.k,p:Math.round(w.v/tot*100),re}}
+/* cambia la autoridad conservando una identidad válida (los pilares incompatibles se sustituyen) */
+function setAuthority(o,k){const f=G.f[o],g=f.gov,n=g.civics.length;if(!AUTHORITIES[k]||g.gestalt||AUTHORITIES[k].no&&g.ethics[AUTHORITIES[k].no])return false;
+ g.authority=k;g.civics=g.civics.filter(id=>civicCompatible(id,g));
+ for(const id of Object.keys(CIVICS)){if(g.civics.length>=n)break;if(!g.civics.includes(id)&&civicCompatible(id,g))g.civics.push(id)}
+ g.ruler=null;g.next=AUTHORITIES[k].elec?G.turn+1:null;g.since=G.turn;g.unrest=0;
+ if(k==='dic')g.opp=Math.max(g.opp||0,30);else{g.opp=0;g.pol=false}
+ if(k!=='sup')for(const p of G.planets)if(p.owner===o)p.subj=null;
+ clearCaches();return true}
+const canDemo=o=>{const f=G.f[o],g=f.gov;return g.authority==='dic'&&(g.opp||0)<=30&&f.coh>=150};
+const canJunElec=o=>{const f=G.f[o],g=f.gov;return g.authority==='jun'&&G.turn-(g.since||0)>=JUN_MIN&&f.coh>=100};
+function regimeAction(o,a,arg){const f=G.f[o],g=f?.gov;if(!g||!f.alive)return false;
+ if(a==='pol'&&g.authority==='dic'){g.pol=!g.pol;return true}
+ if(a==='prop'&&g.authority==='dic'&&f.coh>=60&&(g.opp||0)>0){f.coh-=60;g.opp=Math.max(0,g.opp-15);return true}
+ if(a==='purge'&&g.authority==='dic'&&!(g.purge>G.turn)){g.purge=G.turn+10;g.opp=Math.min(OPP_MAX,(g.opp||0)+20);for(const p of G.planets)if(p.owner===o)p.pop=Math.max(1,p.pop*.95);return true}
+ if(a==='demo'&&canDemo(o)){f.coh-=150;return setAuthority(o,'rep')}
+ if(a==='junelec'&&canJunElec(o)){f.coh-=100;return setAuthority(o,'rep')}
+ if(a==='subj'){const p=P(+arg);if(!p||p.owner!==o||!p.subj)return false;p.subj={m:p.subj.m==='som'?'asi':'som',t:G.turn};return true}
+ return false}
+/* un planeta sublevado expulsa al gobierno: queda libre y su población se dispersa */
+function revolt(p){const o=p.owner;OWNV++;
+ Object.assign(p,{owner:-1,pop:0,mines:Math.floor(p.mines*.5),fac:Math.floor(p.fac*.5),labs:Math.floor(p.labs*.5),def:0,tax:10,spec:null,terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,subj:null,riot:0});
+ if(o===0){moment(`${p.name} se subleva y expulsa a tu gobierno.`,'r');log(`¡Rebelión en ${p.name}! El planeta se independiza y su población se dispersa.`,'r',p.id)}
+ else if(G.dip?.[o]?.met)log(`Rebelión en ${p.name}: el planeta se independiza de ${emp(o)}.`,'',p.id)}
+function stepRegime(f){const o=f.id,g=f.gov,A=AUTHORITIES[g.authority];if(!A||g.gestalt||(typeof isTuto==='function'&&isTuto()))return;
+ const ps=G.planets.filter(p=>p.owner===o);if(!ps.length)return;
+ if(A.elec){if(g.next==null)g.next=G.turn+ELEC_EVERY;
+  if(g.ruler){g.ruler.d++;const m=factionReport(o).find(x=>x.k===g.ruler.k);if(m&&m.met)g.ruler.ok++}
+  if(G.turn>=g.next){g.next=G.turn+ELEC_EVERY;const c=electionCands(o);
+   if(c.length){if(o===0)G.events.push({k:'eleccion',o:0,c});else electRuler(o,c,-1)}}}
+ if(g.authority==='dic'){g.opp=Math.min(OPP_MAX,(g.opp||0)+.3+(g.pol?.3:0));if(g.pol)f.cr=Math.max(0,f.cr-ps.length)}
+ if(o===0&&g.authority==='sup'&&G.turn%10===0&&G.dip)for(const d of G.dip)if(d&&d.met)d.op=Math.max(-60,d.op-2);
+ if(!['dic','jun','sup'].includes(g.authority)){const avg=ps.reduce((a,p)=>a+stab(p),0)/ps.length;
+  g.unrest=avg<35?(g.unrest||0)+1:Math.max(0,(g.unrest||0)-1);
+  if(g.unrest>=COUP_T&&Math.random()<.12){g.unrest=0;
+   if(o===0)G.events.push({k:'golpe',o:0});
+   else if(f.coh>=100&&Math.random()<.5){f.coh-=100;g.resist=G.turn+10}
+   else{setAuthority(o,'jun');if(G.dip?.[o]?.met)log(`Golpe de Estado en ${emp(o)}: ahora gobierna una Junta militar.`,'')}}}
+ const cap=capitalOf(o),opp=g.authority==='dic'?g.opp||0:0;
+ for(const p of ps){if(p.subj&&g.authority!=='sup')p.subj=null;
+  if(p.subj&&p.subj.m==='asi'&&G.turn-p.subj.t>=25){p.subj=null;if(o===0)log(`${p.name} se ha asimilado: ya forma parte de tu pueblo.`,'g',p.id);continue}
+  const som=p.subj&&p.subj.m==='som';if(!som&&opp<40)continue;const s=stab(p);
+  if(p!==cap&&((opp>70&&s<20)||(som&&s<15))&&Math.random()<.03){revolt(p);continue}
+  if(!(p.riot>G.turn)&&s<35&&Math.random()<(opp>=40?.04+(opp-40)/500:0)+(som?.06:0)){p.riot=G.turn+5;if(o===0)log(`Disturbios en ${p.name}: su producción cae a la mitad durante 5 turnos.`,'r',p.id)}}}
 function governmentAI(o){const f=G.f[o],g=f.gov;if(G.turn%20===0&&f.cr>500){const missing=Object.keys(TECH).find(k=>!civilLeader(f.id,'sci',k));if(missing)recruitCivil(f.id,'sci',missing);else {const p=G.planets.find(p=>p.owner===f.id&&!civilLeader(f.id,'gov',p.id));if(p)recruitCivil(f.id,'gov',p.id)}}
  if(g.authority==='corp'&&f.cr>500)for(const t of G.f)if(canOpenBranch(f.id,t.id)){openBranch(f.id,t.id);break}
+ if(g.authority==='dic'){if((g.opp||0)>60)regimeAction(o,'prop');if(!g.pol&&f.cr>400)g.pol=true;else if(g.pol&&f.cr<100)g.pol=false}
+ if(g.authority==='sup')for(const p of G.planets)if(p.owner===o&&p.subj&&p.subj.m==='som'&&p.riot>G.turn)regimeAction(o,'subj',p.id);
+ if(canJunElec(o)&&f.coh>250)regimeAction(o,'junelec');
  if(g.civics.length<civicSlots(f.id)&&f.coh>160){const id=Object.keys(CIVICS).find(id=>!g.civics.includes(id)&&civicCompatible(id,g));if(id)reformCivics(f.id,[...g.civics,id])}}
 
 
@@ -483,6 +549,8 @@ function canMega(p,k){const m=MEGAS[k];if(!m||p.owner<0||!p.yard||p.mega||p.mega
 function startMega(p,k){if(!canMega(p,k))return false;const m=MEGAS[k],f=G.f[p.owner];f.cr-=m.cr;spendOre(p,m.ore);if(m.gas)f.gas=(f.gas||0)-m.gas;if(m.mo)f.mo=(f.mo||0)-m.mo;p.mega={k,left:m.t};return true}
 function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  let s=75+governmentBonus(o,'stab')+factionStability(o)+governorBonus(p,'stab')+(10-p.tax)*1.5+Math.min(15,p.def*1.2);
+ const gv=G.f[o].gov;if(gv){if(gv.authority==='dic')s+=(gv.pol?10:0)-Math.max(0,(gv.opp||0)-30)*.3;if(gv.purge>G.turn)s+=12;if(gv.resist>G.turn)s-=10}
+ if(p.subj)s-=p.subj.m==='som'?20:5;
  if(p.spec==='fortaleza')s+=12;
  s-=(G.f[o].science?.done||[]).filter(id=>SCI_CARDS[id]?.rarity==='danger').length*2;
  s+=bioMult(p,'st')+(RC(o).b.stab||0);for(const u of p.ub||[])if(UBLD[u]&&UBLD[u].st)s+=UBLD[u].st;if(p.prim){if(p.prim.st==='pro')s+=5;else if(p.prim.st==='done')s+=6;else if(p.prim.st==='exp')s-=10}if(p.errT>G.turn)s-=15;
@@ -492,7 +560,7 @@ function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  if(hasEdict(o,'marcial'))s+=18;
  if(hasEdict(o,'sobrecarga'))s-=10;
  return Math.max(0,Math.min(100,Math.round(s)))}
-const stabMult=p=>{const s=stab(p);return s>=75?1.1:s<40?.8:1};
+const stabMult=p=>{const s=stab(p);return (s>=75?1.1:s<40?.8:1)*(p.riot>G.turn?.5:1)*(p.subj?p.subj.m==='som'?1.25:.75:1)};
 const docCost=n=>Math.round(60*(n+1)**1.45);
 function cohRate(o){if(o<0||!G||!G.f[o]||!G.f[o].alive)return 0;const ps=G.planets.filter(p=>p.owner===o);
  const pop=ps.reduce((a,p)=>a+p.pop,0),pz=o===0?rivals().filter(i=>G.f[i].alive&&G.dip&&G.dip[i]&&G.dip[i].met&&G.dip[i].state==='paz').length:0;
@@ -605,6 +673,7 @@ function landWhy(p,o){if(p.owner<0||!hostile(o,p.owner))return 'paz';if(p.pop<25
  if(p.def>=1)return 'def';if(G.ships.some(s=>s.at===p.id&&s.owner===p.owner&&T[s.type].atk>0))return 'flota';if(!troopsAt(p,o).length)return 'tropas';return ''}
 function conquerPlanet(p,w,quiet){const old=p.owner;OWNV++;
  const gOn=w===0&&!!(G.f[0]&&G.f[0].govNew);
+ p.subj=w>=0&&old>=0&&G.f[w]?.gov?.authority==='sup'&&G.f[old].race!==G.f[w].race?{m:'som',t:G.turn}:null;p.riot=0;
  Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,tax:10,spec:gOn?autoSpecFor(p):null,gov:gOn,govLast:gOn?'Gobernador asignado':'',terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null});
  expelFrom(p,w);
  if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r');

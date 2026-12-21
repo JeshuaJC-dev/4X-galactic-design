@@ -73,6 +73,12 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'govrecruit':recruitCivil(0,d.role,d.k);break;
   case 'govdismiss':dismissCivil(0,+d.k);break;
   case 'govbranch':openBranch(0,+d.k);break;
+  case 'regpol':regimeAction(0,'pol');break;
+  case 'regprop':regimeAction(0,'prop');break;
+  case 'regpurge':if(regimeAction(0,'purge'))moment('Ordenas una purga de disidentes.','r');break;
+  case 'regdemo':if(regimeAction(0,'demo')){moment('La Dictadura da paso a la República.','g');log('Transición democrática: tu imperio vuelve a celebrar elecciones.','g')}break;
+  case 'regelec':if(regimeAction(0,'junelec')){moment('La Junta militar convoca elecciones.','g');log('Los militares devuelven el poder: tu imperio pasa a ser una República.','g')}break;
+  case 'regsubj':regimeAction(0,'subj',d.k);break;
   case 'edict':if(toggleEdict(0,d.k)){playSfx('click');const on=hasEdict(0,d.k);log(`Edicto ${on?'activado':'desactivado'}: ${EDICTS[d.k].n}.`,on?'g':'')}break;
   case 'low':if(LOAD_W[d.k]){if(!G.f[0].loadout)G.f[0].loadout={w:'laser',d:'escudo'};G.f[0].loadout.w=d.k;playSfx('click')}break;
   case 'lod':if(LOAD_D[d.k]){if(!G.f[0].loadout)G.f[0].loadout={w:'laser',d:'escudo'};G.f[0].loadout.d=d.k;playSfx('click')}break;

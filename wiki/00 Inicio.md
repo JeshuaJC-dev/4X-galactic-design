@@ -13,7 +13,7 @@ Juego de estrategia espacial **4X por turnos**, para un jugador, en el navegador
 | Quiero ver… | Ir a |
 |---|---|
 | Las 12 especies y sus rasgos | [[Razas]] |
-| Los 61 eventos con sus imágenes y decisiones | [[Eventos]] |
+| Los 63 eventos con sus imágenes y decisiones | [[Eventos]] |
 | Qué falta por hacer | [[Hoja de ruta]] |
 | Imágenes pendientes de crear | [[Imágenes por crear]] |
 | Qué han cambiado las IA últimamente | [[Registro de cambios de las IA]] |

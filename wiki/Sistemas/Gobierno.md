@@ -4,6 +4,8 @@ tags: [sistema]
 ---
 # Identidad política y gobierno
 
+La configuración explica cuatro pasos, conciencia, convicciones, autoridad y pilares. Cada opción muestra su significado, bono y requisito. Los puntos elegidos muestran el bono acumulado y el resumen reúne los efectos de toda la identidad. El catálogo desplegable permite consultar pilares con otros requisitos. En Gobierno, los pilares vigentes y el resumen se distinguen de la selección pendiente de reforma.
+
 La identidad se configura al fundar el imperio y se mantiene al guardar y cargar. Los guardados anteriores reciben un perfil compatible con su especie.
 
 ## Convicciones y conciencia
@@ -26,6 +28,10 @@ Hay tres puntos de convicción. Cada convicción admite uno o dos puntos, con ex
 - Dinastía aporta un 3 % de Defensas planetarias.
 - Consorcio aporta un 3 % de Comercio.
 - Mente unida aporta un 3 % de Crecimiento.
+- República aporta un 3 % de Impuestos.
+- Dictadura aporta un 3 % de Fábricas.
+- Supremacía aporta un 3 % de Ataque.
+- Junta militar aporta un 3 % de Defensas planetarias.
 
 La Asamblea excluye Jerárquico y la Dinastía excluye Comunal. La Mente unida exige conciencia Coro o Núcleo sintético.
 
