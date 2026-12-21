@@ -17,9 +17,9 @@ tags: [raza]
 ## Rasgos
 
 - 🟢 **Ataque**: +22 %
-- 🟢 **Minería**: +10 %
-- 🟢 **Fábricas**: +5 %
-- 🔴 **Ciencia**: −10 %
+- 🟢 **Minería**: +15 %
+- 🟢 **Fábricas**: +12 %
+- 🔴 **Ciencia**: −5 %
 
 ## Clima
 

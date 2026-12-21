@@ -13,6 +13,13 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-21 · Claude — equilibrio de especies (0.9.4)
+
+- **Cambios en `RACES`** (logic.js), en cuatro rondas validadas con 800–960 partidas cada una (galaxia media, 6 imperios, en paralelo): Grakk `tol` 48→56, sin `grow:.9`, `mine` 1,3, `fac` 1,15, `pop` 1,1, `sci` .95; Kessari `mine` 1,15, `fac` 1,12, `sci` .95; Tharn `grow` 1,12, `def` .9; Solanos `tax` 1,16, `atk` .9; Jesuitas `hp` .95; Humanos `tax` 1,06; Lumini `sci` 1,3, `tax` 1,12, `mine` 1,18, `grow` 1,12; Syllar `sci` 1,25, `tax` 1,12; Ondari `pop` 1,02 y sin `trade`; Varuun `ship` .95, `tax` .92; Myrr `def` 1,15. Descripciones de Grakk y Ondari ajustadas a sus rasgos.
+- **Resultado** (960 partidas): victorias por especie entre 13,7 % (Lumini) y 20,7 % (Humanos); antes, de 1,4 % (Grakk) a 27 % (Syllar). Todas conservan al menos una debilidad salvo los Humanos.
+- **Pruebas:** jugar.js 60 turnos sin errores, idiomas.js en (los 2 textos de siempre). Guía de Obsidian regenerada y grafo actualizado.
+- **Nota:** las especies militares (Grakk, Kessari, Tharn, Varuun) sobreviven más (73–81 %) pero ganan por puntos al mismo ritmo que las demás.
+
 ### 2026-12-20 · Claude — IA que conquista (0.9.3)
 
 - **Diagnóstico** (contadores inyectados en la simulación): la IA lanzaba ~245 ofensivas y cambiaba ~69 planetas de dueño por partida, pero repartía los ataques entre todos los rivales (los planetas iban y venían), tenía como mucho 3 transportes (una capital pide 11–17 en el turno 150) y un imperio sin planetas seguía vivo mientras le quedara una nave.

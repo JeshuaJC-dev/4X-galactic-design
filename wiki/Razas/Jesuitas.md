@@ -21,7 +21,7 @@ tags: [raza]
 - 🟢 **Comercio**: +15 %
 - 🟢 **Impuestos**: +5 %
 - 🔴 **Ataque**: −15 %
-- 🔴 **Casco**: −10 %
+- 🔴 **Casco**: −5 %
 
 ## Clima
 

@@ -16,9 +16,9 @@ tags: [raza]
 
 ## Rasgos
 
-- 🟢 **Coste de naves**: −9 %
+- 🟢 **Coste de naves**: −5 %
 - 🟢 **Velocidad**: +15 %
-- 🔴 **Impuestos**: −6 %
+- 🔴 **Impuestos**: −8 %
 
 ## Clima
 

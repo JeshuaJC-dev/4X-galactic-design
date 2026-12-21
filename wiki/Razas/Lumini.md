@@ -16,11 +16,11 @@ tags: [raza]
 
 ## Rasgos
 
-- 🟢 **Ciencia**: +40 %
+- 🟢 **Ciencia**: +30 %
 - 🟢 **Defensas planetarias**: +25 %
-- 🟢 **Crecimiento**: +20 %
-- 🟢 **Impuestos**: +20 %
-- 🟢 **Minería**: +28 %
+- 🟢 **Crecimiento**: +12 %
+- 🟢 **Impuestos**: +12 %
+- 🟢 **Minería**: +18 %
 - 🟢 **Población máxima**: +10 %
 - 🔴 **Ataque**: −10 %
 

@@ -1,18 +1,18 @@
 const $=s=>document.querySelector(s);
 const KEY='imperios-vacio-v2',OPTKEY='imperios-vacio-opciones',MAXL=8;let W=1400,H=1000;
 const RACES=[
- {n:'Humanos',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:40,b:{tax:1.02},lvl:1,d:'Adaptables y comerciantes. Toleran climas muy variados. Sin defectos: la mejor opción para empezar.'},
- {n:'Kessari',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:46,b:{atk:1.22,mine:1.1,fac:1.05,sci:.9},d:'Reptiles de mundos desérticos, con una cultura guerrera: fuertes en el campo de batalla, pero poco dados al estudio.'},
+ {n:'Humanos',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:40,b:{tax:1.06},lvl:1,d:'Adaptables y comerciantes. Toleran climas muy variados. Sin defectos: la mejor opción para empezar.'},
+ {n:'Kessari',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:46,b:{atk:1.22,mine:1.15,fac:1.12,sci:.95},d:'Reptiles de mundos desérticos, con una cultura guerrera: fuertes en el campo de batalla, pero poco dados al estudio.'},
  {n:'Vey',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,b:{grow:1.4,tax:.8},d:'Insectoides de mundos fríos que se multiplican sin descanso.'},
- {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:42,b:{tax:1.12,mine:1.12,atk:.85},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
- {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:18,tol:64,b:{sci:1.4,def:1.25,grow:1.2,tax:1.2,mine:1.28,pop:1.1,atk:.9},d:'Seres cristalinos de mundos helados, obsesionados con el saber. Frágiles en la guerra.'},
- {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:46,b:{spd:1.25,scan:1.3,mine:1.15,grow:1.05,def:.85},d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y fortifican poco.'},
- {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.24,stab:6,trade:1.15,tax:1.05,atk:.85,hp:.9},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Pacifistas: sus naves son frágiles.'},
- {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.1,trade:1.1,atk:.85,mine:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.'},
- {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:48,b:{mine:1.25,hp:1.18,atk:1.12,fac:1.08,sci:.9,grow:.9},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Crecen despacio y desdeñan la ciencia.'},
- {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:52,b:{scan:1.5,sci:1.35,stab:8,def:1.15,pop:1.2,tax:1.22,atk:.9,mine:.9},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra y a la minería.'},
- {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:45,b:{ship:.91,spd:1.15,tax:.94},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.'},
- {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.2,spd:.85,tax:.9},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
+ {n:'Solanos',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:42,b:{tax:1.16,mine:1.12,atk:.9},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
+ {n:'Lumini',emp:'Concordia Lumini',col:'#ff8fd0',temp:18,tol:64,b:{sci:1.3,def:1.25,grow:1.12,tax:1.12,mine:1.18,pop:1.1,atk:.9},d:'Seres cristalinos de mundos helados, obsesionados con el saber. Frágiles en la guerra.'},
+ {n:'Tharn',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:46,b:{spd:1.25,scan:1.3,mine:1.15,grow:1.12,def:.9},d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y fortifican poco.'},
+ {n:'Jesuitas',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.24,stab:6,trade:1.15,tax:1.05,atk:.85,hp:.95},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Pacifistas: sus naves son frágiles.'},
+ {n:'Ondari',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.02,atk:.85,mine:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente.'},
+ {n:'Grakk',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:56,b:{mine:1.3,hp:1.18,atk:1.12,fac:1.15,pop:1.1,sci:.95},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de enormes colonias y desdeñan la ciencia.'},
+ {n:'Syllar',emp:'Red Syllar',col:'#b6e340',temp:35,tol:52,b:{scan:1.5,sci:1.25,stab:8,def:1.15,pop:1.2,tax:1.12,atk:.9,mine:.9},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra y a la minería.'},
+ {n:'Varuun',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:45,b:{ship:.95,spd:1.15,tax:.92},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.'},
+ {n:'Myrr',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.15,spd:.85,tax:.9},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
 ['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
 const PIR=-2,MON=-3,CRI=-4,isNeut=o=>o<-1;
 const NEUT={[-2]:{n:'Piratas',emp:'Piratas del Vacío',col:'#ff9340',art:'los'},[-3]:{n:'Bestias',emp:'Bestias del Vacío',col:'#d95bff',art:'las'},[-4]:{n:'Crisis',emp:'Crisis Galáctica',col:'#ff2e63',art:'la'}};

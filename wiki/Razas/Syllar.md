@@ -17,11 +17,11 @@ tags: [raza]
 ## Rasgos
 
 - 🟢 **Sensores**: +50 %
-- 🟢 **Ciencia**: +35 %
+- 🟢 **Ciencia**: +25 %
 - 🟢 **Estabilidad**: +8 puntos
 - 🟢 **Defensas planetarias**: +15 %
 - 🟢 **Población máxima**: +20 %
-- 🟢 **Impuestos**: +22 %
+- 🟢 **Impuestos**: +12 %
 - 🔴 **Ataque**: −10 %
 - 🔴 **Minería**: −10 %
 

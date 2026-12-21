@@ -12,12 +12,11 @@ tags: [raza]
 
 ![[especie-ondari.webp|460]]
 
-> Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente y comercio.
+> Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente.
 
 ## Rasgos
 
-- 🟢 **Población máxima**: +10 %
-- 🟢 **Comercio**: +10 %
+- 🟢 **Población máxima**: +2 %
 - 🔴 **Ataque**: −15 %
 - 🔴 **Minería**: −10 %
 

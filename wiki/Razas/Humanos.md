@@ -16,7 +16,7 @@ tags: [raza]
 
 ## Rasgos
 
-- 🟢 **Impuestos**: +2 %
+- 🟢 **Impuestos**: +6 %
 
 ## Clima
 

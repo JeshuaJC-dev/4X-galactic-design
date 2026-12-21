@@ -16,7 +16,7 @@ tags: [raza]
 
 ## Rasgos
 
-- 🟢 **Defensas planetarias**: +20 %
+- 🟢 **Defensas planetarias**: +15 %
 - 🔴 **Velocidad**: −15 %
 - 🔴 **Impuestos**: −10 %
 

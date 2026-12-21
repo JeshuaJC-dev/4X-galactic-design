@@ -16,9 +16,9 @@ tags: [raza]
 
 ## Rasgos
 
-- 🟢 **Impuestos**: +12 %
+- 🟢 **Impuestos**: +16 %
 - 🟢 **Minería**: +12 %
-- 🔴 **Ataque**: −15 %
+- 🔴 **Ataque**: −10 %
 
 ## Clima
 

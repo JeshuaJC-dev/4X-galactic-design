@@ -19,8 +19,8 @@ tags: [raza]
 - 🟢 **Velocidad**: +25 %
 - 🟢 **Sensores**: +30 %
 - 🟢 **Minería**: +15 %
-- 🟢 **Crecimiento**: +5 %
-- 🔴 **Defensas planetarias**: −15 %
+- 🟢 **Crecimiento**: +12 %
+- 🔴 **Defensas planetarias**: −10 %
 
 ## Clima
 
