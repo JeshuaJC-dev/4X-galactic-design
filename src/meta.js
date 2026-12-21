@@ -50,7 +50,7 @@ function initMeta(){
  if(!G.pirates)G.pirates={base:null,nextRaid:0,truce:0,slain:0,spawned:false};
  if(!G.chains)G.chains={active:null,done:{}};
  if(!G.opt.vic){G.opt.vic=Object.assign({},DEFVIC);G.opt.limit=Math.max(200,Math.ceil((G.turn+50)/50)*50)}
- // 0.9.2: solo quedan conquista y puntos; la Puerta Estelar a medio construir devuelve sus créditos
+ // 0.9.3: solo quedan conquista y puntos; la Puerta Estelar a medio construir devuelve sus créditos
  G.opt.vic=normVic(G.opt.vic);for(const f of G.f)if(f.gate){f.cr+=3900;f.gate=null}
  if(!G.vic)G.vic={dip:0};
  if(!G.stats)G.stats={kills:0,conq:0,ev:0,mis:0};

@@ -13,6 +13,12 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-21 · Claude — versión publicada 0.9.3
+
+- A petición del usuario, las notas de parche 0.9.2 (solo conquista y puntos), 0.9.3 (IA que conquista) y 0.9.4 (especies igualadas) se unen en una sola entrada **0.9.3 «Conquista, puntos y especies igualadas»** en `src/parches.js`. Las entradas de este registro conservan sus números internos; la versión publicada es la 0.9.3. Referencias a la 0.9.2 en AGENTS.md, ROADMAP.md y meta.js cambiadas a 0.9.3.
+- Comprobado el panel de parches del menú (muestra 0.9.3 con los 9 puntos, sin errores). Grafo y guía actualizados.
+- **Pendiente:** el usuario probará la partida manualmente (IA que persigue al jugador, ritmo, menú de victorias).
+
 ### 2026-12-21 · Claude — equilibrio de especies (0.9.4)
 
 - **Cambios en `RACES`** (logic.js), en cuatro rondas validadas con 800–960 partidas cada una (galaxia media, 6 imperios, en paralelo): Grakk `tol` 48→56, sin `grow:.9`, `mine` 1,3, `fac` 1,15, `pop` 1,1, `sci` .95; Kessari `mine` 1,15, `fac` 1,12, `sci` .95; Tharn `grow` 1,12, `def` .9; Solanos `tax` 1,16, `atk` .9; Jesuitas `hp` .95; Humanos `tax` 1,06; Lumini `sci` 1,3, `tax` 1,12, `mine` 1,18, `grow` 1,12; Syllar `sci` 1,25, `tax` 1,12; Ondari `pop` 1,02 y sin `trade`; Varuun `ship` .95, `tax` .92; Myrr `def` 1,15. Descripciones de Grakk y Ondari ajustadas a sus rasgos.

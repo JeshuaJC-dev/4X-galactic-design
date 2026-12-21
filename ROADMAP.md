@@ -66,7 +66,7 @@ Lo que hace que una partida tenga principio, nudo y final.
 
 - [x] **Pantalla de inicio** con imagen de portada, "Continuar", "Nueva partida", "Cómo jugar" y créditos. (S) — La portada se dibuja con código hasta que exista `assets/portada`.
 - [x] **Opciones de partida**: tamaño de galaxia (pequeña 30, media 54, grande 90 planetas), número de rivales (1–5), dificultad (la IA recibe bonos o penalizaciones), semilla para repetir una galaxia, forma de la galaxia (disco, espiral, anillo, cúmulos). (M)
-- [x] **Formas de ganar** (simplificadas en la 0.9.2 a **conquista** y **puntos**, como en la gran estrategia clásica; el límite de turnos se elige al empezar: 100, 200, 300, 400 o sin límite). Historial de la versión anterior: (M)
+- [x] **Formas de ganar** (simplificadas en la 0.9.3 a **conquista** y **puntos**, como en la gran estrategia clásica; el límite de turnos se elige al empezar: 100, 200, 300, 400 o sin límite). Historial de la versión anterior: (M)
   - Conquista: eliminar a todos los rivales (ya existe).
   - Dominio: controlar el 60 % de los planetas.
   - Científica: completar todas las ramas y construir un megaproyecto ("Puerta Estelar") en 10 turnos.
