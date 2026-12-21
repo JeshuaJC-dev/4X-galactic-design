@@ -13,6 +13,54 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-21 · Claude — pulido de especies e imperio propio
+
+**Cambios**
+- Imperio propio: puede elegir una mecánica única (opcional) por 1 o 2 puntos (`UNIQ[k].c`, `cust.u`).
+- Syllar: +10 % de ataque en sus propios sistemas, también para la IA, que no aprovechaba la Telepatía. Tharn de la IA: 75 % de probabilidad de 15 créditos la primera vez que llegan a un mundo libre (la IA no resuelve anomalías).
+- Solanos: además del mercado, sus rutas comerciales rinden un 20 % más (sumado al multiplicador de `tradeNet`).
+- Ajustes: Ondari +15 % de población (antes 25), Vey hasta 10k colonos extra (antes 15), Myrr −5 % de ingresos (antes −10) y micelio con habitabilidad mínima del 30 % y 60 % de probabilidad.
+- Corregido: el micelio podía colonizar en un sistema perteneciente a otro imperio, y el contacto telepático no aplicaba el +20 de opinión de los Humanos.
+
+**Archivos**
+`src/logic.js`, `src/ui-inicio.js`, `src/i18n.js`, `src/parches.js`, `tests/especies.js`, `tests/imperio-propio.js` (nuevo), `AGENTS.md`, `index.html`, `wiki/`.
+
+**Pruebas**
+- Equilibrio, 600 partidas (m, 6 imperios): entre el 13,3 % (Jesuitas y Myrr) y el 21,5 % (Tharn). Ruido de ±2 puntos por especie.
+- Todas las suites pasan, `jugar.js` 120 turnos y los cuatro idiomas sin errores. Lanzar muchas suites de navegador a la vez agota sus tiempos de espera: mejor dos o tres en paralelo.
+- `equilibrio.js` repartido en 10 procesos de 60 partidas tarda unos 5 minutos.
+- Grafo y guía actualizados.
+
+**Pendientes**
+- Rasgos con nombre en lugar de porcentajes sueltos y, más adelante, varias especies en un mismo planeta.
+
+### 2026-12-21 · Claude — mecánicas únicas por especie
+
+**Cambios** (petición del usuario: que la especie importe más allá de porcentajes pequeños)
+- Una mecánica única por especie (`UNIQ`, `RACES[i].u`, `RU(o)`): Humanos Diplomáticos (+20 de opinión en el primer contacto y comercio con socios ×2), Kessari Sangre guerrera (experiencia ×2 y botín de 4 cr por cada k de población al conquistar), Vey Enjambre (+15k colonos al fundar y −10 de estabilidad por encima del 90 % de población), Solanos Gremio mercante (mercado ±15 %), Lumini Cristalinos (cristal ×2 y hasta 4 de cristal sobrante por turno pasan a 16 de investigación), Tharn Saqueadores (anomalías 75 % frente a 45 %, pecios ×2 y saqueo de los planetas que asedian), Jesuitas Misiones (+0,5 de opinión por turno y +15 de estabilidad durante 25 turnos en los planetas conquistados), Ondari Ciudades flotantes (+25 % de población en mundos oceánicos y continentales), Grakk Litófagos (habitabilidad mínima del 45 % en mundos áridos, volcánicos y yermos, y +20 % de crecimiento comiendo mineral), Syllar Telepatía (flotas visibles al doble de alcance y contacto con todos), Varuun Flota hogar (reparación del 10 % en cualquier lugar y colonizadores a mitad de precio) y Myrr Micelio (los planetas con 50k o más colonizan los mundos libres de su sistema).
+- Se muestran en un recuadro dorado en la tarjeta de especie y en el panel del imperio. 18 textos traducidos, línea en las notas 0.9.4 y sección nueva en `AGENTS.md`.
+- Ajustes: Kessari +8 % de casco; Jesuitas impuestos 1,05 → 1,08 y ataque 0,85 → 0,9.
+
+**Archivos**
+`src/logic.js`, `src/meta.js`, `src/ui-inicio.js`, `src/ui-paneles.js`, `src/shell.html`, `src/i18n.js`, `src/parches.js`, `tests/especies.js` (nuevo), `AGENTS.md`, `index.html`, `wiki/`.
+
+**Pruebas**
+- `especies.js` (nuevo), `regimenes.js`, `gobierno.js`, `jugar.js` 80 turnos e `idiomas.js en` sin errores. Tarjetas de especie revisadas a 1157 px.
+- Equilibrio con 600 partidas (m, 6 imperios). La primera versión salió descompensada (Ondari 29 %, Grakk 27 %, Kessari 8 %). Tras los ajustes, las victorias por especie van del 11,2 % (Myrr) al 24,1 % (Ondari); antes del cambio iban del 13,0 % al 24,5 %. Humanos 18,6 %, Kessari 12,6 %, Vey 20,4 %, Solanos 15,4 %, Lumini 13,5 %, Tharn 15,6 %, Jesuitas 16,7 %, Grakk 19,8 %, Syllar 16,6 %, Varuun 16,1 %.
+- Con las mecánicas, la simulación tarda unos 12 minutos en lugar de 8: hay partidas más largas o más planetas, pero no se ha medido.
+
+**Pendientes**
+- Ondari (24 %) sigue algo alto y Myrr (11 %) algo bajo. Si se ajustan, bajar Ciudades flotantes a +15 % o facilitar el micelio (más probabilidad u habitabilidad mínima del 30 %).
+- Las especies propias no tienen mecánica única; podrían elegir una en el creador de imperio.
+- La IA no aprovecha la Telepatía de los Syllar ni el mercado más barato de los Solanos más allá de su uso habitual.
+
+### 2026-12-21 · Claude — nombres claros para las convicciones
+
+- A petición del usuario («si uno es xenófobo, pon xenófobo»), las convicciones pasan a llamarse Belicista/Pacifista, Xenófilo/Xenófobo, Laico/Religioso e Igualitario/Autoritario (antes Marcial/Conciliador, Cosmopolita/Aislacionista, Racionalista/Místico, Comunal/Jerárquico). Solo cambian los nombres visibles (`ETHICS[k].n`) y sus traducciones; los identificadores (`mil`, `pac`, `xen`, `ais`, `mat`, `esp`, `igu`, `aut`) y los guardados no cambian.
+- Descripciones de seis convicciones reescritas para que reflejen el nombre; frases de incompatibilidad de Asamblea, Dinastía y Supremacía actualizadas en los cinco idiomas. Línea añadida a las notas 0.9.4.
+- Se evitó copiar el juego de nombres de otro juego: Laico/Religioso en vez de un par materialista/espiritualista.
+- Pruebas: gobierno-ui (5 idiomas), gobierno, regimenes e idiomas en sin errores. Grafo y guía actualizados.
+
 ### 2026-12-21 · Claude — regímenes políticos (República, Dictadura, Supremacía, Junta militar)
 
 **Cambios** (petición del usuario: elecciones y dictaduras con nombres reales, sin referencias nazis)

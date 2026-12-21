@@ -138,6 +138,12 @@ Las especies (`RACES`) se identifican por su posición: añade las nuevas siempr
 - `openBranch` exige autoridad corporativa, comercio y paz con el socio. `branchIncome` suspende el rendimiento si dejan de cumplirse las condiciones, sin borrar la sucursal. `stepGovernment` procesa experiencia y economía civil de jugador e IA.
 - Pruebas específicas con `node tests/gobierno.js` y `node tests/gobierno-ui.js`.
 
+## Mecánicas únicas de especie (0.9.4)
+
+- Cada especie de `RACES` tiene `u`, una clave de `UNIQ` (`dipl`, `guer`, `enj`, `grem`, `cri`, `saq`, `mis`, `flo`, `lito`, `tel`, `flota`, `mic`). `RU(o)` da la del imperio, o `null` si no tiene. El imperio propio elige una en el creador (`cust.u`), que cuesta `UNIQ[k].c` puntos. `uniqHTML(r)` la muestra en la elección de especie y en el panel del imperio.
+- Enganches: `hab` (Grakk, `LITHO`), `maxPop` (Ondari), `stab` (Vey y `p.mis` de los Jesuitas), `conquerPlanet` (botín de los Kessari y `p.mis`), experiencia en `battle` (Kessari), `unload` (Vey), `mktPrice(k,sell,o)` (Solanos), `econ` (cristal de los Lumini, saqueo de los Tharn y crecimiento con mineral de los Grakk), `obYield` (pecios de los Tharn), `arrive` (anomalías de los Tharn del jugador), `arriveAt` (botín de los Tharn de la IA, una vez por mundo, en `f.saq`), `battle` (+10 % de ataque de los Syllar en sus sistemas), reparación en `endTurn` y `shipCostD` (Varuun), `updVis` (Syllar y primer contacto de los Humanos), `tradeNet` y `diplo` (Humanos y Jesuitas). `stepRaces()` procesa por turno el cristal a investigación de los Lumini, el contacto telepático de los Syllar y la expansión del micelio de los Myrr.
+- Una especie nueva necesita su clave `u` y su entrada en `UNIQ` (con traducciones en `TRT`). Pruebas con `node tests/especies.js` y `node tests/imperio-propio.js`; si cambias una mecánica, repite `equilibrio.js`.
+
 ## Regímenes (0.9.4)
 
 - Autoridades nuevas en `AUTHORITIES`: `rep` (República), `dic` (Dictadura), `sup` (Supremacía) y `jun` (Junta militar, `coup:true`: no se elige al crear el imperio). Cada autoridad puede llevar `no` (convicción incompatible, que usan `validIdentity` e `identityIssues`), `elec` (celebra elecciones; también `dem`) y `fx` (bonos extra que suma `governmentBonus`). `authFx(k)` los muestra.

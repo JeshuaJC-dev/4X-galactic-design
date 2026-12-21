@@ -41,7 +41,7 @@ return function(assert){
  assert(!canJunElec(0));G.turn+=JUN_MIN;f.coh=100;assert(canJunElec(0));assert(regimeAction(0,'junelec'));assert.equal(g().authority,'rep');
  for(const q of mine())q.tax=10;
  // Supremacía: los planetas conquistados a otras especies quedan sometidos
- assert(!setAuthority(0,'sup'),'Cosmopolita impide la Supremacía');g().ethics={mil:2,aut:1};assert(setAuthority(0,'sup'));assert.equal(g().authority,'sup');assert(validIdentity(g(),g().civics.length));
+ assert(!setAuthority(0,'sup'),'Xenófilo impide la Supremacía');g().ethics={mil:2,aut:1};assert(setAuthority(0,'sup'));assert.equal(g().authority,'sup');assert(validIdentity(g(),g().civics.length));
  const foe=G.planets.find(q=>q.owner>0&&G.f[q.owner].race!==f.race);conquerPlanet(foe,0,true);
  assert.deepEqual(foe.subj,{m:'som',t:G.turn});const st=stab(foe);
  assert(regimeAction(0,'subj',foe.id));assert.equal(foe.subj.m,'asi');assert(stab(foe)>st);

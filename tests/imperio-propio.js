@@ -1,0 +1,14 @@
+// Creador de imperio propio: elegir, cambiar y quitar la mecánica única y fundar la partida con ella.
+const {chromium}=require('playwright-core'),path=require('path'),assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({channel:process.env.CANAL||'msedge',headless:true}),errs=[];
+ try{const p=await b.newPage({viewport:{width:1440,height:900}});p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/'));await p.evaluate(()=>openSetup());
+ await p.click('[data-r="custom"]');const pts=()=>p.locator('#customb .th span b').innerText();
+ assert.equal(await p.locator('[data-cu]').count(),12);assert.equal(await pts(),'0');
+ await p.click('[data-cu="flota"]');assert.equal(await pts(),'-2');assert(await p.locator('#bfound').isDisabled());
+ await p.click('[data-cu="cri"]');assert.equal(await pts(),'-1');assert.equal(await p.locator('[data-cu][aria-pressed="true"]').count(),1);
+ await p.click('[data-ct="def-"]');assert.equal(await pts(),'0');assert(!await p.locator('#bfound').isDisabled());
+ await p.locator('[data-cu="cri"]').scrollIntoViewIfNeeded();if(process.env.FOTO)await p.screenshot({path:process.env.FOTO});
+ await p.click('[data-cu="cri"]');assert.equal(await pts(),'1');await p.click('[data-cu="cri"]');
+ await p.click('#bfound');assert.equal(await p.evaluate(()=>loadGame&&JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>/^imperios-vacio-v2/.test(k)&&/"custom"/.test(localStorage.getItem(k))))).custom.u),'cri');
+ assert.deepEqual(errs,[]);console.log('OK imperio propio: mecánica única')}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

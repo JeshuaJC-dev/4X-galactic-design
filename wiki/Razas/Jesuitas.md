@@ -19,8 +19,8 @@ tags: [raza]
 - 🟢 **Ciencia**: +24 %
 - 🟢 **Estabilidad**: +6 puntos
 - 🟢 **Comercio**: +15 %
-- 🟢 **Impuestos**: +5 %
-- 🔴 **Ataque**: −15 %
+- 🟢 **Impuestos**: +8 %
+- 🔴 **Ataque**: −10 %
 - 🔴 **Casco**: −5 %
 
 ## Clima

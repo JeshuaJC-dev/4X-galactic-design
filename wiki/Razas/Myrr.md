@@ -18,7 +18,7 @@ tags: [raza]
 
 - 🟢 **Defensas planetarias**: +15 %
 - 🔴 **Velocidad**: −15 %
-- 🔴 **Impuestos**: −10 %
+- 🔴 **Impuestos**: −5 %
 
 ## Clima
 

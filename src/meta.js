@@ -108,9 +108,9 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
  const border=myPs.some(p=>hisPs.some(q=>dst(p,q)<220));
  if(d.claim!=null&&P(d.claim).owner!==0)d.claim=null;
  if(d.myClaim!=null&&P(d.myClaim).owner!==i)d.myClaim=null;
- d.op+=(pe.base-d.op)*.05+(d.trust||0)*.02+(d.trade&&d.state==='paz'?1.5:0)+(d.open&&d.state==='paz'?.4:0)+(d.def&&d.state==='paz'?.8:0)+(d.guar&&d.state==='paz'?.6:0)+(d.ally&&d.state==='paz'?1.5:0)-(d.emb?1.2:0)-(d.claim!=null?.6:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
+ d.op+=(pe.base-d.op)*.05+(d.trust||0)*.02+(d.trade&&d.state==='paz'?1.5:0)+(d.open&&d.state==='paz'?.4:0)+(d.def&&d.state==='paz'?.8:0)+(d.guar&&d.state==='paz'?.6:0)+(d.ally&&d.state==='paz'?1.5:0)+(RU(0)==='mis'||RU(i)==='mis'?.5:0)-(d.emb?1.2:0)-(d.claim!=null?.6:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
  if(d.state==='paz'&&(d.trade||d.def||d.ally||d.open))d.trust=Math.min(50,(d.trust||0)+.15);
- if(d.trade&&d.state==='paz'&&!d.emb){const tc=hasLaw('librecom')?25:15;G.f[0].cr+=tc;f.cr+=tc}
+ if(d.trade&&d.state==='paz'&&!d.emb){const tc=hasLaw('librecom')?25:15;G.f[0].cr+=tc*(RU(0)==='dipl'?2:1);f.cr+=tc*(RU(i)==='dipl'?2:1)}
  if(d.emb&&d.state==='paz')f.cr=Math.max(0,f.cr-15);
  if(d.ally&&d.state==='paz'){G.f[0].cr+=15;f.cr+=15;if(d.op<20){d.ally=false;addMem(i,'Alianza disuelta por desconfianza',0,-8);expelBorder(0,i);log(`Se disuelve tu alianza con ${emp(i)} por pérdida de confianza.`,'r')}}
  if(d.def&&d.state==='paz'&&d.op<0){d.def=false;expelBorder(0,i);log(`Se disuelve el pacto defensivo con ${emp(i)}.`,'r')}
@@ -612,7 +612,7 @@ function arrive(p,s){if(G.visited[p.id])return;
  const rev=(p.feats||[]).filter(k=>PFEATS[k]&&PFEATS[k].hid);
  G.visited[p.id]=1;
  if(s.owner===0&&rev.length)log(`Rasgo descubierto en ${p.name}: ${rev.map(k=>PFEATS[k].n).join(', ')}.`,rev.every(k=>PFEATS[k].bad)?'r':'g',p.id);
- if(p.owner>=0||Math.random()>.45||isTuto())return;
+ if(p.owner>=0||Math.random()>(RU(s.owner)==='saq'?.75:.45)||isTuto())return;
  const legOn=G.opt.legend!=='off',done=(G.chains&&G.chains.done)||{};
  const legPool=legOn&&!isGas(p)?LEG_ANOMK.filter(k=>!done[k]):[];
  const basePool=isGas(p)?ANOMK.filter(k=>k!=='colonia'&&k!=='jardin'&&k!=='veta'):ANOMK;

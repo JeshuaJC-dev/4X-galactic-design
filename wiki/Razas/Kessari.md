@@ -19,6 +19,7 @@ tags: [raza]
 - 🟢 **Ataque**: +22 %
 - 🟢 **Minería**: +15 %
 - 🟢 **Fábricas**: +12 %
+- 🟢 **Casco**: +8 %
 - 🔴 **Ciencia**: −5 %
 
 ## Clima

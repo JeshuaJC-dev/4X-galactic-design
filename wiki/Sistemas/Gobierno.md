@@ -12,14 +12,14 @@ La identidad se configura al fundar el imperio y se mantiene al guardar y cargar
 
 Hay tres puntos de convicción. Cada convicción admite uno o dos puntos, con exclusión de su opuesta. Cada punto da un 4 % a su efecto, salvo Conciliador que suma 3 de estabilidad. La Mente unida emplea los tres puntos y no tiene facciones políticas. Coro añade un 3 % de crecimiento y Núcleo sintético un 6 % de casco con una compensación de −3 % de crecimiento, además del efecto de su autoridad.
 
-- Marcial mejora Ataque y excluye Conciliador.
-- Conciliador mejora Estabilidad y excluye Marcial.
-- Cosmopolita mejora Comercio y excluye Aislacionista.
-- Aislacionista mejora Defensas planetarias y excluye Cosmopolita.
-- Racionalista mejora Ciencia y excluye Místico.
-- Místico mejora Cohesión y excluye Racionalista.
-- Comunal mejora Crecimiento y excluye Jerárquico.
-- Jerárquico mejora Minería y excluye Comunal.
+- Belicista mejora Ataque y excluye Pacifista.
+- Pacifista mejora Estabilidad y excluye Belicista.
+- Xenófilo mejora Comercio y excluye Xenófobo.
+- Xenófobo mejora Defensas planetarias y excluye Xenófilo.
+- Laico mejora Ciencia y excluye Religioso.
+- Religioso mejora Cohesión y excluye Laico.
+- Igualitario mejora Crecimiento y excluye Autoritario.
+- Autoritario mejora Minería y excluye Igualitario.
 
 ## Autoridades
 
@@ -41,35 +41,35 @@ Se eligen dos pilares iniciales y un tercero con 15 niveles tecnológicos. Refor
 
 ### Academias abiertas
 
-Efecto +6 % Ciencia. Exige Racionalista. 
+Efecto +6 % Ciencia. Exige Laico. 
 
 ### Arsenales ciudadanos
 
-Efecto +6 % Ataque. Exige Marcial. 
+Efecto +6 % Ataque. Exige Belicista. 
 
 ### Cuerpos de mediación
 
-Efecto +5 estabilidad. Exige Conciliador. 
+Efecto +5 estabilidad. Exige Pacifista. 
 
 ### Casas de intercambio
 
-Efecto +6 % Comercio. Exige Cosmopolita. 
+Efecto +6 % Comercio. Exige Xenófilo. 
 
 ### Custodios de frontera
 
-Efecto +6 % Defensas planetarias. Exige Aislacionista. 
+Efecto +6 % Defensas planetarias. Exige Xenófobo. 
 
 ### Santuarios de memoria
 
-Efecto +6 % Cohesión. Exige Místico. 
+Efecto +6 % Cohesión. Exige Religioso. 
 
 ### Cooperativas orbitales
 
-Efecto +6 % Fábricas. Exige Comunal. 
+Efecto +6 % Fábricas. Exige Igualitario. 
 
 ### Cuotas extractivas
 
-Efecto +6 % Minería. Exige Jerárquico. 
+Efecto +6 % Minería. Exige Autoritario. 
 
 ### Servicio cartográfico
 

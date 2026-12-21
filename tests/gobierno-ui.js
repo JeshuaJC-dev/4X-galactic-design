@@ -12,7 +12,7 @@ const {chromium}=require('playwright-core');
   if(lang==='es'){
     assert((await page.locator('#identity-setup .pol-summary').innerText()).includes('+10 % ingresos de comercio'));
     await page.locator('.pol-catalog summary').first().click();
-    assert((await page.locator('[data-civic="arsenales"]').innerText()).includes('Requiere la convicción Marcial'));
+    assert((await page.locator('[data-civic="arsenales"]').innerText()).includes('Requiere la convicción Belicista'));
     assert(await page.locator('[data-civic="arsenales"]').isDisabled());
     await page.click('[data-eth="xen"]');
     assert((await page.locator('[data-eth="xen"] strong').innerText()).includes('+8 % ingresos de comercio'));
