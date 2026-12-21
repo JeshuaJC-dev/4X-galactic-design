@@ -16,6 +16,25 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-22 · Claude — zona de sensores más ligera
+
+- `ensureSens()` (`src/ui-mapa.js`) pinta la zona de sensores en un lienzo aparte, quitando círculos repetidos, y solo cuando cambia; el mapa y el minimapa la copian con transparencia. `render()` marca `senDirty`. Mismo aspecto: con el mismo guardado, la captura apenas difiere de la versión anterior.
+- Comparación con el mismo guardado y 340 naves propias (1920 × 1080, Intel UHD, efectos altos, tres pasadas): antes 33, 20 y 20 fps; ahora 36, 32 y 37.
+- `tests/rendimiento.js` usa ahora azar fijo. Las cifras anteriores a este cambio no son comparables: cada pasada jugaba una partida distinta.
+- Archivos: `src/ui-mapa.js`, `src/ui-paneles.js`, `src/parches.js`, `tests/rendimiento.js`, `AGENTS.md`, `index.html`, `wiki/`.
+- Pruebas: `jugar.js`, `invasion.js`, `guardados.js`, `victorias.js` y `plantillas.js`. Grafo y guía actualizados.
+- Pendiente: dibujo de muchas flotas en la galaxia (lo siguiente que más pesa) y cálculos repetidos del turno (`sysOwnS`, `besieged`, `sysSum`).
+
+### 2026-12-21 · Claude — medición de rendimiento
+
+- Nuevo `tests/rendimiento.js`: juega una partida grande (la IA lleva también al jugador) sobre una copia temporal instrumentada y mide turno, mapa y paneles. `PERFIL=1` lista las funciones más costosas, pero distorsiona los fps. No se ha cambiado el juego.
+- Resultados (i5-12450H, gráfica integrada Intel UHD, 1920 × 1080, sin ventana; galaxia grande, 6 imperios, turno 201, 954 naves, 339 del jugador):
+  - Turno completo: 39 ms de media al principio y 124 ms al final (reglas 80, paneles 31, guardado 9, resto mapa y animación). Con la CPU 4 veces más lenta, 543 ms.
+  - Galaxia completa con efectos altos: 8–21 fps. Al quitar la zona de sensores sube a 43–52 fps. `draw` la pinta como un único trazo con una elipse por planeta y nave propios (361). El neón y el territorio apenas influyen.
+  - Vista de sistema: 74 fps.
+- Pendiente: aligerar la zona de sensores (descartar círculos contenidos en otros o repetidos y guardarla en un lienzo por turno) y revisar `sysOwnS`, `besieged` y `sysSum`.
+- Grafo y guía actualizados.
+
 ### 2026-12-21 · Claude — pulido de especies e imperio propio
 
 **Cambios**

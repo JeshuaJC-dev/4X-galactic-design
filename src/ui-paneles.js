@@ -1,7 +1,7 @@
 /* ---------- render ---------- */
 const CMD_VIEWS=new Set(['emp','sci','doc','dip','mkt','dsg','log','vic']);
 const NCAT={sci:'#4fd8ef',col:'#4fe896',gov:'#2ec4a6',dip:'#f0b44c',mkt:'#ff9f43',war:'#ff645a'};
-function render(){
+function render(){senDirty=true;
  document.documentElement.style.setProperty('--ac',col(0));
  renderTop();renderRail();renderOutl();renderSide();renderNotifs();if(typeof renderDigest==='function')renderDigest();renderAlerts();renderLens();draw();drawMini();
  renderAuto();tutoTick();checkAch();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');

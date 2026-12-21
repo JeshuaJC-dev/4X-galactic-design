@@ -4,6 +4,15 @@ const SP={};for(const k in SHIP)SP[k]=new Path2D(SHIP[k]);
 let stars=[],neb=[];
 const tcv=document.createElement('canvas'),tctx=tcv.getContext('2d');let tKey='';
 const TSTEP=3,TINF=165,TPAD=180;
+// zona de sensores: se pinta opaca en un lienzo propio y el mapa y el minimapa la copian con transparencia.
+// render() pone senDirty; solo se repinta si de verdad cambió algún círculo.
+const scv=document.createElement('canvas'),sctx=scv.getContext('2d');let senKey='',senQ='',senG=null,senDirty=true,senB=[0,0,1,1];
+function ensureSens(){const q=G.turn+'|'+G.ships.length+'|'+OWNV+'|'+col(0);if(!senDirty&&senG===G&&q===senQ)return;senDirty=false;senG=G;senQ=q;
+ const m=new Map();for(const [x,y,r] of sensors(0))m.set(Math.round(x*2)+','+Math.round(y*2)+','+Math.round(r*2),[x,y,r]);
+ const k=col(0)+'|'+[...m.keys()].join(';');if(k===senKey)return;senKey=k;
+ let x0=0,y0=0,x1=W,y1=H;for(const [x,y,r] of m.values()){x0=Math.min(x0,x-r);y0=Math.min(y0,y-r);x1=Math.max(x1,x+r);y1=Math.max(y1,y+r)}
+ const sc=Math.min(1.5,2560/Math.max(x1-x0,y1-y0));scv.width=Math.ceil((x1-x0)*sc);scv.height=Math.ceil((y1-y0)*sc);senB=[x0,y0,scv.width/sc,scv.height/sc];
+ sctx.setTransform(sc,0,0,sc,-x0*sc,-y0*sc);sctx.fillStyle=col(0);for(const [x,y,r] of m.values()){sctx.beginPath();sctx.arc(x,y,r,0,7);sctx.fill()}}
 function ensureTerr(){
  const tstep=W>1500?4:TSTEP,k=W+'x'+H+'|'+G.planets.map(p=>p.owner===0?0:(G.known[p.id]?G.known[p.id].o:-1)).join(',');
  if(k===tKey)return;tKey=k;
@@ -353,7 +362,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke();ctx.setLineDash([]);
   if(!SV)for(const [px,py,q] of [[x1,y1,a],[x2,y2,b]])if(sysKnown(q)){ctx.strokeStyle='#b68cff';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(px,py,starPx(SY(q))+10,0,7);ctx.stroke()}
   ctx.restore()}
- if(!SV){ctx.fillStyle=rgba(me,.05);ctx.beginPath();for(const [x,y,r] of sensors(0)){const [sx,sy]=w2s(x,y);ctx.moveTo(sx+r*cam.z,sy);ctx.ellipse(sx,sy,r*cam.z,r*cam.z*tlt(),0,0,7)}ctx.fill('nonzero')}
+ if(!SV){ensureSens();const [sx,sy]=w2s(senB[0],senB[1]);ctx.save();ctx.globalAlpha=.05;ctx.imageSmoothingEnabled=true;ctx.drawImage(scv,sx,sy,senB[2]*cam.z,senB[3]*cam.z*tlt());ctx.restore()}
  ctx.font='600 12px "IBM Plex Sans",sans-serif';ctx.textAlign='center';
  // rutas de tus naves con una marca por turno
  const poly=(pts,x0,y0)=>{ctx.beginPath();let first=true;if(x0!=null){ctx.moveTo(x0,y0);first=false}for(const q of pts){if(!q){first=true;continue}const [x,y]=w2s(q[0],q[1]);if(first){ctx.moveTo(x,y);first=false}else ctx.lineTo(x,y)}ctx.stroke()};
@@ -553,7 +562,7 @@ const mini=$('#mini'),mctx=mini.getContext('2d');
 function drawMini(){if(!G||mini.offsetParent===null)return;const w=mini.clientWidth,h=mini.clientHeight;if(!w)return;
  if(mini.width!==Math.round(w*dpr)){mini.width=Math.round(w*dpr);mini.height=Math.round(h*dpr)}
  mctx.setTransform(dpr,0,0,dpr,0,0);const k=w/W;mctx.fillStyle='#050811';mctx.fillRect(0,0,w,h);
- mctx.fillStyle=rgba(col(0),.08);mctx.beginPath();for(const [x,y,r] of sensors(0)){mctx.moveTo(x*k+r*k,y*k);mctx.arc(x*k,y*k,r*k,0,7)}mctx.fill('nonzero');
+ ensureSens();mctx.globalAlpha=.08;mctx.drawImage(scv,senB[0]*k,senB[1]*k,senB[2]*k,senB[3]*k);mctx.globalAlpha=1;
  for(const S of G.sys){const v=sysSum(S);mctx.fillStyle=v.o>=0?col(v.o):v.known?'#8d97b0':'#3a4460';mctx.beginPath();mctx.arc(S.x*k,S.y*k,v.o>=0?3:1.9,0,7);mctx.fill()}
  const vw=cw/cam.z*k,vh=ch/(cam.z*tlt())*k;mctx.strokeStyle='rgba(255,255,255,.75)';mctx.lineWidth=1;mctx.strokeRect(cam.x*k-vw/2,cam.y*k-vh/2,vw,vh)}
 let mdrag=false;const mjump=e=>{if(SYSM!=null){SYSM=null;cam.z=Math.min(cam.z,1.1)}const r=mini.getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*W;cam.y=(e.clientY-r.top)/r.height*H;closeCtx();draw();drawMini()};
