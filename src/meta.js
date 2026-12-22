@@ -108,7 +108,7 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
  const border=myPs.some(p=>hisPs.some(q=>dst(p,q)<220));
  if(d.claim!=null&&P(d.claim).owner!==0)d.claim=null;
  if(d.myClaim!=null&&P(d.myClaim).owner!==i)d.myClaim=null;
- d.op+=(pe.base-d.op)*.05+(d.trust||0)*.02+(d.trade&&d.state==='paz'?1.5:0)+(d.open&&d.state==='paz'?.4:0)+(d.def&&d.state==='paz'?.8:0)+(d.guar&&d.state==='paz'?.6:0)+(d.ally&&d.state==='paz'?1.5:0)+(RU(0)==='mis'||RU(i)==='mis'?.5:0)-(d.emb?1.2:0)-(d.claim!=null?.6:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
+ d.op+=(G.f[0].rights&&rightOf(0,spKey(i))==='ser'?-1:0)+(pe.base-d.op)*.05+(d.trust||0)*.02+(d.trade&&d.state==='paz'?1.5:0)+(d.open&&d.state==='paz'?.4:0)+(d.def&&d.state==='paz'?.8:0)+(d.guar&&d.state==='paz'?.6:0)+(d.ally&&d.state==='paz'?1.5:0)+(RU(0)==='mis'||RU(i)==='mis'?.5:0)-(d.emb?1.2:0)-(d.claim!=null?.6:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
  if(d.state==='paz'&&(d.trade||d.def||d.ally||d.open))d.trust=Math.min(50,(d.trust||0)+.15);
  if(d.trade&&d.state==='paz'&&!d.emb){const tc=hasLaw('librecom')?25:15;G.f[0].cr+=tc*(RU(0)==='dipl'?2:1);f.cr+=tc*(RU(i)==='dipl'?2:1)}
  if(d.emb&&d.state==='paz')f.cr=Math.max(0,f.cr-15);
@@ -202,7 +202,7 @@ function stepCrisis(){
    const k=Math.random()<.5?'enjambre':'maquinas',hp=homeP();
    const cands=G.planets.filter(p=>!isGas(p)&&p.owner!==0).sort((a,b)=>(a.owner<0?-200:0)-(b.owner<0?-200:0)+dst(b,hp)-dst(a,hp));
    const bp=cands[0];if(!bp)return;
-   if(bp.owner>=0){bp.owner=-1;bp.pop=0;bp.def=0;bp.spec=null;bp.terra=false;bp.exc=null;bp.mega=null;bp.queue=[]}
+   if(bp.owner>=0){bp.owner=-1;bp.pop=0;bp.mix=null;bp.emb=null;bp.def=0;bp.spec=null;bp.terra=false;bp.exc=null;bp.mega=null;bp.queue=[]}
    const lv={fis:4,ing:4};
    addNeut(CRI,'cri_q',bp,lv);for(let i=0;i<3;i++)addNeut(CRI,'cri_s',bp,lv);
    G.crisis={active:true,defeated:false,k,p:bp.id,nextWave:G.turn+5};
@@ -439,9 +439,13 @@ const EV={
  academia:{t:'Avance académico',d:c=>`Un equipo de ${c.p.name} está cerca de un descubrimiento, pero necesita fondos.`,o:[
   {l:'Financiarlo',h:'80 créditos → +130 de investigación',ok:()=>G.f[0].cr>=80,f:()=>{G.f[0].cr-=80;G.f[0].rp+=130;return 'El descubrimiento se confirma. +130 de investigación.'}},
   {l:'Archivar el proyecto',h:'Sin coste',f:()=>'El equipo vuelve a sus tareas.'}]},
- refugiados:{t:'Refugiados',d:c=>`Una flota de refugiados de un mundo arrasado pide asilo en ${c.p.name}.`,o:[
-  {l:'Acogerlos',h:'+30k de población · cuesta 20 créditos',ok:()=>G.f[0].cr>=20,f:c=>{G.f[0].cr-=20;c.p.pop+=30;return `30.000 refugiados se instalan en ${c.p.name}.`}},
+ refugiados:{t:'Refugiados',d:c=>c.e?.sp!=null?`Una flota de refugiados de un mundo arrasado pide asilo en ${c.p.name}. Son ${SPR(c.e.sp).n}.`:`Una flota de refugiados de un mundo arrasado pide asilo en ${c.p.name}.`,o:[
+  {l:'Acogerlos',h:'+30k de población · cuesta 20 créditos',ok:()=>G.f[0].cr>=20,f:c=>{G.f[0].cr-=20;addPop(c.p,{[c.e?.sp??spKey(0)]:1},30);return `30.000 refugiados se instalan en ${c.p.name}.`}},
   {l:'Rechazarlos',h:'Sin coste',f:()=>'La flota sigue su camino.'}]},
+ refug:{t:'Refugiados de guerra',d:c=>`${c.e.from} ha caído y ${c.e.n}k de sus habitantes huyen de la guerra. Piden asilo en ${c.p.name}. La mayoría son ${SPR(c.e.sp).n}.`,o:[
+  {l:'Acogerlos',h:c=>`+${c.e.n}k de población en ${c.p.name} · cuesta 20 créditos`,ok:()=>G.f[0].cr>=20,f:c=>{G.f[0].cr-=20;addPop(c.p,c.e.mx,c.e.n);if(G.f[c.e.src]?.alive)addMem(c.e.src,'Acogiste a sus refugiados',10);return `${c.e.n}k refugiados se instalan en ${c.p.name}.`}},
+  {l:'Acogerlos como ciudadanos',h:'Cuesta 40 créditos · su especie recibe la ciudadanía y mejora más la opinión de su imperio',ok:c=>G.f[0].cr>=40&&c.e.sp!==spKey(0)&&canRight(0,'ciu'),f:c=>{G.f[0].cr-=40;addPop(c.p,c.e.mx,c.e.n);setRight(0,c.e.sp,'ciu',true);if(G.f[c.e.src]?.alive)addMem(c.e.src,'Diste un hogar a sus refugiados',18);return `${c.e.n}k refugiados empiezan una nueva vida en ${c.p.name}.`}},
+  {l:'Cerrarles la puerta',h:c=>G.f[0].gov?.ethics?.xen?'Tus Xenófilos protestan: −15 de cohesión':'Sin coste',f:()=>{if(G.f[0].gov?.ethics?.xen)G.f[0].coh=Math.max(0,G.f[0].coh-15);return 'La flota sigue su camino.'}}]},
  meteorito:{t:'Meteorito en ruta',d:c=>`Un asteroide va a impactar en ${c.p.name}.`,o:[
   {l:'Desviarlo',h:'Cuesta 50 créditos',ok:()=>G.f[0].cr>=50,f:()=>{G.f[0].cr-=50;return 'Tus defensas desvían el asteroide.'}},
   {l:'Dejar que impacte',h:'50 %: destrozos · 50 %: 250 de mineral',f:c=>{if(Math.random()<.5){c.p.ore+=250;return 'El impacto cae en una zona deshabitada y deja 250 de mineral.'}c.p.pop*=.85;c.p.mines=Math.max(0,c.p.mines-2);return 'El impacto causa graves daños.'}}]},
@@ -639,7 +643,8 @@ function empireEvent(){if(G.turn<6)return;const mp=G.planets.filter(p=>p.owner==
   const avail=allCh.filter(([k,t])=>G.turn>=t&&!G.chains.done[k]);
   if(avail.length){const [k]=avail[Math.random()*avail.length|0];G.chains.active={k,step:1,nextTurn:G.turn,p:mp[Math.random()*mp.length|0].id,queued:false};stepChains();return}}
  if(Math.random()>.08)return;
- G.events.push({k:EMPK[Math.random()*EMPK.length|0],p:mp[Math.random()*mp.length|0].id})}
+ const ev={k:EMPK[Math.random()*EMPK.length|0],p:mp[Math.random()*mp.length|0].id};if(ev.k==='refugiados'){const l=metAI().map(spKey);ev.sp=l.length?l[Math.random()*l.length|0]:String(Math.random()*RACES.length|0)}
+ G.events.push(ev)}
 
 /* ---------- missions ---------- */
 const MIS={

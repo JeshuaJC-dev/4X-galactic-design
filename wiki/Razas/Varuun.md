@@ -3,7 +3,7 @@ tipo: raza
 imperio: Armada Varuun
 color: "#2ec4a6"
 temperatura_ideal: 70
-tolerancia: 40
+tolerancia: 36
 tags: [raza]
 ---
 # Varuun
@@ -16,7 +16,7 @@ tags: [raza]
 
 ## Rasgos
 
-- 🟢 **Ingenieros navales**: Coste de naves −10 %
+- 🟢 **Ingenieros navales**: Coste de naves −7 %
 - 🟢 **Nómadas**: Velocidad +25 % · Sensores +25 %
 - 🔴 **Derrochadores**: Impuestos −15 %
 - 🔴 **Confiados**: Defensas planetarias −25 %
@@ -26,7 +26,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 70°
-- **Tolerancia:** ±40° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±36° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]

@@ -3,7 +3,7 @@ tipo: raza
 imperio: Red Syllar
 color: "#b6e340"
 temperatura_ideal: 35
-tolerancia: 52
+tolerancia: 55
 tags: [raza]
 ---
 # Syllar
@@ -27,7 +27,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 35°
-- **Tolerancia:** ±52° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±55° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]

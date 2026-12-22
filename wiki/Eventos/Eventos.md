@@ -4,7 +4,7 @@ tags: [índice]
 ---
 # Eventos
 
-El juego tiene **63 eventos** con decisiones. Cada nota muestra la imagen del evento, lo que ocurre y las opciones con su riesgo.
+El juego tiene **64 eventos** con decisiones. Cada nota muestra la imagen del evento, lo que ocurre y las opciones con su riesgo.
 
 ## Anomalías
 
@@ -113,6 +113,7 @@ Planetas únicos con su propio suceso.
 - Huelga minera (huelga)
 - Avance académico (academia)
 - Refugiados (refugiados)
+- Refugiados de guerra (refug)
 - Meteorito en ruta (meteorito)
 - Edad de oro (boom)
 - Red de contrabando (contrabando)

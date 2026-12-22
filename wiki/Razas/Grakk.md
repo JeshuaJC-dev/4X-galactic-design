@@ -3,7 +3,7 @@ tipo: raza
 imperio: Dominio Grakk
 color: "#c8894a"
 temperatura_ideal: 95
-tolerancia: 56
+tolerancia: 52
 tags: [raza]
 ---
 # Grakk
@@ -27,7 +27,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 95°
-- **Tolerancia:** ±56° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±52° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]

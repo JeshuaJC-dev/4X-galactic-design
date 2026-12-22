@@ -13,13 +13,13 @@ Hay **12 especies** jugables. 🟢 = bono, 🔴 = defecto. Cada raza tiene su pr
 | [[Vey]] | Colmena Vey | 25° ± 45° | — | Prolíficos · Tripulaciones austeras · Derrochadores · Frágiles |
 | [[Solanos]] | Gremio Solano | 62° ± 42° | — | Mercaderes natos · Mineros natos · Reacios a luchar · Confiados |
 | [[Lumini]] | Concordia Lumini | 18° ± 64° | — | Eruditos · Manos hábiles · Constructores de murallas · Frágiles |
-| [[Tharn]] | Clanes Tharn | 86° ± 46° | — | Nómadas · Mineros natos · Tripulaciones austeras · Confiados |
-| [[Jesuitas]] | Orden Jesuita | 45° ± 50° | — | Eruditos · Pueblo unido · Longevos · Gregarios · Frágiles |
+| [[Tharn]] | Clanes Tharn | 86° ± 40° | — | Nómadas · Mineros natos · Tripulaciones austeras · Confiados |
+| [[Jesuitas]] | Orden Jesuita | 45° ± 57° | — | Eruditos · Pueblo unido · Longevos · Gregarios · Frágiles |
 | [[Ondari]] | Confluencia Ondari | 48° ± 18° | — | Gregarios · Delicados · Reacios a luchar |
-| [[Grakk]] | Dominio Grakk | 95° ± 56° | — | Mineros natos · Piel de coraza · Manos hábiles · Gregarios · Desdeñan el saber |
-| [[Syllar]] | Red Syllar | 35° ± 52° | — | Vigías · Eruditos · Manos hábiles · Pueblo unido · Reacios a luchar |
-| [[Varuun]] | Armada Varuun | 70° ± 40° | — | Ingenieros navales · Nómadas · Derrochadores · Confiados |
-| [[Myrr]] | Micelio Myrr | 58° ± 40° | — | Constructores de murallas · Pueblo unido · Lentos · Vida breve |
+| [[Grakk]] | Dominio Grakk | 95° ± 52° | — | Mineros natos · Piel de coraza · Manos hábiles · Gregarios · Desdeñan el saber |
+| [[Syllar]] | Red Syllar | 35° ± 55° | — | Vigías · Eruditos · Manos hábiles · Pueblo unido · Reacios a luchar |
+| [[Varuun]] | Armada Varuun | 70° ± 36° | — | Ingenieros navales · Nómadas · Derrochadores · Confiados |
+| [[Myrr]] | Micelio Myrr | 58° ± 44° | — | Constructores de murallas · Pueblo unido · Lentos · Vida breve |
 
 ## Galería
 

@@ -78,6 +78,9 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'regpurge':if(regimeAction(0,'purge'))moment('Ordenas una purga de disidentes.','r');break;
   case 'regdemo':if(regimeAction(0,'demo')){moment('La Dictadura da paso a la República.','g');log('Transición democrática: tu imperio vuelve a celebrar elecciones.','g')}break;
   case 'regelec':if(regimeAction(0,'junelec')){moment('La Junta militar convoca elecciones.','g');log('Los militares devuelven el poder: tu imperio pasa a ser una República.','g')}break;
+  case 'right':if(setRight(0,d.k,d.r)){log(`${SPR(d.k).n}: ${tr(RIGHTS[d.r].n)}.`,d.r==='ser'?'r':'g');playSfx('click')}break;
+  case 'goright':view='doc';docTab='gov';playSfx('click');setTimeout(()=>document.querySelector('.rgt')?.scrollIntoView({block:'center'}),60);break;
+  case 'mig':G.f[0].mig=G.f[0].mig===false;playSfx('click');break;
   case 'regsubj':regimeAction(0,'subj',d.k);break;
   case 'edict':if(toggleEdict(0,d.k)){playSfx('click');const on=hasEdict(0,d.k);log(`Edicto ${on?'activado':'desactivado'}: ${EDICTS[d.k].n}.`,on?'g':'')}break;
   case 'low':if(LOAD_W[d.k]){if(!G.f[0].loadout)G.f[0].loadout={w:'laser',d:'escudo'};G.f[0].loadout.w=d.k;playSfx('click')}break;
@@ -137,6 +140,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'lo':if(s&&s.at!=null)take(s,P(s.at),'ore',+d.n);break;
   case 'un':if(s&&s.at!=null){const x=xf(s);if(unload(s,P(s.at),x.col,x.coo))delete XF[s.id]}break;
   case 'buycry':if(buyCry(0,10))playSfx('click');break;
+  case 'emb':if(s&&s.at!=null){P(s.at).emb=d.k||null;delete xf(s).pop}break;
   case 'xset':if(s&&s.at!=null){const pl=P(s.at),x=xf(s),f=+d.f;if(d.k==='col'){const [mn,mx]=xfCol(s);x.col=mn+Math.round((mx-mn)*f)}else if(d.k==='coo')x.coo=Math.round(s.cargo.ore*f);else x[d.k]=Math.round(xfMax(s,pl,d.k)*f)}break;
   case 'xfer':if(s&&s.at!=null){const pl=P(s.at),x=xf(s);for(const k of ['pop','ore'])if(x[k]!=null)setCargo(s,pl,k,x[k]);delete XF[s.id];playSfx('click')}break;
   case 'dgift':{const i=+d.id;if(G.f[0].cr>=100){G.f[0].cr-=100;G.f[i].cr+=100;addMem(i,'Regalo diplomático',12,3);log(`Regalas 100 créditos a ${emp(i)}.`)}break}

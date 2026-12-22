@@ -3,7 +3,7 @@ tipo: raza
 imperio: Orden Jesuita
 color: "#efe6cf"
 temperatura_ideal: 45
-tolerancia: 50
+tolerancia: 57
 tags: [raza]
 ---
 # Jesuitas
@@ -27,7 +27,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 45°
-- **Tolerancia:** ±50° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±57° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]

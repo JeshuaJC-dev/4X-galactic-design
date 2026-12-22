@@ -3,7 +3,7 @@ tipo: raza
 imperio: Clanes Tharn
 color: "#6fe08a"
 temperatura_ideal: 86
-tolerancia: 46
+tolerancia: 40
 tags: [raza]
 ---
 # Tharn
@@ -26,7 +26,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 86°
-- **Tolerancia:** ±46° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±40° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]
