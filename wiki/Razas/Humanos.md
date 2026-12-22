@@ -3,7 +3,7 @@ tipo: raza
 imperio: Unión Terrana
 color: "#4fd8ef"
 temperatura_ideal: 50
-tolerancia: 40
+tolerancia: 47
 tags: [raza]
 ---
 # Humanos
@@ -12,16 +12,19 @@ tags: [raza]
 
 ![[especie-humanos.webp|460]]
 
-> Adaptables y comerciantes. Toleran climas muy variados. Sin defectos: la mejor opción para empezar.
+> Adaptables e inquietos: arraigan en climas muy variados y sus naves llegan antes que nadie. Sin defectos: la mejor opción para empezar.
 
 ## Rasgos
 
-- 🟢 **Impuestos**: +6 %
+- 🟢 **Adaptables**: Tolerancia al clima +15°
+- 🟢 **Nómadas**: Velocidad +25 % · Sensores +25 %
+
+**Mecánica única · Diplomáticos:** +20 de opinión en cada primer contacto y sus acuerdos comerciales rinden el doble.
 
 ## Clima
 
 - **Temperatura ideal:** 50°
-- **Tolerancia:** ±40° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±47° (fuera de ese rango sus colonias crecen peor)
 
 ## Dificultad
 

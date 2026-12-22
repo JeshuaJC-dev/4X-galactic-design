@@ -12,13 +12,16 @@ tags: [raza]
 
 ![[especie-myrr.webp|460]]
 
-> Una red de hongos que convierte cada colonia en una fortaleza viva.
+> Una red de hongos que convierte cada colonia en una fortaleza viva. Unida como nadie, pero lenta, y ningún individuo dura mucho.
 
 ## Rasgos
 
-- 🟢 **Defensas planetarias**: +15 %
-- 🔴 **Velocidad**: −15 %
-- 🔴 **Impuestos**: −5 %
+- 🟢 **Constructores de murallas**: Defensas planetarias +35 %
+- 🟢 **Pueblo unido**: Estabilidad +15
+- 🔴 **Lentos**: Velocidad −20 %
+- 🔴 **Vida breve**: Experiencia de líderes −50 %
+
+**Mecánica única · Micelio:** Sus planetas con 50k habitantes se extienden solos a los planetas libres de su sistema.
 
 ## Clima
 

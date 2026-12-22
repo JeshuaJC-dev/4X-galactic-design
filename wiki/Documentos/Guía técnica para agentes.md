@@ -80,7 +80,7 @@ Todo vive en el objeto global `G` (se guarda entero en `localStorage` con la cla
 - Tutorial: botón «Tutorial» del menú → `newTutorial()` (`logic.js`) genera una galaxia fija (`G.opt.tuto`, `G.tuto={target,gas,rich}`) sin piratas, crisis, eventos ni IA, que se guarda en `imperios-vacio-v2-tuto` (la partida real no se toca; `leaveTutorial()` la recarga). Los pasos están en `TUTO` (`ui.js`); un paso con `tab:` abre esa pestaña del planeta.
 - Transferencia: `unload(s,p,np,no)` descarga parcial (una colonia nueva exige `COL_MIN` colonos) y `setCargo(s,p,k,to)` ajusta la carga en un planeta propio. La interfaz (`xferHTML`) guarda los deslizadores en `XF[nave]`.
 - Cristal (`cry`): mineral estratégico global del imperio (`f.cry`). Vetas en `p.dCry` (los mundos natales 600, ~28 % del resto, gigantes gaseosos 1.500). Las minas extraen `CRY_MINE` (5 %) de su producción en cristal; el módulo de estación `col` (Colector, solo en gigantes gaseosos) da `CRY_COL`/turno. Lo piden cruceros, destructores, acorazados y las estaciones de nivel 3 (campo `cry` en el coste; `canAfford`, `pay` y `buildShip` ya lo descuentan). `buyCry(o,n)` lo importa a `CRY_P` cr. Se genera con su propia semilla (`seed|cristal`) para no cambiar la galaxia de cada semilla.
-- Especies: toda especie salvo los Humanos (`lvl:1`, «sencilla») tiene al menos una debilidad en `b`; `traits(r)` pinta buffs en verde y debuffs en rojo.
+- Especies: sus rasgos son claves de `TRAITS` en `r.t` (2 a 5, sin repetir efecto; todas salvo los Humanos, `lvl:1`, con algún defecto). `r.b` se calcula con `mixTraits(r.t)`: no lo escribas a mano. `traits(r)` los pinta y `tolOf(r)` da la tolerancia climática con rasgos. El imperio propio usa el mismo catálogo (`TRAITS[k].c` son los puntos, `CUST_MAX` el máximo); los de partidas antiguas solo tienen `b`.
 
 Si cambias la forma de `G`, mantén la compatibilidad con partidas guardadas (mira `initMeta()`), o cambia la clave de guardado.
 
@@ -119,7 +119,7 @@ Si tocas especies (`RACES`), economía, ciencia o la generación de la galaxia (
 
 Los textos con un imperio como sujeto deben concordar: usa `empA(o)` (con artículo), `vb(o,'singular','plural')` y `ag(o)` para el género (los Clanes Tharn son plural y el Gremio Solano, masculino).
 
-Las especies (`RACES`) se identifican por su posición: añade las nuevas siempre al final para no romper partidas guardadas, con su artículo en la lista `art`, su líder en `meta.js` y su emblema en `emblem()`. Rasgos disponibles en `b`: `tax`, `atk`, `sci`, `grow`, `mine`, `spd`, `scan`, `hp` (casco), `def` (defensas planetarias), `pop` (población máxima), `fac` (fábricas), `ship` (coste de naves, menos de 1 abarata), `trade` (comercio) y `stab` (puntos de estabilidad, se suma).
+Las especies (`RACES`) se identifican por su posición: añade las nuevas siempre al final para no romper partidas guardadas, con su artículo en la lista `art`, su líder en `meta.js` y su emblema en `emblem()`. Efectos disponibles en `b` de `TRAITS`: `lead` (experiencia de líderes civiles), `upk` (mantenimiento de naves, menos de 1 abarata), `tol` (grados de tolerancia, se suma), `tax`, `atk`, `sci`, `grow`, `mine`, `spd`, `scan`, `hp` (casco), `def` (defensas planetarias), `pop` (población máxima), `fac` (fábricas), `ship` (coste de naves, menos de 1 abarata), `trade` (comercio) y `stab` (puntos de estabilidad, se suma).
 
 ## Ciencia paralela (Rumbo 2.0, Fase 2)
 

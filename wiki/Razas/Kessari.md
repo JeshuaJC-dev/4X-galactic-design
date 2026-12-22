@@ -12,15 +12,15 @@ tags: [raza]
 
 ![[especie-kessari.webp|460]]
 
-> Reptiles de mundos desérticos, con una cultura guerrera: fuertes en el campo de batalla, pero poco dados al estudio.
+> Reptiles de mundos desérticos, con una cultura guerrera: temibles en el campo de batalla y hábiles en la forja, pero desprecian el estudio.
 
 ## Rasgos
 
-- 🟢 **Ataque**: +22 %
-- 🟢 **Minería**: +15 %
-- 🟢 **Fábricas**: +12 %
-- 🟢 **Casco**: +8 %
-- 🔴 **Ciencia**: −5 %
+- 🟢 **Sanguinarios**: Ataque +25 %
+- 🟢 **Manos hábiles**: Fábricas +20 %
+- 🔴 **Desdeñan el saber**: Ciencia −15 %
+
+**Mecánica única · Sangre guerrera:** Sus naves ganan experiencia el doble de rápido y cada planeta conquistado deja un botín de créditos.
 
 ## Clima
 

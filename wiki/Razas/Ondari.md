@@ -3,7 +3,7 @@ tipo: raza
 imperio: Confluencia Ondari
 color: "#4a7dff"
 temperatura_ideal: 48
-tolerancia: 30
+tolerancia: 18
 tags: [raza]
 ---
 # Ondari
@@ -12,18 +12,20 @@ tags: [raza]
 
 ![[especie-ondari.webp|460]]
 
-> Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente.
+> Anfibios de mundos oceánicos: muy exigentes con el clima y poco dados a la guerra, pero sus ciudades rebosan de gente.
 
 ## Rasgos
 
-- 🟢 **Población máxima**: +2 %
-- 🔴 **Ataque**: −15 %
-- 🔴 **Minería**: −10 %
+- 🟢 **Gregarios**: Población máxima +15 %
+- 🔴 **Delicados**: Tolerancia al clima −12°
+- 🔴 **Reacios a luchar**: Ataque −12 %
+
+**Mecánica única · Ciudades flotantes:** +15 % de población máxima en mundos oceánicos y continentales.
 
 ## Clima
 
 - **Temperatura ideal:** 48°
-- **Tolerancia:** ±30° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±18° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]

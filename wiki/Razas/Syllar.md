@@ -12,18 +12,17 @@ tags: [raza]
 
 ![[especie-syllar.webp|460]]
 
-> Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra y a la minería.
+> Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra.
 
 ## Rasgos
 
-- 🟢 **Sensores**: +50 %
-- 🟢 **Ciencia**: +25 %
-- 🟢 **Estabilidad**: +8 puntos
-- 🟢 **Defensas planetarias**: +15 %
-- 🟢 **Población máxima**: +20 %
-- 🟢 **Impuestos**: +12 %
-- 🔴 **Ataque**: −10 %
-- 🔴 **Minería**: −10 %
+- 🟢 **Vigías**: Sensores +50 %
+- 🟢 **Eruditos**: Ciencia +45 %
+- 🟢 **Manos hábiles**: Fábricas +20 %
+- 🟢 **Pueblo unido**: Estabilidad +15
+- 🔴 **Reacios a luchar**: Ataque −12 %
+
+**Mecánica única · Telepatía:** Detectan flotas al doble de su alcance de sensores, conocen a todos los imperios desde el principio y combaten con +10 % de ataque en sus propios sistemas.
 
 ## Clima
 

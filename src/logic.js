@@ -1,24 +1,55 @@
 const $=s=>document.querySelector(s);
 const KEY='imperios-vacio-v2',OPTKEY='imperios-vacio-opciones',MAXL=8;let W=1400,H=1000;
 const RACES=[
- {n:'Humanos',u:'dipl',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:40,b:{tax:1.06},lvl:1,d:'Adaptables y comerciantes. Toleran climas muy variados. Sin defectos: la mejor opción para empezar.'},
- {n:'Kessari',u:'guer',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:46,b:{atk:1.22,mine:1.15,fac:1.12,hp:1.08,sci:.95},d:'Reptiles de mundos desérticos, con una cultura guerrera: fuertes en el campo de batalla, pero poco dados al estudio.'},
- {n:'Vey',u:'enj',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,b:{grow:1.4,tax:.8},d:'Insectoides de mundos fríos que se multiplican sin descanso.'},
- {n:'Solanos',u:'grem',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:42,b:{tax:1.16,mine:1.12,atk:.9},d:'Mercaderes e ingenieros mineros de mundos templados y cálidos.'},
- {n:'Lumini',u:'cri',emp:'Concordia Lumini',col:'#ff8fd0',temp:18,tol:64,b:{sci:1.3,def:1.25,grow:1.12,tax:1.12,mine:1.18,pop:1.1,atk:.9},d:'Seres cristalinos de mundos helados, obsesionados con el saber. Frágiles en la guerra.'},
- {n:'Tharn',u:'saq',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:46,b:{spd:1.25,scan:1.3,mine:1.15,grow:1.12,def:.9},d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y fortifican poco.'},
- {n:'Jesuitas',u:'mis',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,b:{sci:1.24,stab:6,trade:1.15,tax:1.08,atk:.9,hp:.95},d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Pacifistas: sus naves son frágiles.'},
- {n:'Ondari',u:'flo',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,b:{pop:1.02,atk:.85,mine:.9},d:'Anfibios de mundos oceánicos: muy exigentes con el clima, pero sus ciudades flotantes rebosan de gente.'},
- {n:'Grakk',u:'lito',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:56,b:{mine:1.3,hp:1.18,atk:1.12,fac:1.15,pop:1.1,sci:.95},d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de enormes colonias y desdeñan la ciencia.'},
- {n:'Syllar',u:'tel',emp:'Red Syllar',col:'#b6e340',temp:35,tol:52,b:{scan:1.5,sci:1.25,stab:8,def:1.15,pop:1.2,tax:1.12,atk:.9,mine:.9},d:'Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra y a la minería.'},
- {n:'Varuun',u:'flota',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:45,b:{ship:.95,spd:1.15,tax:.92},d:'Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.'},
- {n:'Myrr',u:'mic',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,b:{def:1.15,spd:.85,tax:.95},d:'Una red de hongos que convierte cada colonia en una fortaleza viva.'}];
+ {n:'Humanos',u:'dipl',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:32,t:['adap','noma'],lvl:1,d:'Adaptables e inquietos: arraigan en climas muy variados y sus naves llegan antes que nadie. Sin defectos: la mejor opción para empezar.'},
+ {n:'Kessari',u:'guer',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:46,t:['beli','fabr','tosc'],d:'Reptiles de mundos desérticos, con una cultura guerrera: temibles en el campo de batalla y hábiles en la forja, pero desprecian el estudio.'},
+ {n:'Vey',u:'enj',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,t:['prol','aust','derr','frag'],d:'Insectoides de mundos fríos que se multiplican sin descanso. Sus tripulaciones viven con casi nada, pero sus naves son endebles y su colmena gasta todo lo que gana.'},
+ {n:'Solanos',u:'grem',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:42,t:['merc','mine','docl','conf'],d:'Mercaderes e ingenieros mineros de mundos templados y cálidos. Prefieren pagar a luchar y descuidan sus defensas.'},
+ {n:'Lumini',u:'cri',emp:'Concordia Lumini',col:'#ff8fd0',temp:18,tol:64,t:['erud','fabr','muro','frag'],d:'Seres cristalinos de mundos helados, obsesionados con el saber y hábiles artesanos. Sus ciudades son fortalezas, pero sus naves se quiebran con facilidad.'},
+ {n:'Tharn',u:'saq',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:46,t:['noma','mine','aust','conf'],d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y apenas fortifican sus mundos.'},
+ {n:'Jesuitas',u:'mis',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:50,t:['erud','unid','long','greg','frag'],d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Sus maestros viven siglos, pero sus naves son frágiles.'},
+ {n:'Ondari',u:'flo',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,t:['greg','deli','docl'],d:'Anfibios de mundos oceánicos: muy exigentes con el clima y poco dados a la guerra, pero sus ciudades rebosan de gente.'},
+ {n:'Grakk',u:'lito',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:56,t:['mine','cora','fabr','greg','tosc'],d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de colonias y desdeñan la ciencia.'},
+ {n:'Syllar',u:'tel',emp:'Red Syllar',col:'#b6e340',temp:35,tol:52,t:['vigi','erud','fabr','unid','docl'],d:'Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra.'},
+ {n:'Varuun',u:'flota',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:40,t:['nava','noma','derr','conf'],d:'Nacidos en flotas generacionales: construyen naves más baratas y veloces que nadie, pero el dinero se les va en ellas y descuidan sus mundos.'},
+ {n:'Myrr',u:'mic',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:40,t:['muro','unid','lent','efim'],d:'Una red de hongos que convierte cada colonia en una fortaleza viva. Unida como nadie, pero lenta, y ningún individuo dura mucho.'}];
 ['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
+// Rasgos de especie: c es su coste en puntos en el imperio propio (negativo: defecto que devuelve puntos) y b sus efectos.
+// stab y tol se suman; el resto multiplica (ship y upk son costes: menos de 1 es mejor; lead, experiencia de los líderes civiles).
+const TRAITS={erud:{n:'Eruditos',c:2,b:{sci:1.45}},
+ beli:{n:'Sanguinarios',c:2,b:{atk:1.25}},
+ cora:{n:'Piel de coraza',c:2,b:{hp:1.25}},
+ nava:{n:'Ingenieros navales',c:2,b:{ship:.9}},
+ greg:{n:'Gregarios',c:1,b:{pop:1.15}},
+ merc:{n:'Mercaderes natos',c:2,b:{tax:1.1,trade:1.2}},
+ fabr:{n:'Manos hábiles',c:2,b:{fac:1.2}},
+ mine:{n:'Mineros natos',c:1,b:{mine:1.4}},
+ prol:{n:'Prolíficos',c:2,b:{grow:1.25}},
+ noma:{n:'Nómadas',c:1,b:{spd:1.25,scan:1.25}},
+ muro:{n:'Constructores de murallas',c:1,b:{def:1.35}},
+ unid:{n:'Pueblo unido',c:1,b:{stab:15}},
+ vigi:{n:'Vigías',c:1,b:{scan:1.5}},
+ long:{n:'Longevos',c:1,b:{lead:2}},
+ aust:{n:'Tripulaciones austeras',c:1,b:{upk:.7}},
+ adap:{n:'Adaptables',c:1,b:{tol:15}},
+ frag:{n:'Frágiles',c:-1,b:{hp:.85}},
+ docl:{n:'Reacios a luchar',c:-1,b:{atk:.88}},
+ tosc:{n:'Desdeñan el saber',c:-1,b:{sci:.85}},
+ derr:{n:'Derrochadores',c:-1,b:{tax:.85}},
+ lent:{n:'Lentos',c:-1,b:{spd:.8}},
+ este:{n:'Poco fértiles',c:-1,b:{grow:.85}},
+ conf:{n:'Confiados',c:-1,b:{def:.75}},
+ revo:{n:'Revoltosos',c:-1,b:{stab:-6}},
+ deli:{n:'Delicados',c:-1,b:{tol:-12}},
+ efim:{n:'Vida breve',c:-1,b:{lead:.5}}};
+const ADDB=['stab','tol'],LOWB=['ship','upk'],goodB=(k,v)=>ADDB.includes(k)?v>0:LOWB.includes(k)?v<1:v>1;
+const mixTraits=ids=>{const b={};for(const id of ids)for(const [k,v] of Object.entries(TRAITS[id].b))b[k]=ADDB.includes(k)?(b[k]||0)+v:+((b[k]||1)*v).toFixed(3);return b};
+for(const r of RACES)r.b=mixTraits(r.t);
 const PIR=-2,MON=-3,CRI=-4,isNeut=o=>o<-1;
 const NEUT={[-2]:{n:'Piratas',emp:'Piratas del Vacío',col:'#ff9340',art:'los'},[-3]:{n:'Bestias',emp:'Bestias del Vacío',col:'#d95bff',art:'las'},[-4]:{n:'Crisis',emp:'Crisis Galáctica',col:'#ff2e63',art:'la'}};
 const vb=(o,s,p,rev)=>o===CRI?s:o<-1?p:(RC(o).art==='los'&&(rev||o===0||(G.dip&&G.dip[o]&&G.dip[o].met))?p:s),ag=o=>o===CRI?'a':o<-1?(o===MON?'as':'os'):({la:'a',el:'o',los:'os'})[RC(o).art];
 const empA=o=>o<-1?NEUT[o].art+' '+NEUT[o].emp:RC(o).art+' '+RC(o).emp,EmpA=o=>{const s=empA(o);return s[0].toUpperCase()+s.slice(1)};
-const BL={tax:'ingresos',atk:'ataque',sci:'ciencia',grow:'crecimiento',mine:'minería',spd:'velocidad',scan:'sensores',hp:'casco de naves',def:'defensas planetarias',pop:'población máxima',fac:'fábricas',ship:'coste de naves',stab:'estabilidad',trade:'comercio'};
+const BL={tax:'ingresos',atk:'ataque',sci:'ciencia',grow:'crecimiento',mine:'minería',spd:'velocidad',scan:'sensores',hp:'casco de naves',def:'defensas planetarias',pop:'población máxima',fac:'fábricas',ship:'coste de naves',stab:'estabilidad',trade:'comercio',lead:'experiencia de líderes',upk:'mantenimiento de naves',tol:'tolerancia al clima'};
 // mecánica única de cada especie (RACES[i].u); RU(o) da la del imperio o null (las especies propias no tienen)
 const UNIQ={dipl:{c:1,n:'Diplomáticos',d:'+20 de opinión en cada primer contacto y sus acuerdos comerciales rinden el doble.'},
  guer:{c:1,n:'Sangre guerrera',d:'Sus naves ganan experiencia el doble de rápido y cada planeta conquistado deja un botín de créditos.'},
@@ -35,7 +66,10 @@ const UNIQ={dipl:{c:1,n:'Diplomáticos',d:'+20 de opinión en cada primer contac
 const RU=o=>o>=0&&G&&G.f&&G.f[o]?RC(o).u||null:null;
 const uniqHTML=r=>r&&r.u&&UNIQ[r.u]?`<span class="uniq"><b>${UNIQ[r.u].n}</b> <span>${UNIQ[r.u].d}</span></span>`:'';
 const LITHO=['arido','volcanico','yermo'];
-const traits=r=>Object.entries(r.b).map(([k,v])=>{const good=k==='ship'?v<1:k==='stab'?v>0:v>1,t=k==='stab'?`${v>0?'+':'−'}${Math.abs(v)} ${BL[k]}`:`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`;return `<span class="${good?'good':'bad'}">${t}</span>`}).join(' · ');
+const bTxt=b=>Object.entries(b).map(([k,v])=>ADDB.includes(k)?`${v>0?'+':'−'}${Math.abs(v)}${k==='tol'?'°':''} ${BL[k]}`:`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`).join(' · ');
+// los imperios propios de partidas antiguas no tienen t, solo b
+const traits=r=>r.t?`<span class="trs">${r.t.map(id=>{const t=TRAITS[id];return `<span class="trt ${t.c>0?'good':'bad'}"><b>${t.n}</b> <span>${bTxt(t.b)}</span></span>`}).join('')}</span>`:Object.entries(r.b).map(([k,v])=>`<span class="${goodB(k,v)?'good':'bad'}">${bTxt({[k]:v})}</span>`).join(' · ');
+const tolOf=r=>r.tol+(r.b.tol||0);
 const TECH={
  fis:{n:'Física',d:'+12 % ataque y +9 % velocidad por nivel. Desbloquea cruceros (1), destructores (3) y acorazados (5).'},
  ing:{n:'Ingeniería',d:'+12 % minería, +8 % fábricas y +12 % casco y defensas por nivel. Desbloquea estaciones nv. 2 (2), nv. 3 (4) y acorazados (4).'},
@@ -212,7 +246,7 @@ function stepRaces(){for(const f of G.f){if(!f.alive)continue;const u=RU(f.id);
   if(sysOwner(p)!==f.id)continue;const q=SY(p.sys).pl.map(P).find(x=>x&&x.owner<0&&!isGas(x)&&hab(x,f.id)>=.3&&!(staAt(x)&&staAt(x).owner!==f.id)&&!G.ships.some(s=>s.at===x.id&&s.owner!==f.id&&T[s.type].atk>0));
   if(!q||Math.random()>.6)continue;q.owner=f.id;OWNV++;q.pop=8;q.tax=10;q.built=false;q.spec=null;q.gov=false;q.terra=false;p.pop-=8;expelFrom(q,f.id);
   if(f.id===0)log(`El micelio se extiende de ${p.name} a ${q.name}: nueva colonia.`,'g',q.id);break}}}
-function stepGovernment(){const before=G.f[0].cr;for(const f of G.f){if(!f.alive)continue;const g=f.gov;for(const l of g.leaders){if(l.role==='gov'&&P(l.target)?.owner!==f.id)l.target=null;if(l.target!==null)l.xp+=l.trait==='organizador'?1.2:1}
+function stepGovernment(){const before=G.f[0].cr;for(const f of G.f){if(!f.alive)continue;const g=f.gov;for(const l of g.leaders){if(l.role==='gov'&&P(l.target)?.owner!==f.id)l.target=null;if(l.target!==null)l.xp+=(l.trait==='organizador'?1.2:1)*(RC(f.id).b.lead||1)}
  f.cr=Math.max(0,f.cr+branchIncome(f.id)-civilUpkeep(f.id));
  stepRegime(f);
  }return G.f[0].cr-before}
@@ -622,7 +656,7 @@ const P=id=>G.planets[id];
 const CB_COLS=['#56b4e9','#e69f00','#009e73','#cc79a7','#f0e442','#d55e00','#0072b2','#b8c4d8'];
 const RC=o=>(o===0&&G&&G.custom)?G.custom:RACES[G.f[o].race],col=o=>o<-1?NEUT[o].col:(typeof UOPT!=='undefined'&&UOPT.cb)?CB_COLS[o%CB_COLS.length]:RC(o).col,emp=o=>o<-1?NEUT[o].emp:RC(o).emp;
 const B=(o,k)=>o<0?1:(RC(o).b[k]||1)*(k==='ship'?1-governmentBonus(o,k):1+governmentBonus(o,k))*(k==='ship'?Math.max(.5,1-scienceBonus(o,k)):1+scienceBonus(o,k)),TL=(o,k)=>o<0?0:G.f[o].tech[k];
-const tolr=o=>RC(o).tol+TL(o,'bio')*6+(hasAsc(o,'sintetica')?25:0)+(hasRelic(o,'corazon')?15:0);
+const tolr=o=>tolOf(RC(o))+TL(o,'bio')*6+(hasAsc(o,'sintetica')?25:0)+(hasRelic(o,'corazon')?15:0);
 const hab=(p,o)=>isGas(p)?0:Math.max(RU(o)==='lito'&&LITHO.includes(p.ptype)?.45:0,1-Math.abs(p.temp-RC(o).temp)/tolr(o));
 const maxPop=(p,o=p.owner)=>isGas(p)?0:Math.max(10,Math.round((20+380*hab(p,o))*pm(p,'pop')*B(o,'pop')*obsM(p,OBS_POP)*(hasAsc(o,'biologica')?1.2:1)*(RU(o)==='flo'&&(p.ptype==='oceanico'||p.ptype==='continental')?1.15:1)));
 const cap=p=>Math.floor((10+p.pop*.4)*obsM(p,OBS_CAP));
@@ -954,9 +988,9 @@ function placeHomes(planets,rs){const c0={x:W/2,y:H/2},nr=p=>Math.hypot((p.x-c0.
  for(let i=homes.length-1;i>0;i--){const j=RNG()*(i+1)|0;[homes[i],homes[j]]=[homes[j],homes[i]]}
  const R=2.3*Math.sqrt(W*H/planets.length);
  const protectedP=new Set(homes);
- homes.forEach((h,i)=>{const r=RACES[rs[i]],good=p=>Math.abs(p.temp-r.temp)<=r.tol*.4;
+ homes.forEach((h,i)=>{const r=RACES[rs[i]],good=p=>Math.abs(p.temp-r.temp)<=tolOf(r)*.4;
   const zone=planets.filter(p=>!homes.includes(p)&&dst(p,h)<=R&&homes.every(o=>o===h||dst(p,o)>dst(p,h))).sort((a,b)=>dst(a,h)-dst(b,h));
-  let n=0;for(const p of zone){if(n>=FAIRGOOD)break;if(!good(p))p.temp=Math.round(Math.max(0,Math.min(100,r.temp+(RNG()*2-1)*r.tol*.35)));protectedP.add(p);n++}});
+  let n=0;for(const p of zone){if(n>=FAIRGOOD)break;if(!good(p))p.temp=Math.round(Math.max(0,Math.min(100,r.temp+(RNG()*2-1)*tolOf(r)*.35)));protectedP.add(p);n++}});
  return{homes,protectedP}}
 const FAIRGOOD=4;
 
@@ -1011,7 +1045,7 @@ function newGame(race,opt){
  const {homes,protectedP}=placeHomes(planets,rs);
  if(opt.custom&&homes[0]){const cr=opt.custom;const R0=2.3*Math.sqrt(W*H/planets.length);
   const z=planets.filter(p=>!homes.includes(p)&&dst(p,homes[0])<=R0&&homes.every(o=>o===homes[0]||dst(p,o)>dst(p,homes[0]))).sort((a,b)=>dst(a,homes[0])-dst(b,homes[0]));
-  let n=0;for(const p of z){if(n>=FAIRGOOD)break;if(Math.abs(p.temp-cr.temp)>cr.tol*.4)p.temp=Math.round(Math.max(0,Math.min(100,cr.temp+(RNG()*2-1)*cr.tol*.35)));protectedP.add(p);n++}}
+  let n=0;for(const p of z){if(n>=FAIRGOOD)break;if(Math.abs(p.temp-cr.temp)>tolOf(cr)*.4)p.temp=Math.round(Math.max(0,Math.min(100,cr.temp+(RNG()*2-1)*tolOf(cr)*.35)));protectedP.add(p);n++}}
  const hFeats=['anillos','lunas','magneto','ruinas','geotermia','toxica','fauna'];
  for(const p of planets){
   if(homes.includes(p))continue;
@@ -1060,7 +1094,7 @@ function addNeut(o,type,p,lv){lv=lv||{fis:0,ing:0};const t=T[type],m=st(type,o,l
 // mantenimiento: cada nave cuesta un 3 % de su precio por turno, pero las que caben en la capacidad naval (4 + 1 por planeta) no pagan;
 // las estaciones pagan siempre la mitad por nivel
 const UPK=.04;
-const upkOf=s=>{const t=T[s.type];return t.npc||s.owner<0?0:t.cr*UPK*(t.fixed?.5*(s.slv||1):1)*B(s.owner,'ship')};
+const upkOf=s=>{const t=T[s.type];return t.npc||s.owner<0?0:t.cr*UPK*(t.fixed?.5*(s.slv||1):1)*B(s.owner,'ship')*(RC(s.owner).b.upk||1)};
 const navCap=o=>4+G.planets.filter(p=>p.owner===o).length;
 function upkeep(o){let st=0,tot=0,n=0;for(const s of G.ships){if(s.owner!==o)continue;if(isSta(s))st+=upkOf(s);else{tot+=upkOf(s);n++}}
  const cap=navCap(o);return st+(n>cap?tot*(n-cap)/n:0)}

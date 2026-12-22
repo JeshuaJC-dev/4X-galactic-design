@@ -86,8 +86,12 @@ const SCI_LEVELS = evalConst('logic.js', 'SCI_LEVELS');
 const T = evalConst('logic.js', 'T');
 const CRISIS = evalConst('meta.js', 'CRISIS_TYPES');
 
-const BL = { tax: 'Impuestos', atk: 'Ataque', sci: 'Ciencia', grow: 'Crecimiento', mine: 'Minería', spd: 'Velocidad', scan: 'Sensores',
+const TRAITS = evalConst('logic.js', 'TRAITS');
+const UNIQ = evalConst('logic.js', 'UNIQ');
+const tolOf = (r) => r.t.reduce((a, id) => a + (TRAITS[id].b.tol || 0), r.tol);
+const BL = { lead: 'Experiencia de líderes', upk: 'Mantenimiento de naves', tol: 'Tolerancia al clima', tax: 'Impuestos', atk: 'Ataque', sci: 'Ciencia', grow: 'Crecimiento', mine: 'Minería', spd: 'Velocidad', scan: 'Sensores',
   hp: 'Casco', def: 'Defensas planetarias', pop: 'Población máxima', fac: 'Fábricas', ship: 'Coste de naves', trade: 'Comercio', stab: 'Estabilidad' };
+const efectos = (b) => Object.entries(b).map(([k, v]) => `${BL[k]} ${k === 'stab' || k === 'tol' ? (v > 0 ? '+' : '−') + Math.abs(v) + (k === 'tol' ? '°' : '') : pct(v)}`).join(' · ');
 function bonusLine(k, v) {
   if (k === 'stab') return `${v > 0 ? '🟢' : '🔴'} **${BL[k]}**: ${v > 0 ? '+' : '−'}${Math.abs(v)} puntos`;
   const good = k === 'ship' ? v < 1 : v >= 1;
@@ -99,14 +103,13 @@ fs.rmSync(path.join(WIKI, 'Razas'), { recursive: true, force: true }); fs.rmSync
 const raceRows = [];
 RACES.forEach((r, i) => {
   const im = 'especie-' + slug(r.n);
-  const bon = Object.entries(r.b || {});
-  const buenos = bon.filter(([k, v]) => k === 'stab' ? v > 0 : k === 'ship' ? v < 1 : v >= 1).length;
-  raceRows.push(`| [[${r.n}]] | ${r.emp} | ${r.temp}° ± ${r.tol}° | ${r.lvl ? 'Fácil' : '—'} | ${bon.map(([k, v]) => `${BL[k] || k} ${k === 'stab' ? (v > 0 ? '+' : '−') + Math.abs(v) : pct(v)}`).join(' · ')} |`);
+  const rasgos = r.t.map((id) => TRAITS[id]);
+  raceRows.push(`| [[${r.n}]] | ${r.emp} | ${r.temp}° ± ${tolOf(r)}° | ${r.lvl ? 'Fácil' : '—'} | ${rasgos.map((t) => t.n).join(' · ')} |`);
   write(`Razas/${r.n}.md`,
-    fm({ tipo: 'raza', imperio: r.emp, color: r.col, temperatura_ideal: r.temp, tolerancia: r.tol, tags: ['raza'] }) +
+    fm({ tipo: 'raza', imperio: r.emp, color: r.col, temperatura_ideal: r.temp, tolerancia: tolOf(r), tags: ['raza'] }) +
     `# ${r.n}\n\n**Imperio:** ${r.emp} · **Número de especie:** ${i + 1}\n\n` + img(im, 460) +
-    `> ${r.d}\n\n## Rasgos\n\n${bon.map(([k, v]) => '- ' + bonusLine(k, v)).join('\n') || '- Sin bonos ni defectos.'}\n\n` +
-    `## Clima\n\n- **Temperatura ideal:** ${r.temp}°\n- **Tolerancia:** ±${r.tol}° (fuera de ese rango sus colonias crecen peor)\n\n` +
+    `> ${r.d}\n\n## Rasgos\n\n${rasgos.map((t) => `- ${t.c > 0 ? '🟢' : '🔴'} **${t.n}**: ${efectos(t.b)}`).join('\n')}\n\n**Mecánica única · ${UNIQ[r.u].n}:** ${UNIQ[r.u].d}\n\n` +
+    `## Clima\n\n- **Temperatura ideal:** ${r.temp}°\n- **Tolerancia:** ±${tolOf(r)}° (fuera de ese rango sus colonias crecen peor)\n\n` +
     (r.lvl ? '## Dificultad\n\nEspecie «sencilla»: sin defectos, la mejor opción para empezar.\n\n' : '') +
     `---\nVolver a [[Razas]] · [[00 Inicio]]\n`);
 });

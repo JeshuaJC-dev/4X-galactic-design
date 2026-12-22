@@ -29,7 +29,7 @@ return function(assert){
  const pop=p.pop;assert(regimeAction(0,'purge'));assert(p.pop<pop);assert(!regimeAction(0,'purge'));
  // disturbios: con mucha opresión y poca estabilidad
  g().opp=100;g().purge=0;p.tax=30;const R=Math.random;Math.random=()=>0;
- const extra=G.planets.find(q=>q.owner===-1&&!q.pop);extra.owner=0;extra.pop=20;extra.tax=30;OWNV++;
+ const extra=G.planets.find(q=>q.owner===-1&&!q.pop);extra.owner=0;extra.pop=20;extra.tax=60;OWNV++;assert(stab(extra)<20);
  stepGovernment();assert(extra.riot>G.turn||extra.owner===-1);
  extra.riot=0;stepGovernment();assert.equal(extra.owner,-1,'el planeta inestable se subleva');
  assert.equal(p.owner,0,'la capital no se subleva');

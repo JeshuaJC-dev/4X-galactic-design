@@ -10,38 +10,23 @@ const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[
  ['diff','Dificultad',Object.entries(DIFF).map(([k,v])=>[k,v.n])]];
 opt.vic=normVic(opt.vic);opt.limit=+opt.limit||200;
 const CUST_COLS=['#4fd8ef','#ff6b5b','#f4c14e','#7be08f','#a68bff','#ff8fd0','#ff9340','#efe6cf'];
-const CUST_TRAITS=[
- {id:'atk+',k:'atk',v:1.18,c:2,l:'+18 % ataque (2 pts)'},
- {id:'hp+',k:'hp',v:1.18,c:2,l:'+18 % casco (2 pts)'},
- {id:'sci+',k:'sci',v:1.2,c:2,l:'+20 % ciencia (2 pts)'},
- {id:'mine+',k:'mine',v:1.2,c:1,l:'+20 % minería (1 pt)'},
- {id:'tax+',k:'tax',v:1.15,c:1,l:'+15 % ingresos (1 pt)'},
- {id:'grow+',k:'grow',v:1.2,c:1,l:'+20 % crecimiento (1 pt)'},
- {id:'spd+',k:'spd',v:1.2,c:1,l:'+20 % velocidad (1 pt)'},
- {id:'def+',k:'def',v:1.25,c:1,l:'+25 % defensas (1 pt)'},
- {id:'ship+',k:'ship',v:.9,c:2,l:'−10 % coste naves (2 pts)'},
- {id:'atk-',k:'atk',v:.85,c:-1,l:'−15 % ataque (+1 pt)'},
- {id:'sci-',k:'sci',v:.88,c:-1,l:'−12 % ciencia (+1 pt)'},
- {id:'tax-',k:'tax',v:.88,c:-1,l:'−12 % ingresos (+1 pt)'},
- {id:'grow-',k:'grow',v:.88,c:-1,l:'−12 % crecimiento (+1 pt)'},
- {id:'def-',k:'def',v:.85,c:-1,l:'−15 % defensas (+1 pt)'}];
-let cust={n:'Aurelianos',emp:'Mancomunidad Aureliana',col:'#4fd8ef',temp:50,tol:40,ts:['atk+','spd+','grow-'],u:null};
-const custPts=()=>2-cust.ts.reduce((a,id)=>{const t=CUST_TRAITS.find(x=>x.id===id);return a+(t?t.c:0)},0)-(cust.u?UNIQ[cust.u].c:0);
-function buildCustomRace(){const b={};for(const id of cust.ts){const t=CUST_TRAITS.find(x=>x.id===id);if(t)b[t.k]=t.v}
- return{n:(cust.n||'Personalizada').trim().slice(0,20),emp:(cust.emp||'Imperio Estelar').trim().slice(0,28),col:cust.col,temp:cust.temp,tol:cust.tol,b,u:cust.u,d:'Especie personalizada.',art:'el',lead:'Comandante Supremo',pers:'diplomatico'}}
+const CUST_MAX=5;
+let cust={n:'Aurelianos',emp:'Mancomunidad Aureliana',col:'#4fd8ef',temp:50,tol:40,ts:['beli','noma','este'],u:null};
+const custPts=()=>2-cust.ts.reduce((a,id)=>a+TRAITS[id].c,0)-(cust.u?UNIQ[cust.u].c:0);
+function buildCustomRace(){const b=mixTraits(cust.ts);
+ return{n:(cust.n||'Personalizada').trim().slice(0,20),emp:(cust.emp||'Imperio Estelar').trim().slice(0,28),col:cust.col,temp:cust.temp,tol:cust.tol,t:[...cust.ts],b,u:cust.u,d:'Especie personalizada.',art:'el',lead:'Comandante Supremo',pers:'diplomatico'}}
 function renderCustom(){const box=$('#customb');box.hidden=pickRace!=='custom';if(box.hidden)return;
  const pts=custPts();
  box.innerHTML=`<div class="th" style="margin-bottom:10px"><b style="color:var(--gold)">Creador de imperio propio</b><span class="${pts<0?'bad':'good'}">Puntos disponibles: <b>${pts}</b></span></div>
  <div class="cgrid"><div><label>Nombre de la especie</label><input id="cn" type="text" maxlength="20" value="${escH(cust.n)}"></div>
  <div><label>Nombre del imperio</label><input id="ce" type="text" maxlength="28" value="${escH(cust.emp)}"></div>
  <div><label>Color del imperio</label><div class="sws">${CUST_COLS.map(c=>`<button data-cc="${c}" style="background:${c}" aria-pressed="${cust.col===c}" aria-label="${c}"></button>`).join('')}</div></div>
- <div><label>Clima ideal: <b id="ctempl">${cust.temp}° (${climate(cust.temp)})</b> · Tolerancia ±${cust.tol}°</label><input id="ctemp" type="range" min="10" max="90" step="5" value="${cust.temp}"><div class="seg" style="margin-top:6px">${[30,40,50].map(v=>`<button data-ctol="${v}" aria-pressed="${cust.tol===v}">±${v}°</button>`).join('')}</div></div></div>
- <label>Rasgos (elige ventajas y compénsalas con debilidades si quieres más puntos)</label>
- <div class="ctraits">${CUST_TRAITS.map(t=>{const on=cust.ts.includes(t.id),bad=t.c<0;return `<button data-ct="${t.id}" aria-pressed="${on}" class="${on?(bad?'danger':'pri'):''}">${t.l}</button>`}).join('')}</div>
+ <div><label>Clima ideal: <b id="ctempl">${cust.temp}° (${climate(cust.temp)})</b> · Tolerancia ±${tolOf({tol:cust.tol,b:mixTraits(cust.ts)})}°</label><input id="ctemp" type="range" min="10" max="90" step="5" value="${cust.temp}"><div class="seg" style="margin-top:6px">${[30,40,50].map(v=>`<button data-ctol="${v}" aria-pressed="${cust.tol===v}">±${v}°</button>`).join('')}</div></div></div>
+ ${[['Ventajas',1],['Defectos (devuelven puntos)',-1]].map(([h,sg])=>`<label>${h}</label><div class="ctraits">${Object.entries(TRAITS).filter(([,t])=>t.c*sg>0).map(([id,t])=>{const on=cust.ts.includes(id),n=Math.abs(t.c);return `<button data-ct="${id}" aria-pressed="${on}" class="${on?(sg<0?'danger':'pri'):''}"><b>${t.n}</b> <span>${sg<0?'(+1 pt)':n>1?'(2 pts)':'(1 pt)'}</span><small>${bTxt(t.b)}</small></button>`}).join('')}</div>`).join('')}<small class="note">Máximo 5 rasgos. Dos rasgos sobre lo mismo se sustituyen.</small>
  <label>Mecánica única (opcional, elige una)</label>
  <div class="ctraits">${Object.entries(UNIQ).map(([k,u])=>`<button data-cu="${k}" aria-pressed="${cust.u===k}" class="${cust.u===k?'pri':''}" title="${u.d}"><span>${u.n}</span> <span>${u.c>1?'(2 pts)':'(1 pt)'}</span></button>`).join('')}</div>${uniqHTML(cust)}`;
  $('#bfound').disabled=pts<0||(identityDraft&&!validIdentity(identityDraft))}
-function renderRaces(){$('#races').innerHTML=RACES.map((r,i)=>`<button class="rc" data-r="${i}" aria-pressed="${i===pickRace}" style="border-color:${i===pickRace?r.col:'var(--line)'}">${portrait(i,68)}<b style="color:${r.col}">${r.n}${r.lvl?' <span class="good" style="font-size:11px;font-weight:600">★ Sencilla</span>':''}</b><small>${r.emp} · clima ideal ${r.temp}° (±${r.tol}°)</small><small>${r.d}<br><span style="color:var(--ink)">${traits(r)}</span></small>${uniqHTML(r)}</button>`).join('')+
+function renderRaces(){$('#races').innerHTML=RACES.map((r,i)=>`<button class="rc" data-r="${i}" aria-pressed="${i===pickRace}" style="border-color:${i===pickRace?r.col:'var(--line)'}">${portrait(i,68)}<b style="color:${r.col}">${r.n}${r.lvl?' <span class="good" style="font-size:11px;font-weight:600">★ Sencilla</span>':''}</b><small>${r.emp} · clima ideal ${r.temp}° (±${tolOf(r)}°)</small><small>${r.d}<br><span style="color:var(--ink)">${traits(r)}</span></small>${uniqHTML(r)}</button>`).join('')+
  `<button class="rc" data-r="custom" aria-pressed="${pickRace==='custom'}" style="border-color:${pickRace==='custom'?'var(--gold)':'var(--line)'}"><div class="port" style="width:68px;height:68px;--c:var(--gold);display:grid;place-items:center;font:700 28px Oxanium,sans-serif;color:var(--gold)">✦</div><b style="color:var(--gold)">Imperio propio</b><small>Crea tu propia especie y elige sus rasgos</small><small>Nombre, color, clima ideal y sistema de puntos equilibrado.</small></button>`;
  if(pickRace!=='custom')$('#bfound').disabled=false;renderCustom();renderSteps()}
 function renderSetup(){renderRaces();renderIdentitySetup();
@@ -94,7 +79,7 @@ $('#races').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)r
 $('#customb').addEventListener('click',e=>{const cc=e.target.closest('[data-cc]');if(cc){cust.col=cc.dataset.cc;renderCustom();return}
  const tl=e.target.closest('[data-ctol]');if(tl){cust.tol=+tl.dataset.ctol;renderCustom();return}
  const cu=e.target.closest('[data-cu]');if(cu){cust.u=cust.u===cu.dataset.cu?null:cu.dataset.cu;renderCustom();return}
- const ct=e.target.closest('[data-ct]');if(ct){const id=ct.dataset.ct,tr=CUST_TRAITS.find(x=>x.id===id);if(cust.ts.includes(id))cust.ts=cust.ts.filter(x=>x!==id);else{cust.ts=cust.ts.filter(x=>CUST_TRAITS.find(y=>y.id===x)?.k!==tr.k);cust.ts.push(id)}renderCustom()}});
+ const ct=e.target.closest('[data-ct]');if(ct){const id=ct.dataset.ct,ks=Object.keys(TRAITS[id].b);if(cust.ts.includes(id))cust.ts=cust.ts.filter(x=>x!==id);else{const rest=cust.ts.filter(x=>!Object.keys(TRAITS[x].b).some(k=>ks.includes(k)));if(rest.length>=CUST_MAX)return;cust.ts=[...rest,id]}renderCustom()}});
 $('#customb').addEventListener('input',e=>{if(e.target.id==='cn')cust.n=e.target.value;else if(e.target.id==='ce')cust.emp=e.target.value;else if(e.target.id==='ctemp'){cust.temp=+e.target.value;const el=$('#ctempl');if(el)el.textContent=`${cust.temp}° (${climate(cust.temp)})`}});
 $('#scens').addEventListener('click',e=>{const b=e.target.closest('[data-scen]');if(!b)return;const k=b.dataset.scen;opt.scen=k;
  if(k&&SCENARIOS[k]){const so=SCENARIOS[k].o;Object.assign(opt,so);opt.vic=normVic(so.vic)}renderSetup()});

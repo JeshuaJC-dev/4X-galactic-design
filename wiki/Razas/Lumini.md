@@ -12,17 +12,16 @@ tags: [raza]
 
 ![[especie-lumini.webp|460]]
 
-> Seres cristalinos de mundos helados, obsesionados con el saber. Frágiles en la guerra.
+> Seres cristalinos de mundos helados, obsesionados con el saber y hábiles artesanos. Sus ciudades son fortalezas, pero sus naves se quiebran con facilidad.
 
 ## Rasgos
 
-- 🟢 **Ciencia**: +30 %
-- 🟢 **Defensas planetarias**: +25 %
-- 🟢 **Crecimiento**: +12 %
-- 🟢 **Impuestos**: +12 %
-- 🟢 **Minería**: +18 %
-- 🟢 **Población máxima**: +10 %
-- 🔴 **Ataque**: −10 %
+- 🟢 **Eruditos**: Ciencia +45 %
+- 🟢 **Manos hábiles**: Fábricas +20 %
+- 🟢 **Constructores de murallas**: Defensas planetarias +35 %
+- 🔴 **Frágiles**: Casco −15 %
+
+**Mecánica única · Cristalinos:** Extraen el doble de cristal de sus planetas y convierten el cristal sobrante en investigación.
 
 ## Clima
 

@@ -12,15 +12,16 @@ tags: [raza]
 
 ![[especie-tharn.webp|460]]
 
-> Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y fortifican poco.
+> Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y apenas fortifican sus mundos.
 
 ## Rasgos
 
-- 🟢 **Velocidad**: +25 %
-- 🟢 **Sensores**: +30 %
-- 🟢 **Minería**: +15 %
-- 🟢 **Crecimiento**: +12 %
-- 🔴 **Defensas planetarias**: −10 %
+- 🟢 **Nómadas**: Velocidad +25 % · Sensores +25 %
+- 🟢 **Mineros natos**: Minería +40 %
+- 🟢 **Tripulaciones austeras**: Mantenimiento de naves −30 %
+- 🔴 **Confiados**: Defensas planetarias −25 %
+
+**Mecánica única · Saqueadores:** Encuentran más anomalías, los pecios les rinden el doble y sus flotas saquean los planetas que asedian.
 
 ## Clima
 

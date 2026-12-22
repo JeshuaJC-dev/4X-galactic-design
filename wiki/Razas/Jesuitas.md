@@ -12,16 +12,17 @@ tags: [raza]
 
 ![[especie-jesuitas.webp|460]]
 
-> Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Pacifistas: sus naves son frágiles.
+> Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Sus maestros viven siglos, pero sus naves son frágiles.
 
 ## Rasgos
 
-- 🟢 **Ciencia**: +24 %
-- 🟢 **Estabilidad**: +6 puntos
-- 🟢 **Comercio**: +15 %
-- 🟢 **Impuestos**: +8 %
-- 🔴 **Ataque**: −10 %
-- 🔴 **Casco**: −5 %
+- 🟢 **Eruditos**: Ciencia +45 %
+- 🟢 **Pueblo unido**: Estabilidad +15
+- 🟢 **Longevos**: Experiencia de líderes +100 %
+- 🟢 **Gregarios**: Población máxima +15 %
+- 🔴 **Frágiles**: Casco −15 %
+
+**Mecánica única · Misiones:** Los demás imperios los aprecian más cada turno y los planetas que conquistan ganan +15 de estabilidad durante 25 turnos.
 
 ## Clima
 

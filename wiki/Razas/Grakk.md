@@ -12,16 +12,17 @@ tags: [raza]
 
 ![[especie-grakk.webp|460]]
 
-> Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de enormes colonias y desdeñan la ciencia.
+> Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de colonias y desdeñan la ciencia.
 
 ## Rasgos
 
-- 🟢 **Minería**: +30 %
-- 🟢 **Casco**: +18 %
-- 🟢 **Ataque**: +12 %
-- 🟢 **Fábricas**: +15 %
-- 🟢 **Población máxima**: +10 %
-- 🔴 **Ciencia**: −5 %
+- 🟢 **Mineros natos**: Minería +40 %
+- 🟢 **Piel de coraza**: Casco +25 %
+- 🟢 **Manos hábiles**: Fábricas +20 %
+- 🟢 **Gregarios**: Población máxima +15 %
+- 🔴 **Desdeñan el saber**: Ciencia −15 %
+
+**Mecánica única · Litófagos:** Habitan mundos áridos, volcánicos y yermos (45 % de habitabilidad como mínimo) y crecen un 20 % más rápido comiendo mineral.
 
 ## Clima
 

@@ -13,6 +13,28 @@ Codex, Claude y Antigravity consultan este archivo antes de modificar el proyect
 
 ## Historial
 
+### 2026-12-22 · Claude — rasgos de especie con nombre
+
+**Cambios**
+- Catálogo `TRAITS` con 16 ventajas y 10 defectos. Cada especie tiene de 2 a 5 (`r.t`) y `r.b` se calcula con `mixTraits`. Efectos nuevos: experiencia de líderes civiles (`lead`), mantenimiento de naves (`upk`) y tolerancia al clima (`tol`).
+- Tarjetas de especie y panel del imperio con una etiqueta por rasgo, verde o roja. El creador de imperio propio usa los mismos rasgos por puntos, 5 como máximo.
+- Descripciones de especie ajustadas a sus rasgos y traducidas por primera vez, igual que varios nombres de estadísticas que seguían en español.
+- `placeHomes` usa `tolOf`: el reparto de planetas buenos cerca del mundo natal tiene en cuenta los rasgos de clima (cambia algo la galaxia de una misma semilla; las partidas guardadas no se ven afectadas).
+- Partidas guardadas: las especies del catálogo pasan a los rasgos nuevos; los imperios propios antiguos conservan sus porcentajes.
+- La guía muestra los rasgos y la mecánica única.
+
+**Archivos**
+`src/logic.js`, `src/ui-inicio.js`, `src/shell.html`, `src/i18n.js`, `src/parches.js`, `tests/especies.js`, `tests/imperio-propio.js`, `tests/regimenes.js`, `wiki/_generador/build-wiki.js`, `AGENTS.md`, `index.html`, `wiki/`.
+
+**Pruebas**
+- Se midió el valor de cada rasgo repartiéndolos al azar (400 partidas) y con eso se fijaron valores y costes. Lo que más vale: crecimiento, comercio y fábricas. Lo que apenas se nota en la IA: minería, sensores, velocidad, tolerancia y líderes.
+- Equilibrio, 600 partidas (m, 6 imperios): entre el 13,7 % (Kessari y Jesuitas) y el 21,3 % (Humanos). Ruido de ±2 puntos.
+- `tests/regimenes.js` falló al principio: su colonia de prueba quedaba con 24 de estabilidad (umbral de rebelión, 20) porque los Humanos toleran mejor el clima. Se le suben los impuestos en la prueba; la regla no cambia.
+- Todas las suites pasan. Grafo y guía actualizados.
+
+**Pendientes**
+- Los rasgos que la IA apenas aprovecha pueden valer más o menos en manos de un jugador. Más adelante, varias especies en un mismo planeta.
+
 ### 2026-12-22 · Claude — zona de sensores más ligera
 
 - `ensureSens()` (`src/ui-mapa.js`) pinta la zona de sensores en un lienzo aparte, quitando círculos repetidos, y solo cuando cambia; el mapa y el minimapa la copian con transparencia. `render()` marca `senDirty`. Mismo aspecto: con el mismo guardado, la captura apenas difiere de la versión anterior.

@@ -12,12 +12,16 @@ tags: [raza]
 
 ![[especie-vey.webp|460]]
 
-> Insectoides de mundos fríos que se multiplican sin descanso.
+> Insectoides de mundos fríos que se multiplican sin descanso. Sus tripulaciones viven con casi nada, pero sus naves son endebles y su colmena gasta todo lo que gana.
 
 ## Rasgos
 
-- 🟢 **Crecimiento**: +40 %
-- 🔴 **Impuestos**: −20 %
+- 🟢 **Prolíficos**: Crecimiento +25 %
+- 🟢 **Tripulaciones austeras**: Mantenimiento de naves −30 %
+- 🔴 **Derrochadores**: Impuestos −15 %
+- 🔴 **Frágiles**: Casco −15 %
+
+**Mecánica única · Enjambre:** Sus colonias nuevas nacen con hasta 10k colonos extra, pero los planetas casi llenos pierden 10 de estabilidad.
 
 ## Clima
 

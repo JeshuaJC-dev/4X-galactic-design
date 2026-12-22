@@ -3,7 +3,7 @@ tipo: raza
 imperio: Armada Varuun
 color: "#2ec4a6"
 temperatura_ideal: 70
-tolerancia: 45
+tolerancia: 40
 tags: [raza]
 ---
 # Varuun
@@ -12,18 +12,21 @@ tags: [raza]
 
 ![[especie-varuun.webp|460]]
 
-> Nacidos en flotas generacionales: sus astilleros son los más baratos de la galaxia y sus tripulaciones, las más curtidas.
+> Nacidos en flotas generacionales: construyen naves más baratas y veloces que nadie, pero el dinero se les va en ellas y descuidan sus mundos.
 
 ## Rasgos
 
-- 🟢 **Coste de naves**: −5 %
-- 🟢 **Velocidad**: +15 %
-- 🔴 **Impuestos**: −8 %
+- 🟢 **Ingenieros navales**: Coste de naves −10 %
+- 🟢 **Nómadas**: Velocidad +25 % · Sensores +25 %
+- 🔴 **Derrochadores**: Impuestos −15 %
+- 🔴 **Confiados**: Defensas planetarias −25 %
+
+**Mecánica única · Flota hogar:** Sus naves se reparan un 10 % por turno en cualquier lugar y sus colonizadores cuestan la mitad.
 
 ## Clima
 
 - **Temperatura ideal:** 70°
-- **Tolerancia:** ±45° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±40° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]
