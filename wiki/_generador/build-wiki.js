@@ -118,6 +118,8 @@ write('Razas/Razas.md', fm({ tipo: 'índice', tags: ['índice'] }) + `# Razas\n\
   '## Galería\n\n' + RACES.map((r) => `[[${r.n}]]\n${img('especie-' + slug(r.n), 220)}`).join('\n') + '\n\nVolver a [[00 Inicio]]\n');
 
 /* ---------- EVENTOS ---------- */
+// sucesos con condiciones: src/sucesos.js se carga con lo mínimo y convierte sus datos en entradas de EV
+const SUCK = new Function('EV', 'emp', fs.readFileSync(path.join(SRC, 'sucesos.js'), 'utf8') + '\nreturn Object.keys(SUC)')(EV, () => 'otro imperio');
 fs.rmSync(path.join(WIKI, 'Eventos'), { recursive: true, force: true });
 const EVIMG = { deuterio: 'evento-oceano-deuterio', veta: 'evento-veta-colosal', ch_viltrum: 'evento-viltrum', ch_cyber: 'evento-cyberpunk', ch_aot: 'evento-paradis', ch_kyber: 'evento-kyber', ch_halo: 'evento-halo' };
 const TITLES = { desertores: 'Desertores', contact: 'Primer contacto', demand: 'Exigencia de un imperio', tradeoffer: 'Propuesta comercial', scioffer: 'Propuesta científica', vasoffer: 'Juramento de vasallaje', war: 'Declaración de guerra', peaceoffer: 'Petición de paz', tri_trade: 'Presión comercial', def_call: 'Llamada defensiva', crisis: 'Crisis Galáctica' };
@@ -128,6 +130,7 @@ function category(k) {
   if (ANOMK.includes(k)) return 'Anomalías';
   if (EMPK.includes(k) || ['revuelta', 'heroe', 'piratas', 'refug', 'agot', 'eleccion', 'golpe'].includes(k)) return 'Imperio';
   if (DIPK.includes(k)) return 'Diplomacia';
+  if (SUCK.includes(k)) return EV[k].art === 'dip' ? 'Diplomacia' : 'Imperio';
   if (/^ch_/.test(k)) return 'Cadenas';
   if (/^crisis/.test(k)) return 'Crisis';
   if (SPECIAL.includes(k)) return 'Mundos especiales';

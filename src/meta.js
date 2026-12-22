@@ -683,7 +683,7 @@ function stepChains(){const ch=G.chains&&G.chains.active;if(!ch||ch.queued||G.tu
  if(ch.k==='prec'&&ch.step===2){const un=G.planets.filter(p=>p.owner<0&&!isGas(p));pid=un.length?un[Math.random()*un.length|0].id:mp[0].id;ch.p=pid}
  else if(pid==null||P(pid)==null)pid=mp[0].id;
  ch.queued=true;G.events.push({k:`ch_${ch.k}_${ch.step}`,p:pid})}
-function empireEvent(){if(G.turn<6)return;const mp=G.planets.filter(p=>p.owner===0);if(!mp.length)return;
+function empireEvent(){if(typeof stepSucesos==='function')stepSucesos();if(G.turn<6)return;const mp=G.planets.filter(p=>p.owner===0);if(!mp.length)return;
  const rev=mp.find(p=>stab(p)<25&&p.pop>20&&(p.revT||0)<=G.turn);
  if(rev&&Math.random()<.35){rev.revT=G.turn+10;G.events.push({k:'revuelta',p:rev.id});return}
  const warFoes=metAI().filter(i=>G.dip[i].state==='war');
@@ -692,6 +692,7 @@ function empireEvent(){if(G.turn<6)return;const mp=G.planets.filter(p=>p.owner==
   const allCh=G.opt.legend==='off'?CHAINS:[...CHAINS,...LEG_CHAINS];
   const avail=allCh.filter(([k,t])=>G.turn>=t&&!G.chains.done[k]);
   if(avail.length){const [k]=avail[Math.random()*avail.length|0];G.chains.active={k,step:1,nextTurn:G.turn,p:mp[Math.random()*mp.length|0].id,queued:false};stepChains();return}}
+ if(typeof pickSuceso==='function'){pickSuceso(mp);return}
  if(Math.random()>.08)return;
  const ev={k:EMPK[Math.random()*EMPK.length|0],p:mp[Math.random()*mp.length|0].id};if(ev.k==='refugiados'){const l=metAI().map(spKey);ev.sp=l.length?l[Math.random()*l.length|0]:String(Math.random()*RACES.length|0)}
  G.events.push(ev)}

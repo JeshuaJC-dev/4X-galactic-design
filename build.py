@@ -30,7 +30,7 @@ s = read_text('src/shell.html')
 art_js = 'const ART=' + json.dumps(load_art(), separators=(',', ':')) + ';'
 s = s.replace('/*ART*/', art_js)
 s = s.replace('/*LOGIC*/', read_text('src/i18n.js') + '\n' + read_text('src/parches.js') + '\n' + read_text('src/logic.js'))
-s = s.replace('/*META*/', read_text('src/meta.js'))
+s = s.replace('/*META*/', read_text('src/meta.js') + '\n' + read_text('src/sucesos.js'))
 s = s.replace('/*UI*/', '\n'.join(read_text('src/' + f) for f in ui_files))
 with open('index.html', 'w', encoding='utf-8') as fp:
     fp.write(s)

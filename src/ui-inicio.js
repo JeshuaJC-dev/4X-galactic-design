@@ -367,7 +367,7 @@ function showEvent(){const box=$('#evc');let e=G.events[0];
  if(!e){evActive=false;evFold=false;evPid=null;box.hidden=true;$('#evdock').hidden=true;return}
  const wasOpen=evActive;evActive=true;evFold=false;$('#evdock').hidden=true;
  if(!e.k){$('#evart').innerHTML=ANOMART;$('#evt').textContent=e.t;$('#evd').textContent=e.d;$('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="old">Continuar</button>`;$('#evo .res').textContent=e.r;syncEvBar(e.t,e.p!=null?P(e.p):null,false);box.hidden=false;return}
- const E=EV[e.k],c=evCtx(e),eak=EVART[e.k],title=typeof E.t==='function'?E.t(c):E.t;
+ const E=EV[e.k],c=evCtx(e),eak=(typeof SUC!=='undefined'&&SUC[e.k]?.img)||EVART[e.k],title=typeof E.t==='function'?E.t(c):E.t;
  $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
  $('#evt').textContent=title;$('#evd').textContent=typeof E.d==='function'?E.d(c):E.d;
  syncEvBar(title,c.p,E.art==='dip');

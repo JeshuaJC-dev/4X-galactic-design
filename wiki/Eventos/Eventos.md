@@ -4,7 +4,7 @@ tags: [índice]
 ---
 # Eventos
 
-El juego tiene **65 eventos** con decisiones. Cada nota muestra la imagen del evento, lo que ocurre y las opciones con su riesgo.
+El juego tiene **107 eventos** con decisiones. Cada nota muestra la imagen del evento, lo que ocurre y las opciones con su riesgo.
 
 ## Anomalías
 
@@ -39,6 +39,44 @@ Sucesos internos que ocurren dentro de tu imperio.
 - [[Golpe de Estado]]
 - [[Tu pueblo está agotado]]
 - [[Piratas en la frontera]]
+- [[Fuga de siervos]]
+- [[La red de los faros apagados]]
+- [[Marcha por la ciudadanía]]
+- [[La promesa pendiente]]
+- [[El festival de los mil platos]]
+- [[Medicina cruzada]]
+- [[Las sillas vacías]]
+- [[Resistencia en un imperio]]
+- [[Explosión en el puerto de un imperio]]
+- [[Bonos de guerra]]
+- [[Vencen los bonos de guerra]]
+- [[La vuelta a casa]]
+- [[Los que no disparan]]
+- [[Cañones en silencio]]
+- [[La luz sobre un imperio]]
+- [[¿De quién es una idea-]]
+- [[El chiste prohibido]]
+- [[La embajada ambulante]]
+- [[Duelo de linajes]]
+- [[El enjambre inquieto]]
+- [[La Gran Feria]]
+- [[Las cuentas de la feria]]
+- [[El canto de los cristales]]
+- [[La caravana perdida]]
+- [[Un colegio sin techo]]
+- [[La gran marea]]
+- [[Una veta deliciosa]]
+- [[El mismo sueño]]
+- [[El astillero de las abuelas]]
+- [[Floración]]
+- [[La bóveda bajo un imperio]]
+- [[Fiebre del cristal]]
+- [[Un acento propio]]
+- [[Un congreso en un imperio]]
+- [[Martillos en alto]]
+- [[El cisma de las tres mesas]]
+- [[Pesas trucadas]]
+- [[El sobre]]
 
 ## Diplomacia
 
@@ -54,6 +92,10 @@ Mensajes y propuestas de los imperios rivales.
 - [[Petición de paz]]
 - [[Presión comercial]]
 - [[Llamada defensiva]]
+- [[Prisioneros de guerra]]
+- [[Los nombres de las minas]]
+- [[Una carta sin firma]]
+- [[Incidente en la frontera]]
 
 ## Cadenas
 
@@ -148,5 +190,47 @@ Planetas únicos con su propio suceso.
 - Salto bioingeniero (III) (ch_eco_3)
 - Crisis Galáctica (crisis)
 - Secuelas de la Crisis Galáctica (crisis_after)
+- Fuga de siervos (s_fuga)
+- La red de los faros apagados (s_red)
+- Marcha por la ciudadanía (s_marcha)
+- La promesa pendiente (s_promesa)
+- El festival de los mil platos (s_festival)
+- Medicina cruzada (s_medicina)
+- Prisioneros de guerra (s_presos)
+- Los nombres de las minas (s_juicio)
+- Las sillas vacías (s_madres)
+- Resistencia en un imperio (s_resist)
+- Explosión en el puerto de un imperio (s_atentado)
+- Bonos de guerra (s_bonos)
+- Vencen los bonos de guerra (s_vence)
+- Una carta sin firma (s_carta)
+- La vuelta a casa (s_veteranos)
+- Los que no disparan (s_objetores)
+- Cañones en silencio (s_maniobras)
+- La luz sobre un imperio (s_peregrinos)
+- ¿De quién es una idea- (s_patente)
+- El chiste prohibido (s_chistes)
+- La embajada ambulante (s_dipl)
+- Duelo de linajes (s_guer)
+- El enjambre inquieto (s_enj)
+- La Gran Feria (s_grem)
+- Las cuentas de la feria (s_feria)
+- El canto de los cristales (s_cri)
+- La caravana perdida (s_saq)
+- Un colegio sin techo (s_mis)
+- La gran marea (s_flo)
+- Una veta deliciosa (s_lito)
+- El mismo sueño (s_tel)
+- El astillero de las abuelas (s_flota)
+- Floración (s_mic)
+- La bóveda bajo un imperio (s_boveda)
+- Fiebre del cristal (s_fiebre)
+- Un acento propio (s_autonomia)
+- Incidente en la frontera (s_frontera)
+- Un congreso en un imperio (s_cumbre)
+- Martillos en alto (s_astillero)
+- El cisma de las tres mesas (s_cisma)
+- Pesas trucadas (s_lonja)
+- El sobre (s_escandalo)
 
 Volver a [[00 Inicio]]

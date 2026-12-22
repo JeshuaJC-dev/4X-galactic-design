@@ -613,6 +613,7 @@ function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  if(RU(o)==='enj'&&p.pop>maxPop(p)*.9)s-=10;
  if(p.mix)s-=mixUnrest(p);
  s-=(G.f[o].wx||0)*.08;if(p.occ)s-=5;
+ if(p.tm)for(const m of p.tm)s+=m.s||0;if(G.f[o].tm)for(const m of G.f[o].tm)s+=m.s||0;
  if(p.spec==='fortaleza')s+=12;
  s-=(G.f[o].science?.done||[]).filter(id=>SCI_CARDS[id]?.rarity==='danger').length*2;
  s+=bioMult(p,'st')+spB(p,'stab');for(const u of p.ub||[])if(UBLD[u]&&UBLD[u].st)s+=UBLD[u].st;if(p.prim){if(p.prim.st==='pro')s+=5;else if(p.prim.st==='done')s+=6;else if(p.prim.st==='exp')s-=10}if(p.errT>G.turn)s-=15;
@@ -622,7 +623,7 @@ function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  if(hasEdict(o,'marcial'))s+=18;
  if(hasEdict(o,'sobrecarga'))s-=10;
  return Math.max(0,Math.min(100,Math.round(s)))}
-const stabMult=p=>{const s=stab(p);return (s>=75?1.1:s<40?.8:1)*(p.riot>G.turn?.5:1)*(p.subj?p.subj.m==='som'?1.25:.75:1)*(p.occ?.85:1)};
+const stabMult=p=>{const s=stab(p);return (s>=75?1.1:s<40?.8:1)*(p.riot>G.turn?.5:1)*(p.subj?p.subj.m==='som'?1.25:.75:1)*(p.occ?.85:1)*(p.tm?p.tm.reduce((a,m)=>a*(1+(m.m||0)),1):1)};
 const docCost=n=>Math.round(60*(n+1)**1.45);
 function cohRate(o){if(o<0||!G||!G.f[o]||!G.f[o].alive)return 0;const ps=G.planets.filter(p=>p.owner===o);
  const pop=ps.reduce((a,p)=>a+p.pop,0),pz=o===0?rivals().filter(i=>G.f[i].alive&&G.dip&&G.dip[i]&&G.dip[i].met&&G.dip[i].state==='paz').length:0;
@@ -813,7 +814,7 @@ function conquerPlanet(p,w,quiet){const old=p.owner,was=mixP(p),pop0=p.pop;OWNV+
  if(w>=0&&RU(w)==='guer'){const loot=Math.round(p.pop*4+p.ore*.5);G.f[w].cr+=loot;p.ore*=.5;if(w===0)log(`Botín de guerra en ${p.name}: +${loot} créditos.`,'g',p.id)}
  p.mis=w>=0&&RU(w)==='mis'?G.turn+25:0;
  p.subj=w>=0&&old>=0&&G.f[w]?.gov?.authority==='sup'&&(was[spKey(w)]||0)<.5?{m:'som',t:G.turn}:null;p.riot=0;
- Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,occ:w>=0&&old>=0&&!(p.occ&&p.occ.f===w)?{f:old,t:G.turn}:null,tax:10,spec:gOn?autoSpecFor(p):null,gov:gOn,govLast:gOn?'Gobernador asignado':'',terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,mix:normMix(was,w),emb:null});
+ Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,occ:w>=0&&old>=0&&!(p.occ&&p.occ.f===w)?{f:old,t:G.turn}:null,tax:10,spec:gOn?autoSpecFor(p):null,gov:gOn,govLast:gOn?'Gobernador asignado':'',terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,mix:normMix(was,w),emb:null,tm:null});
  expelFrom(p,w);if(w>=0&&old>=0){addWx(old,5+20*pop0/Math.max(1,pop0+G.planets.reduce((a,q)=>a+(q.owner===old?q.pop:0),0)));addWx(w,-3)}
  if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r');
  if(!quiet&&(w===0||old===0||inR.has(p.id)))log(`${emp(w)} conquista ${p.name}, que era de ${emp(old)}.`,w===0?'g':old===0?'r':'',p.id);

@@ -546,6 +546,319 @@ Declaras la guerra a {0}. Motivo: {1}.|You declare war on {0}. Reason: {1}.|Decl
 Reclamas {0}, de {1}: es motivo de guerra y podrás exigirlo en la paz.|You claim {0}, held by {1}: it is a reason for war and you can demand it in the peace.|Reivindicas {0}, de {1}: é motivo de guerra e poderás exigi-lo na paz.|Vous revendiquez {0}, à {1} : c’est un motif de guerre et vous pourrez l’exiger à la paix.|Du beanspruchst {0} von {1}: Das ist ein Kriegsgrund, und du kannst es im Frieden fordern.
 Recuperas {0} por el tratado de paz.|You recover {0} through the peace treaty.|Recuperas {0} pelo tratado de paz.|Vous récupérez {0} grâce au traité de paix.|Du erhältst {0} durch den Friedensvertrag zurück.
 Devuelves {0} a {1}.|You return {0} to {1}.|Devolves {0} a {1}.|Vous rendez {0} à {1}.|Du gibst {0} an {1} zurück.
+Perseguirlos|Hunt them down|Persegui-los|Les poursuivre|Sie verfolgen
+Capturas a la mayoría, pero los que quedan ya saben el camino.|You catch most of them, but those left now know the way.|Capturas a maioria, mas os que restam já conhecem o caminho.|Vous en capturez la plupart, mais les autres connaissent désormais le chemin.|Du fängst die meisten, doch die übrigen kennen nun den Weg.
+Dejarlos marchar|Let them go|Deixá-los partir|Les laisser partir|Sie ziehen lassen
+Las naves se pierden en la noche. Nadie dispara.|The ships vanish into the night. Nobody fires.|As naves perdem-se na noite. Ninguém dispara.|Les vaisseaux disparaissent dans la nuit. Personne ne tire.|Die Schiffe verschwinden in der Nacht. Niemand schießt.
+Abolir su servidumbre|Abolish their servitude|Abolir a sua servidão|Abolir leur servitude|Ihre Knechtschaft abschaffen
+Las cadenas se funden en la plaza mayor.|The chains are melted down in the main square.|As correntes são fundidas na praça principal.|Les chaînes sont fondues sur la grand-place.|Die Ketten werden auf dem Hauptplatz eingeschmolzen.
+Fuga de siervos|Serfs on the run|Fuga de servos|Serfs en fuite|Knechte auf der Flucht
+Decenas de {0} han escapado de las minas de {1}. Alguien los está ayudando.|Dozens of {0} have escaped the mines of {1}. Someone is helping them.|Dezenas de {0} fugiram das minas de {1}. Alguém os está a ajudar.|Des dizaines de {0} se sont échappés des mines de {1}. Quelqu’un les aide.|Dutzende {0} sind aus den Minen von {1} entkommen. Jemand hilft ihnen.
+Desmantelar la red|Break up the network|Desmantelar a rede|Démanteler le réseau|Das Netz zerschlagen
+Los faros vuelven a encenderse, esta vez bajo vigilancia.|The beacons are lit again, this time under guard.|Os faróis voltam a acender-se, desta vez sob vigilância.|Les phares se rallument, cette fois sous surveillance.|Die Leuchtfeuer brennen wieder, diesmal unter Bewachung.
+Mirar hacia otro lado|Look the other way|Olhar para o lado|Fermer les yeux|Wegsehen
+El planeta se vacía poco a poco, pero respira más tranquilo.|The planet slowly empties, but breathes easier.|O planeta esvazia-se aos poucos, mas respira melhor.|La planète se vide peu à peu, mais respire mieux.|Der Planet leert sich langsam, atmet aber ruhiger.
+La red de los faros apagados|The network of dark beacons|A rede dos faróis apagados|Le réseau des phares éteints|Das Netz der dunklen Leuchtfeuer
+La fuga de {0} no fue un caso aislado: una red secreta saca siervos del planeta cada semana.|The escape from {0} was no isolated case: a secret network smuggles serfs off the planet every week.|A fuga de {0} não foi um caso isolado: uma rede secreta tira servos do planeta todas as semanas.|L’évasion de {0} n’était pas un cas isolé : un réseau secret exfiltre des serfs chaque semaine.|Die Flucht von {0} war kein Einzelfall: Ein geheimes Netz schleust jede Woche Knechte vom Planeten.
+Concederles la ciudadanía|Grant them citizenship|Conceder-lhes a cidadania|Leur accorder la citoyenneté|Ihnen die Staatsbürgerschaft geben
+Esa noche nadie duerme en el barrio alto.|That night nobody sleeps in the upper district.|Nessa noite ninguém dorme no bairro alto.|Cette nuit-là, personne ne dort dans les hauts quartiers.|In dieser Nacht schläft im oberen Viertel niemand.
+Prometérsela para más adelante|Promise it for later|Prometê-la para mais tarde|La promettre pour plus tard|Sie für später versprechen
+Las pancartas se guardan. No se tiran.|The banners are put away. Not thrown away.|As faixas são guardadas. Não são deitadas fora.|On range les banderoles. On ne les jette pas.|Die Banner werden eingerollt. Nicht weggeworfen.
+Disolver la marcha|Disperse the march|Dispersar a marcha|Disperser la marche|Den Marsch auflösen
+La avenida queda vacía y en silencio.|The avenue is left empty and silent.|A avenida fica vazia e em silêncio.|L’avenue reste vide et silencieuse.|Die Straße bleibt leer und still zurück.
+Marcha por la ciudadanía|March for citizenship|Marcha pela cidadania|Marche pour la citoyenneté|Marsch für die Staatsbürgerschaft
+Los {0} de {1} llenan las avenidas. Trabajan y pagan como todos, y quieren voz.|The {0} of {1} fill the avenues. They work and pay like everyone, and they want a say.|Os {0} de {1} enchem as avenidas. Trabalham e pagam como todos, e querem voz.|Les {0} de {1} envahissent les avenues. Ils travaillent et paient comme tous, et veulent être entendus.|Die {0} von {1} füllen die Straßen. Sie arbeiten und zahlen wie alle und wollen mitreden.
+Cumplir la promesa|Keep the promise|Cumprir a promessa|Tenir la promesse|Das Versprechen halten
+Tu palabra vale más que ayer.|Your word is worth more than yesterday.|A tua palavra vale mais do que ontem.|Votre parole vaut plus qu’hier.|Dein Wort gilt mehr als gestern.
+Pedir más tiempo|Ask for more time|Pedir mais tempo|Demander plus de temps|Um mehr Zeit bitten
+Esta vez las pancartas arden.|This time the banners burn.|Desta vez as faixas ardem.|Cette fois, les banderoles brûlent.|Diesmal brennen die Banner.
+La promesa pendiente|The pending promise|A promessa por cumprir|La promesse en suspens|Das offene Versprechen
+Los {0} de {1} han vuelto a la avenida con las mismas pancartas. Recuerdan tu promesa.|The {0} of {1} are back on the avenue with the same banners. They remember your promise.|Os {0} de {1} voltaram à avenida com as mesmas faixas. Lembram-se da tua promessa.|Les {0} de {1} sont revenus sur l’avenue avec les mêmes banderoles. Ils n’ont pas oublié votre promesse.|Die {0} von {1} sind mit denselben Bannern zurück. Sie erinnern sich an dein Versprechen.
+Patrocinar el festival|Sponsor the festival|Patrocinar o festival|Parrainer le festival|Das Fest fördern
+Hay cola hasta el puerto espacial.|The queue reaches the spaceport.|Há fila até ao porto espacial.|La file va jusqu’au spatioport.|Die Schlange reicht bis zum Raumhafen.
+Cobrar entrada a los turistas|Charge tourists admission|Cobrar entrada aos turistas|Faire payer les touristes|Eintritt von Touristen verlangen
+El año que viene habrá más puestos y menos vecinos.|Next year there will be more stalls and fewer neighbours.|No próximo ano haverá mais bancas e menos vizinhos.|L’an prochain, il y aura plus de stands et moins de voisins.|Nächstes Jahr gibt es mehr Stände und weniger Nachbarn.
+El festival de los mil platos|The festival of a thousand dishes|O festival dos mil pratos|Le festival aux mille plats|Das Fest der tausend Gerichte
+Los barrios de {0} han empezado a cocinar juntos. Ya nadie recuerda de quién fue la idea.|The districts of {0} have started cooking together. Nobody remembers whose idea it was.|Os bairros de {0} começaram a cozinhar juntos. Já ninguém se lembra de quem foi a ideia.|Les quartiers de {0} se sont mis à cuisiner ensemble. Plus personne ne sait qui en a eu l’idée.|Die Viertel von {0} kochen neuerdings gemeinsam. Niemand weiß mehr, wessen Idee das war.
+Financiar un estudio prudente|Fund a careful study|Financiar um estudo prudente|Financer une étude prudente|Eine vorsichtige Studie fördern
+Los resultados llenan tres archivos.|The results fill three archives.|Os resultados enchem três arquivos.|Les résultats remplissent trois archives.|Die Ergebnisse füllen drei Archive.
+Tratar a todo el planeta ya|Treat the whole planet now|Tratar já todo o planeta|Traiter toute la planète maintenant|Sofort den ganzen Planeten behandeln
+Millones hacen cola con el brazo descubierto.|Millions queue with their sleeves rolled up.|Milhões fazem fila de braço descoberto.|Des millions de gens font la queue, manche relevée.|Millionen stehen mit hochgekrempelten Ärmeln an.
+Medicina cruzada|Cross-species medicine|Medicina cruzada|Médecine croisée|Artübergreifende Medizin
+Un hospital de {0} ha descubierto que las defensas de una especie curan las fiebres de otra.|A hospital on {0} has found that one species’ antibodies cure another’s fevers.|Um hospital de {0} descobriu que as defesas de uma espécie curam as febres de outra.|Un hôpital de {0} a découvert que les anticorps d’une espèce guérissent les fièvres d’une autre.|Ein Krankenhaus auf {0} hat entdeckt, dass die Abwehrstoffe einer Spezies das Fieber einer anderen heilen.
+Devolverlos a casa|Send them home|Devolvê-los a casa|Les renvoyer chez eux|Sie heimschicken
+Uno de ellos saluda antes de cruzar la esclusa.|One of them salutes before crossing the airlock.|Um deles faz continência antes de atravessar a eclusa.|L’un d’eux salue avant de franchir le sas.|Einer von ihnen salutiert, bevor er die Schleuse betritt.
+Enviarlos a las minas|Send them to the mines|Enviá-los para as minas|Les envoyer dans les mines|Sie in die Minen schicken
+Los informes no mencionan sus nombres.|The reports do not mention their names.|Os relatórios não mencionam os seus nomes.|Les rapports ne mentionnent pas leurs noms.|Die Berichte erwähnen ihre Namen nicht.
+Interrogarlos|Interrogate them|Interrogá-los|Les interroger|Sie verhören
+Hablan de motores, no de rutas. Algo es algo.|They talk about engines, not routes. It is something.|Falam de motores, não de rotas. Já é alguma coisa.|Ils parlent de moteurs, pas d’itinéraires. C’est déjà ça.|Sie reden über Antriebe, nicht über Routen. Immerhin.
+Prisioneros de guerra|Prisoners of war|Prisioneiros de guerra|Prisonniers de guerre|Kriegsgefangene
+Tus naves han recogido a cientos de tripulantes de {0} a la deriva. ¿Qué haces con ellos?|Your ships have picked up hundreds of drifting crew from {0}. What do you do with them?|As tuas naves recolheram centenas de tripulantes de {0} à deriva. Que fazes com eles?|Vos vaisseaux ont recueilli des centaines de naufragés de {0}. Qu’en faites-vous ?|Deine Schiffe haben Hunderte treibende Besatzungsmitglieder geborgen: {0}. Was machst du mit ihnen?
+Indemnizar a las familias|Compensate the families|Indemnizar as famílias|Indemniser les familles|Die Familien entschädigen
+No basta, pero es un principio.|It is not enough, but it is a start.|Não basta, mas é um começo.|Cela ne suffit pas, mais c’est un début.|Es reicht nicht, aber es ist ein Anfang.
+Negarlo todo|Deny everything|Negar tudo|Tout nier|Alles abstreiten
+Nadie te contradice en público. Eso es lo peor.|Nobody contradicts you in public. That is the worst part.|Ninguém te contradiz em público. Isso é o pior.|Personne ne vous contredit en public. C’est bien le pire.|Niemand widerspricht dir öffentlich. Das ist das Schlimmste.
+Los nombres de las minas|The names in the mines|Os nomes das minas|Les noms des mines|Die Namen aus den Minen
+Alguien ha publicado la lista de prisioneros de {0} que murieron en tus minas. La leen en toda la galaxia.|Someone has published the list of prisoners who died in your mines ({0}). It is being read across the galaxy.|Alguém publicou a lista de prisioneiros de {0} que morreram nas tuas minas. É lida em toda a galáxia.|Quelqu’un a publié la liste des prisonniers de {0} morts dans vos mines. Toute la galaxie la lit.|Jemand hat die Liste der in deinen Minen gestorbenen Gefangenen veröffentlicht ({0}). Die ganze Galaxis liest sie.
+Salir a escucharlas|Go out and listen|Sair para as ouvir|Sortir les écouter|Hinausgehen und zuhören
+Te quedas hasta que se recoge la última silla.|You stay until the last chair is taken away.|Ficas até se recolher a última cadeira.|Vous restez jusqu’à la dernière chaise.|Du bleibst, bis der letzte Stuhl weggeräumt ist.
+Pagar pensiones de guerra|Pay war pensions|Pagar pensões de guerra|Verser des pensions de guerre|Kriegsrenten zahlen
+El dinero no llena las sillas, pero ayuda.|Money does not fill the chairs, but it helps.|O dinheiro não enche as cadeiras, mas ajuda.|L’argent ne remplit pas les chaises, mais il aide.|Geld füllt die Stühle nicht, aber es hilft.
+Despejar la plaza|Clear the square|Evacuar a praça|Évacuer la place|Den Platz räumen
+Las sillas siguen apareciendo cada mañana.|The chairs keep appearing every morning.|As cadeiras continuam a aparecer todas as manhãs.|Les chaises réapparaissent chaque matin.|Jeden Morgen stehen neue Stühle da.
+Las sillas vacías|The empty chairs|As cadeiras vazias|Les chaises vides|Die leeren Stühle
+Frente a tu palacio de {0}, miles de familias han colocado una silla por cada tripulante que no volvió.|Outside your palace on {0}, thousands of families have placed a chair for every crew member who never came back.|Em frente ao teu palácio de {0}, milhares de famílias puseram uma cadeira por cada tripulante que não voltou.|Devant votre palais de {0}, des milliers de familles ont posé une chaise pour chaque disparu.|Vor deinem Palast auf {0} haben Tausende Familien für jeden Gefallenen einen Stuhl aufgestellt.
+Imponer el toque de queda|Impose a curfew|Impor o recolher obrigatório|Imposer un couvre-feu|Ausgangssperre verhängen
+De noche solo se oyen tus patrullas.|At night only your patrols can be heard.|À noite só se ouvem as tuas patrulhas.|La nuit, on n’entend que vos patrouilles.|Nachts hört man nur deine Patrouillen.
+Comprar a los cabecillas|Buy off the leaders|Comprar os cabecilhas|Acheter les meneurs|Die Anführer kaufen
+Resulta que todos tenían un precio, menos uno.|It turns out they all had a price, except one.|Afinal todos tinham um preço, menos um.|Ils avaient tous un prix, sauf un.|Alle hatten ihren Preis, bis auf einen.
+Tomar represalias|Take reprisals|Exercer represálias|Exercer des représailles|Vergeltung üben
+El planeta obedece. De momento.|The planet obeys. For now.|O planeta obedece. Por enquanto.|La planète obéit. Pour l’instant.|Der Planet gehorcht. Vorerst.
+Resistencia en {0}|Resistance on {0}|Resistência em {0}|Résistance sur {0}|Widerstand auf {0}
+Los habitantes de {0} cortan cables, pintan muros y pierden tus pedidos. Nadie ha visto nada.|The people of {0} cut cables, paint walls and lose your orders. Nobody saw anything.|Os habitantes de {0} cortam cabos, pintam muros e perdem as tuas encomendas. Ninguém viu nada.|Les habitants de {0} coupent des câbles, peignent les murs et égarent vos commandes. Personne n’a rien vu.|Die Bewohner von {0} kappen Kabel, bemalen Mauern und verlieren deine Aufträge. Niemand hat etwas gesehen.
+Reconstruir sin buscar culpables|Rebuild without blame|Reconstruir sem procurar culpados|Reconstruire sans chercher de coupables|Ohne Schuldige wieder aufbauen
+Los muelles vuelven a abrir. La pintada se deja.|The docks reopen. The writing is left there.|As docas reabrem. A pintura fica.|Les quais rouvrent. On laisse l’inscription.|Die Docks öffnen wieder. Die Schrift bleibt stehen.
+Cerrar el puerto y registrar casas|Close the port and search homes|Fechar o porto e revistar casas|Fermer le port et fouiller les maisons|Hafen schließen und Häuser durchsuchen
+Encuentras explosivos en una escuela.|You find explosives in a school.|Encontras explosivos numa escola.|Vous trouvez des explosifs dans une école.|Du findest Sprengstoff in einer Schule.
+Explosión en el puerto de {0}|Explosion at the port of {0}|Explosão no porto de {0}|Explosion au port de {0}|Explosion im Hafen von {0}
+Una bomba ha destruido los muelles de {0}. En los restos aparece pintada la fecha de tus represalias.|A bomb has destroyed the docks of {0}. The date of your reprisals is painted on the wreckage.|Uma bomba destruiu as docas de {0}. Nos destroços está pintada a data das tuas represálias.|Une bombe a détruit les quais de {0}. La date de vos représailles est peinte sur les débris.|Eine Bombe hat die Docks von {0} zerstört. Auf den Trümmern steht das Datum deiner Vergeltung.
+Emitir los bonos|Issue the bonds|Emitir as obrigações|Émettre les bons|Die Anleihen ausgeben
+Se agotan en una tarde.|They sell out in an afternoon.|Esgotam-se numa tarde.|Tout est vendu en un après-midi.|Sie sind an einem Nachmittag ausverkauft.
+No endeudarse|Avoid debt|Não contrair dívidas|Ne pas s’endetter|Keine Schulden machen
+Tu prudencia sale en todas las portadas.|Your prudence makes every front page.|A tua prudência faz todas as capas.|Votre prudence fait la une partout.|Deine Vorsicht steht auf allen Titelseiten.
+Bonos de guerra|War bonds|Obrigações de guerra|Bons de guerre|Kriegsanleihen
+Los bancos de {0} proponen vender bonos para pagar la guerra. Habrá que devolverlos.|The banks of {0} propose selling bonds to pay for the war. They will have to be repaid.|Os bancos de {0} propõem vender obrigações para pagar a guerra. Será preciso devolvê-las.|Les banques de {0} proposent de vendre des bons pour financer la guerre. Il faudra les rembourser.|Die Banken von {0} wollen Anleihen verkaufen, um den Krieg zu bezahlen. Man wird sie zurückzahlen müssen.
+Pagar lo prometido|Pay what was promised|Pagar o prometido|Payer comme promis|Wie versprochen zahlen
+Hasta el último crédito.|Down to the last credit.|Até ao último crédito.|Jusqu’au dernier crédit.|Bis zum letzten Credit.
+Declarar el impago|Default on the debt|Declarar o incumprimento|Faire défaut|Die Zahlung einstellen
+Los papeles acaban en el suelo, pisoteados.|The papers end up on the ground, trampled.|Os papéis acabam no chão, pisados.|Les papiers finissent piétinés au sol.|Die Papiere landen zertreten am Boden.
+Vencen los bonos de guerra|The war bonds fall due|Vencem as obrigações de guerra|Les bons de guerre arrivent à échéance|Die Kriegsanleihen werden fällig
+Medio imperio hace cola en {0} con un papel firmado por ti en la mano.|Half the empire is queuing on {0} holding a paper signed by you.|Meio império faz fila em {0} com um papel assinado por ti na mão.|La moitié de l’empire fait la queue sur {0}, un papier signé de votre main.|Das halbe Imperium steht auf {0} an, mit einem von dir unterschriebenen Papier.
+Responder con la misma discreción|Reply just as discreetly|Responder com a mesma discrição|Répondre tout aussi discrètement|Ebenso diskret antworten
+Llega una segunda carta, esta vez con iniciales.|A second letter arrives, this time with initials.|Chega uma segunda carta, desta vez com iniciais.|Une seconde lettre arrive, avec des initiales cette fois.|Ein zweiter Brief kommt, diesmal mit Initialen.
+Publicarla|Publish it|Publicá-la|La publier|Ihn veröffentlichen
+No vuelves a recibir cartas de allí.|You receive no more letters from there.|Não voltas a receber cartas de lá.|Vous ne recevez plus de lettres de là-bas.|Von dort kommen keine Briefe mehr.
+Una carta sin firma|An unsigned letter|Uma carta sem assinatura|Une lettre sans signature|Ein Brief ohne Unterschrift
+Alguien del gobierno de {0} te escribe en secreto: allí también hay quien quiere acabar con esta guerra.|Someone in the government of {0} writes to you in secret: there are people there who want this war over too.|Alguém do governo de {0} escreve-te em segredo: lá também há quem queira acabar com esta guerra.|Quelqu’un au gouvernement de {0} vous écrit en secret : là-bas aussi, certains veulent en finir.|Jemand aus der Regierung schreibt dir heimlich ({0}): Auch dort wollen manche diesen Krieg beenden.
+Darles tierras|Give them land|Dar-lhes terras|Leur donner des terres|Ihnen Land geben
+En un año hay huertos donde había cráteres.|Within a year there are orchards where there were craters.|Num ano há hortas onde havia crateras.|En un an, des vergers remplacent les cratères.|Nach einem Jahr wachsen Gärten, wo Krater waren.
+Formar una guardia local|Form a local guard|Formar uma guarda local|Former une garde locale|Eine Ortswache aufstellen
+Vuelven a madrugar. Les sienta bien.|They get up early again. It suits them.|Voltam a madrugar. Faz-lhes bem.|Ils se lèvent tôt à nouveau. Cela leur fait du bien.|Sie stehen wieder früh auf. Es tut ihnen gut.
+Que cada uno se las arregle|Let them fend for themselves|Que cada um se desenrasque|Que chacun se débrouille|Jeder soll selbst zurechtkommen
+Algunos siguen en el puerto meses después.|Some are still at the port months later.|Alguns continuam no porto meses depois.|Certains sont encore au port des mois plus tard.|Manche sitzen Monate später noch im Hafen.
+La vuelta a casa|The way home|O regresso a casa|Le retour au foyer|Die Heimkehr
+La guerra ha terminado y los veteranos llenan el puerto de {0} sin saber muy bien adónde ir.|The war is over and veterans fill the port of {0}, not quite knowing where to go.|A guerra acabou e os veteranos enchem o porto de {0} sem saber bem para onde ir.|La guerre est finie et les vétérans remplissent le port de {0} sans trop savoir où aller.|Der Krieg ist vorbei, und die Veteranen füllen den Hafen von {0}, ohne recht zu wissen, wohin.
+Respetar su decisión|Respect their choice|Respeitar a sua decisão|Respecter leur choix|Ihre Entscheidung achten
+Se ofrecen para los hospitales de campaña.|They volunteer for the field hospitals.|Oferecem-se para os hospitais de campanha.|Ils se portent volontaires pour les hôpitaux de campagne.|Sie melden sich für die Feldlazarette.
+Juzgarlos|Put them on trial|Julgá-los|Les juger|Sie vor Gericht stellen
+El tribunal tarda diez minutos.|The court takes ten minutes.|O tribunal demora dez minutos.|Le tribunal met dix minutes.|Das Gericht braucht zehn Minuten.
+Los que no disparan|Those who will not fire|Os que não disparam|Ceux qui ne tirent pas|Die nicht schießen
+Una promoción entera de la academia de {0} se niega a embarcar. Invocan los principios de tu propio imperio.|An entire class of the academy on {0} refuses to board. They invoke your own empire’s principles.|Um curso inteiro da academia de {0} recusa-se a embarcar. Invocam os princípios do teu próprio império.|Une promotion entière de l’académie de {0} refuse d’embarquer. Elle invoque les principes de votre propre empire.|Ein ganzer Jahrgang der Akademie auf {0} weigert sich, an Bord zu gehen. Er beruft sich auf die Grundsätze deines Imperiums.
+Organizar grandes maniobras|Hold grand manoeuvres|Organizar grandes manobras|Organiser de grandes manœuvres|Große Manöver abhalten
+Los vecinos cuentan tus naves con prismáticos.|The neighbours count your ships through binoculars.|Os vizinhos contam as tuas naves com binóculos.|Les voisins comptent vos vaisseaux à la jumelle.|Die Nachbarn zählen deine Schiffe mit dem Fernglas.
+Celebrar un desfile|Hold a parade|Celebrar um desfile|Organiser un défilé|Eine Parade abhalten
+Los niños de {0} quieren ser almirantes.|The children of {0} want to be admirals.|As crianças de {0} querem ser almirantes.|Les enfants de {0} veulent devenir amiraux.|Die Kinder von {0} wollen Admirale werden.
+Cañones en silencio|Silent guns|Canhões em silêncio|Canons silencieux|Schweigende Geschütze
+Demasiada paz para tus almirantes. En {0} piden, al menos, algo que se parezca a una batalla.|Too much peace for your admirals. On {0} they ask for something that at least looks like a battle.|Demasiada paz para os teus almirantes. Em {0} pedem, pelo menos, algo parecido com uma batalha.|Trop de paix pour vos amiraux. Sur {0}, ils réclament au moins un semblant de bataille.|Zu viel Frieden für deine Admirale. Auf {0} wünschen sie sich wenigstens etwas, das einer Schlacht ähnelt.
+Abrir refugios para todos|Open shelters for all|Abrir abrigos para todos|Ouvrir des abris pour tous|Unterkünfte für alle öffnen
+Al décimo día se apaga. Nadie se va.|On the tenth day it fades. Nobody leaves.|Ao décimo dia apaga-se. Ninguém se vai embora.|Le dixième jour, elle s’éteint. Personne ne part.|Am zehnten Tag erlischt es. Niemand geht.
+Estudiar el fenómeno|Study the phenomenon|Estudar o fenómeno|Étudier le phénomène|Das Phänomen untersuchen
+Tiene explicación. Decides publicarla sin prisa.|There is an explanation. You decide to publish it in due course.|Tem explicação. Decides publicá-la sem pressa.|Il y a une explication. Vous la publierez sans hâte.|Es gibt eine Erklärung. Du veröffentlichst sie ohne Eile.
+La luz sobre {0}|The light above {0}|A luz sobre {0}|La lumière au-dessus de {0}|Das Licht über {0}
+Una aurora no se apaga desde hace nueve noches en {0}. Los peregrinos llegan en cualquier cosa que vuele.|An aurora has not faded for nine nights on {0}. Pilgrims arrive in anything that flies.|Uma aurora não se apaga há nove noites em {0}. Os peregrinos chegam em tudo o que voe.|Une aurore brille depuis neuf nuits sur {0}. Les pèlerins arrivent dans tout ce qui vole.|Seit neun Nächten erlischt ein Polarlicht auf {0} nicht. Pilger kommen mit allem, was fliegt.
+Publicarlo para toda la galaxia|Publish it for the whole galaxy|Publicá-lo para toda a galáxia|Le publier pour toute la galaxie|Es für die ganze Galaxis veröffentlichen
+Lo citan incluso quienes no te saludan.|Even those who do not greet you cite it.|Citam-no até os que não te cumprimentam.|Même ceux qui ne vous saluent pas le citent.|Selbst die, die dich nicht grüßen, zitieren es.
+Vender la patente|Sell the patent|Vender a patente|Vendre le brevet|Das Patent verkaufen
+El cheque llega antes que la ovación.|The cheque arrives before the applause.|O cheque chega antes da ovação.|Le chèque arrive avant les applaudissements.|Der Scheck kommt vor dem Applaus.
+¿De quién es una idea?|Who owns an idea?|De quem é uma ideia?|À qui appartient une idée ?|Wem gehört eine Idee?
+Un laboratorio de {0} ha dado con un material revolucionario. Una empresa ya ha llamado a la puerta.|A laboratory on {0} has found a revolutionary material. A company has already come knocking.|Um laboratório de {0} descobriu um material revolucionário. Uma empresa já bateu à porta.|Un laboratoire de {0} a mis au point un matériau révolutionnaire. Une entreprise frappe déjà à la porte.|Ein Labor auf {0} hat ein bahnbrechendes Material gefunden. Eine Firma klopft bereits an.
+Contarlo tú en público|Tell it yourself in public|Contá-la tu em público|La raconter vous-même en public|Ihn selbst öffentlich erzählen
+Lo cuentas mejor que ellos.|You tell it better than they do.|Contas melhor do que eles.|Vous la racontez mieux qu’eux.|Du erzählst ihn besser als sie.
+Buscar a quien lo inventó|Find whoever made it up|Procurar quem a inventou|Trouver son auteur|Den Urheber suchen
+Ahora hay dos chistes.|Now there are two jokes.|Agora há duas piadas.|Maintenant, il y a deux blagues.|Jetzt gibt es zwei Witze.
+El chiste prohibido|The forbidden joke|A piada proibida|La blague interdite|Der verbotene Witz
+En {0} circula un chiste sobre ti. Tus ministros lo han oído. Tus ministros se han reído.|A joke about you is going around {0}. Your ministers have heard it. Your ministers laughed.|Em {0} circula uma piada sobre ti. Os teus ministros ouviram-na. Os teus ministros riram-se.|Une blague sur vous circule à {0}. Vos ministres l’ont entendue. Vos ministres ont ri.|Auf {0} kursiert ein Witz über dich. Deine Minister kennen ihn. Deine Minister haben gelacht.
+Darles bandera y provisiones|Give them a flag and supplies|Dar-lhes bandeira e provisões|Leur donner un drapeau et des vivres|Ihnen Flagge und Vorräte geben
+Vuelven con diecisiete recetas y ningún incidente.|They return with seventeen recipes and no incidents.|Voltam com dezassete receitas e nenhum incidente.|Ils reviennent avec dix-sept recettes et aucun incident.|Sie kehren mit siebzehn Rezepten und ohne Zwischenfall zurück.
+Venderles el carguero|Sell them the freighter|Vender-lhes o cargueiro|Leur vendre le cargo|Ihnen den Frachter verkaufen
+Pagan al contado y no guardan rencor.|They pay cash and hold no grudge.|Pagam a pronto e não guardam rancor.|Ils paient comptant, sans rancune.|Sie zahlen bar und sind nicht nachtragend.
+La embajada ambulante|The travelling embassy|A embaixada ambulante|L’ambassade itinérante|Die reisende Botschaft
+Un grupo de jóvenes de {0} quiere recorrer la galaxia en un carguero viejo, invitando a cenar a quien se cruce.|A group of young people from {0} want to tour the galaxy in an old freighter, inviting everyone they meet to dinner.|Um grupo de jovens de {0} quer percorrer a galáxia num cargueiro velho, convidando para jantar quem encontrar.|Des jeunes de {0} veulent parcourir la galaxie dans un vieux cargo et inviter à dîner tous ceux qu’ils croisent.|Junge Leute von {0} wollen in einem alten Frachter durch die Galaxis reisen und jeden zum Essen einladen.
+Presidir el duelo|Preside over the duel|Presidir ao duelo|Présider le duel|Dem Duell vorsitzen
+La perdedora jura lealtad con un ojo menos.|The loser swears loyalty, one eye short.|A perdedora jura lealdade com um olho a menos.|La perdante jure fidélité, un œil en moins.|Die Unterlegene schwört Treue, um ein Auge ärmer.
+Repartir el mando|Split the command|Repartir o comando|Partager le commandement|Das Kommando teilen
+Compiten por ver quién forja más.|They compete to see who forges more.|Competem para ver quem forja mais.|Elles rivalisent à la forge.|Sie wetteifern darum, wer mehr schmiedet.
+Duelo de linajes|Duel of lineages|Duelo de linhagens|Duel de lignées|Duell der Geschlechter
+Dos linajes guerreros de {0} se disputan el mando de la guardia. Solo aceptarán un veredicto: el de las garras.|Two warrior lineages of {0} dispute command of the guard. They will accept only one verdict: that of the claws.|Duas linhagens guerreiras de {0} disputam o comando da guarda. Só aceitarão um veredicto: o das garras.|Deux lignées guerrières de {0} se disputent le commandement de la garde. Elles n’accepteront qu’un verdict : celui des griffes.|Zwei Kriegergeschlechter auf {0} streiten um die Führung der Wache. Sie erkennen nur ein Urteil an: das der Klauen.
+Excavar nuevas galerías|Dig new tunnels|Escavar novas galerias|Creuser de nouvelles galeries|Neue Gänge graben
+El zumbido no cesa ni de noche.|The hum does not stop even at night.|O zumbido não cessa nem de noite.|Le bourdonnement ne cesse pas, même la nuit.|Das Summen verstummt auch nachts nicht.
+Fletar una nave colonia|Charter a colony ship|Fretar uma nave colónia|Affréter un vaisseau-colonie|Ein Kolonieschiff ausrüsten
+Embarcan cantando, todas a la vez.|They board singing, all at once.|Embarcam a cantar, todas ao mesmo tempo.|Elles embarquent en chantant, toutes ensemble.|Singend gehen sie an Bord, alle zugleich.
+El enjambre inquieto|The restless swarm|O enxame inquieto|L’essaim agité|Der unruhige Schwarm
+Una nueva generación ha nacido de golpe en {0}. Las galerías vibran y no cabe nadie más.|A whole new generation has hatched at once on {0}. The tunnels hum and there is no room left.|Uma nova geração nasceu de uma só vez em {0}. As galerias vibram e já não cabe ninguém.|Une génération entière vient d’éclore sur {0}. Les galeries vibrent et il n’y a plus de place.|Auf {0} ist eine ganze Generation auf einmal geschlüpft. Die Gänge beben, und es ist kein Platz mehr.
+Invertir en la feria|Invest in the fair|Investir na feira|Investir dans la foire|In die Messe investieren
+Los pabellones empiezan a crecer.|The pavilions begin to rise.|Os pavilhões começam a crescer.|Les pavillons commencent à s’élever.|Die Pavillons beginnen zu wachsen.
+Alquilar el terreno y ya está|Just rent out the land|Alugar o terreno e pronto|Louer le terrain, sans plus|Nur das Gelände vermieten
+Cobras por adelantado, como manda la tradición.|You charge in advance, as tradition dictates.|Cobras adiantado, como manda a tradição.|Vous encaissez d’avance, comme le veut la tradition.|Du kassierst im Voraus, wie es Brauch ist.
+La Gran Feria|The Great Fair|A Grande Feira|La Grande Foire|Die Große Messe
+El Gremio propone celebrar en {0} la mayor feria comercial del siglo. Hace falta que alguien ponga el primer crédito.|The Guild proposes holding the trade fair of the century on {0}. Someone has to put down the first credit.|O Grémio propõe realizar em {0} a maior feira comercial do século. Alguém tem de pôr o primeiro crédito.|La Guilde propose d’organiser sur {0} la plus grande foire du siècle. Il faut que quelqu’un mise le premier crédit.|Die Gilde will auf {0} die größte Handelsmesse des Jahrhunderts abhalten. Jemand muss den ersten Credit geben.
+Recoger los beneficios|Collect the profits|Recolher os lucros|Encaisser les bénéfices|Den Gewinn einstreichen
+El primer crédito vuelve enmarcado.|The first credit comes back framed.|O primeiro crédito volta emoldurado.|Le premier crédit revient encadré.|Der erste Credit kommt gerahmt zurück.
+Repartirlos entre los socios|Share them with the partners|Reparti-los entre os sócios|Les partager entre associés|Ihn unter den Partnern teilen
+Todos quieren volver el año que viene.|Everyone wants to come back next year.|Todos querem voltar no próximo ano.|Tous veulent revenir l’an prochain.|Alle wollen nächstes Jahr wiederkommen.
+Las cuentas de la feria|The fair’s accounts|As contas da feira|Les comptes de la foire|Die Bilanz der Messe
+La feria de {0} ha cerrado sus puertas. Los contables sonríen, y eso no pasa casi nunca.|The fair on {0} has closed its doors. The accountants are smiling, which almost never happens.|A feira de {0} fechou as portas. Os contabilistas sorriem, e isso quase nunca acontece.|La foire de {0} a fermé ses portes. Les comptables sourient, ce qui n’arrive presque jamais.|Die Messe auf {0} hat geschlossen. Die Buchhalter lächeln, und das kommt fast nie vor.
+Transcribir la melodía|Transcribe the melody|Transcrever a melodia|Transcrire la mélodie|Die Melodie aufzeichnen
+La partitura resulta ser una demostración.|The score turns out to be a proof.|A partitura revela ser uma demonstração.|La partition se révèle être une démonstration.|Die Partitur erweist sich als Beweis.
+Tallar las agujas caídas|Carve the fallen spires|Talhar as agulhas caídas|Tailler les aiguilles tombées|Die gefallenen Nadeln schleifen
+El acorde pierde una nota.|The chord loses a note.|O acorde perde uma nota.|L’accord perd une note.|Dem Akkord fehlt nun ein Ton.
+El canto de los cristales|The song of the crystals|O canto dos cristais|Le chant des cristaux|Der Gesang der Kristalle
+Las agujas de {0} han empezado a sonar en acorde. Los más viejos dicen que solo pasa una vez por vida.|The spires of {0} have begun to sound in chord. The eldest say it happens once in a lifetime.|As agulhas de {0} começaram a soar em acorde. Os mais velhos dizem que só acontece uma vez na vida.|Les aiguilles de {0} se sont mises à résonner en accord. Les anciens disent que cela n’arrive qu’une fois dans une vie.|Die Nadeln von {0} klingen im Akkord. Die Ältesten sagen, das geschehe nur einmal im Leben.
+Repartir la carga|Share out the cargo|Repartir a carga|Partager la cargaison|Die Fracht aufteilen
+Tres días de fiesta y ningún inventario.|Three days of feasting and no inventory.|Três dias de festa e nenhum inventário.|Trois jours de fête et aucun inventaire.|Drei Tage Fest und keine Inventur.
+Escuchar su historia|Hear their story|Ouvir a sua história|Écouter leur histoire|Ihre Geschichte anhören
+Sus mapas llegan más lejos que los tuyos.|Their maps reach further than yours.|Os mapas deles vão mais longe do que os teus.|Leurs cartes vont plus loin que les vôtres.|Ihre Karten reichen weiter als deine.
+La caravana perdida|The lost caravan|A caravana perdida|La caravane perdue|Die verlorene Karawane
+Una caravana de los clanes reaparece en {0} tras treinta años de viaje. Nadie sabe bien de quién es la carga.|A clan caravan reappears on {0} after thirty years of travel. Nobody quite knows whose cargo it is.|Uma caravana dos clãs reaparece em {0} após trinta anos de viagem. Ninguém sabe bem de quem é a carga.|Une caravane des clans réapparaît sur {0} après trente ans de voyage. On ne sait plus à qui est la cargaison.|Eine Karawane der Clans taucht nach dreißig Jahren auf {0} wieder auf. Niemand weiß, wem die Fracht gehört.
+Construir un colegio nuevo|Build a new school|Construir um colégio novo|Bâtir une nouvelle école|Eine neue Schule bauen
+Dejan un aula sin techo, por costumbre.|They leave one classroom roofless, out of habit.|Deixam uma sala sem teto, por hábito.|On laisse une classe sans toit, par habitude.|Ein Klassenzimmer bleibt aus Gewohnheit ohne Dach.
+Dejarlo como está|Leave it as it is|Deixar como está|Laisser tel quel|Es so lassen
+La lección de hoy es sobre las estrellas.|Today’s lesson is about the stars.|A lição de hoje é sobre as estrelas.|La leçon du jour porte sur les étoiles.|Heute geht es im Unterricht um die Sterne.
+Un colegio sin techo|A school without a roof|Um colégio sem teto|Une école sans toit|Eine Schule ohne Dach
+En {0} dan clase al aire libre desde que una tormenta se llevó el tejado. La matrícula se ha triplicado.|On {0} they have taught outdoors since a storm took the roof. Enrolment has tripled.|Em {0} dão aulas ao ar livre desde que uma tempestade levou o telhado. As matrículas triplicaram.|Sur {0}, on enseigne en plein air depuis qu’une tempête a emporté le toit. Les inscriptions ont triplé.|Auf {0} wird im Freien unterrichtet, seit ein Sturm das Dach fortriss. Die Anmeldungen haben sich verdreifacht.
+Dejar entrar el mar|Let the sea in|Deixar entrar o mar|Laisser entrer la mer|Das Meer hereinlassen
+Los nuevos criaderos se llenan en una noche.|The new hatcheries fill up overnight.|Os novos viveiros enchem-se numa noite.|Les nouvelles frayères se remplissent en une nuit.|Die neuen Brutstätten füllen sich über Nacht.
+Levantar diques|Raise dykes|Erguer diques|Élever des digues|Deiche errichten
+El mar golpea y las turbinas giran.|The sea pounds and the turbines turn.|O mar bate e as turbinas giram.|La mer frappe et les turbines tournent.|Das Meer schlägt an, und die Turbinen drehen sich.
+La gran marea|The great tide|A grande maré|La grande marée|Die große Flut
+Las lunas de {0} se alinean y la marea subirá más que nunca. Los barrios bajos se preparan para nadar.|The moons of {0} are aligning and the tide will rise higher than ever. The lower districts get ready to swim.|As luas de {0} alinham-se e a maré subirá mais do que nunca. Os bairros baixos preparam-se para nadar.|Les lunes de {0} s’alignent et la marée montera plus haut que jamais. Les bas quartiers s’apprêtent à nager.|Die Monde von {0} stehen in einer Linie, und die Flut wird höher steigen als je zuvor. Die unteren Viertel machen sich zum Schwimmen bereit.
+Celebrar un banquete|Hold a banquet|Celebrar um banquete|Organiser un banquet|Ein Festmahl halten
+No queda ni la guarnición.|Not even the garnish is left.|Não sobra nem o acompanhamento.|Il ne reste même pas la garniture.|Nicht einmal die Beilage bleibt übrig.
+Mandarla a las fundiciones|Send it to the foundries|Mandá-lo para as fundições|L’envoyer aux fonderies|Sie in die Gießereien schicken
+Se oyen suspiros en toda la mina.|Sighs can be heard throughout the mine.|Ouvem-se suspiros por toda a mina.|On entend des soupirs dans toute la mine.|In der ganzen Mine hört man Seufzer.
+Una veta deliciosa|A delicious vein|Um veio delicioso|Un filon délicieux|Eine köstliche Ader
+Los mineros de {0} han dado con una veta tan rica que nadie quiere fundirla. Quieren comérsela.|The miners of {0} have struck a vein so rich that nobody wants to smelt it. They want to eat it.|Os mineiros de {0} encontraram um veio tão rico que ninguém o quer fundir. Querem comê-lo.|Les mineurs de {0} ont trouvé un filon si riche que personne ne veut le fondre. Ils veulent le manger.|Die Bergleute von {0} sind auf eine so reiche Ader gestoßen, dass niemand sie schmelzen will. Sie wollen sie essen.
+Soñar todos a la vez|Dream all together|Sonhar todos ao mesmo tempo|Rêver tous ensemble|Alle zugleich träumen
+Esa noche no hay una sola luz encendida.|That night not a single light is on.|Nessa noite não há uma única luz acesa.|Cette nuit-là, pas une lumière n’est allumée.|In dieser Nacht brennt kein einziges Licht.
+Despertar y olvidarlo|Wake up and forget it|Acordar e esquecer|Se réveiller et oublier|Aufwachen und vergessen
+Nadie vuelve a mencionarlo. Todos lo recuerdan.|Nobody mentions it again. Everybody remembers.|Ninguém volta a falar disso. Todos se lembram.|Personne n’en reparle. Tous s’en souviennent.|Niemand spricht mehr davon. Alle erinnern sich.
+El mismo sueño|The same dream|O mesmo sonho|Le même rêve|Derselbe Traum
+Todos en {0} han soñado lo mismo: una puerta en el vacío y alguien que llama desde el otro lado.|Everyone on {0} has had the same dream: a door in the void, and someone knocking on the other side.|Todos em {0} sonharam o mesmo: uma porta no vazio e alguém que bate do outro lado.|Tous les habitants de {0} ont fait le même rêve : une porte dans le vide, et quelqu’un qui frappe de l’autre côté.|Alle auf {0} hatten denselben Traum: eine Tür in der Leere, und jemand klopft von der anderen Seite.
+Incorporarla a la Armada|Add it to the fleet|Incorporá-la na Armada|L’intégrer à la flotte|Es in die Flotte aufnehmen
+Ponen una condición: pilotan ellas.|They set one condition: they fly it.|Põem uma condição: são elas a pilotar.|Elles posent une condition : ce sont elles qui pilotent.|Sie stellen eine Bedingung: Geflogen wird es von ihnen.
+Abrir una escuela con ellas|Open a school with them|Abrir uma escola com elas|Ouvrir une école avec elles|Mit ihnen eine Schule eröffnen
+La primera lección es barrer el taller.|The first lesson is sweeping the workshop.|A primeira lição é varrer a oficina.|La première leçon consiste à balayer l’atelier.|Die erste Lektion lautet: Werkstatt fegen.
+El astillero de las abuelas|The grandmothers’ shipyard|O estaleiro das avós|Le chantier des grands-mères|Die Werft der Großmütter
+En {0}, unas veteranas llevan veinte años montando una nave con piezas sobrantes. Dicen que ya vuela.|On {0}, some old hands have spent twenty years building a ship from spare parts. They say it flies now.|Em {0}, umas veteranas passaram vinte anos a montar uma nave com peças sobrantes. Dizem que já voa.|Sur {0}, des anciennes assemblent depuis vingt ans un vaisseau en pièces de récupération. Il paraît qu’il vole.|Auf {0} bauen einige Veteraninnen seit zwanzig Jahren ein Schiff aus Restteilen. Angeblich fliegt es jetzt.
+Esparcir las esporas|Spread the spores|Espalhar os esporos|Disperser les spores|Die Sporen verbreiten
+Cada claro amanece con brotes nuevos.|Every clearing wakes to new shoots.|Cada clareira amanhece com rebentos novos.|Chaque clairière se réveille couverte de pousses.|Auf jeder Lichtung sprießt es am Morgen.
+Cosechar el polen|Harvest the pollen|Colher o pólen|Récolter le pollen|Den Pollen ernten
+Los laboratorios quedan cubiertos de oro.|The laboratories end up covered in gold.|Os laboratórios ficam cobertos de ouro.|Les laboratoires se couvrent d’or.|Die Labore sind von Gold überzogen.
+Floración|Bloom|Floração|Floraison|Blüte
+El micelio de {0} ha florecido de un polo a otro. El aire es dorado y huele a lluvia.|The mycelium of {0} has bloomed from pole to pole. The air is golden and smells of rain.|O micélio de {0} floresceu de um polo ao outro. O ar é dourado e cheira a chuva.|Le mycélium de {0} a fleuri d’un pôle à l’autre. L’air est doré et sent la pluie.|Das Myzel von {0} ist von Pol zu Pol erblüht. Die Luft ist golden und riecht nach Regen.
+Abrirla|Open it|Abri-la|L’ouvrir|Sie öffnen
+La puerta cede con un suspiro.|The door gives way with a sigh.|A porta cede com um suspiro.|La porte cède dans un soupir.|Die Tür gibt mit einem Seufzer nach.
+Sellarla con hormigón|Seal it with concrete|Selá-la com betão|La sceller au béton|Sie mit Beton versiegeln
+El hormigón tarda en enfriarse. Demasiado.|The concrete takes a while to cool. Too long.|O betão demora a arrefecer. Demasiado.|Le béton met du temps à refroidir. Trop.|Der Beton kühlt langsam ab. Zu langsam.
+La bóveda bajo {0}|The vault beneath {0}|O cofre sob {0}|La crypte sous {0}|Das Gewölbe unter {0}
+Al cavar unos cimientos en {0} ha aparecido una puerta sin cerradura. Está caliente al tacto.|While digging foundations on {0}, a door without a lock has appeared. It is warm to the touch.|Ao escavar fundações em {0} apareceu uma porta sem fechadura. Está quente ao toque.|En creusant des fondations sur {0}, on a mis au jour une porte sans serrure. Elle est chaude au toucher.|Beim Ausheben eines Fundaments auf {0} kam eine Tür ohne Schloss zum Vorschein. Sie fühlt sich warm an.
+Dejar que busquen|Let them search|Deixá-los procurar|Les laisser chercher|Sie suchen lassen
+Aparecen más pistolas que cristales, pero aparecen cristales.|More guns than crystals turn up, but crystals do turn up.|Aparecem mais pistolas do que cristais, mas aparecem cristais.|On trouve plus de pistolets que de cristaux, mais on trouve des cristaux.|Es tauchen mehr Pistolen als Kristalle auf, aber eben auch Kristalle.
+Repartir licencias|Issue licences|Distribuir licenças|Délivrer des licences|Lizenzen vergeben
+La cola de las licencias es más larga que la del arroyo.|The licence queue is longer than the one at the stream.|A fila das licenças é maior do que a do ribeiro.|La file pour les licences est plus longue que celle du ruisseau.|Die Schlange für Lizenzen ist länger als die am Bach.
+Fiebre del cristal|Crystal fever|Febre do cristal|La fièvre du cristal|Kristallfieber
+Alguien ha encontrado cristal en un arroyo de {0}. Medio planeta ha dejado su trabajo para buscar más.|Someone found crystal in a stream on {0}. Half the planet has quit work to look for more.|Alguém encontrou cristal num ribeiro de {0}. Meio planeta deixou o trabalho para procurar mais.|Quelqu’un a trouvé du cristal dans un ruisseau de {0}. La moitié de la planète a quitté son travail pour en chercher.|Jemand hat in einem Bach auf {0} Kristall gefunden. Der halbe Planet hat die Arbeit hingeworfen, um mehr zu suchen.
+Darles un parlamento|Give them a parliament|Dar-lhes um parlamento|Leur donner un parlement|Ihnen ein Parlament geben
+La primera ley es sobre el himno.|The first law is about the anthem.|A primeira lei é sobre o hino.|La première loi porte sur l’hymne.|Das erste Gesetz betrifft die Hymne.
+Enviar funcionarios de la capital|Send officials from the capital|Enviar funcionários da capital|Envoyer des fonctionnaires de la capitale|Beamte aus der Hauptstadt schicken
+Los funcionarios vuelven con acento.|The officials come back with the accent.|Os funcionários voltam com o sotaque.|Les fonctionnaires reviennent avec l’accent.|Die Beamten kommen mit Akzent zurück.
+Un acento propio|An accent of their own|Um sotaque próprio|Un accent à eux|Ein eigener Akzent
+En {0} ya no se sienten colonia. Tienen bandera, himno y un acento que en la capital no entienden.|On {0} they no longer feel like a colony. They have a flag, an anthem and an accent the capital cannot follow.|Em {0} já não se sentem colónia. Têm bandeira, hino e um sotaque que na capital não entendem.|Sur {0}, on ne se sent plus colonie. On a un drapeau, un hymne et un accent que la capitale ne comprend pas.|Auf {0} fühlt man sich nicht mehr als Kolonie. Es gibt eine Flagge, eine Hymne und einen Akzent, den man in der Hauptstadt nicht versteht.
+Pedir disculpas y pagar|Apologise and pay|Pedir desculpa e pagar|S’excuser et payer|Sich entschuldigen und zahlen
+Te devuelven el casco abollado, con un lazo.|They return the dented hull, with a bow on it.|Devolvem-te o casco amolgado, com um laço.|On vous rend la coque cabossée, avec un ruban.|Du bekommst den verbeulten Rumpf zurück, mit Schleife.
+Exigir una disculpa|Demand an apology|Exigir um pedido de desculpas|Exiger des excuses|Eine Entschuldigung fordern
+La respuesta llega en un solo renglón.|The reply comes in a single line.|A resposta chega numa só linha.|La réponse tient en une ligne.|Die Antwort besteht aus einer Zeile.
+Investigarlo juntos|Investigate together|Investigar em conjunto|Enquêter ensemble|Gemeinsam untersuchen
+Las dos cajas negras se abren en la misma mesa.|Both black boxes are opened on the same table.|As duas caixas negras abrem-se na mesma mesa.|Les deux boîtes noires sont ouvertes sur la même table.|Beide Flugschreiber werden am selben Tisch geöffnet.
+Incidente en la frontera|Border incident|Incidente na fronteira|Incident à la frontière|Zwischenfall an der Grenze
+Una patrulla tuya y otra de {0} han chocado en la niebla. Las dos dicen que la otra iba sin luces.|A patrol of yours and one of theirs ({0}) collided in the fog. Each says the other had no lights on.|Uma patrulha tua e outra de {0} chocaram no nevoeiro. As duas dizem que a outra ia sem luzes.|Une de vos patrouilles et une autre de {0} se sont heurtées dans la brume. Chacune dit que l’autre roulait sans feux.|Eine deiner Patrouillen ist im Nebel mit einer fremden zusammengestoßen ({0}). Beide sagen, die andere sei ohne Licht geflogen.
+Ser el anfitrión|Host it|Ser o anfitrião|L’accueillir|Gastgeber sein
+No se ponen de acuerdo en nada, salvo en repetir.|They agree on nothing, except doing it again.|Não concordam em nada, exceto em repetir.|Ils ne s’accordent sur rien, sauf sur l’idée de recommencer.|Sie einigen sich auf nichts, außer auf eine Wiederholung.
+Enviar solo a los tuyos|Send only your own|Enviar só os teus|N’envoyer que les vôtres|Nur die eigenen Leute schicken
+Vuelven con apuntes y un catarro.|They return with notes and a cold.|Voltam com apontamentos e uma constipação.|Ils reviennent avec des notes et un rhume.|Sie kommen mit Notizen und einem Schnupfen zurück.
+Un congreso en {0}|A congress on {0}|Um congresso em {0}|Un congrès sur {0}|Ein Kongress auf {0}
+Científicos de varios imperios buscan un lugar neutral para discutir. Has sido el único en no decir que no.|Scientists from several empires are looking for neutral ground to argue on. You were the only one not to say no.|Cientistas de vários impérios procuram um lugar neutro para discutir. Foste o único a não dizer que não.|Des scientifiques de plusieurs empires cherchent un terrain neutre pour débattre. Vous êtes le seul à ne pas avoir refusé.|Forscher mehrerer Imperien suchen einen neutralen Ort zum Streiten. Nur du hast nicht abgelehnt.
+Contratar un turno más|Hire another shift|Contratar mais um turno|Embaucher une équipe de plus|Eine weitere Schicht einstellen
+Los hornos se encienden con aplausos.|The furnaces are lit to applause.|Os fornos acendem-se com aplausos.|Les fours s’allument sous les applaudissements.|Die Öfen werden unter Applaus entzündet.
+Exigir que cumplan|Demand they comply|Exigir que cumpram|Exiger qu’ils obéissent|Auf Pflichterfüllung bestehen
+Trabajan. En silencio, que es peor.|They work. In silence, which is worse.|Trabalham. Em silêncio, o que é pior.|Ils travaillent. En silence, ce qui est pire.|Sie arbeiten. Schweigend, was schlimmer ist.
+Martillos en alto|Hammers down|Martelos em greve|Marteaux au repos|Die Hämmer ruhen
+El astillero de {0} lleva tres turnos seguidos sin relevo. Hoy nadie ha encendido los hornos.|The shipyard on {0} has worked three shifts without relief. Today nobody lit the furnaces.|O estaleiro de {0} leva três turnos seguidos sem descanso. Hoje ninguém acendeu os fornos.|Le chantier de {0} enchaîne trois quarts sans relève. Aujourd’hui, personne n’a allumé les fours.|Die Werft auf {0} hat drei Schichten ohne Ablösung hinter sich. Heute hat niemand die Öfen angezündet.
+Apoyar a la mesa de Física|Back the Physics table|Apoiar a mesa de Física|Soutenir la table de Physique|Den Physik-Tisch unterstützen
+Las otras dos mesas dejan de pasarles la sal.|The other two tables stop passing them the salt.|As outras duas mesas deixam de lhes passar o sal.|Les deux autres tables ne leur passent plus le sel.|Die anderen beiden Tische reichen ihnen das Salz nicht mehr.
+Apoyar a la mesa de Ingeniería|Back the Engineering table|Apoiar a mesa de Engenharia|Soutenir la table d’Ingénierie|Den Ingenieurs-Tisch unterstützen
+Lo celebran arreglando la mesa, que cojeaba.|They celebrate by fixing the table, which wobbled.|Celebram arranjando a mesa, que coxeava.|Ils fêtent ça en réparant la table, qui boitait.|Sie feiern, indem sie den wackelnden Tisch reparieren.
+Apoyar a la mesa de Sociedad|Back the Society table|Apoiar a mesa de Sociedade|Soutenir la table de Société|Den Gesellschafts-Tisch unterstützen
+Ya habían previsto que ganarían.|They had already predicted they would win.|Já tinham previsto que ganhariam.|Ils avaient déjà prévu leur victoire.|Sie hatten ihren Sieg bereits vorhergesagt.
+El cisma de las tres mesas|The schism of the three tables|O cisma das três mesas|Le schisme des trois tables|Das Schisma der drei Tische
+La academia de {0} se ha dividido en tres. Cada mesa del comedor defiende que lo suyo es lo urgente.|The academy on {0} has split in three. Each table in the canteen insists its own work is the urgent one.|A academia de {0} dividiu-se em três. Cada mesa do refeitório defende que o seu é o urgente.|L’académie de {0} s’est scindée en trois. À la cantine, chaque table affirme que l’urgence, c’est elle.|Die Akademie auf {0} hat sich dreigeteilt. Jeder Tisch in der Mensa hält seine Arbeit für die dringendste.
+Limpiar la lonja|Clean up the exchange|Limpar a lota|Assainir la bourse|Die Börse säubern
+Las balanzas nuevas pesan lo justo.|The new scales weigh true.|As balanças novas pesam o certo.|Les nouvelles balances pèsent juste.|Die neuen Waagen wiegen genau.
+Pedir tu parte|Ask for your cut|Pedir a tua parte|Demander votre part|Deinen Anteil verlangen
+El sobre es más grueso de lo que esperabas.|The envelope is thicker than you expected.|O envelope é mais grosso do que esperavas.|L’enveloppe est plus épaisse que prévu.|Der Umschlag ist dicker als erwartet.
+Pesas trucadas|Rigged scales|Balanças viciadas|Balances truquées|Gezinkte Waagen
+En la lonja de {0} las balanzas siempre pesan de más. Los inspectores lo saben, y cobran por ello.|At the exchange on {0} the scales always read heavy. The inspectors know, and get paid for it.|Na lota de {0} as balanças pesam sempre a mais. Os inspetores sabem, e recebem por isso.|À la bourse de {0}, les balances pèsent toujours trop. Les inspecteurs le savent, et se font payer.|An der Börse von {0} zeigen die Waagen stets zu viel an. Die Prüfer wissen es und lassen sich bezahlen.
+Confesarlo todo|Confess everything|Confessar tudo|Tout avouer|Alles gestehen
+Devuelves el sobre delante de las cámaras.|You hand back the envelope in front of the cameras.|Devolves o envelope diante das câmaras.|Vous rendez l’enveloppe devant les caméras.|Du gibst den Umschlag vor laufenden Kameras zurück.
+Culpar a un ministro|Blame a minister|Culpar um ministro|Accuser un ministre|Einem Minister die Schuld geben
+El ministro también tiene fotos.|The minister has photos too.|O ministro também tem fotos.|Le ministre a des photos, lui aussi.|Der Minister hat ebenfalls Fotos.
+El sobre|The envelope|O envelope|L’enveloppe|Der Umschlag
+Una periodista de {0} tiene fotos tuyas con un sobre en la mano. Se publican mañana.|A journalist on {0} has photos of you holding an envelope. They will be published tomorrow.|Uma jornalista de {0} tem fotos tuas com um envelope na mão. São publicadas amanhã.|Une journaliste de {0} a des photos de vous, une enveloppe à la main. Elles paraissent demain.|Eine Journalistin auf {0} hat Fotos von dir mit einem Umschlag in der Hand. Morgen erscheinen sie.
++{0} créditos|+{0} credits|+{0} créditos|+{0} crédits|+{0} Credits
+−{0} créditos|−{0} credits|−{0} créditos|−{0} crédits|−{0} Credits
++{0} de investigación|+{0} research|+{0} de investigação|+{0} de recherche|+{0} Forschung
++{0} de investigación en Física|+{0} Physics research|+{0} de investigação em Física|+{0} de recherche en Physique|+{0} Physikforschung
++{0} de investigación en Ingeniería|+{0} Engineering research|+{0} de investigação em Engenharia|+{0} de recherche en Ingénierie|+{0} Ingenieursforschung
++{0} de investigación en Sociedad|+{0} Society research|+{0} de investigação em Sociedade|+{0} de recherche en Société|+{0} Gesellschaftsforschung
++{0} de cohesión|+{0} cohesion|+{0} de coesão|+{0} de cohésion|+{0} Zusammenhalt
+−{0} de cohesión|−{0} cohesion|−{0} de coesão|−{0} de cohésion|−{0} Zusammenhalt
++{0} de mineral|+{0} ore|+{0} de minério|+{0} de minerai|+{0} Erz
++{0} de cristal|+{0} crystal|+{0} de cristal|+{0} de cristal|+{0} Kristall
++{0}k de población|+{0}k population|+{0}k de população|+{0}k d’habitants|+{0}k Bevölkerung
+−{0}k de población|−{0}k population|−{0}k de população|−{0}k d’habitants|−{0}k Bevölkerung
++{0} % de población|+{0}% population|+{0} % de população|+{0} % d’habitants|+{0} % Bevölkerung
+−{0} % de población|−{0}% population|−{0} % de população|−{0} % d’habitants|−{0} % Bevölkerung
++{0} de estabilidad durante {1} turnos|+{0} stability for {1} turns|+{0} de estabilidade durante {1} turnos|+{0} de stabilité pendant {1} tours|+{0} Stabilität für {1} Runden
+−{0} de estabilidad durante {1} turnos|−{0} stability for {1} turns|−{0} de estabilidade durante {1} turnos|−{0} de stabilité pendant {1} tours|−{0} Stabilität für {1} Runden
+−{0} de estabilidad en todo el imperio durante {1} turnos|−{0} stability empire-wide for {1} turns|−{0} de estabilidade em todo o império durante {1} turnos|−{0} de stabilité dans tout l’empire pendant {1} tours|−{0} Stabilität im ganzen Imperium für {1} Runden
+−{0} % de producción durante {1} turnos|−{0}% output for {1} turns|−{0} % de produção durante {1} turnos|−{0} % de production pendant {1} tours|−{0} % Produktion für {1} Runden
++{0} de su opinión|+{0} their opinion|+{0} da sua opinião|+{0} d’opinion chez eux|+{0} ihrer Meinung
+−{0} de su opinión|−{0} their opinion|−{0} da sua opinião|−{0} d’opinion chez eux|−{0} ihrer Meinung
++{0} de opinión con todos|+{0} opinion with everyone|+{0} de opinião com todos|+{0} d’opinion chez tous|+{0} Meinung bei allen
+−{0} de opinión con todos|−{0} opinion with everyone|−{0} de opinião com todos|−{0} d’opinion chez tous|−{0} Meinung bei allen
++{0} de tu desgaste|+{0} your exhaustion|+{0} do teu desgaste|+{0} de votre lassitude|+{0} deiner Erschöpfung
+−{0} de tu desgaste|−{0} your exhaustion|−{0} do teu desgaste|−{0} de votre lassitude|−{0} deiner Erschöpfung
++{0} de su desgaste|+{0} their exhaustion|+{0} do desgaste deles|+{0} de leur lassitude|+{0} ihrer Erschöpfung
++{0} de opresión|+{0} oppression|+{0} de opressão|+{0} d’oppression|+{0} Unterdrückung
+−{0} de opresión|−{0} oppression|−{0} de opressão|−{0} d’oppression|−{0} Unterdrückung
++{0} defensas|+{0} defences|+{0} defesas|+{0} défenses|+{0} Verteidigung
+−{0} defensas|−{0} defences|−{0} defesas|−{0} défenses|−{0} Verteidigung
++{0} fábricas|+{0} factories|+{0} fábricas|+{0} usines|+{0} Fabriken
+−{0} fábricas|−{0} factories|−{0} fábricas|−{0} usines|−{0} Fabriken
++{0} laboratorios|+{0} laboratories|+{0} laboratórios|+{0} laboratoires|+{0} Labore
+impuestos al {0} %|taxes at {0}%|impostos a {0} %|impôts à {0} %|Steuern bei {0} %
+disturbios durante {0} turnos|riots for {0} turns|motins durante {0} turnos|émeutes pendant {0} tours|Unruhen für {0} Runden
+reciben la ciudadanía|they gain citizenship|recebem a cidadania|ils obtiennent la citoyenneté|sie erhalten die Staatsbürgerschaft
+pasan a ser residentes|they become residents|passam a ser residentes|ils deviennent résidents|sie werden Ansässige
+una fragata|a frigate|uma fragata|une frégate|eine Fregatte
+un colonizador|a colony ship|um colonizador|un vaisseau colonial|ein Kolonieschiff
+{0} % de éxito|{0}% chance of success|{0} % de êxito|{0} % de réussite|{0} % Erfolgschance
+si falla|if it fails|se falhar|en cas d’échec|bei Misserfolg
+puede tener consecuencias|may have consequences|pode ter consequências|peut avoir des conséquences|kann Folgen haben
+Sale bien.|It works out.|Corre bem.|C’est une réussite.|Es gelingt.
+Sale mal.|It goes wrong.|Corre mal.|C’est un échec.|Es geht schief.
+Efectos recientes|Recent effects|Efeitos recentes|Effets récents|Jüngste Auswirkungen
+Suceso · {0}|Event · {0}|Acontecimento · {0}|Événement · {0}|Ereignis · {0}
 Habitantes|Inhabitants|Habitantes|Habitants|Bewohner
 Clima {0} %|Climate {0} %|Clima {0} %|Climat {0} %|Klima {0} %
 La producción, el crecimiento y la defensa usan los rasgos de quienes viven aquí. La especie que mejor soporta el clima va ganando peso.|Production, growth and defence use the traits of those who live here. The species best suited to the climate slowly gains ground.|A produção, o crescimento e a defesa usam os traços de quem vive aqui. A espécie que melhor suporta o clima vai ganhando peso.|La production, la croissance et la défense utilisent les traits de ceux qui vivent ici. L’espèce la mieux adaptée au climat gagne peu à peu du terrain.|Produktion, Wachstum und Verteidigung nutzen die Merkmale der hiesigen Bewohner. Die Spezies, die das Klima am besten verträgt, gewinnt allmählich an Gewicht.
