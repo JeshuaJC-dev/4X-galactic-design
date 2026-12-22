@@ -3,7 +3,7 @@ tipo: raza
 imperio: Confluencia Ondari
 color: "#4a7dff"
 temperatura_ideal: 48
-tolerancia: 18
+tolerancia: 16
 tags: [raza]
 ---
 # Ondari
@@ -25,7 +25,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 48°
-- **Tolerancia:** ±18° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±16° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]

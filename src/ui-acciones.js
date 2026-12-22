@@ -153,15 +153,14 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'ddef':{if(toggleDef(+d.id))playSfx('col');break}
   case 'dguar':{if(toggleGuar(+d.id))playSfx('click');break}
   case 'demb':{if(toggleEmb(+d.id))playSfx('alert');break}
-  case 'dclaim':{if(claimEnemy(+d.id))playSfx('click');break}
+  case 'dclaim':{if(claimEnemy(+d.id,d.k!=null?+d.k:null))playSfx('click');break}
   case 'dtrib':{const i=+d.id,dd=G.dip[i];dd.ask=G.turn+5;if(tribOk(i)){const n=100+G.turn*2,pay=Math.min(n,Math.floor(G.f[i].cr));G.f[i].cr-=pay;G.f[0].cr+=pay;addMem(i,'Tributo exigido',-20,-6);log(`${emp(i)} paga un tributo de ${pay} créditos.`,'g')}else{addMem(i,'Intento de extorsión',-15,-4);log(`${emp(i)} se niega a pagar tributo.`,'r')}break}
-  case 'dwar':{const i=+d.id;if(confirmWar!==i){confirmWar=i;render();return}confirmWar=0;playerDeclareWar(i);fillMissions();break}
-  case 'dpeace':{const i=+d.id;if(peaceOk(i))makePeace(i,'white');else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza la paz.`,'r')}break}
-  case 'dpeace_rep':{const i=+d.id;if(peaceRepWinOk(i))makePeace(i,'rep_win');else if(peaceRepBuyOk(i))makePeace(i,'rep_buy');else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza las condiciones de paz.`,'r')}break}
-  case 'dpeace_cede':{const i=+d.id;if(peaceCedeOk(i))makePeace(i,'cede');else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza ceder territorio.`,'r')}break}
+  case 'dwar':{const i=+d.id;confirmWar=confirmWar===i?0:i;render();return}
+  case 'dwarcb':{const i=+d.id;if(!canCB(i,d.k))break;playerDeclareWar(i,d.k);confirmWar=0;delete PZ[i];fillMissions();break}
+  case 'pz':{const i=+d.id,t=pzOf(i),k=d.k;if(k==='quo'||k==='bla'){t.base=k;t.vas=false}else if(k==='vas')t.vas=!t.vas;else if(k==='win'||k==='pay')t.rep=t.rep===k?'':k;else{const p=+k.slice(1);t.ask=t.ask.includes(p)?t.ask.filter(x=>x!==p):[...t.ask,p]}playSfx('click');render();return}
+  case 'pzsign':{const i=+d.id;if(offerPeace(i,pzOf(i))){delete PZ[i];playSfx('col')}break}
   case 'dvas':{if(demandVassal(+d.id))playSfx('col');break}
   case 'dfree':{if(releaseVassal(+d.id))playSfx('click');break}
-  case 'dpeace_vas':{const i=+d.id;if(peaceVasOk(i)){makePeace(i,'vas');playSfx('col')}else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza someterse.`,'r')}break}
   case 'dsgslot':{const n=$('[data-dsn]');if(DSG&&n)DSG.n=n.value;DSGS=d.k;break}
   case 'dsgpick':if(DSG){const n=$('[data-dsn]');if(n)DSG.n=n.value;const k=DSGS[0],i=+DSGS.slice(2);if(d.k===''||(COMP[d.k]&&COMP[d.k].s===k&&compOk(0,d.k))){DSG[k][i]=d.k||null;const L=DSG[k].length;if(i+1<L)DSGS=k+':'+(i+1)}}break;
   case 'dsgnew':if(unl(0,d.k)){DSG=null;DSGS='w:0';dsgHull(d.k);DSG.n=T[d.k].n+' '+((G.f[0].tplN||0)+1)}break;

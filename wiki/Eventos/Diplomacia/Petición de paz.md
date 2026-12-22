@@ -16,7 +16,7 @@ tags: [evento, diplomacia]
 ## Opciones
 
 1. **Aceptar la paz**
-   - Tregua de 15 turnos
+   - Tregua de 15 turnos. Cada uno conserva lo que ocupa.
 2. **Rechazar**
    - La guerra continúa
 

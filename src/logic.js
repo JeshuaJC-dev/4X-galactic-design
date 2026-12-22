@@ -2,17 +2,17 @@ const $=s=>document.querySelector(s);
 const KEY='imperios-vacio-v2',OPTKEY='imperios-vacio-opciones',MAXL=8;let W=1400,H=1000;
 const RACES=[
  {n:'Humanos',u:'dipl',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:32,t:['adap','noma'],lvl:1,d:'Adaptables e inquietos: arraigan en climas muy variados y sus naves llegan antes que nadie. Sin defectos: la mejor opción para empezar.'},
- {n:'Kessari',u:'guer',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:46,t:['beli','fabr','tosc'],d:'Reptiles de mundos desérticos, con una cultura guerrera: temibles en el campo de batalla y hábiles en la forja, pero desprecian el estudio.'},
- {n:'Vey',u:'enj',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:45,t:['prol','aust','derr','frag'],d:'Insectoides de mundos fríos que se multiplican sin descanso. Sus tripulaciones viven con casi nada, pero sus naves son endebles y su colmena gasta todo lo que gana.'},
- {n:'Solanos',u:'grem',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:42,t:['merc','mine','docl','conf'],d:'Mercaderes e ingenieros mineros de mundos templados y cálidos. Prefieren pagar a luchar y descuidan sus defensas.'},
+ {n:'Kessari',u:'guer',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:54,t:['beli','fabr','tosc'],d:'Reptiles de mundos desérticos, con una cultura guerrera: temibles en el campo de batalla y hábiles en la forja, pero desprecian el estudio.'},
+ {n:'Vey',u:'enj',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:48,t:['prol','aust','derr','frag'],d:'Insectoides de mundos fríos que se multiplican sin descanso. Sus tripulaciones viven con casi nada, pero sus naves son endebles y su colmena gasta todo lo que gana.'},
+ {n:'Solanos',u:'grem',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:41,t:['merc','mine','docl','conf'],d:'Mercaderes e ingenieros mineros de mundos templados y cálidos. Prefieren pagar a luchar y descuidan sus defensas.'},
  {n:'Lumini',u:'cri',emp:'Concordia Lumini',col:'#ff8fd0',temp:18,tol:64,t:['erud','fabr','muro','frag'],d:'Seres cristalinos de mundos helados, obsesionados con el saber y hábiles artesanos. Sus ciudades son fortalezas, pero sus naves se quiebran con facilidad.'},
- {n:'Tharn',u:'saq',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:40,t:['noma','mine','aust','conf'],d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y apenas fortifican sus mundos.'},
+ {n:'Tharn',u:'saq',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:38,t:['noma','mine','aust','conf'],d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y apenas fortifican sus mundos.'},
  {n:'Jesuitas',u:'mis',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:57,t:['erud','unid','long','greg','frag'],d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Sus maestros viven siglos, pero sus naves son frágiles.'},
- {n:'Ondari',u:'flo',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:30,t:['greg','deli','docl'],d:'Anfibios de mundos oceánicos: muy exigentes con el clima y poco dados a la guerra, pero sus ciudades rebosan de gente.'},
+ {n:'Ondari',u:'flo',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:28,t:['greg','deli','docl'],d:'Anfibios de mundos oceánicos: muy exigentes con el clima y poco dados a la guerra, pero sus ciudades rebosan de gente.'},
  {n:'Grakk',u:'lito',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:52,t:['mine','cora','fabr','greg','tosc'],d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de colonias y desdeñan la ciencia.'},
  {n:'Syllar',u:'tel',emp:'Red Syllar',col:'#b6e340',temp:35,tol:55,t:['vigi','erud','fabr','unid','docl'],d:'Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra.'},
- {n:'Varuun',u:'flota',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:36,t:['nava','noma','derr','conf'],d:'Nacidos en flotas generacionales: construyen naves más baratas y veloces que nadie, pero el dinero se les va en ellas y descuidan sus mundos.'},
- {n:'Myrr',u:'mic',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:44,t:['muro','unid','lent','efim'],d:'Una red de hongos que convierte cada colonia en una fortaleza viva. Unida como nadie, pero lenta, y ningún individuo dura mucho.'}];
+ {n:'Varuun',u:'flota',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:35,t:['nava','noma','derr','conf'],d:'Nacidos en flotas generacionales: construyen naves más baratas y veloces que nadie, pero el dinero se les va en ellas y descuidan sus mundos.'},
+ {n:'Myrr',u:'mic',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:42,t:['muro','unid','lent','efim'],d:'Una red de hongos que convierte cada colonia en una fortaleza viva. Unida como nadie, pero lenta, y ningún individuo dura mucho.'}];
 ['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
 // Rasgos de especie: c es su coste en puntos en el imperio propio (negativo: defecto que devuelve puntos) y b sus efectos.
 // stab y tol se suman; el resto multiplica (ship y upk son costes: menos de 1 es mejor; lead, experiencia de los líderes civiles).
@@ -612,6 +612,7 @@ function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  if(p.mis>G.turn)s+=15;
  if(RU(o)==='enj'&&p.pop>maxPop(p)*.9)s-=10;
  if(p.mix)s-=mixUnrest(p);
+ s-=(G.f[o].wx||0)*.08;if(p.occ)s-=5;
  if(p.spec==='fortaleza')s+=12;
  s-=(G.f[o].science?.done||[]).filter(id=>SCI_CARDS[id]?.rarity==='danger').length*2;
  s+=bioMult(p,'st')+spB(p,'stab');for(const u of p.ub||[])if(UBLD[u]&&UBLD[u].st)s+=UBLD[u].st;if(p.prim){if(p.prim.st==='pro')s+=5;else if(p.prim.st==='done')s+=6;else if(p.prim.st==='exp')s-=10}if(p.errT>G.turn)s-=15;
@@ -621,7 +622,7 @@ function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  if(hasEdict(o,'marcial'))s+=18;
  if(hasEdict(o,'sobrecarga'))s-=10;
  return Math.max(0,Math.min(100,Math.round(s)))}
-const stabMult=p=>{const s=stab(p);return (s>=75?1.1:s<40?.8:1)*(p.riot>G.turn?.5:1)*(p.subj?p.subj.m==='som'?1.25:.75:1)};
+const stabMult=p=>{const s=stab(p);return (s>=75?1.1:s<40?.8:1)*(p.riot>G.turn?.5:1)*(p.subj?p.subj.m==='som'?1.25:.75:1)*(p.occ?.85:1)};
 const docCost=n=>Math.round(60*(n+1)**1.45);
 function cohRate(o){if(o<0||!G||!G.f[o]||!G.f[o].alive)return 0;const ps=G.planets.filter(p=>p.owner===o);
  const pop=ps.reduce((a,p)=>a+p.pop,0),pz=o===0?rivals().filter(i=>G.f[i].alive&&G.dip&&G.dip[i]&&G.dip[i].met&&G.dip[i].state==='paz').length:0;
@@ -812,8 +813,8 @@ function conquerPlanet(p,w,quiet){const old=p.owner,was=mixP(p),pop0=p.pop;OWNV+
  if(w>=0&&RU(w)==='guer'){const loot=Math.round(p.pop*4+p.ore*.5);G.f[w].cr+=loot;p.ore*=.5;if(w===0)log(`Botín de guerra en ${p.name}: +${loot} créditos.`,'g',p.id)}
  p.mis=w>=0&&RU(w)==='mis'?G.turn+25:0;
  p.subj=w>=0&&old>=0&&G.f[w]?.gov?.authority==='sup'&&(was[spKey(w)]||0)<.5?{m:'som',t:G.turn}:null;p.riot=0;
- Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,tax:10,spec:gOn?autoSpecFor(p):null,gov:gOn,govLast:gOn?'Gobernador asignado':'',terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,mix:normMix(was,w),emb:null});
- expelFrom(p,w);
+ Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,occ:w>=0&&old>=0&&!(p.occ&&p.occ.f===w)?{f:old,t:G.turn}:null,tax:10,spec:gOn?autoSpecFor(p):null,gov:gOn,govLast:gOn?'Gobernador asignado':'',terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,mix:normMix(was,w),emb:null});
+ expelFrom(p,w);if(w>=0&&old>=0){addWx(old,5+20*pop0/Math.max(1,pop0+G.planets.reduce((a,q)=>a+(q.owner===old?q.pop:0),0)));addWx(w,-3)}
  if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r');
  if(!quiet&&(w===0||old===0||inR.has(p.id)))log(`${emp(w)} conquista ${p.name}, que era de ${emp(old)}.`,w===0?'g':old===0?'r':'',p.id);
  if(!quiet&&w===0&&p.mix)log(`${p.name} conserva a sus habitantes: ${popsOf(p).slice(0,3).map(x=>x.r.n+' '+Math.round(x.s*100)+' %').join(' · ')}.`,'',p.id);
@@ -1513,6 +1514,10 @@ function battle(p){
    if(!(T[s.type].atk>0)||s.owner<0)continue;
    const hit=os.some(x=>hostile(s.owner,x)&&(lostBy[x]||(x===p.owner&&defHit)));
    if(hit){const r0=rankOf(s);s.xp=(s.xp||0)+(RU(s.owner)==='guer'?2:1);if(s.adm)s.adm.v=(s.adm.v||0)+1;const r1=rankOf(s);if(r1>r0&&s.owner===0)log(`${s.name} asciende a ${RANKS[r1].n.toLowerCase()}.`,'g',p.id)}}}
+ // bajas de cada bando: alimentan el desgaste y el marcador de la guerra
+ {const lv={};for(const s of here)if(s.hp<=0&&s.owner>=0)lv[s.owner]=(lv[s.owner]||0)+(T[s.type].cr||0);
+  for(const k in lv){const o=+k,left=G.ships.reduce((a,s)=>a+(s.owner===o&&s.hp>0?T[s.type].cr||0:0),0),foes=os.filter(x=>x>=0&&hostile(o,x));if(!foes.length)continue;addWx(o,9*lv[k]/Math.max(1,lv[k]+left+200));
+   if(o===0)for(const i of foes)warOf(i).l+=lv[k];else if(foes.includes(0))warOf(o).k+=lv[k]}}
  G.ships=G.ships.filter(s=>s.hp>0);
  const rem=G.ships.filter(s=>s.at===p.id&&!esc.has(s.id));
  if(deadCars.length){const lootWin=rem.find(s=>s.owner!==deadCars[0].owner&&hostile(deadCars[0].owner,s.owner));const winO=lootWin?lootWin.owner:(p.owner>=0&&hostile(deadCars[0].owner,p.owner)?p.owner:null);
@@ -1732,7 +1737,7 @@ function stepObs(){for(const S of G.sys){if(!S.ob)continue;const so=sysOwnS(S.id
 function endTurn(){
  if(G.over)return;OWNV++;closeCtx();if(typeof clearUndo==='function')clearUndo();const mark=G.log[0];
  for(const f of G.f)f.logUsed=0;
- if(!isTuto()){diplo();stepThreats()}
+ if(!isTuto()){diplo();stepWar();stepThreats()}
  {const taken=new Set(G.ships.filter(s=>s.owner===0&&s.auto&&s.type==='exp'&&s.dest!=null).map(s=>s.dest));
   for(const s of G.ships)if(s.owner===0&&s.auto&&s.type==='exp'&&s.dest==null)autoExplore(s,taken)}
  {const takenC=new Set(G.ships.filter(s=>s.owner===0&&s.type==='col'&&(s.goal!=null||s.dest!=null)).map(s=>s.goal??s.dest));

@@ -126,7 +126,7 @@ const SPECIAL = ['arrakis', 'vegeta', 'cadia', 'pandora', 'ciudadela'];
 const CHAINS = { prec: 'Los precursores', merc: 'Mercenarios y contrabando', eco: 'Ecos de la colmena', viltrum: 'Viltrum', cyber: 'Night City', aot: 'Las Murallas', kyber: 'Estrella Kyber', halo: 'El Anillo' };
 function category(k) {
   if (ANOMK.includes(k)) return 'Anomalías';
-  if (EMPK.includes(k) || ['revuelta', 'heroe', 'piratas'].includes(k)) return 'Imperio';
+  if (EMPK.includes(k) || ['revuelta', 'heroe', 'piratas', 'refug', 'agot', 'eleccion', 'golpe'].includes(k)) return 'Imperio';
   if (DIPK.includes(k)) return 'Diplomacia';
   if (/^ch_/.test(k)) return 'Cadenas';
   if (/^crisis/.test(k)) return 'Crisis';

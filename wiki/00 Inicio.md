@@ -13,7 +13,7 @@ Juego de estrategia espacial **4X por turnos**, para un jugador, en el navegador
 | Quiero ver… | Ir a |
 |---|---|
 | Las 12 especies y sus rasgos | [[Razas]] |
-| Los 64 eventos con sus imágenes y decisiones | [[Eventos]] |
+| Los 65 eventos con sus imágenes y decisiones | [[Eventos]] |
 
 ## Reglas del juego
 
@@ -24,7 +24,7 @@ Juego de estrategia espacial **4X por turnos**, para un jugador, en el navegador
 ## Eventos por tipo
 
 - **Anomalías** (11): Hallazgos al explorar planetas: tú eliges qué hacer con ellos.
-- **Imperio** (9): Sucesos internos que ocurren dentro de tu imperio.
+- **Imperio** (13): Sucesos internos que ocurren dentro de tu imperio.
 - **Diplomacia** (10): Mensajes y propuestas de los imperios rivales.
 - **Cadenas** (24): Historias de tres partes: cada decisión abre la siguiente.
 - **Crisis** (2): La gran amenaza galáctica de final de partida y sus secuelas.

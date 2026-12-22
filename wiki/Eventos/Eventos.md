@@ -4,7 +4,7 @@ tags: [índice]
 ---
 # Eventos
 
-El juego tiene **64 eventos** con decisiones. Cada nota muestra la imagen del evento, lo que ocurre y las opciones con su riesgo.
+El juego tiene **65 eventos** con decisiones. Cada nota muestra la imagen del evento, lo que ocurre y las opciones con su riesgo.
 
 ## Anomalías
 
@@ -29,11 +29,15 @@ Sucesos internos que ocurren dentro de tu imperio.
 - [[Huelga minera]]
 - [[Avance académico]]
 - [[Refugiados]]
+- [[Refugiados de guerra]]
 - [[Meteorito en ruta]]
 - [[Edad de oro]]
 - [[Red de contrabando]]
 - [[Revuelta colonial]]
 - [[Héroe de guerra]]
+- [[Elecciones generales]]
+- [[Golpe de Estado]]
+- [[Tu pueblo está agotado]]
 - [[Piratas en la frontera]]
 
 ## Diplomacia
@@ -129,6 +133,7 @@ Planetas únicos con su propio suceso.
 - Golpe de Estado (golpe)
 - Declaración de guerra (war)
 - Petición de paz (peaceoffer)
+- Tu pueblo está agotado (agot)
 - Presión comercial (tri_trade)
 - Llamada defensiva (def_call)
 - Piratas en la frontera (piratas)

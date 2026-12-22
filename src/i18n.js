@@ -475,6 +475,77 @@ Das la ciudadanía a su especie|You grant their species citizenship|Dás a cidad
 Liberas a su especie de la servidumbre|You free their species from servitude|Libertas a sua espécie da servidão|Vous libérez leur espèce de la servitude|Du befreist ihre Spezies aus der Knechtschaft
 Acogiste a sus refugiados|You took in their refugees|Acolheste os seus refugiados|Vous avez accueilli leurs réfugiés|Du hast ihre Flüchtlinge aufgenommen
 Diste un hogar a sus refugiados|You gave their refugees a home|Deste um lar aos seus refugiados|Vous avez offert un foyer à leurs réfugiés|Du hast ihren Flüchtlingen ein Zuhause gegeben
+Reclamación territorial|Territorial claim|Reivindicação territorial|Revendication territoriale|Gebietsanspruch
+Exiges los sistemas que reclamas. Pedirlos en la paz es más fácil.|You demand the systems you claim. They are easier to obtain in the peace.|Exiges os sistemas que reivindicas. É mais fácil pedi-los na paz.|Vous exigez les systèmes revendiqués. Il est plus facile de les obtenir à la paix.|Du forderst die beanspruchten Systeme. Im Frieden sind sie leichter zu bekommen.
+Amenaza en la frontera|Border threat|Ameaça na fronteira|Menace à la frontière|Bedrohung an der Grenze
+Reclaman un sistema tuyo y te adelantas.|They claim one of your systems and you strike first.|Reivindicam um sistema teu e tu antecipas-te.|Ils revendiquent un de vos systèmes et vous prenez les devants.|Sie beanspruchen eines deiner Systeme, und du kommst ihnen zuvor.
+Liberación|Liberation|Libertação|Libération|Befreiung
+Tienen sometida a gente de tu especie.|They are oppressing people of your species.|Mantêm submetida gente da tua espécie.|Ils oppriment des membres de votre espèce.|Sie unterdrücken Angehörige deiner Spezies.
+Guerra ideológica|Ideological war|Guerra ideológica|Guerre idéologique|Ideologischer Krieg
+Sus convicciones son contrarias a las tuyas.|Their convictions oppose yours.|As suas convicções são contrárias às tuas.|Leurs convictions s’opposent aux vôtres.|Ihre Überzeugungen widersprechen deinen.
+Subyugación|Subjugation|Subjugação|Assujettissement|Unterwerfung
+Quieres convertirlos en tu estado vasallo. Es más fácil imponerlo en la paz.|You want to make them your vassal state. It is easier to impose in the peace.|Queres torná-los teu estado vassalo. É mais fácil impô-lo na paz.|Vous voulez en faire votre État vassal. C’est plus facile à imposer à la paix.|Du willst sie zu deinem Vasallenstaat machen. Das lässt sich im Frieden leichter durchsetzen.
+Sin motivo|No reason|Sem motivo|Sans motif|Ohne Grund
+Nadie lo entenderá: pierdes reputación y tu pueblo se cansa antes.|Nobody will understand: you lose reputation and your people tire sooner.|Ninguém vai entender: perdes reputação e o teu povo cansa-se mais cedo.|Personne ne comprendra : vous perdez en réputation et votre peuple se lasse plus vite.|Niemand wird es verstehen: Du verlierst Ansehen, und dein Volk ermüdet schneller.
+Guerra defensiva|Defensive war|Guerra defensiva|Guerre défensive|Verteidigungskrieg
+Elige el motivo de la guerra|Choose the reason for war|Escolhe o motivo da guerra|Choisissez le motif de la guerre|Wähle den Kriegsgrund
+opinión de los demás|others’ opinion|opinião dos outros|opinion des autres|Meinung der anderen
+cohesión|cohesion|coesão|cohésion|Zusammenhalt
+desgaste|exhaustion|desgaste|lassitude|Erschöpfung
+Antes reclama uno de sus sistemas|First claim one of their systems|Primeiro reivindica um dos seus sistemas|Revendiquez d’abord un de leurs systèmes|Beanspruche zuerst eines ihrer Systeme
+No reclaman nada tuyo|They claim nothing of yours|Não reivindicam nada teu|Ils ne revendiquent rien chez vous|Sie beanspruchen nichts von dir
+No oprimen a tu especie|They do not oppress your species|Não oprimem a tua espécie|Ils n’oppriment pas votre espèce|Sie unterdrücken deine Spezies nicht
+Vuestras convicciones no chocan|Your convictions do not clash|As vossas convicções não chocam|Vos convictions ne s’opposent pas|Eure Überzeugungen widersprechen sich nicht
+Necesitas ser claramente más fuerte y 40 de cohesión|You must be clearly stronger and have 40 cohesion|Precisas de ser claramente mais forte e de 40 de coesão|Il faut être nettement plus fort et avoir 40 de cohésion|Du musst deutlich stärker sein und 40 Zusammenhalt haben
+Marcador de la guerra|War score|Marcador da guerra|Score de guerre|Kriegsstand
+La declaraste tú|You declared it|Foste tu que a declaraste|Vous l’avez déclarée|Von dir erklärt
+La declararon ellos|They declared it|Foram eles que a declararam|Ils l’ont déclarée|Von ihnen erklärt
+Motivo|Reason|Motivo|Motif|Grund
+Tu desgaste|Your exhaustion|O teu desgaste|Votre lassitude|Deine Erschöpfung
+Su desgaste|Their exhaustion|O desgaste deles|Leur lassitude|Ihre Erschöpfung
+Ocupas|You occupy|Ocupas|Vous occupez|Du besetzt
+Te ocupan|They occupy|Ocupam-te|Ils vous occupent|Sie besetzen
+Condiciones de paz|Peace terms|Condições de paz|Conditions de paix|Friedensbedingungen
+Fronteras actuales|Current borders|Fronteiras atuais|Frontières actuelles|Aktuelle Grenzen
+Cada uno conserva lo que ocupa|Each side keeps what it occupies|Cada um fica com o que ocupa|Chacun garde ce qu’il occupe|Jeder behält, was er besetzt
+Se devuelve todo lo ocupado|All occupied planets are returned|Devolve-se tudo o que foi ocupado|Tout ce qui est occupé est rendu|Alles Besetzte wird zurückgegeben
+Vasallaje|Vassalage|Vassalagem|Vassalité|Vasallenschaft
+Pasan a ser tu estado vasallo|They become your vassal state|Passam a ser teu estado vassalo|Ils deviennent votre État vassal|Sie werden dein Vasallenstaat
+Exigir|Demand|Exigir|Exiger|Fordern
+Sistema reclamado|Claimed system|Sistema reivindicado|Système revendiqué|Beanspruchtes System
+Cobrar reparaciones|Demand reparations|Cobrar reparações|Exiger des réparations|Reparationen fordern
+Pagar indemnización|Pay compensation|Pagar indemnização|Verser une indemnité|Entschädigung zahlen
+cristal|crystal|cristal|cristal|Kristall
+Disposición a firmar|Willingness to sign|Disposição para assinar|Volonté de signer|Bereitschaft zur Unterschrift
+Aceptarían|They would accept|Aceitariam|Ils accepteraient|Sie würden annehmen
+Se negarían|They would refuse|Recusariam|Ils refuseraient|Sie würden ablehnen
+Proponer la paz|Propose peace|Propor a paz|Proposer la paix|Frieden vorschlagen
+la guerra acaba de empezar|the war has only just begun|a guerra acabou de começar|la guerre vient de commencer|der Krieg hat gerade erst begonnen
+te faltan créditos|you lack credits|faltam-te créditos|il vous manque des crédits|dir fehlen Credits
+no entregarán todos sus sistemas|they will not hand over all their systems|não entregarão todos os seus sistemas|ils ne céderont pas tous leurs systèmes|sie geben nicht alle ihre Systeme her
+piden mejores condiciones|they want better terms|pedem melhores condições|ils veulent de meilleures conditions|sie verlangen bessere Bedingungen
+Reclamas:|You claim:|Reivindicas:|Vous revendiquez :|Du beanspruchst:
+Reclamas este sistema.|You claim this system.|Reivindicas este sistema.|Vous revendiquez ce système.|Du beanspruchst dieses System.
+Reclamar {0}|Claim {0}|Reivindicar {0}|Revendiquer {0}|{0} beanspruchen
+Una reclamación es motivo de guerra y permite exigir ese sistema en la paz. Máximo 4 por imperio.|A claim is a reason for war and lets you demand that system in the peace. Up to 4 per empire.|Uma reivindicação é motivo de guerra e permite exigir esse sistema na paz. Máximo de 4 por império.|Une revendication est un motif de guerre et permet d’exiger ce système à la paix. 4 au maximum par empire.|Ein Anspruch ist ein Kriegsgrund und erlaubt, das System im Frieden zu fordern. Höchstens 4 pro Imperium.
+Planeta ocupado: produce un 15 % menos y tiene −5 de estabilidad hasta que firmes la paz o pasen 30 turnos.|Occupied planet: 15% less output and −5 stability until you sign the peace or 30 turns pass.|Planeta ocupado: produz menos 15 % e tem −5 de estabilidade até assinares a paz ou passarem 30 turnos.|Planète occupée : production réduite de 15 % et −5 de stabilité jusqu’à la paix ou pendant 30 tours.|Besetzter Planet: 15 % weniger Produktion und −5 Stabilität, bis du Frieden schließt oder 30 Runden vergehen.
+Tregua de 15 turnos. Cada uno conserva lo que ocupa.|A 15-turn truce. Each side keeps what it occupies.|Trégua de 15 turnos. Cada um fica com o que ocupa.|Trêve de 15 tours. Chacun garde ce qu’il occupe.|15 Runden Waffenruhe. Jeder behält, was er besetzt.
+Tu pueblo está agotado|Your people are exhausted|O teu povo está exausto|Votre peuple est épuisé|Dein Volk ist erschöpft
+La guerra ha durado demasiado: tu desgaste ha llegado al máximo y las calles piden la paz con {0}.|The war has gone on too long: your exhaustion is at its peak and the streets demand peace with {0}.|A guerra durou demasiado: o teu desgaste chegou ao máximo e as ruas pedem a paz com {0}.|La guerre a trop duré : votre lassitude est à son comble et la rue réclame la paix avec {0}.|Der Krieg dauert zu lange: Deine Erschöpfung ist am Höhepunkt, und die Straße fordert Frieden mit {0}.
+Firmar un alto el fuego|Sign a ceasefire|Assinar um cessar-fogo|Signer un cessez-le-feu|Waffenstillstand unterzeichnen
+Paz inmediata. Cada uno conserva lo que ocupa.|Immediate peace. Each side keeps what it occupies.|Paz imediata. Cada um fica com o que ocupa.|Paix immédiate. Chacun garde ce qu’il occupe.|Sofortiger Frieden. Jeder behält, was er besetzt.
+Las armas callan y la gente sale a celebrarlo.|The guns fall silent and people take to the streets to celebrate.|As armas calam-se e as pessoas saem para celebrar.|Les armes se taisent et la foule sort fêter la nouvelle.|Die Waffen schweigen, und die Menschen feiern auf den Straßen.
+Pedir un último esfuerzo|Ask for one last effort|Pedir um último esforço|Demander un dernier effort|Eine letzte Anstrengung fordern
+Cuesta 40 de cohesión · el desgaste baja a 75|Costs 40 cohesion · exhaustion drops to 75|Custa 40 de coesão · o desgaste desce para 75|Coûte 40 de cohésion · la lassitude descend à 75|Kostet 40 Zusammenhalt · die Erschöpfung sinkt auf 75
+Tu discurso convence, por ahora.|Your speech convinces them, for now.|O teu discurso convence, por agora.|Votre discours convainc, pour l’instant.|Deine Rede überzeugt, vorerst.
+Ignorar las protestas|Ignore the protests|Ignorar os protestos|Ignorer les protestations|Die Proteste ignorieren
+Disturbios en hasta 3 planetas · el desgaste baja a 85|Riots on up to 3 planets · exhaustion drops to 85|Motins em até 3 planetas · o desgaste desce para 85|Émeutes sur 3 planètes au plus · la lassitude descend à 85|Unruhen auf bis zu 3 Planeten · die Erschöpfung sinkt auf 85
+Las protestas se convierten en disturbios.|The protests turn into riots.|Os protestos transformam-se em motins.|Les protestations tournent à l’émeute.|Aus den Protesten werden Unruhen.
+{0} rechaza tus condiciones de paz.|{0} rejects your peace terms.|{0} rejeita as tuas condições de paz.|{0} rejette vos conditions de paix.|{0} lehnt deine Friedensbedingungen ab.
+Declaras la guerra a {0}. Motivo: {1}.|You declare war on {0}. Reason: {1}.|Declaras guerra a {0}. Motivo: {1}.|Vous déclarez la guerre à {0}. Motif : {1}.|Du erklärst {0} den Krieg. Grund: {1}.
+Reclamas {0}, de {1}: es motivo de guerra y podrás exigirlo en la paz.|You claim {0}, held by {1}: it is a reason for war and you can demand it in the peace.|Reivindicas {0}, de {1}: é motivo de guerra e poderás exigi-lo na paz.|Vous revendiquez {0}, à {1} : c’est un motif de guerre et vous pourrez l’exiger à la paix.|Du beanspruchst {0} von {1}: Das ist ein Kriegsgrund, und du kannst es im Frieden fordern.
+Recuperas {0} por el tratado de paz.|You recover {0} through the peace treaty.|Recuperas {0} pelo tratado de paz.|Vous récupérez {0} grâce au traité de paix.|Du erhältst {0} durch den Friedensvertrag zurück.
+Devuelves {0} a {1}.|You return {0} to {1}.|Devolves {0} a {1}.|Vous rendez {0} à {1}.|Du gibst {0} an {1} zurück.
 Habitantes|Inhabitants|Habitantes|Habitants|Bewohner
 Clima {0} %|Climate {0} %|Clima {0} %|Climat {0} %|Klima {0} %
 La producción, el crecimiento y la defensa usan los rasgos de quienes viven aquí. La especie que mejor soporta el clima va ganando peso.|Production, growth and defence use the traits of those who live here. The species best suited to the climate slowly gains ground.|A produção, o crescimento e a defesa usam os traços de quem vive aqui. A espécie que melhor suporta o clima vai ganhando peso.|La production, la croissance et la défense utilisent les traits de ceux qui vivent ici. L’espèce la mieux adaptée au climat gagne peu à peu du terrain.|Produktion, Wachstum und Verteidigung nutzen die Merkmale der hiesigen Bewohner. Die Spezies, die das Klima am besten verträgt, gewinnt allmählich an Gewicht.

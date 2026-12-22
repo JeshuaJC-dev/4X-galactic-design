@@ -3,7 +3,7 @@ tipo: raza
 imperio: Hegemonía Kessari
 color: "#ff6b5b"
 temperatura_ideal: 78
-tolerancia: 46
+tolerancia: 54
 tags: [raza]
 ---
 # Kessari
@@ -25,7 +25,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 78°
-- **Tolerancia:** ±46° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±54° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]

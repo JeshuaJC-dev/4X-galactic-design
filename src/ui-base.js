@@ -95,7 +95,7 @@ function openSys(sid,now){const S=SY(sid);if(!S)return;cancelAnimationFrame(flyA
  const go=()=>{SYSM=sid;sysZ=1;cam.x=S.x;cam.y=S.y;cam.z=sysFit();if(typeof render==='function'&&!now)render();else{draw();drawMini()}};
  if(now||SYSM!=null)go();else flyTo(S.x,S.y,ZGAL,go)}
 function leaveSys(){if(SYSM==null)return;const S=SY(SYSM);lastSys=SYSM;SYSM=null;closeCtx();hov=null;$('#tip').hidden=true;cam.x=S.x;cam.y=S.y;cam.z=ZGAL;if(typeof render==='function')render();flyTo(S.x,S.y,1.1)}
-function startCam(p){SYSM=null;openSys(p.sys,true)}
+function startCam(p){SYSM=null;PZ={};openSys(p.sys,true)}
 const primaryBody=sid=>{const ps=SY(sid).pl.map(P);return (ps.filter(p=>p.owner===0).sort((a,b)=>b.pop-a.pop)[0]||ps.find(p=>!isGas(p))||ps[0]).id};
 const mobile=()=>innerWidth<=760;
 let outl=!mobile(),alIdx={};

@@ -11,7 +11,7 @@ tags: [evento, diplomacia]
 
 ## Qué ocurre
 
-«…»: ««…»» Sus naves de guerra atacarán tus planetas.
+*El texto de este evento depende de la partida (imperios, planetas y naves concretos).*
 
 ## Opciones
 

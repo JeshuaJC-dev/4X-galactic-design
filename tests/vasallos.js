@@ -34,7 +34,7 @@ const path = require('path');
   await resolve();
   await page.keyboard.press('p'); await page.waitForTimeout(300);
   await page.click('[data-a="dvas"][data-id="1"]');
-  await page.click('[data-a="dpeace_vas"][data-id="2"]');
+  await page.click('[data-a="pz"][data-id="2"][data-k="vas"]'); await page.click('[data-a="pzsign"][data-id="2"]');
   const st = () => page.evaluate(() => { const G = JSON.parse(localStorage.getItem('imperios-vacio-v2')); return { cr: Math.round(G.f[0].cr), d: G.dip.slice(1).map(d => ({ vas: !!d.vas, st: d.state, vtr: d.vtr })), aid: G.aidip }; });
   await page.click('#endb'); await resolve();
   const a = await st();

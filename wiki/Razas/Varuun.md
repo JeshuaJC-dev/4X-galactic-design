@@ -3,7 +3,7 @@ tipo: raza
 imperio: Armada Varuun
 color: "#2ec4a6"
 temperatura_ideal: 70
-tolerancia: 36
+tolerancia: 35
 tags: [raza]
 ---
 # Varuun
@@ -26,7 +26,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 70°
-- **Tolerancia:** ±36° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±35° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]
