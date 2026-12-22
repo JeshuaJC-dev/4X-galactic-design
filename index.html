@@ -296,6 +296,23 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .ol .nm .ctag{margin-left:2px}.ol .nm .ctag+.ctag{margin-left:-2px}
 .rolel{margin:3px 0 0;font-size:12px;display:flex;align-items:center;gap:2px}.dsl{margin:8px 0 0}
 .tplr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--pan2);border:1px solid rgba(36,76,94,.45);border-radius:4px;padding:6px 8px}.tplr.on{border-color:var(--ac)}
+/* gestor de flotas */
+.acts .pri:not(:disabled) .rcost,.acts .pri:not(:disabled) .rcost.bad{color:#04131c}.acts .pri:not(:disabled) .rcost.bad{text-decoration:underline}.acts .pri:not(:disabled) small{opacity:1}
+
+.am{color:#f4c14e}.flts{display:grid;gap:7px}.tile.fcd{padding:0 10px 10px}.tile.fcd.on{border-color:var(--ac)}.tile.fcd.mt{border-style:dashed}
+.fcd .fh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:9px 0 4px;min-height:0;text-align:left;box-shadow:none;clip-path:none}
+.fcd .fn{min-width:0}.fcd .fn b{font:600 15px Oxanium,sans-serif}.fcd .fst{display:flex;flex-wrap:wrap;gap:1px 10px;margin:1px 0 0}.fcd .fst .ac{color:var(--ac)}
+.fcd .fc{font:600 20px Oxanium,sans-serif;flex:none}.fcd .fc i,.fsh em i{font-style:normal;font-size:.75em;color:#f4c14e}
+.fsh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:2px 0 6px}.fsh>span{display:flex;align-items:center;gap:5px}.fsh>.no{opacity:.6}.fsh em{font:600 14px Oxanium,sans-serif;font-style:normal}
+.fbar{display:flex;gap:16px;font-size:12.5px;color:var(--dim)}.fcd .acts{margin-top:8px}.fcd .acts button,.fcd .acts select{min-height:32px;padding:0 11px;font-size:13px}.fcd .acts select{background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:4px;max-width:170px}
+.ftabs{margin-top:10px;padding-top:10px;border-top:1px solid rgba(43,117,152,.35)}.ftabs button{min-height:32px}
+.frow{display:flex;align-items:center;gap:9px;padding:4px 0;border-bottom:1px solid rgba(43,117,152,.2)}.fk{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fnum{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}.fnum small{display:inline;color:var(--ac)}
+.stp{display:flex;gap:4px}.stp button{width:34px;min-height:32px;padding:0;font-size:17px}
+.fadd{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.fadd button{min-height:30px;padding:0 10px;font-size:12.5px}.fadd small{display:inline}
+.fauto{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:13px;cursor:pointer}.fauto input{width:17px;height:17px;accent-color:var(--ac)}
+.ffoot{border-top:1px solid rgba(43,117,152,.35);padding-top:9px}
+.fln{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;padding:7px 9px;border:1px solid rgba(43,117,152,.45);border-left:3px solid var(--ac);background:rgba(11,28,45,.6)}.fln>span{display:flex;align-items:center;gap:7px;margin-right:auto}.fln .i{width:16px;height:16px}.fln small{color:var(--dim)}.fln button{min-height:30px;padding:0 10px;font-size:12.5px}
+.ol .fnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .tplr .nm{display:flex;align-items:center;gap:8px;min-width:0}.tplr .nm>span{display:grid;gap:1px;min-width:0}.tplr small{color:var(--dim);font-size:11.5px}.tplr .btns{display:flex;gap:4px;flex:none}.tplr .btns button{min-height:30px;padding:0 8px}
 .dslot{display:grid;gap:3px;margin:0 0 7px}.dslot small{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}.dslot select,.dslot input{width:100%;min-height:34px;background:var(--pan2);color:var(--tx);border:1px solid rgba(36,76,94,.7);border-radius:4px;padding:0 8px;font:inherit;font-size:13.5px}
 .dslot option:disabled{color:#667}.dsd{font-size:11.5px;color:var(--dim)}.dsged h3{margin-top:12px}
@@ -539,7 +556,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .fdm>span{display:inline-flex;align-items:center;gap:5px}.fdl+h4,.fdo+h4,.note+h4{margin:10px 0 6px}
 .fdh{display:flex;gap:10px;align-items:center}.fdh .pol-emb{width:36px;height:36px}.fdh b{display:block;color:var(--pc)}.fdh small,.fdm small{color:var(--dim)}.fdm{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13px}.fdin{margin:6px 0 0}.fdin button{padding:2px 8px;border-color:var(--pc);color:var(--pc)}.cbs .fdw{grid-column:1/-1;margin:0}
 /* panel compacto: todo en una columna */
-@container (max-width:640px){#cmdb{padding:14px 16px 20px}.cmd2,.cmd2w,.cmd3,.tplg,.science-branches,.science-catalog,.pol-grid,.pol-modes,.pol-auths,.pol-axes,.pol-pair{grid-template-columns:minmax(0,1fr)}.pol-vs{display:none}.govc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.govc .gctl{grid-column:1/-1}.pol-card{padding:11px}.rgt{grid-template-columns:46px minmax(0,1fr)}.rgb{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}#cmdb[data-v=doc] .cmd2{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd2w{gap:4px}.cmd2w>div>h3:first-child{margin-top:12px!important}}
+@container (max-width:640px){#cmdb{padding:14px 16px 20px}.cmd2,.cmd2w,.cmd3,.tplg,.science-branches,.science-catalog,.pol-grid,.pol-modes,.pol-auths,.pol-axes,.pol-pair{grid-template-columns:minmax(0,1fr)}.pol-vs{display:none}.govc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.govc .gctl{grid-column:1/-1}.pol-card{padding:11px}.rgt{grid-template-columns:46px minmax(0,1fr)}.rgb{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}#cmdb[data-view=doc] .cmd2{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd2w{gap:4px}.cmd2w>div>h3:first-child{margin-top:12px!important}}
 </style></head><body>
 <header id="top">
  <h1><button id="tcrest" data-nav="emp" title="Tu imperio (tecla I)" aria-label="Imperio"></button><span>Imperios del Vacío</span></h1>
@@ -2475,6 +2492,70 @@ ataque {0} · Cinética/Escudos|attack {0} · Kinetic/Shields|ataque {0} · Cin�
 ataque {0} · Cinética/Blindaje|attack {0} · Kinetic/Armor|ataque {0} · Cinética/Blindagem|attaque {0} · Cinétique/Blindage|Angriff {0} · Kinetik/Panzerung
 ataque {0} · Cinética/Punto de defensa|attack {0} · Kinetic/Point defense|ataque {0} · Cinética/Defesa de ponto|attaque {0} · Cinétique/Défense rapprochée|Angriff {0} · Kinetik/Punktverteidigung
 ataque {0}|attack {0}|ataque {0}|attaque {0}|Angriff {0}
+Flotas|Fleets|Frotas|Flottes|Flotten
+Flotas ({0})|Fleets ({0})|Frotas ({0})|Flottes ({0})|Flotten ({0})
+Gestor de flotas|Fleet manager|Gestor de frotas|Gestion des flottes|Flottenverwaltung
+Gestor de flotas (tecla {0})|Fleet manager (key {0})|Gestor de frotas (tecla {0})|Gestion des flottes (touche {0})|Flottenverwaltung (Taste {0})
+{0}.ª Flota|Fleet {0}|{0}.ª Frota|{0}e flotte|{0}. Flotte
++ Nueva flota|+ New fleet|+ Nova frota|+ Nouvelle flotte|+ Neue Flotte
+Capacidad naval|Naval capacity|Capacidade naval|Capacité navale|Flottenkapazität
+Mantenimiento|Upkeep|Manutenção|Entretien|Unterhalt
+Solo pagan las naves que superan la capacidad naval, y las estaciones|Only ships above naval capacity, and stations, cost upkeep|Só pagam as naves acima da capacidade naval e as estações|Seuls les vaisseaux au-delà de la capacité navale, et les stations, coûtent|Nur Schiffe über der Flottenkapazität und Stationen kosten Unterhalt
+Agrupa tus naves de guerra en flotas con nombre: se mueven juntas, puedes decidir qué naves debe tener cada una y reponer las bajas con un clic.|Group your warships into named fleets: they move together, you decide which ships each one should have, and you replace losses with one click.|Agrupa as tuas naves de guerra em frotas com nome: movem-se juntas, decides que naves deve ter cada uma e repões as baixas com um clique.|Regroupe tes vaisseaux de guerre en flottes nommées : elles se déplacent ensemble, tu choisis leur composition et remplaces les pertes d’un clic.|Fasse deine Kriegsschiffe zu benannten Flotten zusammen: Sie bewegen sich gemeinsam, du legst ihre Zusammensetzung fest und ersetzt Verluste mit einem Klick.
+Naves sin flota|Ships without a fleet|Naves sem frota|Vaisseaux sans flotte|Schiffe ohne Flotte
+Crear flota|Create fleet|Criar frota|Créer une flotte|Flotte bilden
+Crear flota con {0} naves|Create fleet with {0} ships|Criar frota com {0} naves|Créer une flotte de {0} vaisseaux|Flotte mit {0} Schiffen bilden
+Añadir a…|Add to…|Juntar a…|Ajouter à…|Hinzufügen zu …
+Añadir a una flota|Add to a fleet|Juntar a uma frota|Ajouter à une flotte|Zu einer Flotte hinzufügen
+Añadir uno|Add one|Adicionar um|Ajouter un|Eins hinzufügen
+Quitar uno|Remove one|Retirar um|Retirer un|Eins entfernen
+Sin naves|No ships|Sem naves|Aucun vaisseau|Keine Schiffe
+En el espacio|In space|No espaço|Dans l’espace|Im All
+{0} de camino|{0} on the way|{0} a caminho|{0} en route|{0} unterwegs
+{0} en astilleros|{0} in shipyards|{0} em estaleiros|{0} en chantier|{0} in Werften
+{0} lejos|{0} far away|{0} longe|{0} au loin|{0} entfernt
+refuerzo automático|automatic reinforcement|reforço automático|renfort automatique|automatische Verstärkung
+Naves que tiene y naves que quieres|Ships it has and ships you want|Naves que tem e naves que queres|Vaisseaux présents et vaisseaux voulus|Vorhandene und gewünschte Schiffe
+Elige abajo qué naves quieres en esta flota.|Choose below which ships you want in this fleet.|Escolhe abaixo que naves queres nesta frota.|Choisis ci-dessous les vaisseaux de cette flotte.|Wähle unten, welche Schiffe diese Flotte haben soll.
+Casco medio de la flota|Average fleet hull|Casco médio da frota|Coque moyenne de la flotte|Durchschnittliche Hülle der Flotte
+Seleccionar|Select|Selecionar|Sélectionner|Auswählen
+Reforzar +{0}|Reinforce +{0}|Reforçar +{0}|Renforcer +{0}|Verstärken +{0}
+Reforzar todas +{0}|Reinforce all +{0}|Reforçar todas +{0}|Tout renforcer +{0}|Alle verstärken +{0}
+Reparar en {0}|Repair at {0}|Reparar em {0}|Réparer à {0}|Reparieren bei {0}
+Reagrupar|Regroup|Reagrupar|Regrouper|Sammeln
+Astilleros llenos o sin el diseño: no se puede encargar lo que falta.|Shipyards full or missing the design: the missing ships cannot be ordered.|Estaleiros cheios ou sem o desenho: não se pode encomendar o que falta.|Chantiers pleins ou plan indisponible : impossible de commander ce qui manque.|Werften voll oder Entwurf fehlt: Fehlende Schiffe können nicht bestellt werden.
+Necesitas un astillero para reforzar la flota.|You need a shipyard to reinforce the fleet.|Precisas de um estaleiro para reforçar a frota.|Il faut un chantier naval pour renforcer la flotte.|Du brauchst eine Werft, um die Flotte zu verstärken.
+Dividir|Split|Dividir|Diviser|Teilen
+Unir|Merge|Unir|Fusionner|Vereinen
+Decide cuántas naves de cada clase quieres. Al reforzar, los astilleros construyen las que falten y se reúnen solas con la flota.|Decide how many ships of each class you want. When you reinforce, shipyards build the missing ones and they join the fleet on their own.|Decide quantas naves de cada classe queres. Ao reforçar, os estaleiros constroem as que faltam e elas juntam-se sozinhas à frota.|Décide combien de vaisseaux de chaque classe tu veux. En renforçant, les chantiers construisent ceux qui manquent et ils rejoignent seuls la flotte.|Lege fest, wie viele Schiffe jeder Klasse du willst. Beim Verstärken bauen die Werften die fehlenden, die sich selbst der Flotte anschließen.
+Reforzar sola cada turno, si hay dinero|Reinforce automatically each turn, if there is money|Reforçar sozinha a cada turno, se houver dinheiro|Renforcer seule à chaque tour, s’il y a de l’argent|Jede Runde selbst verstärken, wenn Geld da ist
+Elige las naves que se separan. Formarán una flota nueva en el mismo sitio.|Choose the ships that split off. They will form a new fleet in the same place.|Escolhe as naves que se separam. Formarão uma frota nova no mesmo lugar.|Choisis les vaisseaux qui se séparent. Ils formeront une nouvelle flotte au même endroit.|Wähle die Schiffe, die sich trennen. Sie bilden am selben Ort eine neue Flotte.
+La otra flota viaja hasta esta y las dos quedan como una sola.|The other fleet travels to this one and both become one.|A outra frota viaja até esta e as duas ficam numa só.|L’autre flotte rejoint celle-ci et les deux n’en font plus qu’une.|Die andere Flotte reist hierher und beide werden zu einer.
+Cambiar nombre|Rename|Mudar nome|Renommer|Umbenennen
+Cancelar encargos|Cancel orders|Cancelar encomendas|Annuler les commandes|Aufträge abbrechen
+Disolver|Disband|Dissolver|Dissoudre|Auflösen
+Las naves siguen siendo tuyas, pero sin flota|You keep the ships, but without a fleet|As naves continuam tuas, mas sem frota|Tu gardes les vaisseaux, mais sans flotte|Die Schiffe bleiben dein, aber ohne Flotte
+Nuevo nombre de la flota:|New fleet name:|Novo nome da frota:|Nouveau nom de la flotte :|Neuer Flottenname:
+de camino a reunirse|on the way to join|a caminho para se juntar|en route pour rejoindre|unterwegs zur Flotte
+Gestionar|Manage|Gerir|Gérer|Verwalten
+Sacar de la flota|Remove from fleet|Retirar da frota|Retirer de la flotte|Aus der Flotte nehmen
+Naves de varias flotas|Ships from several fleets|Naves de várias frotas|Vaisseaux de plusieurs flottes|Schiffe aus mehreren Flotten
+Sin flota asignada|No fleet assigned|Sem frota atribuída|Aucune flotte assignée|Keiner Flotte zugeteilt
+Juntar grupos ({0})|Join groups ({0})|Juntar grupos ({0})|Réunir les groupes ({0})|Gruppen vereinen ({0})
+Junta en un solo grupo del mapa tus naves en órbita que no tienen flota|Joins your orbiting ships without a fleet into one map group|Junta num só grupo do mapa as tuas naves em órbita sem frota|Réunit en un seul groupe tes vaisseaux en orbite sans flotte|Fasst deine Schiffe im Orbit ohne Flotte zu einer Kartengruppe zusammen
+{0}: flota destruida.|{0}: fleet destroyed.|{0}: frota destruída.|{0} : flotte détruite.|{0}: Flotte zerstört.
+Flota destruida|Fleet destroyed|Frota destruída|Flotte détruite|Flotte zerstört
+{0}: {1} nave perdida.|{0}: {1} ship lost.|{0}: {1} nave perdida.|{0} : {1} vaisseau perdu.|{0}: {1} Schiff verloren.
+{0}: {1} naves perdidas.|{0}: {1} ships lost.|{0}: {1} naves perdidas.|{0} : {1} vaisseaux perdus.|{0}: {1} Schiffe verloren.
+1 nave perdida|1 ship lost|1 nave perdida|1 vaisseau perdu|1 Schiff verloren
+Refuerzos encargados: {0} nave.|Reinforcements ordered: {0} ship.|Reforços encomendados: {0} nave.|Renforts commandés : {0} vaisseau.|Verstärkung bestellt: {0} Schiff.
+Refuerzos encargados: {0} naves.|Reinforcements ordered: {0} ships.|Reforços encomendados: {0} naves.|Renforts commandés : {0} vaisseaux.|Verstärkung bestellt: {0} Schiffe.
+Refuerzos encargados: {0} naves para {1} flotas.|Reinforcements ordered: {0} ships for {1} fleets.|Reforços encomendados: {0} naves para {1} frotas.|Renforts commandés : {0} vaisseaux pour {1} flottes.|Verstärkung bestellt: {0} Schiffe für {1} Flotten.
+Ciencia y doctrina táctica (tecla {0})|Science and tactical doctrine (key {0})|Ciência e doutrina tática (tecla {0})|Science et doctrine tactique (touche {0})|Wissenschaft und taktische Doktrin (Taste {0})
+Diplomacia y Consejo Galáctico (tecla {0})|Diplomacy and Galactic Council (key {0})|Diplomacia e Conselho Galáctico (tecla {0})|Diplomatie et Conseil galactique (touche {0})|Diplomatie und Galaktischer Rat (Taste {0})
+Diseñador de naves: plantillas de naves de guerra (tecla {0})|Ship designer: warship templates (key {0})|Desenhador de naves: modelos de naves de guerra (tecla {0})|Concepteur de vaisseaux : modèles de vaisseaux de guerre (touche {0})|Schiffsdesigner: Vorlagen für Kriegsschiffe (Taste {0})
+Diario de situaciones y registro (tecla {0})|Situation log and record (key {0})|Diário de situações e registo (tecla {0})|Journal des situations et registre (touche {0})|Lagebericht und Protokoll (Taste {0})
+Buscador galáctico (Ctrl+F)|Galactic search (Ctrl+F)|Pesquisa galáctica (Ctrl+F)|Recherche galactique (Ctrl+F)|Galaktische Suche (Strg+F)
 {0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}`;
 const TRD={},TRP={};
 for(const l of Object.keys(LANGS))if(l!=='es'){TRD[l]=new Map();TRP[l]=[]}
@@ -2501,6 +2582,12 @@ function startI18n(){document.documentElement.lang=LANG;if(LANG==='es')return;tr
 
 /* ---------- notas de parche: la más reciente primero. Añade una entrada nueva cada vez que se publique una versión ---------- */
 const PATCHES=[
+ {"v":"0.9.13","d":"2026-12-22","t":{"es":"Gestor de flotas","en":"Fleet manager","pt":"Gestor de frotas","fr":"Gestion des flottes","de":"Flottenverwaltung"},"i":[
+  {"es":"Nuevo panel «Flotas» (tecla F): agrupa tus naves de guerra y transportes en flotas con nombre. Se ven en la lista y en el mapa, y se mueven juntas.","en":"New “Fleets” panel (F key): group your warships and transports into named fleets. They appear in the list and on the map, and move together.","pt":"Novo painel «Frotas» (tecla F): agrupa as tuas naves de guerra e transportes em frotas com nome. Aparecem na lista e no mapa, e movem-se juntas.","fr":"Nouveau panneau « Flottes » (touche F) : regroupe tes vaisseaux de guerre et transports en flottes nommées. Elles apparaissent dans la liste et sur la carte, et se déplacent ensemble.","de":"Neues Fenster „Flotten“ (Taste F): Fasse Kriegsschiffe und Transporter zu benannten Flotten zusammen. Sie erscheinen in der Liste und auf der Karte und bewegen sich gemeinsam."},
+  {"es":"Decide qué naves debe tener cada flota y pulsa «Reforzar»: los astilleros se reparten lo que falta y las naves nuevas viajan solas hasta reunirse con ella, sin entrar en sistemas enemigos.","en":"Decide which ships each fleet should have and press “Reinforce”: shipyards share out what is missing and new ships travel to join it on their own, without entering enemy systems.","pt":"Decide que naves deve ter cada frota e carrega em «Reforçar»: os estaleiros repartem o que falta e as naves novas viajam sozinhas até ela, sem entrar em sistemas inimigos.","fr":"Choisis les vaisseaux de chaque flotte et appuie sur « Renforcer » : les chantiers se répartissent ce qui manque et les nouveaux vaisseaux la rejoignent seuls, sans entrer dans les systèmes ennemis.","de":"Lege fest, welche Schiffe jede Flotte haben soll, und drücke „Verstärken“: Die Werften teilen das Fehlende auf und neue Schiffe stoßen selbst dazu, ohne feindliche Systeme zu betreten."},
+  {"es":"Las flotas se pueden dividir, unir, reagrupar y mandar a reparar, y reforzarse solas cada turno si hay dinero. Si pierden naves, te avisan.","en":"Fleets can be split, merged, regrouped and sent to repair, and can reinforce themselves each turn if there is money. You are told when they lose ships.","pt":"As frotas podem dividir-se, unir-se, reagrupar-se e ir reparar, e reforçar-se sozinhas a cada turno se houver dinheiro. Se perderem naves, avisam-te.","fr":"Les flottes peuvent être divisées, fusionnées, regroupées et envoyées en réparation, et se renforcer seules à chaque tour s’il y a de l’argent. Tu es prévenu de leurs pertes.","de":"Flotten lassen sich teilen, vereinen, sammeln und zur Reparatur schicken und verstärken sich jede Runde selbst, wenn Geld da ist. Verluste werden gemeldet."},
+  {"es":"Corregido: pulsar en una zona vacía de un panel lo cerraba.","en":"Fixed: clicking an empty area of a panel closed it.","pt":"Corrigido: clicar numa zona vazia de um painel fechava-o.","fr":"Corrigé : cliquer dans une zone vide d’un panneau le fermait.","de":"Behoben: Ein Klick auf eine leere Stelle eines Fensters schloss es."}
+ ]},
  {"v":"0.9.12","d":"2026-12-22","t":{"es":"Batallas en 3D","en":"Battles in 3D","pt":"Batalhas em 3D","fr":"Batailles en 3D","de":"Schlachten in 3D"},"i":[
   {"es":"Mira tus batallas en 3D desde el informe de combate: las flotas se enfrentan sobre el planeta con láseres, misiles, escudos y explosiones.","en":"Watch your battles in 3D from the battle report: fleets clash above the planet with lasers, missiles, shields and explosions.","pt":"Vê as tuas batalhas em 3D a partir do relatório de combate: as frotas enfrentam-se sobre o planeta com lasers, mísseis, escudos e explosões.","fr":"Regarde tes batailles en 3D depuis le rapport de combat : les flottes s’affrontent au-dessus de la planète avec lasers, missiles, boucliers et explosions.","de":"Sieh dir deine Schlachten vom Schlachtbericht aus in 3D an: Die Flotten kämpfen über dem Planeten mit Lasern, Raketen, Schilden und Explosionen."},
   {"es":"Lo que ves es lo que pasó: las naves caen en la misma ronda que indica el informe, y el planeta cambia según su tipo.","en":"What you see is what happened: ships fall in the same round the report shows, and the planet changes with its type.","pt":"O que vês é o que aconteceu: as naves caem na mesma ronda que o relatório indica e o planeta muda conforme o tipo.","fr":"Ce que tu vois est ce qui s’est passé : les vaisseaux tombent à la manche indiquée par le rapport et la planète change selon son type.","de":"Du siehst, was wirklich geschah: Schiffe fallen in der Runde, die der Bericht nennt, und der Planet richtet sich nach seinem Typ."},
@@ -3215,15 +3302,19 @@ function dsgCost(ds){const c={cr:0,ore:0,cry:0};if(!ds||!HULLS[ds.h])return c;co
  for(const x of [...(ds.w||[]),...(ds.d||[]),...(ds.a||[])]){const cc=x&&COMP[x]&&COMP[x].c;if(cc){c.cr+=(cc.cr||0)*k;c.ore+=(cc.ore||0)*k;c.cry+=(cc.cry||0)*k}}return c}
 const dsgReqOk=(o,ds)=>!ds||[...(ds.w||[]),...(ds.d||[]),...(ds.a||[])].every(k=>!k||compOk(o,k));
 // clave de construcción: 'cru' (estándar) o 'cru@3' (plantilla 3)
-const kType=k=>String(k).split('@')[0];
-const kTpl=(o,k)=>{const i=String(k).split('@')[1];return i==null?null:tplOf(o,i)};
+// en la cola puede llevar al final la flota que la encargó: 'cru@3#5' (ver flotas.js)
+const kBase=k=>String(k).split('#')[0],kFlt=k=>{const i=String(k).split('#')[1];return i==null?null:+i};
+const kType=k=>String(k).split(/[@#]/)[0];
+const kTid=k=>kBase(k).split('@')[1];
+const kTpl=(o,k)=>{const i=kTid(k);return i==null?null:tplOf(o,i)};
 const kName=(o,k)=>{const t=kTpl(o,k);return t?t.n:T[kType(k)].n};
 function saveTpl(o,t){const f=G.f[o];if(!f.tpls)f.tpls=[];const H=HULLS[t.h];if(!H)return null;
  const fit=(arr,n,s,def)=>Array.from({length:n},(_,i)=>{const k=arr&&arr[i];return k&&COMP[k]&&COMP[k].s===s?k:def});
  const lo=loadoutOf(o),c={n:String(t.n||T[t.h].n).trim().slice(0,28)||T[t.h].n,h:t.h,w:fit(t.w,H.w,'w',lo.w),d:fit(t.d,H.d,'d',lo.d),a:fit(t.a,H.a,'a',null)};
  if(t.id!=null){const ex=f.tpls.find(x=>x.id===t.id);if(ex){Object.assign(ex,c);return ex}}
  if(f.tpls.length>=DSG_MAX)return null;f.tplN=(f.tplN||0)+1;const nt=Object.assign({id:f.tplN},c);f.tpls.push(nt);return nt}
-function delTpl(o,id){const f=G.f[o];if(!f.tpls)return;f.tpls=f.tpls.filter(t=>t.id!==id);for(const p of G.planets)if(p.owner===o&&p.queue)p.queue=p.queue.filter(k=>String(k).split('@')[1]!=String(id));for(const p of G.planets)if(p.owner===o&&p.lastShip&&String(p.lastShip).split('@')[1]==String(id))p.lastShip=kType(p.lastShip)}
+function delTpl(o,id){const f=G.f[o];if(!f.tpls)return;f.tpls=f.tpls.filter(t=>t.id!==id);for(const p of G.planets)if(p.owner===o&&p.queue)p.queue=p.queue.filter(k=>kTid(k)!=String(id));for(const p of G.planets)if(p.owner===o&&p.lastShip&&String(p.lastShip).split('@')[1]==String(id))p.lastShip=kType(p.lastShip);
+ if(o===0)for(const x of G.flts||[])for(const k of Object.keys(x.want))if(kTid(k)==String(id)){const b=kType(k);x.want[b]=(x.want[b]||0)+x.want[k];delete x.want[k]}}
 const dsSame=(a,b)=>JSON.stringify([a.h,a.w,a.d,a.a])===JSON.stringify([b.h,b.w,b.d,b.a]);
 // la nave usa un diseño antiguo de una plantilla que has cambiado
 function dsOld(s){if(!s.ds||s.ds.tid==null)return false;const t=tplOf(s.owner,s.ds.tid);return !!t&&!dsSame(t,s.ds)}
@@ -3852,8 +3943,8 @@ function setCargo(s,p,k,to){if(p.owner!==s.owner||isGas(p))return 0;const cur=s.
  if(to>cur)return take(s,p,k,to-cur);const g=Math.min(cur,cur-to);if(k==='pop')landPop(s,p,g);else{s.cargo[k]-=g;p[k]+=g}return -g}
 const canAfford=(p,c)=>G.f[p.owner].cr>=c.cr&&(p.ore>=c.ore||oreAvail(p)>=c.ore)&&(G.f[p.owner].cry||0)>=(c.cry||0)&&(G.f[p.owner].gas||0)>=(c.gas||0)&&(G.f[p.owner].mo||0)>=(c.mo||0);
 function buildStr(p,k,n){const c=strCost(p.owner,k),f=G.f[p.owner];let d=0;for(let i=0;i<n;i++){const lim=k==='def'?capDef(p):cap(p),cur=k==='def'?Math.ceil(p.def):p[k];if(cur>=lim||!canAfford(p,c))break;f.cr-=c.cr;spendOre(p,c.ore);p[k]++;d++}return d}
-function buildShip(p,key){const c=shipCost(p,key);if(!canBuildHere(p)||!unl(p.owner,key)||!canAfford(p,c))return null;G.f[p.owner].cr-=c.cr;spendOre(p,c.ore);if(c.cry)G.f[p.owner].cry-=c.cry;if(c.gas)G.f[p.owner].gas-=c.gas;if(c.mo)G.f[p.owner].mo-=c.mo;p.built=(p.built|0)+1;const tp=kTpl(p.owner,key);p.lastShip=tp?key:kType(key);return addShip(p.owner,kType(key),p,snapDs(tp))}
-function queueShip(p,type){if(!p.yard||!unl(p.owner,type))return false;if(!p.queue)p.queue=[];if(p.queue.length>=8)return false;p.queue.push(type);p.lastShip=kTpl(p.owner,type)?type:kType(type);return true}
+function buildShip(p,key){const c=shipCost(p,key);if(!canBuildHere(p)||!unl(p.owner,key)||!canAfford(p,c))return null;G.f[p.owner].cr-=c.cr;spendOre(p,c.ore);if(c.cry)G.f[p.owner].cry-=c.cry;if(c.gas)G.f[p.owner].gas-=c.gas;if(c.mo)G.f[p.owner].mo-=c.mo;p.built=(p.built|0)+1;const tp=kTpl(p.owner,key);p.lastShip=tp?kBase(key):kType(key);const s=addShip(p.owner,kType(key),p,snapDs(tp)),fl=kFlt(key);if(fl!=null&&p.owner===0&&(G.flts||[]).some(f=>f.id===fl)){s.fl=fl;s.jn=true}return s}
+function queueShip(p,type){if(!p.yard||!unl(p.owner,type))return false;if(!p.queue)p.queue=[];if(p.queue.length>=8)return false;p.queue.push(type);p.lastShip=kTpl(p.owner,type)?kBase(type):kType(type);return true}
 function autoExplore(s,taken){
  if(!s.auto||s.owner!==0||s.dest!=null)return false;
  const busy=taken||new Set(G.ships.filter(q=>q.owner===0&&q.id!==s.id&&q.auto&&(q.goal!=null||q.dest!=null)).map(q=>q.goal??q.dest));
@@ -4405,6 +4496,7 @@ function endTurn(){
  for(const s of G.ships)if(s.owner===0&&s.route)stepFreighter(s);
  for(const s of G.ships)if(s.type==='car'&&s.auto)autoFreighter(s);
  if(!isTuto())for(let i=1;i<G.f.length;i++)if(G.f[i].alive)ai(i);
+ if(typeof fltPre==='function')fltPre();
  move();
  for(const s of G.ships)if(s.owner===0&&s.auto&&s.type==='col')autoColonize(s);
  for(const s of G.ships)if(s.owner===0&&s.route)stepFreighter(s);
@@ -4421,6 +4513,7 @@ function endTurn(){
   if(f.id===0)log(`No tienes créditos para pagar el mantenimiento de la flota (${Math.round(u)} cr): tus naves se deterioran.`,'r')}
  for(const p of G.planets)if(p.owner===0&&p.yard&&p.queue&&p.queue.length){
   while(canBuildHere(p)&&p.queue.length){const nt=p.queue[0];if(!unl(0,nt)||!canAfford(p,shipCost(p,nt)))break;p.queue.shift();const sh=buildShip(p,nt);if(sh)log(`${sh.name} sale del astillero de ${p.name} (cola).`,'g',p.id)}}
+ if(typeof fltPost==='function')fltPost();
  if(!isTuto()){inc+=stepAutoMarket(0);stepGovernors()}
  inc+=stepGovernment();
  stepRaces();
@@ -4556,7 +4649,7 @@ function initMeta(){
  if(typeof clearCaches==='function')clearCaches();
  if(typeof clearUndo==='function')clearUndo();
  if(!G.opt)G.opt=Object.assign({},DEFOPT,{rivals:G.f.length-1});if(!G.opt.lanes)G.opt.lanes='libre';if(!G.opt.crisis)G.opt.crisis='on';if(!G.opt.legend)G.opt.legend='off';if(!G.W){G.W=1400;G.H=1000}W=G.W;H=G.H;convertSys();
- if(!Array.isArray(G.lanes))G.lanes=[];if(!Array.isArray(G.nebs))G.nebs=[];if(!Array.isArray(G.worms))G.worms=[];
+ if(!Array.isArray(G.flts))G.flts=[];if(!Array.isArray(G.lanes))G.lanes=[];if(!Array.isArray(G.nebs))G.nebs=[];if(!Array.isArray(G.worms))G.worms=[];
  genPrims();
  for(const f of G.f){if(f.cry==null)f.cry=0;if(f.coh==null)f.coh=0;if(!Array.isArray(f.doc))f.doc=[];if(f.asc===undefined)f.asc=null;if(!Array.isArray(f.edicts))f.edicts=[];if(!Array.isArray(f.relics))f.relics=[];if(!f.loadout)f.loadout={w:['laser','cinetica','misil'][f.race%3],d:['escudo','blindaje','punto'][f.race%3]};
   if(f.tech&&(f.tech.fis==null||f.tech.ing==null)){const t=f.tech,mp={prop:'fis',arm:'fis',def:'ing',ind:'ing',bio:'bio'};f.tech={fis:Math.min(MAXL,Math.round(((t.arm||0)+(t.prop||0))*.65)),ing:Math.min(MAXL,Math.round(((t.ind||0)+(t.def||0))*.65)),bio:Math.min(MAXL,Math.round((t.bio||0)*1.3))};if(f.res&&!TECH[f.res])f.res=mp[f.res]||'ing';if(Array.isArray(f.rq))f.rq=[...new Set(f.rq.map(k=>mp[k]).filter(Boolean))]}}
@@ -5659,8 +5752,91 @@ EV.fedinv={art:'dip',t:c=>`Invitación de ${emp(c.o)}`,d:c=>{const fd=evFed(c);r
  {l:'Entrar en la federación',h:'Alianza con todos sus miembros y sus ventajas, pero sus leyes también te obligan',f:c=>{const fd=evFed(c);return fd&&!fedOf(0)&&fedJoin(fd,0)?'Entras en la federación.':'La invitación ya no es válida.'}},
  {l:'Rechazar',h:'Su opinión baja un poco',f:c=>{const fd=evFed(c);if(fd)for(const o of fd.m)G.dip[o].op-=3;return 'Prefieres seguir por tu cuenta.'}}]};
 
+/* ---------- gestor de flotas (solo del jugador) ----------
+ G.flts[] {id,n,want:{clave:n},auto}: want es la composición deseada, con las claves de construcción ('cru', 'cru@3').
+ Cada nave lleva s.fl (id de su flota) y s.jn mientras va de camino a reunirse con ella.
+ Los encargos de los astilleros llevan la flota al final de la clave: 'cru@3#5'. */
+const FLT_MAX=20,FLT_WANT=30;
+const shKey=s=>s.ds&&s.ds.tid!=null&&tplOf(s.owner,s.ds.tid)?s.type+'@'+s.ds.tid:s.type;
+const fltCan=s=>s.owner===0&&!s.fed&&!isSta(s)&&(T[s.type].atk>0||s.type==='tro');
+const fltKeyOk=k=>BUILDABLE.includes(kType(k))&&(T[kType(k)].atk>0||kType(k)==='tro');
+const fltOf=id=>id==null?null:(G.flts||[]).find(f=>f.id===id)||null;
+const fltShips=f=>G.ships.filter(s=>s.fl===f.id&&s.owner===0);
+const fltCount=ss=>ss.reduce((m,s)=>{const k=shKey(s);m[k]=(m[k]||0)+1;return m},{});
+const fltSum=m=>Object.values(m).reduce((a,n)=>a+n,0);
+const fltYards=()=>G.planets.filter(p=>p.owner===0&&p.yard);
+// grueso de la flota: el grupo de naves con más casco que está en el mismo sitio
+function fltCore(f){const g=new Map();for(const s of fltShips(f)){if(s.jn)continue;const k=s.at!=null?'p'+s.at:Math.round(s.x)+','+Math.round(s.y)+'|'+s.dest;if(!g.has(k))g.set(k,[]);g.get(k).push(s)}
+ return [...g.values()].sort((a,b)=>b.reduce((x,s)=>x+s.mhp,0)-a.reduce((x,s)=>x+s.mhp,0))[0]||[]}
+function fltQueued(f){const m={};for(const p of G.planets)if(p.owner===0)for(const k of p.queue||[])if(kFlt(k)===f.id)m[kBase(k)]=(m[kBase(k)]||0)+1;return m}
+// lo que falta para la composición deseada, sin contar lo que ya está encargado
+function fltMiss(f){const h=fltCount(fltShips(f)),q=fltQueued(f),m={};for(const k in f.want){const n=f.want[k]-(h[k]||0)-(q[k]||0);if(n>0)m[k]=n}return m}
+// reparto de los encargos: el astillero más cercano a la flota, contando la cola que ya tiene
+function fltPlan(f){const m=fltMiss(f),L=fltCore(f)[0],ref=L||G.planets.filter(p=>p.owner===0).sort((a,b)=>b.pop-a.pop)[0],ys=fltYards().filter(p=>!besieged(p)),ld={},r=[];if(!ref)return r;
+ for(const k of Object.keys(m).filter(k=>unl(0,k)).sort((a,b)=>T[kType(b)].hp-T[kType(a)].hp))for(let i=0;i<m[k];i++){
+  const y=ys.filter(p=>(p.queue||[]).length+(ld[p.id]||0)<8).map(p=>[p,Math.hypot(p.x-ref.x,p.y-ref.y)/80+(p.queue||[]).length+(ld[p.id]||0)]).sort((a,b)=>a[1]-b[1])[0];
+  if(!y)return r;ld[y[0].id]=(ld[y[0].id]||0)+1;r.push([y[0],k])}
+ return r}
+function fltCost(pl){const c={cr:0,ore:0,cry:0,gas:0,mo:0};for(const [y,k] of pl){const x=shipCost(y,k);for(const q in c)c[q]+=x[q]||0}return c}
+const fltDebt=()=>G.planets.reduce((a,p)=>a+(p.owner===0?(p.queue||[]).reduce((b,k)=>b+shipCost(p,k).cr,0):0),0);
+// encarga lo que falta; con «thrifty» (refuerzo automático) solo lo que se puede pagar sin tocar lo ya encargado
+function fltReinf(f,thrifty){let now=0,q=0,left=thrifty?G.f[0].cr-fltDebt():0;
+ for(const [y,k] of fltPlan(f)){const t=k+'#'+f.id,c=shipCost(y,k);if(thrifty){if(c.cr>left||!canAfford(y,c))continue;left-=c.cr}
+  if(canBuildHere(y)&&!(y.queue&&y.queue.length)&&canAfford(y,c)){if(buildShip(y,t))now++}else if(queueShip(y,t))q++}
+ if(now)fltJoin();return{now,q}}
+function fltCancel(f){for(const p of G.planets)if(p.owner===0&&p.queue)p.queue=p.queue.filter(k=>kFlt(k)!==f.id)}
+/* reunión: los refuerzos van solos hasta la flota, pero nunca entran en un sistema enemigo */
+function fltSafe(p){const so=sysOwnS(p.sys);if(so>0&&hostile(0,so))return false;return !G.ships.some(s=>s.owner!==0&&T[s.type].atk>0&&shSys(s)===p.sys&&hostile(0,s.owner)&&(typeof visS==='undefined'||visS.has(s.id)))}
+function fltEnter(s,L){delete s.jn;s.grp=L.grp;s.hold=!!L.hold;s.auto=false;if(T[s.type].atk>0){if(L.post)s.post=L.post;else delete s.post}}
+function fltJoin(){for(const f of G.flts||[]){let core=fltCore(f);const ss=fltShips(f).filter(s=>s.jn);if(!ss.length)continue;
+ if(!core.length){delete ss[0].jn;ss[0].grp=G.gid=(G.gid||0)+1;core=[ss[0]]}
+ const L=core[0],tg=L.dest??L.at;
+ for(const s of ss){if(!s.jn)continue;
+  if(s.at!=null&&s.at===L.at){
+   if(L.dest!=null){if(!canReach(s,L.dest))continue;s.dest=s.goal=L.dest;core.push(s);const cap=Math.min(...core.map(x=>shSt(x).spd));for(const x of core)x.cap=cap}else{s.dest=s.goal=s.cap=null}
+   fltEnter(s,L);continue}
+  if(tg==null)continue;const ok=fltSafe(P(tg))&&canReach(s,tg);
+  if(ok){if(s.dest!==tg){s.dest=s.goal=tg;s.cap=null;s.hold=false}}
+  else if(s.at!=null){s.dest=s.goal=null}
+  else if(s.dest==null||!fltSafe(P(s.dest))){const y=G.planets.filter(p=>p.owner===0&&canReach(s,p.id)).sort((a,b)=>Math.hypot(a.x-s.x,a.y-s.y)-Math.hypot(b.x-s.x,b.y-s.y))[0];if(y){s.dest=s.goal=y.id;s.cap=null}}}}}
+/* órdenes del gestor */
+const fltName=()=>{let n=1;while((G.flts||[]).some(f=>f.n===n+'.ª Flota'))n++;return n+'.ª Flota'};
+function fltLeave(s){const f=fltOf(s.fl);if(f){const k=shKey(s);if(f.want[k]>0&&!--f.want[k])delete f.want[k]}delete s.fl;delete s.jn}
+function fltNew(ss){if(!G.flts)G.flts=[];if(G.flts.length>=FLT_MAX)return null;ss=(ss||[]).filter(fltCan);
+ const f={id:G.fltN=(G.fltN||0)+1,n:fltName(),want:{},auto:false};for(const s of ss){fltLeave(s);s.fl=f.id}G.flts.push(f);
+ const h=fltCount(ss);for(const k in h)if(fltKeyOk(k))f.want[k]=h[k];
+ const c=fltCore(f),g=G.gid=(G.gid||0)+1;for(const s of ss)if(c.includes(s))s.grp=g;else s.jn=true;fltPrune();fltJoin();return f}
+function fltAdd(f,ss){for(const s of ss.filter(s=>fltCan(s)&&s.fl!==f.id)){fltLeave(s);s.fl=f.id;s.jn=true}
+ const h=fltCount(fltShips(f));for(const k in h)if(fltKeyOk(k))f.want[k]=Math.max(f.want[k]||0,h[k]);fltPrune();fltJoin()}
+function fltMerge(f,b){if(!f||!b||f===b)return;for(const k in b.want)f.want[k]=Math.min(FLT_WANT,(f.want[k]||0)+b.want[k]);
+ for(const p of G.planets)if(p.owner===0&&p.queue)p.queue=p.queue.map(k=>kFlt(k)===b.id?kBase(k)+'#'+f.id:k);
+ const ss=fltShips(b);if(!fltCore(f).length){for(const s of ss)s.fl=f.id}else for(const s of ss){s.fl=f.id;s.jn=true}
+ G.flts=G.flts.filter(x=>x!==b);fltJoin()}
+// saca n naves de cada clase del grueso (primero las menos dañadas) y crea con ellas otra flota
+function fltSplit(f,n){const c=fltCore(f),out=[];for(const k in n)out.push(...c.filter(s=>shKey(s)===k).sort((a,b)=>b.hp/b.mhp-a.hp/a.mhp).slice(0,n[k]));
+ return out.length&&out.length<fltShips(f).length?fltNew(out):null}
+function fltWant(f,k,d){if(!fltKeyOk(k)||(d>0&&!unl(0,k)))return;const n=Math.max(0,Math.min(FLT_WANT,(f.want[k]||0)+d));if(n)f.want[k]=n;else delete f.want[k];
+ let ex=(fltQueued(f)[k]||0)+(fltCount(fltShips(f))[k]||0)-n;for(const p of G.planets)if(p.owner===0&&p.queue)for(let i=p.queue.length-1;i>=0&&ex>0;i--)if(p.queue[i]===k+'#'+f.id){p.queue.splice(i,1);ex--}}
+function fltDrop(f){fltCancel(f);for(const s of fltShips(f)){delete s.fl;delete s.jn}G.flts=G.flts.filter(x=>x!==f)}
+// una flota sin naves ni composición no sirve de nada (salvo la que se acaba de crear vacía, f.nw)
+function fltPrune(){G.flts=(G.flts||[]).filter(f=>f.nw||fltSum(f.want)||fltShips(f).length)}
+const fltStray=f=>{const c=fltCore(f);return fltShips(f).filter(s=>!s.jn&&!c.includes(s))};
+function fltRally(f){for(const s of fltStray(f))s.jn=true;fltJoin()}
+const fltHull=ss=>ss.length?ss.reduce((a,s)=>a+s.hp,0)/ss.reduce((a,s)=>a+s.mhp,0):1;
+// planeta propio más cercano donde reparar: mejor con astillero
+function fltDock(f){const L=fltCore(f)[0];if(!L)return null;const d=p=>Math.hypot(p.x-L.x,p.y-L.y)*(p.yard?1:2.5);return G.planets.filter(p=>p.owner===0&&!besieged(p)&&(p.id===L.at||canReach(L,p.id))).sort((a,b)=>d(a)-d(b))[0]||null}
+/* turno: antes de mover se reúnen; después se cuentan las bajas y se encargan los refuerzos automáticos */
+let FLB=null;
+function fltPre(){if(!G.flts||!G.flts.length){FLB=null;return}for(const f of G.flts)delete f.nw;fltPrune();fltJoin();FLB=new Map(G.flts.map(f=>[f.id,fltShips(f).map(s=>s.id)]))}
+function fltPost(){if(!G.flts||!G.flts.length)return;const al=new Set(G.ships.filter(s=>s.owner===0).map(s=>s.id));
+ for(const f of G.flts){const lost=((FLB&&FLB.get(f.id))||[]).filter(i=>!al.has(i)).length,n=fltShips(f).length;
+  if(lost&&!n){f.auto=false;log(`${tr(f.n)}: flota destruida.`,'r');pushNotif('war','ship',tr(f.n),'Flota destruida',{v:'flt',flt:f.id})}
+  else if(lost){log(`${tr(f.n)}: ${lost} nave${lost>1?'s':''} perdida${lost>1?'s':''}.`,'r');pushNotif('war','ship',tr(f.n),lost>1?`${lost} naves perdidas`:'1 nave perdida',{v:'flt',flt:f.id})}
+  if(f.auto)fltReinf(f,true)}
+ FLB=null;fltPrune();fltJoin()}
+
 /* ---------- UI helpers ---------- */
-const ICON={lpol:'<path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9z"/><path d="M8 8l5.4-3.1M8 8v6.2M8 8L2.6 4.9"/>',lhab:'<path d="M6.5 9.2V3.5a1.5 1.5 0 0 1 3 0v5.7a3 3 0 1 1-3 0z"/><path d="M8 6v5"/>',lres:'<path d="M4.5 3h7L14 6.5 8 13.5 2 6.5z"/><path d="M2 6.5h12M6 6.5l2 6.5 2-6.5"/>',ldip:'<path d="M4 14V2.5M4 3h8.5l-2 2.8 2 2.8H4"/>',lfeat:'<path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>',ltrade:'<circle cx="3.5" cy="12" r="1.7"/><circle cx="12.5" cy="4" r="1.7"/><path d="M4.8 10.8C6 7 10 9 11.3 5.3"/>',mkt:'<path d="M2.5 6h11l-1.2 7.5H3.7z"/><path d="M5.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/>',fis:'<ellipse cx="8" cy="8" rx="6.5" ry="2.5"/><ellipse cx="8" cy="8" rx="6.5" ry="2.5" transform="rotate(60 8 8)"/><circle cx="8" cy="8" r="1.6"/>',ing:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6L5 5M11 11l1.4 1.4M12.4 3.6L11 5M5 11l-1.4 1.4"/>',bio:'<path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10z"/><path d="M3 13l6-6"/>',cry:'<path d="M8 1.6l4 4.4-4 8.4L4 6z"/><path d="M4 6h8"/>',gas:'<circle cx="6.2" cy="9" r="3.4"/><circle cx="10.4" cy="6.6" r="2.8"/><circle cx="8.6" cy="10.6" r="2.4"/>',mo:'<circle cx="8" cy="8" r="2.5" fill="currentColor"/><circle cx="8" cy="8" r="5.5" stroke-dasharray="2.5 2"/>',play:'<path d="M5 3.2v9.6L12.6 8z"/>',pause:'<path d="M5.5 3.5v9M10.5 3.5v9"/>',tune:'<path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/>',volOn:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 5.4a3.8 3.8 0 0 1 0 5.2M12.8 3.6a6.4 6.4 0 0 1 0 8.8"/>',volOff:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 6l3.2 4M14.2 6L11 10"/>',mus:'<path d="M6 12.2V4.5l7-1.5v7.7"/><circle cx="4.5" cy="12.2" r="1.7"/><circle cx="11.5" cy="10.7" r="1.7"/>',doc:'<path d="M3 4.5h10M3 8h10M3 11.5h6M11 10l1.5 1.5L15 9"/>',cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>',find:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>'};
+const ICON={flt:'<path d="M8 1.8l2.3 5.4H5.7z"/><path d="M3.6 8.6l1.9 4.6H1.7zM12.4 8.6l1.9 4.6h-3.8z"/>',lpol:'<path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9z"/><path d="M8 8l5.4-3.1M8 8v6.2M8 8L2.6 4.9"/>',lhab:'<path d="M6.5 9.2V3.5a1.5 1.5 0 0 1 3 0v5.7a3 3 0 1 1-3 0z"/><path d="M8 6v5"/>',lres:'<path d="M4.5 3h7L14 6.5 8 13.5 2 6.5z"/><path d="M2 6.5h12M6 6.5l2 6.5 2-6.5"/>',ldip:'<path d="M4 14V2.5M4 3h8.5l-2 2.8 2 2.8H4"/>',lfeat:'<path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>',ltrade:'<circle cx="3.5" cy="12" r="1.7"/><circle cx="12.5" cy="4" r="1.7"/><path d="M4.8 10.8C6 7 10 9 11.3 5.3"/>',mkt:'<path d="M2.5 6h11l-1.2 7.5H3.7z"/><path d="M5.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/>',fis:'<ellipse cx="8" cy="8" rx="6.5" ry="2.5"/><ellipse cx="8" cy="8" rx="6.5" ry="2.5" transform="rotate(60 8 8)"/><circle cx="8" cy="8" r="1.6"/>',ing:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6L5 5M11 11l1.4 1.4M12.4 3.6L11 5M5 11l-1.4 1.4"/>',bio:'<path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10z"/><path d="M3 13l6-6"/>',cry:'<path d="M8 1.6l4 4.4-4 8.4L4 6z"/><path d="M4 6h8"/>',gas:'<circle cx="6.2" cy="9" r="3.4"/><circle cx="10.4" cy="6.6" r="2.8"/><circle cx="8.6" cy="10.6" r="2.4"/>',mo:'<circle cx="8" cy="8" r="2.5" fill="currentColor"/><circle cx="8" cy="8" r="5.5" stroke-dasharray="2.5 2"/>',play:'<path d="M5 3.2v9.6L12.6 8z"/>',pause:'<path d="M5.5 3.5v9M10.5 3.5v9"/>',tune:'<path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/>',volOn:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 5.4a3.8 3.8 0 0 1 0 5.2M12.8 3.6a6.4 6.4 0 0 1 0 8.8"/>',volOff:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 6l3.2 4M14.2 6L11 10"/>',mus:'<path d="M6 12.2V4.5l7-1.5v7.7"/><circle cx="4.5" cy="12.2" r="1.7"/><circle cx="11.5" cy="10.7" r="1.7"/>',doc:'<path d="M3 4.5h10M3 8h10M3 11.5h6M11 10l1.5 1.5L15 9"/>',cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>',find:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>'};
 const RESART={cr:'recurso-creditos',sci:'recurso-ciencia',pop:'recurso-poblacion',ore:'recurso-mineral',fuel:'recurso-combustible'};
 const SHIPART={exp:'nave-explorador',col:'nave-colonizador',car:'nave-carguero',tro:'nave-transporte',fra:'nave-fragata',cru:'nave-crucero',des:'nave-destructor',aco:'nave-acorazado',vil:'nave-viltrumita',cyb:'nave-ciberpunk',tit:'nave-titan',sai:'nave-saiyajin',kyb:'nave-kyber',halo:'nave-centinela'};
 const RACEART=['especie-humanos','especie-kessari','especie-vey','especie-solanos','especie-lumini','especie-tharn','especie-jesuitas','especie-ondari','especie-grakk','especie-syllar','especie-varuun','especie-myrr'];
@@ -5729,20 +5905,21 @@ let UNDO=[];
 function clearUndo(){UNDO=[]}
 const canUndoMove=()=>!!(G&&!isIron()&&UNDO.length&&UNDO[UNDO.length-1].turn===G.turn);
 function pushUndo(ss){if(!G||!ss.length)return;if(UNDO.length&&UNDO[UNDO.length-1].turn!==G.turn)UNDO=[];
- UNDO.push({turn:G.turn,items:ss.map(s=>({id:s.id,dest:s.dest,goal:s.goal,cap:s.cap,hold:s.hold,auto:s.auto,grp:s.grp,route:s.route?Object.assign({},s.route):null}))});
+ UNDO.push({turn:G.turn,items:ss.map(s=>({id:s.id,dest:s.dest,goal:s.goal,cap:s.cap,hold:s.hold,auto:s.auto,grp:s.grp,jn:s.jn,route:s.route?Object.assign({},s.route):null}))});
  if(UNDO.length>15)UNDO.shift()}
 function undoMove(){if(!canUndoMove())return false;const st=UNDO.pop();let n=0;
  for(const it of st.items){const s=G.ships.find(x=>x.id===it.id&&x.owner===0);if(!s)continue;
-  s.dest=it.dest;s.goal=it.goal;s.cap=it.cap;s.hold=it.hold;s.auto=it.auto;s.grp=it.grp;s.route=it.route;n++}
+  s.dest=it.dest;s.goal=it.goal;s.cap=it.cap;s.hold=it.hold;s.auto=it.auto;s.grp=it.grp;if(it.jn)s.jn=true;s.route=it.route;n++}
  if(!n)return false;rMemo.clear();save();render();playSfx('click');return true}
 function orderMove(ss,pid){const cap=ss.length>1?groupCap(ss):null,tp=P(pid);
  if(!canEnter(0,tp)){const so=sysOwner(tp);log(`Frontera cerrada: no puedes entrar en ${tp.name} (${empA(so)}) sin alianza o guerra.`,'r',pid);return}
  const snap=ss.filter(s=>s.at===pid||canReach(s,pid));if(snap.length)pushUndo(snap);
  let moved=0;const gid=G.gid=(G.gid||0)+1;
- for(const s of ss){s.hold=false;s.auto=false;s.route=null;s.grp=gid;
+ for(const s of ss){s.hold=false;s.auto=false;s.route=null;s.grp=gid;delete s.jn;
   if(s.at===pid){s.dest=null;s.goal=null;s.cap=null;moved++;continue}
   if(canReach(s,pid)){s.dest=pid;s.goal=pid;s.cap=cap;moved++}}
  if(!moved&&ss.length)log(`Sin ruta accesible hacia ${tp.name}: el paso está bloqueado por fronteras cerradas.`,'r',pid);
+ if(G.flts&&G.flts.length)fltJoin();
  save()}
 // centra un planeta o nave; dentro de un sistema abre el sistema donde está
 const center=o=>{if(SYSM!=null){const sid=o.sys!==undefined&&o.orb!==undefined?o.sys:shSys(o);if(sid!=null){if(sid!==SYSM)openSys(sid,true);return}SYSM=null;cam.z=ZGAL}cam.x=o.x;cam.y=o.y};
@@ -5772,7 +5949,7 @@ const UOPT=Object.assign({anim:'normal',fx:'alta',incl:false,labels:'todas',sfxV
 const saveOpts=()=>{try{localStorage.setItem(OPTKEY2,JSON.stringify(UOPT))}catch(e){}};
 const ANIMT={rapida:550,normal:1100,lenta:1800,off:0};
 const KACT=[['g','Turno y mapa'],['end','Fin del turno',' '],['auto','Avance automático','enter'],['map','Abrir o cerrar el mapa galáctico','m'],['idle','Siguiente nave sin órdenes','tab'],['home','Ir al mundo natal','h'],['hold','Mantener posición','g'],['find','Buscar planeta o flota','/'],
- ['g','Paneles'],['emp','Imperio y colonias','i'],['sci','Ciencia','c'],['doc','Doctrinas y edictos','t'],['dip','Diplomacia y consejo','p'],['mkt','Mercado','k'],['dsg','Diseñador de naves','b'],['log','Diario','l'],['vic','Victoria y gráficas','v'],['opt','Opciones','o'],
+ ['g','Paneles'],['emp','Imperio y colonias','i'],['sci','Ciencia','c'],['doc','Doctrinas y edictos','t'],['dip','Diplomacia y consejo','p'],['mkt','Mercado','k'],['flt','Gestor de flotas','f'],['dsg','Diseñador de naves','b'],['log','Diario','l'],['vic','Victoria y gráficas','v'],['opt','Opciones','o'],
  ['g','Cámara'],['up','Mover hacia arriba','w'],['down','Mover hacia abajo','s'],['left','Mover a la izquierda','a'],['right','Mover a la derecha','d'],['zin','Acercar','+'],['zout','Alejar','-'],
  ['g','Vistas del mapa'],['l1','Vista política','1'],['l2','Vista de clima','2'],['l3','Vista de recursos','3'],['l4','Vista diplomática','4'],['l5','Vista de rasgos','5'],['l6','Vista de comercio','6']];
 const KDEF={};for(const [a,,k] of KACT)if(k!==undefined)KDEF[a]=k;
@@ -5827,7 +6004,7 @@ renderMus();
 
 
 /* ---------- render ---------- */
-const CMD_VIEWS=new Set(['emp','sci','doc','dip','mkt','dsg','log','vic']);
+const CMD_VIEWS=new Set(['emp','sci','doc','dip','mkt','flt','dsg','log','vic']);
 const NCAT={sci:'#4fd8ef',col:'#4fe896',gov:'#2ec4a6',dip:'#f0b44c',mkt:'#ff9f43',war:'#ff645a'};
 function render(){senDirty=true;syncLens();
  document.documentElement.style.setProperty('--ac',col(0));
@@ -5844,6 +6021,7 @@ function navItems(){const f=G.f[0],noRes=scienceIdle(0);
   ['doc','doc','Doctrinas','Doctrinas, Edictos y Reliquias (tecla '+kn('doc')+')',docOk?'c':''],
   ['dip','flag','Diplomacia','Diplomacia y Consejo Galáctico (tecla '+kn('dip')+')',wars?'r':cv?'w':''],
   ['mkt','mkt','Mercado','Mercado galáctico y comercio mensual (tecla '+kn('mkt')+')',G.market&&G.market.offer?'w':''],
+  ['flt','flt','Flotas','Gestor de flotas (tecla '+kn('flt')+')',''],
   ['dsg','ship','Diseñador','Diseñador de naves: plantillas de naves de guerra (tecla '+kn('dsg')+')',''],
   ['log','turn','Diario','Diario de situaciones y registro (tecla '+kn('log')+')',cri?'r':bat?'w':''],
   ['vic','star','Victoria y objetivos','Victoria, objetivos y gráficas (tecla '+kn('vic')+')','']];}
@@ -5882,9 +6060,9 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
   return `<button class="ol${sel&&sel.k==='p'&&sel.id===p.id?' on':''}" data-sp="${p.id}"><span class="nm">${dot(0)}${p.name}${p.spec?`<span class="sdot" style="background:${SPECS[p.spec].col}" title="Enfoque: ${SPECS[p.spec].n}"></span>`:''}</span><span class="mt">${bdg}${fmt(p.pop)}k</span></button>`};
  const sr=s=>`<button class="ol${ids.includes(s.id)?' on':''}" data-ss="${s.id}"><span class="nm">${shipSvg(s.type,col(0),18)}${ctag(s.type)}${s.name}</span><span class="mt">${s.dest!=null?(s.auto||s.route?'<span style="color:var(--ac)">auto</span> · ':'')+'→ '+P(s.dest).name+' · '+etaS(s)+'t':s.route?'<span style="color:var(--ac)">ruta auto</span>':s.auto?`<span style="color:var(--ac)">${s.type==='col'?'colonizando':'explorando'}</span>`:onGuard(s)?'en guardia':'<em>sin órdenes</em>'}</span></button>`;
  // Civiles en filas individuales; naves de guerra agrupadas por órbita o destino
- const civ=ss.filter(s=>!T[s.type].atk).sort((a,b)=>(a.dest==null&&!onGuard(a)&&!a.auto&&!a.route?0:1)-(b.dest==null&&!onGuard(b)&&!b.auto&&!b.route?0:1));
+ const civ=ss.filter(s=>!T[s.type].atk&&s.fl==null).sort((a,b)=>(a.dest==null&&!onGuard(a)&&!a.auto&&!a.route?0:1)-(b.dest==null&&!onGuard(b)&&!b.auto&&!b.route?0:1));
  const wMap=new Map();
- for(const s of ss.filter(x=>T[x.type].atk)){const k=s.at!=null?'p'+s.at+'|'+(s.dest??''):'d'+(s.dest??'x');if(!wMap.has(k))wMap.set(k,[]);wMap.get(k).push(s)}
+ for(const s of ss.filter(x=>T[x.type].atk&&x.fl==null)){const k=s.at!=null?'p'+s.at+'|'+(s.dest??''):'d'+(s.dest??'x');if(!wMap.has(k))wMap.set(k,[]);wMap.get(k).push(s)}
  const warRows=[...wMap.values()].sort((a,b)=>(a.some(s=>s.dest==null&&!onGuard(s))?0:1)-(b.some(s=>s.dest==null&&!onGuard(s))?0:1)||b.length-a.length).map(arr=>{
   if(arr.length===1)return sr(arr[0]);
   const best=arr.slice().sort((a,b)=>T[b.type].hp-T[a.type].hp)[0],gids=arr.map(s=>s.id),on=ids.length===gids.length&&gids.every(i=>ids.includes(i));
@@ -5893,7 +6071,7 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
   const loc=s0.at!=null?' · '+P(s0.at).name:'';
   return `<button class="ol${on?' on':''}" data-sg="${gids.join(',')}"><span class="nm">${shipSvg(best.type,col(0),18)}Flota (${arr.length})${compTags(arr,2)}<small style="color:var(--dim)">${loc}</small></span><span class="mt">${stTxt}</span></button>`});
  const plBody=fold.pl?'':ps.map(pr_).join('');
- const flBody=fold.fl?'':(civ.map(sr).join('')+warRows.join('')||'<p class="note" style="padding:0 8px">Sin naves.</p>');
+ const flBody=fold.fl?'':(fltRows(ids)+civ.map(sr).join('')+warRows.join('')||'<p class="note" style="padding:0 8px">Sin naves.</p>');
  $('#ol').innerHTML=`<button class="ofind" data-a="find"><span>Buscar planeta o flota…</span><kbd>Ctrl+F</kbd></button>`+oh('pl','Planetas',ps.length)+plBody+oh('fl','Flotas y naves',ss.length)+flBody}
 const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id)+(sel.k==='p'?plTab:''):view==='dip'?dipTab:view==='doc'?docTab:view==='log'?logTab:'');
 // ancho de cada sección: compacto por defecto, salvo las que comparan muchas cosas; se recuerda en las opciones
@@ -5911,12 +6089,12 @@ function renderSide(){const cmd=$('#cmd'),side=$('#side');
  side.hidden=true;
  if(!view||!CMD_VIEWS.has(view)){if(cmd)cmd.hidden=true;return}
  let h='';
- if(view==='emp')h=empHTML();else if(view==='sci')h=sciHTML();else if(view==='doc')h=docHTML();else if(view==='log')h=logHTML();else if(view==='dip')h=dipHTML();else if(view==='mkt')h=marketHTML();else if(view==='dsg')h=dsgHTML();else if(view==='vic')h=vicHTML();
+ if(view==='emp')h=empHTML();else if(view==='sci')h=sciHTML();else if(view==='doc')h=docHTML();else if(view==='log')h=logHTML();else if(view==='dip')h=dipHTML();else if(view==='mkt')h=marketHTML();else if(view==='flt')h=fltHTML();else if(view==='dsg')h=dsgHTML();else if(view==='vic')h=vicHTML();
  if(!cmd)return;cmd.hidden=false;
  $('#cmdnav').innerHTML=navItems().map(([k,ic,lb,ti,dt])=>`<button data-nav="${k}" class="${view===k?'on':''}" title="${ti}">${sico(ic)}<span>${lb}</span>${dt?`<i class="cdot${dt==='c'?'':' '+dt}"></i>`:''}</button>`).join('');
  const ni=navItems().find(x=>x[0]===view),w=cmdWide(view),bw=$('#cmdw');cmd.classList.toggle('wide',w);$('#cmdt').innerHTML=ni?sico(ni[1])+`<span>${ni[2]}</span>`:'';
  bw.innerHTML=`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${w?'M13 3v10M10 8H3M6 5L3 8l3 3':'M3 3v10M6 8h7M10 5l3 3-3 3'}"/></svg>`;bw.title=w?'Reducir panel':'Ampliar panel';bw.setAttribute('aria-label',bw.title);
- const cb=$('#cmdb'),k=viewKey(),keep=cb.dataset.k===k?cb.scrollTop:0;cb.dataset.v=view;cb.innerHTML=h;if(view==='doc'&&docTab==='gov')foldGov(cb);cb.scrollTop=keep;cb.dataset.k=k}
+ const cb=$('#cmdb'),k=viewKey(),keep=cb.dataset.k===k?cb.scrollTop:0;cb.dataset.view=view;cb.innerHTML=h;if(view==='doc'&&docTab==='gov')foldGov(cb);cb.scrollTop=keep;cb.dataset.k=k}
 const RESC={ore:'#e8c37a',fuel:'#6fd0ff'};
 const swc=c=>`<i style="background:${c}"></i>`;
 /* modos del mapa: el jugador puede fijar uno (lensU); si no, el mapa elige el que ayuda a lo que está haciendo (lensAuto) */
@@ -6046,7 +6224,7 @@ function orbitHTML(p){const ss=G.ships.filter(s=>s.at===p.id&&visS.has(s.id));if
  const upg=p.owner===0&&p.yard?mine.filter(s=>upgradeDiff(s)>0):[];
  const upgCost=upg.reduce((a,s)=>{const c=upgradeCost(s,p);return{cr:a.cr+c.cr,ore:a.ore+c.ore}},{cr:0,ore:0});
  const canAny=upg.some(s=>canAfford(p,upgradeCost(s,p)));
- return `<h3>En órbita</h3>${mine.length>1||upg.length?`<div class="acts" style="margin:0 0 6px">${mine.length>1?`<button data-a="selall" data-id="${p.id}">Seleccionar mis ${mine.length} naves</button>`:''}${new Set(mine.filter(s=>!isSta(s)).map(s=>s.grp||0)).size>1?`<button data-a="mergeorb" data-id="${p.id}" title="Junta en una sola flota todas tus naves en órbita">Unir flotas (${new Set(mine.filter(s=>!isSta(s)).map(s=>s.grp||0)).size})</button>`:''}${upg.length?`<button data-a="upgall" data-id="${p.id}" ${canAny?'':'disabled'}>Mejorar ${upg.length} nave${upg.length>1?'s':''} <small>${costH(upgCost,p)}</small></button>`:''}</div>`:''}<div class="list">${ss.map(lrow).join('')}</div>`}
+ return `<h3>En órbita</h3>${mine.length>1||upg.length?`<div class="acts" style="margin:0 0 6px">${mine.length>1?`<button data-a="selall" data-id="${p.id}">Seleccionar mis ${mine.length} naves</button>`:''}${new Set(mine.filter(s=>!isSta(s)&&s.fl==null).map(s=>s.grp||0)).size>1?`<button data-a="mergeorb" data-id="${p.id}" title="Junta en un solo grupo del mapa tus naves en órbita que no tienen flota">Juntar grupos (${new Set(mine.filter(s=>!isSta(s)&&s.fl==null).map(s=>s.grp||0)).size})</button>`:''}${upg.length?`<button data-a="upgall" data-id="${p.id}" ${canAny?'':'disabled'}>Mejorar ${upg.length} nave${upg.length>1?'s':''} <small>${costH(upgCost,p)}</small></button>`:''}</div>`:''}<div class="list">${ss.map(lrow).join('')}</div>`}
 function sendHTML(p){const mv=movers();if(!mv.length||mv.every(s=>s.at===p.id))return '';const tr=trip(mv,p);return `<div class="acts"><button class="pri" data-a="ctxmove" data-id="${p.id}">Enviar ${mv.length>1?'la flota':mv[0].name} aquí · ${tr.n} t</button></div>${!tr.ok?'<p class="note bad">Alguna nave no tiene ruta hasta aquí.</p>':''}`}
 const SHIPD={exp:'Explora y revela planetas. Sin armas: huye del combate.',col:'Lleva colonos para fundar colonias en mundos libres.',car:'Transporta colonos o mineral entre planetas.',tro:'Lleva un ejército de asalto: desembárcalo en un planeta enemigo sin defensas orbitales para invadirlo, o úsalo para reforzar la guarnición de uno tuyo. Sin armas.',fra:'Guerra ligera: barata y rápida. Escolta y caza piratas.',cru:'Guerra media: buen equilibrio de casco y ataque.',des:'Guerra pesada: mucho daño y bastante velocidad.',aco:'Buque insignia: casco y daño enormes, pero lento y muy caro.'};
 function shipCard(p,key,q,qFull){const id=kType(key),tp=kTpl(0,key),t=T[id],s=st(id,0,null,tp),c=shipCost(p,key),u=unl(0,key),f=G.f[0],upk=upkOf({type:id,owner:0}),oa=oreAvail(p);
@@ -6107,7 +6285,7 @@ function planetHTML(p){
  else{const q=p.queue||[],qFull=q.length>=8,fcr=G.f[0].cr;
   ast+=`<p class="note" style="margin:0 0 8px">Tienes <b>${rc('cr',fmt(fcr))}</b> y <b>${rc('ore',fmt(oreAvail(p)))}</b> disponibles (${fmt(p.ore)} locales). El mantenimiento solo se paga por las naves que superen tu capacidad naval (${navCap(0)}); las estaciones pagan siempre.</p>${(()=>{const tp=(G.f[0].tpls||[]);return `<h3>Tus plantillas</h3>${tp.length?`<div class="shl">${tp.map(t=>shipCard(p,t.h+'@'+t.id,q,qFull)).join('')}</div>`:'<p class="note">Aún no tienes plantillas de naves de guerra.</p>'}<div class="acts" style="margin:6px 0 4px"><button data-v="dsg">Abrir el diseñador de naves (${kn('dsg')})</button></div><h3>Diseños estándar</h3>`})()}<div class="shl">${BUILDABLE.map(id=>shipCard(p,id,q,qFull)).join('')}</div>`;
   if(p.lastShip&&unl(0,p.lastShip))ast+=`<div class="acts" style="margin-top:8px"><button data-a="qrep" ${qFull&&(!canBuildHere(p)||!canAfford(p,shipCost(p,p.lastShip)))?'disabled':''}>Repetir último (${escH(kName(0,p.lastShip))})</button>${q.length>1?'<button data-a="qclr">Vaciar cola</button>':''}</div>`;
-  if(q.length)ast+=`<h3>Cola de construcción (${q.length}/8)</h3><div class="qlist">${q.map((k,i)=>{const c=shipCost(p,k);return `<div class="qi"><span><small style="color:var(--dim)">#${i+1}</small>${shipSvg(kType(k),col(0),18)}<b>${escH(kName(0,k))}</b> <small style="color:var(--dim)">${rc('cr',c.cr)}${rc('ore',c.ore)}${c.cry?rc('cry',c.cry):''}${c.gas?rc('gas',c.gas):''}${c.mo?rc('mo',c.mo):''}</small></span><button data-a="qdel" data-i="${i}" aria-label="Quitar de la cola">×</button></div>`}).join('')}</div>`}
+  if(q.length)ast+=`<h3>Cola de construcción (${q.length}/8)</h3><div class="qlist">${q.map((k,i)=>{const c=shipCost(p,k);return `<div class="qi"><span><small style="color:var(--dim)">#${i+1}</small>${shipSvg(kType(k),col(0),18)}<b>${escH(kName(0,k))}</b>${fltOf(kFlt(k))?` <small style="color:var(--ac)">→ <span data-notr>${escH(tr(fltOf(kFlt(k)).n))}</span></small>`:''} <small style="color:var(--dim)">${rc('cr',c.cr)}${rc('ore',c.ore)}${c.cry?rc('cry',c.cry):''}${c.gas?rc('gas',c.gas):''}${c.mo?rc('mo',c.mo):''}</small></span><button data-a="qdel" data-i="${i}" aria-label="Quitar de la cola">×</button></div>`}).join('')}</div>`}
  const mas=surfHTML(p)+excHTML(p)+terraHTML(p)+worldHTML(p)+megaHTML(p);
  const tabs=[['res','Resumen',resumen],['edi','Edificios',edif],['ast','Astillero'+(p.queue&&p.queue.length?' ('+p.queue.length+')':''),ast],['mas','Más'+(mas?'':''),mas||'<p class="note">Este planeta no tiene superficie especial, ruinas ni proyectos disponibles ahora mismo. Los megaproyectos aparecen cuando tienes astillero y suficiente ciencia.</p>']];
  if(!tabs.some(t=>t[0]===plTab))plTab='res';
@@ -6119,7 +6297,6 @@ const roleOf=t=>T[t].troop&&!T[t].atk?'tro':T[t].atk?'war':'civ';
 const ROLEN={war:'Nave de guerra',tro:'Tropas de invasión',civ:'Nave civil'},ROLEC={war:'#ff8a70',tro:'#ffb347',civ:'#8fb8dc'};
 const shAb=t=>SHAB[t]||(T[t].special?'ESP':'···');
 const ctag=(t,n)=>`<span class="ctag r-${roleOf(t)}" title="${T[t].n} · ${ROLEN[roleOf(t)].toLowerCase()}">${n>1?n+' ':''}${shAb(t)}</span>`;
-const shKey=s=>s.ds&&s.ds.tid!=null&&tplOf(s.owner,s.ds.tid)?s.type+'@'+s.ds.tid:s.type;
 function compTags(arr,max=3){const m={};for(const s of arr)m[s.type]=(m[s.type]||0)+1;const e=Object.entries(m).sort((a,b)=>T[b[0]].hp-T[a[0]].hp);
  return e.slice(0,max).map(([k,n])=>ctag(k,n)).join('')+(e.length>max?'<span class="ctag">+'+(e.length-max)+'</span>':'')}
 function compTxt(arr,max=2){const m={};for(const s of arr)m[s.type]=(m[s.type]||0)+1;const e=Object.entries(m).sort((a,b)=>T[b[0]].hp-T[a[0]].hp);
@@ -6220,9 +6397,10 @@ function shipHTML(s){
  else h+=`<p class="note">${s.route?'Ruta automática activa: espera mineral en el origen para partir.':s.auto?(s.type==='col'?'Colonización automática activa: busca mundos habitables libres para colonizar.':s.type==='car'?'Logística automática activa: abastece tus astilleros/colonias (+140 ancho de banda y bonus comercial).':'Exploración automática activa: busca planetas sin visitar de forma autónoma.'):s.hold?'En guardia: no aparece en los avisos. ':'Toca un planeta en el mapa para enviarla'+(matchMedia('(pointer:fine)').matches?' o haz clic derecho sobre él':'')+'.'}</p>`;
  if(isWarHull(s.type))h+=`<p class="note dsl">${s.ds?`Diseño <b>${escH(s.ds.n)}</b>${dsOld(s)?' <span class="good">(hay una versión nueva: modernízala en un astillero)</span>':''}: ${dsTxt(s.ds)}`:`Diseño estándar: ${dsTxt(stdDesign(0,s.type))} (sigue tu doctrina táctica)`}. <button class="lnk" data-v="dsg">Diseñador</button></p>`;
  if(s.type==='tro')h+='<p class="note dsl">Transporte de tropas: no combate. Llévalo a un planeta enemigo sin defensas orbitales y pulsa «Desembarcar tropas» en su panel.</p>';
+ h+=fltLine([s]);
  if(t.atk)h+=fleetCtl([s]);
  const hasY=myP().some(p=>p.yard);
- h+=`<div class="acts">${s.dest!=null?'<button data-a="cancel">Detener</button>':''}${canUndoMove()?'<button data-a="undomove" title="Deshacer el último movimiento de este turno (Ctrl+Z)">Deshacer mov.</button>':''}${s.type==='exp'?`<button data-a="autoexp" class="${s.auto?'pri':''}">${s.auto?'Detener exploración':'Exploración automática'}</button>`:''}${s.type==='col'?`<button data-a="autocol" class="${s.auto?'pri':''}">${s.auto?'Detener colonización':'Colonización automática'}</button>`:''}${s.type==='car'?`<button data-a="autocar" class="${s.auto?'pri':''}">${s.auto?'Detener logística':'Logística automática'}</button>`:''}<button data-a="hold">${s.hold?'Quitar guardia':'Mantener posición'}</button>${t.atk&&hasY?`<button data-a="reinf" data-k="${shKey(s)}" title="Encarga una nave igual en tu astillero más cercano">Reforzar (+1 ${escH(kName(0,shKey(s)))})</button>`:''}</div>`;
+ h+=`<div class="acts">${s.dest!=null?'<button data-a="cancel">Detener</button>':''}${canUndoMove()?'<button data-a="undomove" title="Deshacer el último movimiento de este turno (Ctrl+Z)">Deshacer mov.</button>':''}${s.type==='exp'?`<button data-a="autoexp" class="${s.auto?'pri':''}">${s.auto?'Detener exploración':'Exploración automática'}</button>`:''}${s.type==='col'?`<button data-a="autocol" class="${s.auto?'pri':''}">${s.auto?'Detener colonización':'Colonización automática'}</button>`:''}${s.type==='car'?`<button data-a="autocar" class="${s.auto?'pri':''}">${s.auto?'Detener logística':'Logística automática'}</button>`:''}<button data-a="hold">${s.hold?'Quitar guardia':'Mantener posición'}</button>${t.atk&&hasY&&s.fl==null?`<button data-a="reinf" data-k="${shKey(s)}" title="Encarga una nave igual en tu astillero más cercano">Reforzar (+1 ${escH(kName(0,shKey(s)))})</button>`:''}</div>`;
  if(s.type==='car')h+=frouteHTML(s);
  if(upgradeDiff(s)>0){const gains=upgGains(s);
   if(here&&here.owner===0&&here.yard){const uc=upgradeCost(s,here);h+=`<h3>Modernización</h3><div class="tile"><b>Mejorar en el astillero de ${here.name}</b><small>${gains} · ${costH(uc)}</small><div class="btns"><button class="pri" data-a="upg" ${canAfford(here,uc)?'':'disabled'}>Mejorar nave</button></div></div>`}
@@ -6255,15 +6433,15 @@ function groupHTML(ss){const o=ss[0].owner,own=o===0,best=ss.slice().sort((a,b)=
  const sameAt=ss.every(s=>s.at!=null&&s.at===ss[0].at)?P(ss[0].at):null;
  const at=sameAt?'en órbita de '+sameAt.name:'en el espacio';
  const comp=Object.entries(ss.reduce((m,s)=>(m[s.type]=(m[s.type]||0)+1,m),{})).sort((a,b)=>T[b[0]].hp-T[a[0]].hp).map(([k,n])=>`<span class="cmp">${shipSvg(k,col(o),16,o)}${ctag(k)}${n}× ${T[k].n}</span>`).join('');
- let h=shipHead(best.type,col(o),`Flota de ${ss.length} naves`,(own?'':emp(o)+' · ')+at,'',o)+`<div class="cmps">${comp}</div>`+`<div class="kv"><div><small>Velocidad de flota</small><b>${spd} al/turno</b></div><div><small>Ataque total</small><b>${atk}</b></div><div><small>Casco</small><b>${hp}/${mhp}</b></div>${own?`<div><small>Mantenimiento si superas la capacidad</small><b>${fmt(ss.reduce((a,s)=>a+upkOf(s),0))} cr/t</b></div>`:''}</div>`;
+ let h=shipHead(best.type,col(o),own&&ss[0].fl!=null&&ss.every(s=>s.fl===ss[0].fl)&&fltOf(ss[0].fl)?`<span data-notr>${escH(tr(fltOf(ss[0].fl).n))}</span>`:`Flota de ${ss.length} naves`,(own?'':emp(o)+' · ')+at,'',o)+`<div class="cmps">${comp}</div>`+`<div class="kv"><div><small>Velocidad de flota</small><b>${spd} al/turno</b></div><div><small>Ataque total</small><b>${atk}</b></div><div><small>Casco</small><b>${hp}/${mhp}</b></div>${own?`<div><small>Mantenimiento si superas la capacidad</small><b>${fmt(ss.reduce((a,s)=>a+upkOf(s),0))} cr/t</b></div>`:''}</div>`;
  if(own){const mixed=ss.some(s=>T[s.type].atk)&&ss.some(s=>!T[s.type].atk);
   const upg=sameAt&&sameAt.owner===0&&sameAt.yard?ss.filter(s=>upgradeDiff(s)>0):[];
   const uc=upg.reduce((a,s)=>{const c=upgradeCost(s,sameAt);return{cr:a.cr+c.cr,ore:a.ore+c.ore}},{cr:0,ore:0});
   const canAny=upg.some(s=>canAfford(sameAt,upgradeCost(s,sameAt)));
   const wClasses=[...new Set(ss.filter(s=>T[s.type].atk&&unl(0,shKey(s))).map(shKey))];
   const hasY=myP().some(p=>p.yard);
-  h+=fleetCtl(ss)+`<p class="note">Toca un planeta para mover la flota: viajan juntas a la velocidad de la más lenta.</p><div class="acts">${ss.some(s=>s.dest!=null)?'<button data-a="cancel">Detener</button>':''}${canUndoMove()?'<button data-a="undomove" title="Deshacer el último movimiento de este turno (Ctrl+Z)">Deshacer mov.</button>':''}<button data-a="hold">${ss.every(s=>s.hold)?'Quitar guardia':'Mantener posición'}</button>${mixed?'<button data-a="war">Solo naves de guerra</button>':''}${upg.length?`<button class="pri" data-a="upgall" ${canAny?'':'disabled'}>Mejorar ${upg.length} nave${upg.length>1?'s':''} <small>${costH(uc)}</small></button>`:''}</div>`;
-  if(hasY&&wClasses.length)h+=`<div class="acts" style="margin-top:6px">${wClasses.map(k=>`<button data-a="reinf" data-k="${k}" title="Pone en cola en el astillero más cercano">Reforzar +1 ${escH(kName(0,k))}</button>`).join('')}</div>`}
+  h+=fltLine(ss)+fleetCtl(ss)+`<p class="note">Toca un planeta para mover la flota: viajan juntas a la velocidad de la más lenta.</p><div class="acts">${ss.some(s=>s.dest!=null)?'<button data-a="cancel">Detener</button>':''}${canUndoMove()?'<button data-a="undomove" title="Deshacer el último movimiento de este turno (Ctrl+Z)">Deshacer mov.</button>':''}<button data-a="hold">${ss.every(s=>s.hold)?'Quitar guardia':'Mantener posición'}</button>${mixed?'<button data-a="war">Solo naves de guerra</button>':''}${upg.length?`<button class="pri" data-a="upgall" ${canAny?'':'disabled'}>Mejorar ${upg.length} nave${upg.length>1?'s':''} <small>${costH(uc)}</small></button>`:''}</div>`;
+  if(hasY&&wClasses.length&&!ss.some(s=>s.fl!=null))h+=`<div class="acts" style="margin-top:6px">${wClasses.map(k=>`<button data-a="reinf" data-k="${k}" title="Pone en cola en el astillero más cercano">Reforzar +1 ${escH(kName(0,k))}</button>`).join('')}</div>`}
  return h+(own&&ss.every(x=>x.at===ss[0].at)?outpostHTML(ss[0].at):'')+`<h3>Naves</h3><div class="list">${ss.map(lrow).join('')}</div>`}
 let plSort={k:'pop',dir:-1};
 const PLCOLS=[['pop','Pob.'],['hab','Hab.'],['inc','Cr'],['sci','Ciencia'],['mine','Min.'],['name','Nombre']];
@@ -6714,6 +6892,88 @@ function openBattle(id){const rep=(G.battles||[]).find(b=>b.id===id);if(!rep)ret
  $('#batc').hidden=false}
 
 
+/* ---------- gestor de flotas: panel (view==='flt') ---------- */
+let FLTO=null,FLTT='want',FSP={};
+const fltOpen=(id,tab)=>{FLTO=id;FLTT=tab||'want';FSP={}};
+const fltSort=ks=>ks.sort((a,b)=>T[kType(b)].hp-T[kType(a)].hp||(a<b?-1:1));
+const fltKName=k=>{const t=kTpl(0,k);return t?`<span data-notr>${escH(t.n)}</span>`:`<span>${T[kType(k)].n}</span>`};
+// dónde está la flota
+function fltWhere(f){const c=fltCore(f)[0];if(!c)return '<span>Sin naves</span>';if(c.dest!=null)return `<span>→ ${P(c.dest).name} · ${etaS(c)}t</span>`;return `<span>${c.at!=null?P(c.at).name:'En el espacio'}</span>`}
+function fltStat(f){const ss=fltShips(f),jn=ss.filter(s=>s.jn).length,q=fltSum(fltQueued(f)),st=fltStray(f).length;
+ return `${fltWhere(f)}${jn?`<span class="ac">${jn} de camino</span>`:''}${q?`<span class="ac">${q} en astilleros</span>`:''}${st?`<span class="am">${st} lejos</span>`:''}${f.auto?'<span class="ac">refuerzo automático</span>':''}`}
+const stepper=(a,id,k,lo,hi)=>`<span class="stp"><button data-a="${a}" data-id="${id}" data-k="${k}" data-n="-1" ${lo?'disabled':''} aria-label="Quitar uno">−</button><button data-a="${a}" data-id="${id}" data-k="${k}" data-n="1" ${hi?'disabled':''} aria-label="Añadir uno">+</button></span>`;
+function fltCard(f){const ss=fltShips(f),h=fltCount(ss),core=fltCore(f),miss=fltMiss(f),nm=fltSum(miss),pl=nm?fltPlan(f):[],c=fltCost(pl),on=FLTO===f.id,W=fltSum(f.want);
+ const ks=fltSort([...new Set([...Object.keys(h),...Object.keys(f.want)])]),hull=fltHull(ss),dk=hull<.9?fltDock(f):null,war=ss.filter(s=>T[s.type].atk>0);
+ const adm=ss.find(s=>s.adm);
+ let b=`<div class="tile fcd${on?' on':''}${ss.length?'':' mt'}"><button class="fh" data-a="fltopen" data-id="${f.id}" aria-expanded="${on}"><span class="fn"><b data-notr>${escH(tr(f.n))}</b><small class="fst">${fltStat(f)}</small></span><span class="fc${ss.length<W?' am':''}" title="Naves que tiene y naves que quieres">${ss.length}${W>ss.length?'<i>/'+W+'</i>':''}</span></button>
+  <div class="fsh">${ks.map(k=>`<span class="${h[k]?'':'no'}">${shipSvg(kType(k),h[k]?col(0):'#56607a',38,0)}<em>${h[k]||0}${(f.want[k]||0)>(h[k]||0)?`<i>/${f.want[k]}</i>`:''}</em></span>`).join('')||'<small class="note">Elige abajo qué naves quieres en esta flota.</small>'}</div>
+  ${ss.length?`<div class="fbar"><span title="Ataque total">⚔ ${war.reduce((a,s)=>a+shSt(s).atk,0)}</span><span title="Casco medio de la flota" class="${hull<.5?'bad':''}">♥ ${Math.round(hull*100)} %</span>${adm?`<span class="am" title="${ADMT[adm.adm.t].d}">★ <span data-notr>${escH(adm.adm.n)}</span></span>`:''}</div>`:''}
+  <div class="acts">${ss.length?`<button data-a="fltsel" data-id="${f.id}">Seleccionar</button>`:''}${pl.length?`<button class="pri" data-a="fltreinf" data-id="${f.id}">Reforzar +${pl.length} <small>${costH(c,null)}</small></button>`:''}${dk&&core[0].at!==dk.id&&core[0].dest!==dk.id?`<button data-a="fltdock" data-id="${f.id}">Reparar en ${dk.name}</button>`:''}${fltStray(f).length?`<button data-a="fltrally" data-id="${f.id}">Reagrupar</button>`:''}</div>`;
+ if(nm&&!pl.length)b+=`<p class="note bad">${fltYards().length?'Astilleros llenos o sin el diseño: no se puede encargar lo que falta.':'Necesitas un astillero para reforzar la flota.'}</p>`;
+ if(!on)return b+'</div>';
+ const others=G.flts.filter(x=>x!==f),cs=fltCount(core),tabs=[['want','Composición'],...(ss.length>1?[['split','Dividir']]:[]),...(others.length&&ss.length?[['join','Unir']]:[])];
+ if(!tabs.some(t=>t[0]===FLTT))FLTT='want';
+ b+=`<div class="seg ftabs">${tabs.length>1?tabs.map(([k,n])=>`<button data-a="flttab" data-k="${k}" aria-pressed="${FLTT===k}">${n}</button>`).join(''):''}</div>`;
+ const row=(k,mid,st)=>`<div class="frow">${shipSvg(kType(k),col(0),26,0)}<span class="fk">${fltKName(k)}</span><span class="fnum">${mid}</span>${st}</div>`;
+ if(FLTT==='want'){const q=fltQueued(f),all=[...BUILDABLE,...(G.f[0].tpls||[]).map(t=>t.h+'@'+t.id)].filter(k=>fltKeyOk(k)&&unl(0,k)&&!ks.includes(k));
+  b+=`<p class="note">Decide cuántas naves de cada clase quieres. Al reforzar, los astilleros construyen las que falten y se reúnen solas con la flota.</p>`+
+   ks.map(k=>row(k,`${h[k]||0}/${f.want[k]||0}${q[k]?` <small>+${q[k]}</small>`:''}`,stepper('fltwant',f.id,k,!f.want[k],!fltKeyOk(k)||!unl(0,k)||f.want[k]>=FLT_WANT))).join('')+
+   (all.length?`<div class="fadd">${fltSort(all).map(k=>`<button data-a="fltwant" data-id="${f.id}" data-k="${k}" data-n="1">+ ${fltKName(k)}</button>`).join('')}</div>`:'')+
+   `<label class="fauto"><input type="checkbox" data-fltauto="${f.id}" ${f.auto?'checked':''}><span>Reforzar sola cada turno, si hay dinero</span></label>`}
+ else if(FLTT==='split'){const n=fltSum(FSP),ok=n>0&&n<ss.length&&G.flts.length<FLT_MAX;
+  b+=`<p class="note">Elige las naves que se separan. Formarán una flota nueva en el mismo sitio.</p>`+fltSort(Object.keys(cs)).map(k=>row(k,`${FSP[k]||0}/${cs[k]}`,stepper('fltsp',f.id,k,!FSP[k],(FSP[k]||0)>=cs[k]))).join('')+
+   `<div class="acts"><button class="pri" data-a="fltsplit" data-id="${f.id}" ${ok?'':'disabled'}>Crear flota con ${n} naves</button></div>`}
+ else b+=`<p class="note">La otra flota viaja hasta esta y las dos quedan como una sola.</p><div class="fadd">${others.map(x=>`<button data-a="fltmerge" data-id="${f.id}" data-n="${x.id}"><span data-notr>${escH(tr(x.n))}</span> <small>${fltShips(x).length}</small></button>`).join('')}</div>`;
+ return b+`<div class="acts ffoot"><button data-a="fltren" data-id="${f.id}">Cambiar nombre</button>${fltSum(fltQueued(f))?`<button data-a="fltcancel" data-id="${f.id}">Cancelar encargos</button>`:''}<button data-a="fltdrop" data-id="${f.id}" title="Las naves siguen siendo tuyas, pero sin flota">Disolver</button></div></div>`}
+// naves de guerra y transportes sin flota, juntas por el sitio en el que están
+function fltLoose(){const g=new Map();for(const s of G.ships){if(!fltCan(s)||s.fl!=null)continue;const k=s.at!=null?'p'+s.at+'|'+(s.dest??''):Math.round(s.x)+','+Math.round(s.y)+'|'+s.dest;if(!g.has(k))g.set(k,[]);g.get(k).push(s)}
+ return [...g.values()].sort((a,b)=>b.length-a.length)}
+function fltHTML(){const fl=G.flts||[],ls=fltLoose(),n=G.ships.filter(s=>s.owner===0&&!isSta(s)&&!s.fed).length,cp=navCap(0),up=upkeep(0),all=fl.flatMap(fltPlan);
+ let h=`<div class="kv"><div><small>Capacidad naval</small><b class="${n>cp?'am':''}">${n}/${cp}</b></div><div title="Solo pagan las naves que superan la capacidad naval, y las estaciones"><small>Mantenimiento</small><b>${fmt(up)} cr/t</b></div></div>
+  <div class="acts"><button data-a="fltnew" ${fl.length>=FLT_MAX?'disabled':''}>+ Nueva flota</button>${all.length&&fl.length>1?`<button class="pri" data-a="fltreinfall">Reforzar todas +${all.length} <small>${costH(fltCost(all),null)}</small></button>`:''}</div>`;
+ if(!fl.length)h+=`<p class="note">Agrupa tus naves de guerra en flotas con nombre: se mueven juntas, puedes decidir qué naves debe tener cada una y reponer las bajas con un clic.</p>`;
+ else h+=`<h3>Flotas (${fl.length})</h3><div class="flts">${fl.map(fltCard).join('')}</div>`;
+ if(ls.length)h+=`<h3>Naves sin flota</h3><div class="flts">${ls.map(ss=>{const s=ss[0],ids=ss.map(x=>x.id).join();
+  return `<div class="tile fcd lo"><button class="fh" data-sg="${ids}"><span class="fn"><small class="fst"><span>${s.dest!=null?`→ ${P(s.dest).name} · ${etaS(s)}t`:s.at!=null?P(s.at).name:'En el espacio'}</span></small></span></button><div class="fsh">${fltSort(Object.keys(fltCount(ss))).map(k=>`<span>${shipSvg(kType(k),col(0),32,0)}<em>${fltCount(ss)[k]}</em></span>`).join('')}</div>
+   <div class="acts"><button data-a="fltmk" data-k="${ids}" ${fl.length>=FLT_MAX?'disabled':''}>Crear flota</button>${fl.length?`<select data-fltadd="${ids}" aria-label="Añadir a una flota"><option value="">Añadir a…</option>${fl.map(f=>`<option value="${f.id}" data-notr>${escH(tr(f.n))}</option>`).join('')}</select>`:''}</div></div>`}).join('')}</div>`;
+ return h}
+// línea de flota en el panel de una nave o de un grupo seleccionado
+function fltLine(ss){const can=ss.filter(fltCan);if(!can.length)return '';const ids=[...new Set(can.map(s=>s.fl??null))],f=ids.length===1?fltOf(ids[0]):null;
+ if(f){const m=fltPlan(f);return `<div class="fln"><span>${ico('ship')}<b data-notr>${escH(tr(f.n))}</b>${can.every(s=>s.jn)?'<small>de camino a reunirse</small>':''}</span><button data-a="fltview" data-id="${f.id}">Gestionar</button>${m.length?`<button class="pri" data-a="fltreinf" data-id="${f.id}">Reforzar +${m.length}</button>`:''}${can.length<fltCore(f).length||can.every(s=>s.jn)?`<button data-a="fltout">Sacar de la flota</button>`:''}</div>`}
+ return `<div class="fln"><span>${ico('ship')}<small>${ids.length>1?'Naves de varias flotas':'Sin flota asignada'}</small></span><button data-a="fltmk" data-k="${can.map(s=>s.id).join()}" ${(G.flts||[]).length>=FLT_MAX?'disabled':''}>Crear flota</button></div>`}
+// fila de cada flota en la lista lateral
+function fltRows(ids){return (G.flts||[]).map(f=>{const ss=fltShips(f),c=fltCore(f),W=fltSum(f.want),g=(c.length?c:ss).map(s=>s.id),on=g.length&&ids.length===g.length&&g.every(i=>ids.includes(i));
+ const w=ss.length<W?`<b class="am">${ss.length}/${W}</b>`:ss.length,best=ss.slice().sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];
+ return `<button class="ol${on?' on':''}" ${g.length?`data-sg="${g.join()}"`:`data-a="fltview" data-id="${f.id}"`}><span class="nm">${shipSvg(best?best.type:'fra',best?col(0):'#56607a',18,0)}<span class="fnm" data-notr>${escH(tr(f.n))}</span></span><span class="mt">${w} · ${fltWhere(f)}</span></button>`}).join('')}
+/* acciones: devuelve true si la ha atendido */
+function fltAct(d,mv){const f=fltOf(+d.id),pick=k=>String(k).split(',').map(i=>G.ships.find(s=>s.id===+i)).filter(Boolean);
+ const said=(r,n)=>{if(r.now+r.q){playSfx('build');log(n>1?`Refuerzos encargados: ${r.now+r.q} naves para ${n} flotas.`:`Refuerzos encargados: ${r.now+r.q} nave${r.now+r.q>1?'s':''}.`,'g')}};
+ switch(d.a){
+  case 'fltview':view='flt';if(f)fltOpen(f.id);break;
+  case 'fltopen':if(FLTO===+d.id)FLTO=null;else fltOpen(+d.id);playSfx('click');break;
+  case 'flttab':FLTT=d.k;FSP={};break;
+  case 'fltnew':{const n=fltNew([]);if(n){n.nw=1;if(!G.flts.includes(n))G.flts.push(n);fltOpen(n.id);playSfx('build')}break}
+  case 'fltmk':{const n=fltNew(pick(d.k));if(n){view='flt';fltOpen(n.id);playSfx('build')}break}
+  case 'fltsel':{const c=fltCore(f),l=c.length?c:fltShips(f);if(!l.length)break;sel=l.length===1?{k:'s',id:l[0].id}:{k:'g',ids:l.map(s=>s.id)};view='sel';center(l[0]);playSfx('click');break}
+  case 'fltreinf':said(fltReinf(f),1);break;
+  case 'fltreinfall':{const r={now:0,q:0};let n=0;for(const x of G.flts){const y=fltReinf(x);if(y.now+y.q)n++;r.now+=y.now;r.q+=y.q}said(r,n);break}
+  case 'fltdock':{const p=fltDock(f);if(p){orderMove(fltCore(f),p.id);playSfx('click')}break}
+  case 'fltrally':fltRally(f);playSfx('click');break;
+  case 'fltwant':fltWant(f,d.k,+d.n);break;
+  case 'fltsp':{const m=fltCount(fltCore(f))[d.k]||0,n=Math.max(0,Math.min(m,(FSP[d.k]||0)+ +d.n));if(n)FSP[d.k]=n;else delete FSP[d.k];break}
+  case 'fltsplit':{const n=fltSplit(f,FSP);if(n){fltOpen(n.id);playSfx('build')}break}
+  case 'fltmerge':{fltMerge(f,fltOf(+d.n));fltOpen(f.id);playSfx('build');break}
+  case 'fltren':{const n=prompt(tr('Nuevo nombre de la flota:'),tr(f.n));if(n&&n.trim())f.n=n.trim().slice(0,24);break}
+  case 'fltcancel':fltCancel(f);playSfx('click');break;
+  case 'fltdrop':fltDrop(f);FLTO=null;playSfx('click');break;
+  case 'fltout':for(const s of mv)if(s.fl!=null){fltLeave(s);s.grp=G.gid=(G.gid||0)+1}fltPrune();playSfx('click');break;
+  default:return false}
+ return true}
+$('#wrap').addEventListener('change',e=>{const a=e.target.dataset.fltauto,d=e.target.dataset.fltadd;
+ if(a!=null){const f=fltOf(+a);if(f)f.auto=e.target.checked}
+ else if(d!=null){const f=fltOf(+e.target.value);if(!f)return;fltAdd(f,d.split(',').map(i=>G.ships.find(s=>s.id===+i)).filter(Boolean));fltOpen(f.id);playSfx('click')}
+ else return;save();render()});
+
 /* ---------- alerts, toasts, context menu ---------- */
 function getAlerts(){const f=G.f[0],a=[];
  const ub=(G.battles||[]).filter(b=>b.unseen);
@@ -6763,6 +7023,7 @@ function closeCtx(){const c=$('#ctx');if(c)c.hidden=true}
 
 /* ---------- actions ---------- */
 function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length===1?mv[0]:null;
+ if(String(d.a).startsWith('flt')&&fltAct(d,mv)){save();render();return}
  switch(d.a){
   case 'entersys':openSys(+d.id);return;
   case 'galaxy':leaveSys();return;
@@ -6851,7 +7112,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'autoexp':if(s&&s.type==='exp'){s.auto=!s.auto;if(s.auto){s.hold=false;if(s.at!=null){s.dest=null;s.cap=null}autoExplore(s)}}break;
   case 'autocol':if(s&&s.type==='col'){s.auto=!s.auto;if(s.auto){s.hold=false;if(s.at!=null){s.dest=null;s.cap=null}autoColonize(s)}}break;
   case 'autocar':if(s&&s.type==='car'){s.auto=!s.auto;if(s.auto){s.route=null;s.hold=false;if(s.at!=null){s.dest=null;s.cap=null}autoFreighter(s)}}break;
-  case 'mergeorb':{const g=G.gid=(G.gid||0)+1,ss=G.ships.filter(x=>x.at===+d.id&&x.owner===0&&!isSta(x));for(const x of ss)x.grp=g;if(ss.length)sel={k:'g',ids:ss.map(x=>x.id)};view='sel';playSfx('click');break}
+  case 'mergeorb':{const g=G.gid=(G.gid||0)+1,ss=G.ships.filter(x=>x.at===+d.id&&x.owner===0&&!isSta(x)&&x.fl==null);for(const x of ss)x.grp=g;if(ss.length)sel={k:'g',ids:ss.map(x=>x.id)};view='sel';playSfx('click');break}
   case 'selall':{const ids=G.ships.filter(x=>x.at===+d.id&&x.owner===0).map(x=>x.id);if(ids.length)sel=ids.length===1?{k:'s',id:ids[0]}:{k:'g',ids};view='sel';break}
   case 'war':{const ids=mv.filter(x=>T[x.type].atk>0).map(x=>x.id);if(ids.length)sel=ids.length===1?{k:'s',id:ids[0]}:{k:'g',ids};break}
   case 'lp':if(s&&s.at!=null)take(s,P(s.at),'pop',+d.n);break;
@@ -7379,7 +7640,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   plate(lt,x,y+r+15,lc,o>=0?col(o):null,isSel||isHov);if(lens==='res'&&!gas)resRow(x,y+r+36,[['ore',p.dOre]])}
  // fleets as stacks
  stacks=[];lastPos.clear();const gk=glideK(),gm=new Map(),staDraw=[];
- for(const s of G.ships){if(!visS.has(s.id))continue;if(SV&&!inSysV(s,gk))continue;if(isSta(s)){if(SV)staDraw.push(s);continue}const sy=shSys(s),anc=!SV&&sy!=null?'S'+sy:SV&&s.at!=null?'p'+s.at:null;const key=(anc||Math.round(s.x)+','+Math.round(s.y))+'|'+s.owner+'|'+(s.grp||0);if(!gm.has(key)){const g=[];g.anc=anc;gm.set(key,g)}gm.get(key).push(s)}
+ for(const s of G.ships){if(!visS.has(s.id))continue;if(SV&&!inSysV(s,gk))continue;if(isSta(s)){if(SV)staDraw.push(s);continue}const sy=shSys(s),anc=!SV&&sy!=null?'S'+sy:SV&&s.at!=null?'p'+s.at:null;const key=(anc||Math.round(s.x)+','+Math.round(s.y))+'|'+s.owner+'|'+(s.fl!=null&&!s.jn?'f'+s.fl:s.grp||0);if(!gm.has(key)){const g=[];g.anc=anc;gm.set(key,g)}gm.get(key).push(s)}
  const oi={},on_={},fo={},sc=Math.min(1.15,Math.max(.62,.45+cam.z*.45));for(const arr of gm.values())if(arr.anc)on_[arr.anc]=(on_[arr.anc]|0)+1;ctx.font='700 10px "IBM Plex Sans",sans-serif';
  // estaciones: hexágono abajo a la izquierda del planeta, con un punto por nivel
  for(const s of staDraw){const p=P(s.at),[px,py]=w2s(p.x,p.y),rr=pr(p)+9*sc,x=px-rr*.75,y=py+rr*.75,c_=col(s.owner);
@@ -7411,8 +7672,8 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   ctx.restore();
   if(arr.length>1){const bx=x+11*sc,by=y-10*sc;ctx.fillStyle='#04060e';ctx.beginPath();ctx.arc(bx,by,7.5,0,7);ctx.fill();ctx.strokeStyle=col(s0.owner);ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(arr.length,bx,by+.5);ctx.textBaseline='alphabetic'}
   // etiqueta de clase bajo la flota: qué naves son y si son de guerra, tropas o civiles
-  if(SV||on||cam.z>=1.1){const ct=compTxt(arr);ctx.font='700 9.5px "IBM Plex Sans",sans-serif';const tw=ctx.measureText(ct.t).width+8,tx=x+(arr.length>1?20:14)*sc,ty=y+(arr.length>1?4:0);
-   ctx.fillStyle='rgba(4,8,18,.82)';ctx.fillRect(tx,ty-6,tw,12);ctx.fillStyle=ROLEC[ct.r];ctx.fillRect(tx,ty-6,2,12);ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(ct.t,tx+5,ty+.5);ctx.textBaseline='alphabetic';ctx.font='700 10px "IBM Plex Sans",sans-serif'}
+  if(SV||on||cam.z>=1.1){const ct=compTxt(arr),fN=arr[0].fl!=null&&!arr[0].jn?fltOf(arr[0].fl):null;ctx.font='700 9.5px "IBM Plex Sans",sans-serif';const tw=ctx.measureText(ct.t).width+8,tx=x+(arr.length>1?20:14)*sc,ty=y+(arr.length>1?4:0);
+   ctx.fillStyle='rgba(4,8,18,.82)';ctx.fillRect(tx,ty-6,tw,12);ctx.fillStyle=ROLEC[ct.r];ctx.fillRect(tx,ty-6,2,12);ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(ct.t,tx+5,ty+.5);if(fN){ctx.textBaseline='alphabetic';ctx.font='700 11px "IBM Plex Sans",sans-serif';label(tr(fN.n),tx+tw+5,ty+4,'#e8f4ff')}ctx.textBaseline='alphabetic';ctx.font='700 10px "IBM Plex Sans",sans-serif'}
   if(arr.some(s=>s.adm)){ctx.font='700 11px "IBM Plex Sans",sans-serif';ctx.textAlign='center';label('★',x-11*sc,y-9*sc,'#f4c14e');ctx.font='700 10px "IBM Plex Sans",sans-serif'}
   stacks.push({x,y,ids:arr.map(s=>s.id),owner:s0.owner})}
  if(hi&&bloomCtx){if(!SV){for(const S of G.sys){const v=sysSum(S);if(!v.known)continue;const [sx,sy]=w2s(S.x,S.y),bx=sx/4,by=sy/4,br=starPx(S)*2.2;if(bx<-30||by<-30||bx>bloomC.width+30||by>bloomC.height+30)continue;
@@ -7975,7 +8236,7 @@ document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&
  const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-cf],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ptab],[data-ltab],[data-lfilt],[data-doctab],[data-ob],[data-nf],[data-nfx]');if(!t||t.disabled||t.tagName==='INPUT'||t.tagName==='SELECT'||t.closest('.ov'))return;const d=t.dataset;
  if(d.nfx!=null){G.notifs=(G.notifs||[]).filter(n=>n.id!==+d.nfx);playSfx('click');save();renderNotifs();return}
  if(d.nf!=null){const n=(G.notifs||[]).find(x=>x.id===+d.nf);G.notifs=(G.notifs||[]).filter(x=>x.id!==+d.nf);
-  if(n&&n.tg){const g=n.tg;if(g.bat!=null){save();renderNotifs();openBattle(g.bat);return}if(g.p!=null){const pl=P(g.p);if(pl){center(pl);sel={k:'p',id:pl.id};view='sel'}}else if(g.v){view=g.v;if(g.dtab)dipTab=g.dtab}}
+  if(n&&n.tg){const g=n.tg;if(g.bat!=null){save();renderNotifs();openBattle(g.bat);return}if(g.p!=null){const pl=P(g.p);if(pl){center(pl);sel={k:'p',id:pl.id};view='sel'}}else if(g.v){view=g.v;if(g.dtab)dipTab=g.dtab;if(g.flt!=null)fltOpen(g.flt)}}
   playSfx('click');save();render();return}
  if(d.sp!=null){closeCtx();sel={k:'p',id:+d.sp};view='sel';if(t.closest('#outl,.list,.govlist'))center(P(+d.sp));if(t.closest('.sysnav')&&sysV())center(P(+d.sp));if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.ss!=null){sel={k:'s',id:+d.ss};view='sel';const s=selShips()[0];if(s&&t.closest('#outl,.list'))center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
@@ -8028,7 +8289,7 @@ document.addEventListener('keydown',e=>{
  else if(a==='home'){center(home());draw();drawMini()}
  else if(a==='hold'){if(movers().length)act({a:'hold'})}
  else if(a==='opt')openOpts();
- else if(['sci','emp','log','dip','vic','doc','mkt','dsg'].includes(a)){view=view===a?null:a;render()}
+ else if(['sci','emp','log','dip','vic','doc','mkt','flt','dsg'].includes(a)){view=view===a?null:a;render()}
  else if(a[0]==='l'&&a.length===2)pickLens(LENS[+a[1]-1][0])});
 // M: de un sistema a la galaxia y de la galaxia al sistema bajo el ratón, al seleccionado o al último abierto
 function toggleMap(){if(SYSM!=null){leaveSys();return}

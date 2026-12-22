@@ -5,9 +5,9 @@ async function size(b,W,H){const p=await b.newPage({viewport:{width:W,height:H}}
  await p.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/'));await p.evaluate(()=>{newGame(0,{seed:'UI1',rivals:4});save()});await p.reload();await p.click('#tcont');
  const mob=W<=760,st=()=>p.evaluate(()=>{const c=document.querySelector('#cmd'),q=c.getBoundingClientRect(),hit=[...document.querySelectorAll('#al,#br,#rcol>*')].filter(e=>{const z=e.getBoundingClientRect();return z.width&&z.left<q.right&&z.right>q.left&&z.top<q.bottom&&z.bottom>q.top}).map(e=>e.id);return{w:q.width,area:q.width*q.height/innerWidth/innerHeight,hit}});
  console.log(`${W}x${H}`);
- for(const v of ['emp','doc','dip','mkt','log','vic','sci','dsg']){
+ for(const v of ['emp','doc','dip','mkt','flt','log','vic','sci','dsg']){
   if(mob){await p.evaluate(()=>document.querySelector('#cmdx').click());await p.locator(`#res [data-v="${v}"]`).first().evaluate(e=>e.click()).catch(()=>{});continue}
-  await p.click(`#rail [data-nav="${v}"]`);const s=await st();
+  await p.click(`#rail [data-nav="${v}"]`);await p.evaluate(()=>document.querySelector('#cmdb').click());if(!await p.locator('#cmd').isVisible())throw Error(`${v} se cierra al pulsar dentro`);const s=await st();
   if(s.hit.length)throw Error(`${v} tapa ${s.hit}`);if(!['sci','dsg'].includes(v)&&s.w>521)throw Error(`${v} mide ${s.w}`);
  }
  if(!mob){ok(true,'ningún panel tapa la lista, el minimapa, los avisos ni el fin de turno');

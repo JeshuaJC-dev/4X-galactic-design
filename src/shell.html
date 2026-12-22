@@ -296,6 +296,23 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .ol .nm .ctag{margin-left:2px}.ol .nm .ctag+.ctag{margin-left:-2px}
 .rolel{margin:3px 0 0;font-size:12px;display:flex;align-items:center;gap:2px}.dsl{margin:8px 0 0}
 .tplr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--pan2);border:1px solid rgba(36,76,94,.45);border-radius:4px;padding:6px 8px}.tplr.on{border-color:var(--ac)}
+/* gestor de flotas */
+.acts .pri:not(:disabled) .rcost,.acts .pri:not(:disabled) .rcost.bad{color:#04131c}.acts .pri:not(:disabled) .rcost.bad{text-decoration:underline}.acts .pri:not(:disabled) small{opacity:1}
+
+.am{color:#f4c14e}.flts{display:grid;gap:7px}.tile.fcd{padding:0 10px 10px}.tile.fcd.on{border-color:var(--ac)}.tile.fcd.mt{border-style:dashed}
+.fcd .fh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:9px 0 4px;min-height:0;text-align:left;box-shadow:none;clip-path:none}
+.fcd .fn{min-width:0}.fcd .fn b{font:600 15px Oxanium,sans-serif}.fcd .fst{display:flex;flex-wrap:wrap;gap:1px 10px;margin:1px 0 0}.fcd .fst .ac{color:var(--ac)}
+.fcd .fc{font:600 20px Oxanium,sans-serif;flex:none}.fcd .fc i,.fsh em i{font-style:normal;font-size:.75em;color:#f4c14e}
+.fsh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:2px 0 6px}.fsh>span{display:flex;align-items:center;gap:5px}.fsh>.no{opacity:.6}.fsh em{font:600 14px Oxanium,sans-serif;font-style:normal}
+.fbar{display:flex;gap:16px;font-size:12.5px;color:var(--dim)}.fcd .acts{margin-top:8px}.fcd .acts button,.fcd .acts select{min-height:32px;padding:0 11px;font-size:13px}.fcd .acts select{background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:4px;max-width:170px}
+.ftabs{margin-top:10px;padding-top:10px;border-top:1px solid rgba(43,117,152,.35)}.ftabs button{min-height:32px}
+.frow{display:flex;align-items:center;gap:9px;padding:4px 0;border-bottom:1px solid rgba(43,117,152,.2)}.fk{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fnum{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}.fnum small{display:inline;color:var(--ac)}
+.stp{display:flex;gap:4px}.stp button{width:34px;min-height:32px;padding:0;font-size:17px}
+.fadd{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.fadd button{min-height:30px;padding:0 10px;font-size:12.5px}.fadd small{display:inline}
+.fauto{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:13px;cursor:pointer}.fauto input{width:17px;height:17px;accent-color:var(--ac)}
+.ffoot{border-top:1px solid rgba(43,117,152,.35);padding-top:9px}
+.fln{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;padding:7px 9px;border:1px solid rgba(43,117,152,.45);border-left:3px solid var(--ac);background:rgba(11,28,45,.6)}.fln>span{display:flex;align-items:center;gap:7px;margin-right:auto}.fln .i{width:16px;height:16px}.fln small{color:var(--dim)}.fln button{min-height:30px;padding:0 10px;font-size:12.5px}
+.ol .fnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .tplr .nm{display:flex;align-items:center;gap:8px;min-width:0}.tplr .nm>span{display:grid;gap:1px;min-width:0}.tplr small{color:var(--dim);font-size:11.5px}.tplr .btns{display:flex;gap:4px;flex:none}.tplr .btns button{min-height:30px;padding:0 8px}
 .dslot{display:grid;gap:3px;margin:0 0 7px}.dslot small{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}.dslot select,.dslot input{width:100%;min-height:34px;background:var(--pan2);color:var(--tx);border:1px solid rgba(36,76,94,.7);border-radius:4px;padding:0 8px;font:inherit;font-size:13.5px}
 .dslot option:disabled{color:#667}.dsd{font-size:11.5px;color:var(--dim)}.dsged h3{margin-top:12px}
@@ -539,7 +556,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .fdm>span{display:inline-flex;align-items:center;gap:5px}.fdl+h4,.fdo+h4,.note+h4{margin:10px 0 6px}
 .fdh{display:flex;gap:10px;align-items:center}.fdh .pol-emb{width:36px;height:36px}.fdh b{display:block;color:var(--pc)}.fdh small,.fdm small{color:var(--dim)}.fdm{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13px}.fdin{margin:6px 0 0}.fdin button{padding:2px 8px;border-color:var(--pc);color:var(--pc)}.cbs .fdw{grid-column:1/-1;margin:0}
 /* panel compacto: todo en una columna */
-@container (max-width:640px){#cmdb{padding:14px 16px 20px}.cmd2,.cmd2w,.cmd3,.tplg,.science-branches,.science-catalog,.pol-grid,.pol-modes,.pol-auths,.pol-axes,.pol-pair{grid-template-columns:minmax(0,1fr)}.pol-vs{display:none}.govc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.govc .gctl{grid-column:1/-1}.pol-card{padding:11px}.rgt{grid-template-columns:46px minmax(0,1fr)}.rgb{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}#cmdb[data-v=doc] .cmd2{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd2w{gap:4px}.cmd2w>div>h3:first-child{margin-top:12px!important}}
+@container (max-width:640px){#cmdb{padding:14px 16px 20px}.cmd2,.cmd2w,.cmd3,.tplg,.science-branches,.science-catalog,.pol-grid,.pol-modes,.pol-auths,.pol-axes,.pol-pair{grid-template-columns:minmax(0,1fr)}.pol-vs{display:none}.govc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.govc .gctl{grid-column:1/-1}.pol-card{padding:11px}.rgt{grid-template-columns:46px minmax(0,1fr)}.rgb{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}#cmdb[data-view=doc] .cmd2{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd2w{gap:4px}.cmd2w>div>h3:first-child{margin-top:12px!important}}
 </style></head><body>
 <header id="top">
  <h1><button id="tcrest" data-nav="emp" title="Tu imperio (tecla I)" aria-label="Imperio"></button><span>Imperios del Vacío</span></h1>

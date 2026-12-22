@@ -464,7 +464,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   plate(lt,x,y+r+15,lc,o>=0?col(o):null,isSel||isHov);if(lens==='res'&&!gas)resRow(x,y+r+36,[['ore',p.dOre]])}
  // fleets as stacks
  stacks=[];lastPos.clear();const gk=glideK(),gm=new Map(),staDraw=[];
- for(const s of G.ships){if(!visS.has(s.id))continue;if(SV&&!inSysV(s,gk))continue;if(isSta(s)){if(SV)staDraw.push(s);continue}const sy=shSys(s),anc=!SV&&sy!=null?'S'+sy:SV&&s.at!=null?'p'+s.at:null;const key=(anc||Math.round(s.x)+','+Math.round(s.y))+'|'+s.owner+'|'+(s.grp||0);if(!gm.has(key)){const g=[];g.anc=anc;gm.set(key,g)}gm.get(key).push(s)}
+ for(const s of G.ships){if(!visS.has(s.id))continue;if(SV&&!inSysV(s,gk))continue;if(isSta(s)){if(SV)staDraw.push(s);continue}const sy=shSys(s),anc=!SV&&sy!=null?'S'+sy:SV&&s.at!=null?'p'+s.at:null;const key=(anc||Math.round(s.x)+','+Math.round(s.y))+'|'+s.owner+'|'+(s.fl!=null&&!s.jn?'f'+s.fl:s.grp||0);if(!gm.has(key)){const g=[];g.anc=anc;gm.set(key,g)}gm.get(key).push(s)}
  const oi={},on_={},fo={},sc=Math.min(1.15,Math.max(.62,.45+cam.z*.45));for(const arr of gm.values())if(arr.anc)on_[arr.anc]=(on_[arr.anc]|0)+1;ctx.font='700 10px "IBM Plex Sans",sans-serif';
  // estaciones: hexágono abajo a la izquierda del planeta, con un punto por nivel
  for(const s of staDraw){const p=P(s.at),[px,py]=w2s(p.x,p.y),rr=pr(p)+9*sc,x=px-rr*.75,y=py+rr*.75,c_=col(s.owner);
@@ -496,8 +496,8 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   ctx.restore();
   if(arr.length>1){const bx=x+11*sc,by=y-10*sc;ctx.fillStyle='#04060e';ctx.beginPath();ctx.arc(bx,by,7.5,0,7);ctx.fill();ctx.strokeStyle=col(s0.owner);ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(arr.length,bx,by+.5);ctx.textBaseline='alphabetic'}
   // etiqueta de clase bajo la flota: qué naves son y si son de guerra, tropas o civiles
-  if(SV||on||cam.z>=1.1){const ct=compTxt(arr);ctx.font='700 9.5px "IBM Plex Sans",sans-serif';const tw=ctx.measureText(ct.t).width+8,tx=x+(arr.length>1?20:14)*sc,ty=y+(arr.length>1?4:0);
-   ctx.fillStyle='rgba(4,8,18,.82)';ctx.fillRect(tx,ty-6,tw,12);ctx.fillStyle=ROLEC[ct.r];ctx.fillRect(tx,ty-6,2,12);ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(ct.t,tx+5,ty+.5);ctx.textBaseline='alphabetic';ctx.font='700 10px "IBM Plex Sans",sans-serif'}
+  if(SV||on||cam.z>=1.1){const ct=compTxt(arr),fN=arr[0].fl!=null&&!arr[0].jn?fltOf(arr[0].fl):null;ctx.font='700 9.5px "IBM Plex Sans",sans-serif';const tw=ctx.measureText(ct.t).width+8,tx=x+(arr.length>1?20:14)*sc,ty=y+(arr.length>1?4:0);
+   ctx.fillStyle='rgba(4,8,18,.82)';ctx.fillRect(tx,ty-6,tw,12);ctx.fillStyle=ROLEC[ct.r];ctx.fillRect(tx,ty-6,2,12);ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(ct.t,tx+5,ty+.5);if(fN){ctx.textBaseline='alphabetic';ctx.font='700 11px "IBM Plex Sans",sans-serif';label(tr(fN.n),tx+tw+5,ty+4,'#e8f4ff')}ctx.textBaseline='alphabetic';ctx.font='700 10px "IBM Plex Sans",sans-serif'}
   if(arr.some(s=>s.adm)){ctx.font='700 11px "IBM Plex Sans",sans-serif';ctx.textAlign='center';label('★',x-11*sc,y-9*sc,'#f4c14e');ctx.font='700 10px "IBM Plex Sans",sans-serif'}
   stacks.push({x,y,ids:arr.map(s=>s.id),owner:s0.owner})}
  if(hi&&bloomCtx){if(!SV){for(const S of G.sys){const v=sysSum(S);if(!v.known)continue;const [sx,sy]=w2s(S.x,S.y),bx=sx/4,by=sy/4,br=starPx(S)*2.2;if(bx<-30||by<-30||bx>bloomC.width+30||by>bloomC.height+30)continue;

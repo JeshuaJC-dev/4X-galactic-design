@@ -1803,6 +1803,70 @@ ataque {0} · Cinética/Escudos|attack {0} · Kinetic/Shields|ataque {0} · Cin�
 ataque {0} · Cinética/Blindaje|attack {0} · Kinetic/Armor|ataque {0} · Cinética/Blindagem|attaque {0} · Cinétique/Blindage|Angriff {0} · Kinetik/Panzerung
 ataque {0} · Cinética/Punto de defensa|attack {0} · Kinetic/Point defense|ataque {0} · Cinética/Defesa de ponto|attaque {0} · Cinétique/Défense rapprochée|Angriff {0} · Kinetik/Punktverteidigung
 ataque {0}|attack {0}|ataque {0}|attaque {0}|Angriff {0}
+Flotas|Fleets|Frotas|Flottes|Flotten
+Flotas ({0})|Fleets ({0})|Frotas ({0})|Flottes ({0})|Flotten ({0})
+Gestor de flotas|Fleet manager|Gestor de frotas|Gestion des flottes|Flottenverwaltung
+Gestor de flotas (tecla {0})|Fleet manager (key {0})|Gestor de frotas (tecla {0})|Gestion des flottes (touche {0})|Flottenverwaltung (Taste {0})
+{0}.ª Flota|Fleet {0}|{0}.ª Frota|{0}e flotte|{0}. Flotte
++ Nueva flota|+ New fleet|+ Nova frota|+ Nouvelle flotte|+ Neue Flotte
+Capacidad naval|Naval capacity|Capacidade naval|Capacité navale|Flottenkapazität
+Mantenimiento|Upkeep|Manutenção|Entretien|Unterhalt
+Solo pagan las naves que superan la capacidad naval, y las estaciones|Only ships above naval capacity, and stations, cost upkeep|Só pagam as naves acima da capacidade naval e as estações|Seuls les vaisseaux au-delà de la capacité navale, et les stations, coûtent|Nur Schiffe über der Flottenkapazität und Stationen kosten Unterhalt
+Agrupa tus naves de guerra en flotas con nombre: se mueven juntas, puedes decidir qué naves debe tener cada una y reponer las bajas con un clic.|Group your warships into named fleets: they move together, you decide which ships each one should have, and you replace losses with one click.|Agrupa as tuas naves de guerra em frotas com nome: movem-se juntas, decides que naves deve ter cada uma e repões as baixas com um clique.|Regroupe tes vaisseaux de guerre en flottes nommées : elles se déplacent ensemble, tu choisis leur composition et remplaces les pertes d’un clic.|Fasse deine Kriegsschiffe zu benannten Flotten zusammen: Sie bewegen sich gemeinsam, du legst ihre Zusammensetzung fest und ersetzt Verluste mit einem Klick.
+Naves sin flota|Ships without a fleet|Naves sem frota|Vaisseaux sans flotte|Schiffe ohne Flotte
+Crear flota|Create fleet|Criar frota|Créer une flotte|Flotte bilden
+Crear flota con {0} naves|Create fleet with {0} ships|Criar frota com {0} naves|Créer une flotte de {0} vaisseaux|Flotte mit {0} Schiffen bilden
+Añadir a…|Add to…|Juntar a…|Ajouter à…|Hinzufügen zu …
+Añadir a una flota|Add to a fleet|Juntar a uma frota|Ajouter à une flotte|Zu einer Flotte hinzufügen
+Añadir uno|Add one|Adicionar um|Ajouter un|Eins hinzufügen
+Quitar uno|Remove one|Retirar um|Retirer un|Eins entfernen
+Sin naves|No ships|Sem naves|Aucun vaisseau|Keine Schiffe
+En el espacio|In space|No espaço|Dans l’espace|Im All
+{0} de camino|{0} on the way|{0} a caminho|{0} en route|{0} unterwegs
+{0} en astilleros|{0} in shipyards|{0} em estaleiros|{0} en chantier|{0} in Werften
+{0} lejos|{0} far away|{0} longe|{0} au loin|{0} entfernt
+refuerzo automático|automatic reinforcement|reforço automático|renfort automatique|automatische Verstärkung
+Naves que tiene y naves que quieres|Ships it has and ships you want|Naves que tem e naves que queres|Vaisseaux présents et vaisseaux voulus|Vorhandene und gewünschte Schiffe
+Elige abajo qué naves quieres en esta flota.|Choose below which ships you want in this fleet.|Escolhe abaixo que naves queres nesta frota.|Choisis ci-dessous les vaisseaux de cette flotte.|Wähle unten, welche Schiffe diese Flotte haben soll.
+Casco medio de la flota|Average fleet hull|Casco médio da frota|Coque moyenne de la flotte|Durchschnittliche Hülle der Flotte
+Seleccionar|Select|Selecionar|Sélectionner|Auswählen
+Reforzar +{0}|Reinforce +{0}|Reforçar +{0}|Renforcer +{0}|Verstärken +{0}
+Reforzar todas +{0}|Reinforce all +{0}|Reforçar todas +{0}|Tout renforcer +{0}|Alle verstärken +{0}
+Reparar en {0}|Repair at {0}|Reparar em {0}|Réparer à {0}|Reparieren bei {0}
+Reagrupar|Regroup|Reagrupar|Regrouper|Sammeln
+Astilleros llenos o sin el diseño: no se puede encargar lo que falta.|Shipyards full or missing the design: the missing ships cannot be ordered.|Estaleiros cheios ou sem o desenho: não se pode encomendar o que falta.|Chantiers pleins ou plan indisponible : impossible de commander ce qui manque.|Werften voll oder Entwurf fehlt: Fehlende Schiffe können nicht bestellt werden.
+Necesitas un astillero para reforzar la flota.|You need a shipyard to reinforce the fleet.|Precisas de um estaleiro para reforçar a frota.|Il faut un chantier naval pour renforcer la flotte.|Du brauchst eine Werft, um die Flotte zu verstärken.
+Dividir|Split|Dividir|Diviser|Teilen
+Unir|Merge|Unir|Fusionner|Vereinen
+Decide cuántas naves de cada clase quieres. Al reforzar, los astilleros construyen las que falten y se reúnen solas con la flota.|Decide how many ships of each class you want. When you reinforce, shipyards build the missing ones and they join the fleet on their own.|Decide quantas naves de cada classe queres. Ao reforçar, os estaleiros constroem as que faltam e elas juntam-se sozinhas à frota.|Décide combien de vaisseaux de chaque classe tu veux. En renforçant, les chantiers construisent ceux qui manquent et ils rejoignent seuls la flotte.|Lege fest, wie viele Schiffe jeder Klasse du willst. Beim Verstärken bauen die Werften die fehlenden, die sich selbst der Flotte anschließen.
+Reforzar sola cada turno, si hay dinero|Reinforce automatically each turn, if there is money|Reforçar sozinha a cada turno, se houver dinheiro|Renforcer seule à chaque tour, s’il y a de l’argent|Jede Runde selbst verstärken, wenn Geld da ist
+Elige las naves que se separan. Formarán una flota nueva en el mismo sitio.|Choose the ships that split off. They will form a new fleet in the same place.|Escolhe as naves que se separam. Formarão uma frota nova no mesmo lugar.|Choisis les vaisseaux qui se séparent. Ils formeront une nouvelle flotte au même endroit.|Wähle die Schiffe, die sich trennen. Sie bilden am selben Ort eine neue Flotte.
+La otra flota viaja hasta esta y las dos quedan como una sola.|The other fleet travels to this one and both become one.|A outra frota viaja até esta e as duas ficam numa só.|L’autre flotte rejoint celle-ci et les deux n’en font plus qu’une.|Die andere Flotte reist hierher und beide werden zu einer.
+Cambiar nombre|Rename|Mudar nome|Renommer|Umbenennen
+Cancelar encargos|Cancel orders|Cancelar encomendas|Annuler les commandes|Aufträge abbrechen
+Disolver|Disband|Dissolver|Dissoudre|Auflösen
+Las naves siguen siendo tuyas, pero sin flota|You keep the ships, but without a fleet|As naves continuam tuas, mas sem frota|Tu gardes les vaisseaux, mais sans flotte|Die Schiffe bleiben dein, aber ohne Flotte
+Nuevo nombre de la flota:|New fleet name:|Novo nome da frota:|Nouveau nom de la flotte :|Neuer Flottenname:
+de camino a reunirse|on the way to join|a caminho para se juntar|en route pour rejoindre|unterwegs zur Flotte
+Gestionar|Manage|Gerir|Gérer|Verwalten
+Sacar de la flota|Remove from fleet|Retirar da frota|Retirer de la flotte|Aus der Flotte nehmen
+Naves de varias flotas|Ships from several fleets|Naves de várias frotas|Vaisseaux de plusieurs flottes|Schiffe aus mehreren Flotten
+Sin flota asignada|No fleet assigned|Sem frota atribuída|Aucune flotte assignée|Keiner Flotte zugeteilt
+Juntar grupos ({0})|Join groups ({0})|Juntar grupos ({0})|Réunir les groupes ({0})|Gruppen vereinen ({0})
+Junta en un solo grupo del mapa tus naves en órbita que no tienen flota|Joins your orbiting ships without a fleet into one map group|Junta num só grupo do mapa as tuas naves em órbita sem frota|Réunit en un seul groupe tes vaisseaux en orbite sans flotte|Fasst deine Schiffe im Orbit ohne Flotte zu einer Kartengruppe zusammen
+{0}: flota destruida.|{0}: fleet destroyed.|{0}: frota destruída.|{0} : flotte détruite.|{0}: Flotte zerstört.
+Flota destruida|Fleet destroyed|Frota destruída|Flotte détruite|Flotte zerstört
+{0}: {1} nave perdida.|{0}: {1} ship lost.|{0}: {1} nave perdida.|{0} : {1} vaisseau perdu.|{0}: {1} Schiff verloren.
+{0}: {1} naves perdidas.|{0}: {1} ships lost.|{0}: {1} naves perdidas.|{0} : {1} vaisseaux perdus.|{0}: {1} Schiffe verloren.
+1 nave perdida|1 ship lost|1 nave perdida|1 vaisseau perdu|1 Schiff verloren
+Refuerzos encargados: {0} nave.|Reinforcements ordered: {0} ship.|Reforços encomendados: {0} nave.|Renforts commandés : {0} vaisseau.|Verstärkung bestellt: {0} Schiff.
+Refuerzos encargados: {0} naves.|Reinforcements ordered: {0} ships.|Reforços encomendados: {0} naves.|Renforts commandés : {0} vaisseaux.|Verstärkung bestellt: {0} Schiffe.
+Refuerzos encargados: {0} naves para {1} flotas.|Reinforcements ordered: {0} ships for {1} fleets.|Reforços encomendados: {0} naves para {1} frotas.|Renforts commandés : {0} vaisseaux pour {1} flottes.|Verstärkung bestellt: {0} Schiffe für {1} Flotten.
+Ciencia y doctrina táctica (tecla {0})|Science and tactical doctrine (key {0})|Ciência e doutrina tática (tecla {0})|Science et doctrine tactique (touche {0})|Wissenschaft und taktische Doktrin (Taste {0})
+Diplomacia y Consejo Galáctico (tecla {0})|Diplomacy and Galactic Council (key {0})|Diplomacia e Conselho Galáctico (tecla {0})|Diplomatie et Conseil galactique (touche {0})|Diplomatie und Galaktischer Rat (Taste {0})
+Diseñador de naves: plantillas de naves de guerra (tecla {0})|Ship designer: warship templates (key {0})|Desenhador de naves: modelos de naves de guerra (tecla {0})|Concepteur de vaisseaux : modèles de vaisseaux de guerre (touche {0})|Schiffsdesigner: Vorlagen für Kriegsschiffe (Taste {0})
+Diario de situaciones y registro (tecla {0})|Situation log and record (key {0})|Diário de situações e registo (tecla {0})|Journal des situations et registre (touche {0})|Lagebericht und Protokoll (Taste {0})
+Buscador galáctico (Ctrl+F)|Galactic search (Ctrl+F)|Pesquisa galáctica (Ctrl+F)|Recherche galactique (Ctrl+F)|Galaktische Suche (Strg+F)
 {0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}`;
 const TRD={},TRP={};
 for(const l of Object.keys(LANGS))if(l!=='es'){TRD[l]=new Map();TRP[l]=[]}

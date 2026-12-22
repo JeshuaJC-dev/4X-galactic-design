@@ -25,7 +25,7 @@ jobs:
       - name: Probar mecánicas y navegador
         working-directory: tests
         run: |
-          $tests = @('victorias.js','vasallos.js','invasion.js','plantillas.js','guardados.js','cache.js','ciencia.js','ciencia-ui.js','gobierno.js','gobierno-ui.js')
+          $tests = @('victorias.js','vasallos.js','invasion.js','plantillas.js','guardados.js','cache.js','ciencia.js','ciencia-ui.js','gobierno.js','gobierno-ui.js','flotas.js','flotas-ui.js')
           foreach ($test in $tests) {
             node $test
             if ($LASTEXITCODE -ne 0) { throw "Falló $test" }

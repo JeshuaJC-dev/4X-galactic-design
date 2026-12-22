@@ -419,7 +419,7 @@ document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&
  const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-cf],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ptab],[data-ltab],[data-lfilt],[data-doctab],[data-ob],[data-nf],[data-nfx]');if(!t||t.disabled||t.tagName==='INPUT'||t.tagName==='SELECT'||t.closest('.ov'))return;const d=t.dataset;
  if(d.nfx!=null){G.notifs=(G.notifs||[]).filter(n=>n.id!==+d.nfx);playSfx('click');save();renderNotifs();return}
  if(d.nf!=null){const n=(G.notifs||[]).find(x=>x.id===+d.nf);G.notifs=(G.notifs||[]).filter(x=>x.id!==+d.nf);
-  if(n&&n.tg){const g=n.tg;if(g.bat!=null){save();renderNotifs();openBattle(g.bat);return}if(g.p!=null){const pl=P(g.p);if(pl){center(pl);sel={k:'p',id:pl.id};view='sel'}}else if(g.v){view=g.v;if(g.dtab)dipTab=g.dtab}}
+  if(n&&n.tg){const g=n.tg;if(g.bat!=null){save();renderNotifs();openBattle(g.bat);return}if(g.p!=null){const pl=P(g.p);if(pl){center(pl);sel={k:'p',id:pl.id};view='sel'}}else if(g.v){view=g.v;if(g.dtab)dipTab=g.dtab;if(g.flt!=null)fltOpen(g.flt)}}
   playSfx('click');save();render();return}
  if(d.sp!=null){closeCtx();sel={k:'p',id:+d.sp};view='sel';if(t.closest('#outl,.list,.govlist'))center(P(+d.sp));if(t.closest('.sysnav')&&sysV())center(P(+d.sp));if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.ss!=null){sel={k:'s',id:+d.ss};view='sel';const s=selShips()[0];if(s&&t.closest('#outl,.list'))center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
@@ -472,7 +472,7 @@ document.addEventListener('keydown',e=>{
  else if(a==='home'){center(home());draw();drawMini()}
  else if(a==='hold'){if(movers().length)act({a:'hold'})}
  else if(a==='opt')openOpts();
- else if(['sci','emp','log','dip','vic','doc','mkt','dsg'].includes(a)){view=view===a?null:a;render()}
+ else if(['sci','emp','log','dip','vic','doc','mkt','flt','dsg'].includes(a)){view=view===a?null:a;render()}
  else if(a[0]==='l'&&a.length===2)pickLens(LENS[+a[1]-1][0])});
 // M: de un sistema a la galaxia y de la galaxia al sistema bajo el ratón, al seleccionado o al último abierto
 function toggleMap(){if(SYSM!=null){leaveSys();return}

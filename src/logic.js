@@ -616,15 +616,19 @@ function dsgCost(ds){const c={cr:0,ore:0,cry:0};if(!ds||!HULLS[ds.h])return c;co
  for(const x of [...(ds.w||[]),...(ds.d||[]),...(ds.a||[])]){const cc=x&&COMP[x]&&COMP[x].c;if(cc){c.cr+=(cc.cr||0)*k;c.ore+=(cc.ore||0)*k;c.cry+=(cc.cry||0)*k}}return c}
 const dsgReqOk=(o,ds)=>!ds||[...(ds.w||[]),...(ds.d||[]),...(ds.a||[])].every(k=>!k||compOk(o,k));
 // clave de construcción: 'cru' (estándar) o 'cru@3' (plantilla 3)
-const kType=k=>String(k).split('@')[0];
-const kTpl=(o,k)=>{const i=String(k).split('@')[1];return i==null?null:tplOf(o,i)};
+// en la cola puede llevar al final la flota que la encargó: 'cru@3#5' (ver flotas.js)
+const kBase=k=>String(k).split('#')[0],kFlt=k=>{const i=String(k).split('#')[1];return i==null?null:+i};
+const kType=k=>String(k).split(/[@#]/)[0];
+const kTid=k=>kBase(k).split('@')[1];
+const kTpl=(o,k)=>{const i=kTid(k);return i==null?null:tplOf(o,i)};
 const kName=(o,k)=>{const t=kTpl(o,k);return t?t.n:T[kType(k)].n};
 function saveTpl(o,t){const f=G.f[o];if(!f.tpls)f.tpls=[];const H=HULLS[t.h];if(!H)return null;
  const fit=(arr,n,s,def)=>Array.from({length:n},(_,i)=>{const k=arr&&arr[i];return k&&COMP[k]&&COMP[k].s===s?k:def});
  const lo=loadoutOf(o),c={n:String(t.n||T[t.h].n).trim().slice(0,28)||T[t.h].n,h:t.h,w:fit(t.w,H.w,'w',lo.w),d:fit(t.d,H.d,'d',lo.d),a:fit(t.a,H.a,'a',null)};
  if(t.id!=null){const ex=f.tpls.find(x=>x.id===t.id);if(ex){Object.assign(ex,c);return ex}}
  if(f.tpls.length>=DSG_MAX)return null;f.tplN=(f.tplN||0)+1;const nt=Object.assign({id:f.tplN},c);f.tpls.push(nt);return nt}
-function delTpl(o,id){const f=G.f[o];if(!f.tpls)return;f.tpls=f.tpls.filter(t=>t.id!==id);for(const p of G.planets)if(p.owner===o&&p.queue)p.queue=p.queue.filter(k=>String(k).split('@')[1]!=String(id));for(const p of G.planets)if(p.owner===o&&p.lastShip&&String(p.lastShip).split('@')[1]==String(id))p.lastShip=kType(p.lastShip)}
+function delTpl(o,id){const f=G.f[o];if(!f.tpls)return;f.tpls=f.tpls.filter(t=>t.id!==id);for(const p of G.planets)if(p.owner===o&&p.queue)p.queue=p.queue.filter(k=>kTid(k)!=String(id));for(const p of G.planets)if(p.owner===o&&p.lastShip&&String(p.lastShip).split('@')[1]==String(id))p.lastShip=kType(p.lastShip);
+ if(o===0)for(const x of G.flts||[])for(const k of Object.keys(x.want))if(kTid(k)==String(id)){const b=kType(k);x.want[b]=(x.want[b]||0)+x.want[k];delete x.want[k]}}
 const dsSame=(a,b)=>JSON.stringify([a.h,a.w,a.d,a.a])===JSON.stringify([b.h,b.w,b.d,b.a]);
 // la nave usa un diseño antiguo de una plantilla que has cambiado
 function dsOld(s){if(!s.ds||s.ds.tid==null)return false;const t=tplOf(s.owner,s.ds.tid);return !!t&&!dsSame(t,s.ds)}
@@ -1253,8 +1257,8 @@ function setCargo(s,p,k,to){if(p.owner!==s.owner||isGas(p))return 0;const cur=s.
  if(to>cur)return take(s,p,k,to-cur);const g=Math.min(cur,cur-to);if(k==='pop')landPop(s,p,g);else{s.cargo[k]-=g;p[k]+=g}return -g}
 const canAfford=(p,c)=>G.f[p.owner].cr>=c.cr&&(p.ore>=c.ore||oreAvail(p)>=c.ore)&&(G.f[p.owner].cry||0)>=(c.cry||0)&&(G.f[p.owner].gas||0)>=(c.gas||0)&&(G.f[p.owner].mo||0)>=(c.mo||0);
 function buildStr(p,k,n){const c=strCost(p.owner,k),f=G.f[p.owner];let d=0;for(let i=0;i<n;i++){const lim=k==='def'?capDef(p):cap(p),cur=k==='def'?Math.ceil(p.def):p[k];if(cur>=lim||!canAfford(p,c))break;f.cr-=c.cr;spendOre(p,c.ore);p[k]++;d++}return d}
-function buildShip(p,key){const c=shipCost(p,key);if(!canBuildHere(p)||!unl(p.owner,key)||!canAfford(p,c))return null;G.f[p.owner].cr-=c.cr;spendOre(p,c.ore);if(c.cry)G.f[p.owner].cry-=c.cry;if(c.gas)G.f[p.owner].gas-=c.gas;if(c.mo)G.f[p.owner].mo-=c.mo;p.built=(p.built|0)+1;const tp=kTpl(p.owner,key);p.lastShip=tp?key:kType(key);return addShip(p.owner,kType(key),p,snapDs(tp))}
-function queueShip(p,type){if(!p.yard||!unl(p.owner,type))return false;if(!p.queue)p.queue=[];if(p.queue.length>=8)return false;p.queue.push(type);p.lastShip=kTpl(p.owner,type)?type:kType(type);return true}
+function buildShip(p,key){const c=shipCost(p,key);if(!canBuildHere(p)||!unl(p.owner,key)||!canAfford(p,c))return null;G.f[p.owner].cr-=c.cr;spendOre(p,c.ore);if(c.cry)G.f[p.owner].cry-=c.cry;if(c.gas)G.f[p.owner].gas-=c.gas;if(c.mo)G.f[p.owner].mo-=c.mo;p.built=(p.built|0)+1;const tp=kTpl(p.owner,key);p.lastShip=tp?kBase(key):kType(key);const s=addShip(p.owner,kType(key),p,snapDs(tp)),fl=kFlt(key);if(fl!=null&&p.owner===0&&(G.flts||[]).some(f=>f.id===fl)){s.fl=fl;s.jn=true}return s}
+function queueShip(p,type){if(!p.yard||!unl(p.owner,type))return false;if(!p.queue)p.queue=[];if(p.queue.length>=8)return false;p.queue.push(type);p.lastShip=kTpl(p.owner,type)?kBase(type):kType(type);return true}
 function autoExplore(s,taken){
  if(!s.auto||s.owner!==0||s.dest!=null)return false;
  const busy=taken||new Set(G.ships.filter(q=>q.owner===0&&q.id!==s.id&&q.auto&&(q.goal!=null||q.dest!=null)).map(q=>q.goal??q.dest));
@@ -1806,6 +1810,7 @@ function endTurn(){
  for(const s of G.ships)if(s.owner===0&&s.route)stepFreighter(s);
  for(const s of G.ships)if(s.type==='car'&&s.auto)autoFreighter(s);
  if(!isTuto())for(let i=1;i<G.f.length;i++)if(G.f[i].alive)ai(i);
+ if(typeof fltPre==='function')fltPre();
  move();
  for(const s of G.ships)if(s.owner===0&&s.auto&&s.type==='col')autoColonize(s);
  for(const s of G.ships)if(s.owner===0&&s.route)stepFreighter(s);
@@ -1822,6 +1827,7 @@ function endTurn(){
   if(f.id===0)log(`No tienes créditos para pagar el mantenimiento de la flota (${Math.round(u)} cr): tus naves se deterioran.`,'r')}
  for(const p of G.planets)if(p.owner===0&&p.yard&&p.queue&&p.queue.length){
   while(canBuildHere(p)&&p.queue.length){const nt=p.queue[0];if(!unl(0,nt)||!canAfford(p,shipCost(p,nt)))break;p.queue.shift();const sh=buildShip(p,nt);if(sh)log(`${sh.name} sale del astillero de ${p.name} (cola).`,'g',p.id)}}
+ if(typeof fltPost==='function')fltPost();
  if(!isTuto()){inc+=stepAutoMarket(0);stepGovernors()}
  inc+=stepGovernment();
  stepRaces();

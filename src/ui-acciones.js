@@ -47,6 +47,7 @@ function closeCtx(){const c=$('#ctx');if(c)c.hidden=true}
 
 /* ---------- actions ---------- */
 function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length===1?mv[0]:null;
+ if(String(d.a).startsWith('flt')&&fltAct(d,mv)){save();render();return}
  switch(d.a){
   case 'entersys':openSys(+d.id);return;
   case 'galaxy':leaveSys();return;
@@ -135,7 +136,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'autoexp':if(s&&s.type==='exp'){s.auto=!s.auto;if(s.auto){s.hold=false;if(s.at!=null){s.dest=null;s.cap=null}autoExplore(s)}}break;
   case 'autocol':if(s&&s.type==='col'){s.auto=!s.auto;if(s.auto){s.hold=false;if(s.at!=null){s.dest=null;s.cap=null}autoColonize(s)}}break;
   case 'autocar':if(s&&s.type==='car'){s.auto=!s.auto;if(s.auto){s.route=null;s.hold=false;if(s.at!=null){s.dest=null;s.cap=null}autoFreighter(s)}}break;
-  case 'mergeorb':{const g=G.gid=(G.gid||0)+1,ss=G.ships.filter(x=>x.at===+d.id&&x.owner===0&&!isSta(x));for(const x of ss)x.grp=g;if(ss.length)sel={k:'g',ids:ss.map(x=>x.id)};view='sel';playSfx('click');break}
+  case 'mergeorb':{const g=G.gid=(G.gid||0)+1,ss=G.ships.filter(x=>x.at===+d.id&&x.owner===0&&!isSta(x)&&x.fl==null);for(const x of ss)x.grp=g;if(ss.length)sel={k:'g',ids:ss.map(x=>x.id)};view='sel';playSfx('click');break}
   case 'selall':{const ids=G.ships.filter(x=>x.at===+d.id&&x.owner===0).map(x=>x.id);if(ids.length)sel=ids.length===1?{k:'s',id:ids[0]}:{k:'g',ids};view='sel';break}
   case 'war':{const ids=mv.filter(x=>T[x.type].atk>0).map(x=>x.id);if(ids.length)sel=ids.length===1?{k:'s',id:ids[0]}:{k:'g',ids};break}
   case 'lp':if(s&&s.at!=null)take(s,P(s.at),'pop',+d.n);break;
