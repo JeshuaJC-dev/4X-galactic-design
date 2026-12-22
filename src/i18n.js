@@ -267,10 +267,29 @@ Estrategia espacial por turnos|Turn-based space strategy|Estratégia espacial po
 Coloniza mundos lejanos, investiga, negocia con imperios extraños y conquista una galaxia que no espera a nadie.|Colonize distant worlds, research, negotiate with strange empires and conquer a galaxy that waits for no one.|Colonize mundos distantes, investigue, negocie com impérios estranhos e conquiste uma galáxia que não espera por ninguém.|Colonisez des mondes lointains, recherchez, négociez avec des empires étranges et conquérez une galaxie qui n’attend personne.|Besiedle ferne Welten, forsche, verhandle mit fremden Imperien und erobere eine Galaxis, die auf niemanden wartet.
 Continuar|Continue|Continuar|Continuer|Fortsetzen
 Nueva partida|New game|Novo jogo|Nouvelle partie|Neues Spiel
+Nave exploradora «Candil»|Scout ship “Lantern”|Nave exploradora «Candeia»|Vaisseau éclaireur « Lanterne »|Erkundungsschiff „Laterne“
+Transmisión desde la ruina precursora|Transmission from the precursor ruin|Transmissão da ruína precursora|Transmission depuis la ruine des précurseurs|Übertragung aus der Ruine der Vorläufer
+Apunta el foco: los símbolos responden a la luz.|Aim the spotlight: the symbols respond to light.|Aponta o foco: os símbolos respondem à luz.|Pointez le projecteur : les symboles réagissent à la lumière.|Richte den Scheinwerfer aus: Die Symbole reagieren auf Licht.
+Once días bajando. El sondeo sigue sin encontrar el fondo.|Eleven days descending. The probe still has not found the bottom.|Onze dias a descer. A sonda ainda não encontrou o fundo.|Onze jours de descente. La sonde n’a toujours pas trouvé le fond.|Seit elf Tagen im Abstieg. Die Sonde hat den Grund noch immer nicht gefunden.
+Esa luna mide 1.700 kilómetros. La están usando de cantera.|That moon is 1,700 kilometers across. They are using it as a quarry.|Aquela lua tem 1.700 quilómetros. Estão a usá-la como pedreira.|Cette lune mesure 1 700 kilomètres. Ils s’en servent de carrière.|Dieser Mond misst 1.700 Kilometer. Er dient als Steinbruch.
+Aquí no queda nadie. La ruina se construye sola.|There is no one left here. The ruin builds itself.|Aqui já não resta ninguém. A ruína constrói-se sozinha.|Il n’y a plus personne ici. La ruine se construit toute seule.|Hier ist niemand mehr. Die Ruine baut sich selbst.
+Cada símbolo es más grande que una ciudad.|Each symbol is larger than a city.|Cada símbolo é maior do que uma cidade.|Chaque symbole est plus grand qu’une ville.|Jedes Symbol ist größer als eine Stadt.
+Pulso en tres frecuencias, idéntico al de las ruinas más antiguas de la galaxia.|A pulse on three frequencies, identical to that of the oldest ruins in the galaxy.|Pulso em três frequências, idêntico ao das ruínas mais antigas da galáxia.|Impulsion sur trois fréquences, identique à celle des plus anciennes ruines de la galaxie.|Ein Puls auf drei Frequenzen, identisch mit dem der ältesten Ruinen der Galaxie.
+Al fondo hay una estrella. La máquina se está alimentando de ella.|There is a star at the bottom. The machine is feeding on it.|Lá no fundo há uma estrela. A máquina está a alimentar-se dela.|Au fond, il y a une étoile. La machine s’en nourrit.|Am Grund liegt ein Stern. Die Maschine zehrt von ihm.
+La ruina ha despertado. Y sabe que estamos aquí.|The ruin has awakened. And it knows we are here.|A ruína despertou. E sabe que estamos aqui.|La ruine s’est réveillée. Et elle sait que nous sommes là.|Die Ruine ist erwacht. Und sie weiß, dass wir hier sind.
 Tutorial|Tutorial|Tutorial|Tutoriel|Tutorial
 Galaxia guiada · no afecta a tus partidas|Guided galaxy · does not affect your games|Galáxia guiada · não afeta os seus jogos|Galaxie guidée · n’affecte pas vos parties|Geführte Galaxie · beeinflusst deine Spiele nicht
 Desafío semanal|Weekly challenge|Desafio semanal|Défi hebdomadaire|Wöchentliche Herausforderung
 Gran galaxia|Large galaxy|Galáxia grande|Grande galaxie|Große Galaxie
+Rutas estrechas|Narrow lanes|Rotas estreitas|Routes étroites|Enge Routen
+Arcas vacías|Empty coffers|Cofres vazios|Caisses vides|Leere Kassen
+Anillo de fuego|Ring of fire|Anel de fogo|Anneau de feu|Feuerring
+Tiempos de hierro|Iron times|Tempos de ferro|Temps de fer|Eiserne Zeiten
+Contrarreloj|Against the clock|Contra o relógio|Contre la montre|Gegen die Uhr
+Cúmulos|Clusters|Aglomerados|Amas|Sternhaufen
+turno {0}|turn {0}|turno {0}|tour {0}|Runde {0}
+partida terminada|game over|jogo terminado|partie terminée|Spiel beendet
+tu mejor: {0} pts|your best: {0} pts|o teu melhor: {0} pts|ton record : {0} pts|deine Bestleistung: {0} Pkt.
 Partidas guardadas|Saved games|Jogos guardados|Parties sauvegardées|Gespeicherte Spiele
 Logros|Achievements|Conquistas|Succès|Erfolge
 Cómo jugar|How to play|Como jogar|Comment jouer|Spielanleitung

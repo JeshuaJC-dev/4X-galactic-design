@@ -96,7 +96,7 @@ $('#bfound').onclick=()=>{const first=!G;if(pickRace==='custom'&&custPts()<0)ret
  civicDraft=null;newGame(pickRace==='custom'?0:pickRace,runOpt);startCam(home());opt.seed='';genBg();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);outl=!mobile();$('#toasts').innerHTML='';render();if(first)openHelp()};
 $('#rcancel').onclick=showTitle;
 function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;
- if(hasArt('portada')){b.innerHTML=`<img class="tcover" src="${ART.portada}" alt="">`;return}
+ const im=ART['portada-ruina']||ART.portada;if(im){b.innerHTML=`<img class="tcover" src="${im}" alt="">`;return}
  let st='';
  for(let i=0;i<300;i++)st+=`<circle cx="${Math.random()*1700|0}" cy="${Math.random()*900|0}" r="${(Math.random()*1.3+.2).toFixed(2)}" opacity="${(Math.random()*.6+.25).toFixed(2)}"/>`;
  const fl=[['aco',930,560,3.4],['des',1060,470,2.3],['cru',1010,660,2.1],['fra',1150,560,1.6],['fra',1120,720,1.4],['exp',1240,640,1.2]].map(([t,x,y,k])=>`<g transform="translate(${x} ${y}) rotate(196) scale(${k})"><path d="M-9 0H-26" stroke="#9fe9ff" stroke-width="${(3/k).toFixed(2)}" opacity=".5" stroke-linecap="round"/><path d="${SHIP[t]}" fill="#c9d6ec" stroke="#04060e" stroke-width="${(1.2/k).toFixed(2)}"/></g>`).join('');
@@ -116,11 +116,11 @@ function titleArt(){const b=$('#tart');if(b.dataset.ok)return;b.dataset.ok=1;
  <circle cx="880" cy="150" r="26" fill="#6d7690"/><circle cx="888" cy="158" r="26" fill="#03050c" opacity=".55"/>
  <g class="tfleet">${fl}</g></svg>`}
 function showTitle(){setAuto(false);clearDigest();evActive=false;evFold=false;$('#evdock').hidden=true;document.querySelectorAll('.ov').forEach(o=>o.hidden=true);titleArt();$('#tcont').hidden=!G;
- if(G)$('#tcontd').textContent=`${emp(0)} · turno ${G.turn}${G.over?' · partida terminada':''}`;const wk=weekly(),got=achGot();$('#tweekd').textContent=wk.r.n+(wk.rec&&wk.rec.best?` · tu mejor: ${wk.rec.best} pts`:'');$('#tachd').textContent=`${ACH.filter(a=>got[a.k]).length} de ${ACH.length}`;$('#titlec').hidden=false;(G?$('#tcont'):$('#tnew')).focus()}
+ if(G)$('#tcontd').textContent=`${emp(0)} · turno ${G.turn}${G.over?' · partida terminada':''}`;const wk=weekly(),got=achGot();$('#tweekd').textContent=wk.r.n+(wk.rec&&wk.rec.best?` · tu mejor: ${wk.rec.best} pts`:'');$('#tachd').textContent=`${ACH.filter(a=>got[a.k]).length} / ${ACH.length}`;$('#tnew').classList.toggle('pri',!G);$('#titlec').hidden=false;(G?$('#tcont'):$('#tnew')).focus()}
 function helpKeys(){const K=a=>`<kbd>${kn(a)}</kbd>`;$('#helpk').innerHTML=`${K('end')} fin del turno · ${K('auto')} avance automático · ${K('map')} abrir o cerrar el mapa galáctico · ${K('idle')} siguiente nave sin órdenes · <kbd>Esc</kbd> deseleccionar o volver a la galaxia · ${K('up')}${K('left')}${K('down')}${K('right')} o flechas mover el mapa · ${K('zin')} ${K('zout')} zoom · ${K('home')} mundo natal · ${K('hold')} mantener posición · ${K('doc')} doctrinas · ${K('dip')} diplomacia/consejo · ${K('mkt')} mercado · ${K('sci')} ciencia · ${K('emp')} imperio · ${K('log')} diario · ${K('vic')} victoria · ${K('opt')} opciones · ${K('l1')}–${K('l6')} vistas del mapa. Puedes cambiar las teclas en <b>Opciones › Controles</b>.`}
 function openHelp(){helpKeys();const V=G?G.opt.vic:opt.vic;$('#helpi').textContent=(G?`${G.f.length>2?(G.f.length-1)+' imperios rivales compiten':'Un imperio rival compite'} contigo por ${G.planets.length} planetas.`:'Varios imperios rivales compiten contigo por los planetas de la galaxia.')+` Formas de ganar: ${Object.keys(VIC).filter(k=>V[k]).map(k=>VIC[k].n.toLowerCase()).join(', ')}. Consulta tu progreso en la puntuación de la barra superior.`;$('#help').hidden=false}
 $('#tcont').onclick=()=>{$('#titlec').hidden=true;render();if(G.over)showEnd();else showEvent()};
-$('#tnew').onclick=openSetup;$('#tweek').onclick=startWeekly;$('#tach').onclick=openAch;$('#tsaves').onclick=()=>openSaves();$('#thelp').onclick=openHelp;$('#tcred').onclick=()=>{$('#cred').hidden=false};
+$('#tnew').onclick=()=>p3Enter(openSetup);$('#tweek').onclick=startWeekly;$('#tach').onclick=openAch;$('#tsaves').onclick=()=>openSaves();$('#thelp').onclick=openHelp;$('#tcred').onclick=()=>{$('#cred').hidden=false};
 $('#bsave').onclick=()=>openSaves();
 function applyLoaded(g){civicDraft=null;G=g;initMeta();for(const s of G.ships)if(s.cap===undefined)s.cap=null;
  save();genBg();const h=home();startCam(h);sel={k:'p',id:h.id};view='sel';outl=!mobile();clearDigest();

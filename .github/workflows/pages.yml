@@ -31,7 +31,7 @@ jobs:
       - name: Preparar los archivos del sitio
         run: |
           mkdir _site
-          cp index.html batalla3d.js manifest.webmanifest sw.js _site/
+          cp index.html batalla3d.js menu3d.js manifest.webmanifest sw.js _site/
           cp -r iconos naves3d _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

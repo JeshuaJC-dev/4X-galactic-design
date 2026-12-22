@@ -25,7 +25,7 @@ def read_text(path):
     with open(path, encoding='utf-8') as fp:
         return fp.read()
 
-ui_files = ['ui-base.js', 'ui-paneles.js', 'ui-flotas.js', 'ui-acciones.js', 'ui-mapa.js', 'ui-inicio.js', 'ui-batalla.js']
+ui_files = ['ui-base.js', 'ui-paneles.js', 'ui-flotas.js', 'ui-acciones.js', 'ui-mapa.js', 'ui-portada.js', 'ui-inicio.js', 'ui-batalla.js']
 s = read_text('src/shell.html')
 art_js = 'const ART=' + json.dumps(load_art(), separators=(',', ':')) + ';'
 s = s.replace('/*ART*/', art_js)

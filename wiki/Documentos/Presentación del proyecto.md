@@ -25,6 +25,8 @@ python3 build.py
 
 Las batallas en 3D son un archivo aparte (`batalla3d.js`), que solo se descarga al ver una. Su código está en `src/batalla3d/` y se genera con `construir.sh`.
 
+El menú principal en 3D también va aparte (`menu3d.js`, con el código en `src/menu3d/`). Se adapta a la gráfica y, si el equipo no puede con él, se ve una imagen fija.
+
 No edites `index.html` a mano: se sobrescribe al compilar.
 
 En `tests/` hay pruebas automáticas con Playwright que juegan partidas completas y comprueban cada forma de ganar.
