@@ -61,7 +61,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 #rail .rdot{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 6px var(--ac)}
 #rail .rdot.w{background:var(--warn);box-shadow:0 0 6px var(--warn)}#rail .rdot.r{background:var(--bad);box-shadow:0 0 6px var(--bad)}
 /* outliner */
-#outl{position:absolute;left:54px;top:8px;bottom:264px;width:248px;display:flex;flex-direction:column;overflow:hidden}
+#outl{position:absolute;display:flex;flex-direction:column;overflow:hidden}
 #outl[hidden]{display:none}
 .ohead{padding:6px 10px;background:linear-gradient(90deg,rgba(25,58,74,.75),rgba(10,22,32,.4));border-bottom:1px solid var(--line);font:700 11px/1 Oxanium,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
 #ol{overflow-y:auto;padding:5px 6px;flex:1}
@@ -72,27 +72,30 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .ol .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .ol .mt{color:var(--dim);font-size:11.5px;white-space:nowrap;display:flex;align-items:center;gap:4px}.ol .mt em{font-style:normal;color:var(--warn)}
 /* side panel & wide command center */
-#side{position:absolute;right:8px;top:8px;bottom:190px;width:392px;display:flex;flex-direction:column;overflow:hidden;z-index:4}
+#side{position:absolute;display:flex;flex-direction:column;overflow:hidden;z-index:4}
 #side[hidden],#cmd[hidden],#digest[hidden]{display:none}
 #sx,#cmdx{width:32px;min-height:32px;padding:0;background:rgba(10,22,32,.6);border-color:var(--line);font-size:17px;color:var(--dim);z-index:2;flex:none}
 #sx{position:absolute;right:8px;top:8px}
 #sx:hover,#cmdx:hover{color:var(--ink);border-color:var(--ac)}
 #pane{overflow-y:auto;padding:15px 15px 22px}
-#cmd{position:absolute;left:310px;top:8px;bottom:84px;width:min(1040px,calc(100% - 318px));display:flex;flex-direction:column;overflow:hidden;z-index:5;border-top:2px solid var(--ac)}
+#cmd{position:absolute;container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;z-index:5;border-top:2px solid var(--ac)}
 .cmdbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px 7px 12px;background:linear-gradient(90deg,rgba(16,44,64,.92),rgba(7,18,30,.88));border-bottom:1px solid var(--line2)}
 .cmdnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 .cmdnav button{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;font:600 12.5px Oxanium,sans-serif;letter-spacing:.04em;background:rgba(8,20,32,.72);border-color:rgba(38,90,118,.55);color:var(--dim)}
 .cmdnav button:hover{color:var(--ink);border-color:var(--line2)}
 .cmdnav button.on{color:var(--ac);background:rgba(18,54,78,.92);border-color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac)}
 .cmdnav .cdot{width:6px;height:6px;border-radius:50%;background:var(--ac)}.cmdnav .cdot.w{background:var(--warn)}.cmdnav .cdot.r{background:var(--bad)}
+.cmdt{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font:700 14px/1 Oxanium,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ac)}
+#cmdw{width:32px;min-height:32px;padding:0;display:grid;place-items:center;background:rgba(10,22,32,.6);border-color:var(--line);color:var(--dim);flex:none}#cmdw:hover{color:var(--ink);border-color:var(--ac)}
 #cmdb{overflow-y:auto;padding:18px 22px 26px;flex:1}
+.cfh{width:100%;display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}.cfh::before{content:"▾";width:12px;color:var(--ac)}.cfh.cf0::before{content:"▸"}.cfh:hover{color:var(--ink)}.cfx{display:none!important}
 .cmd2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .cmd2w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
 .cmd3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
 .cmd3>.tech,.cmd2>.tech{margin-bottom:0}
 /* top Stellaris notification strip & second-screen digest */
-#notifs{position:absolute;left:310px;top:8px;right:408px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
-#cmd:not([hidden])~#notifs{display:none}
+#notifs{position:absolute;top:8px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#cmd.wide:not([hidden])~#notifs,#cmd.wide:not([hidden])~#sysbar{display:none}
 .npill{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:4px 7px 4px 9px;background:rgba(6,17,28,.92);border:1px solid var(--nc,var(--line2));border-left:3px solid var(--nc,var(--ac));clip-path:var(--cut-sm);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.55);max-width:255px}
 .npill .ngo{background:none;border:0;padding:0;min-height:0;display:flex;align-items:center;gap:7px;text-align:left;color:var(--ink);clip-path:none}
 .npill .ngo:hover{background:none;box-shadow:none;color:#fff}
@@ -203,8 +206,8 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .bside .brow span{display:flex;align-items:center;gap:6px}
 .bconq{background:var(--pan2);border-left:3px solid var(--warn);border-radius:5px;padding:9px 12px;margin:0 0 12px;font-weight:600}
 .bconq.g{border-left-color:var(--ok)}.bconq.r{border-left-color:var(--bad)}
-/* bottom left: minimap + lenses */
-#bl{position:absolute;left:54px;bottom:8px;width:248px;padding:7px}
+/* minimap + lenses */
+#bl{position:absolute;padding:7px}
 #mini{display:block;width:100%;aspect-ratio:1.4;border-radius:4px;border:1px solid rgba(36,76,94,.6);background:#04090f;cursor:pointer;touch-action:none}
 .lens{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:7px}.lens button{min-height:28px;padding:0 5px;font-size:11px;font-weight:600;white-space:nowrap}
 .lens button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:var(--pan3)}
@@ -225,7 +228,6 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .lleg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:6px;font-size:12px;font-weight:600}.lleg[hidden]{display:none}
 .lleg span{display:flex;align-items:center;gap:4px}.lleg .i{width:14px;height:14px}.lleg i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .lleg small{flex-basis:100%;color:var(--dim);font-weight:400;font-size:11.5px}
-#wrap:has(.lleg:not([hidden])) #outl{bottom:322px}
 .zoom{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
 #sysbar{position:absolute;left:50%;top:58px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;font-size:13px;z-index:3;white-space:nowrap}
 #sysbar[hidden]{display:none}
@@ -237,7 +239,6 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .sysb button.on{border-color:var(--ac);color:var(--ac)}
 .sysb i{position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%}
 .zoom button{width:40px;min-height:40px;padding:0;font-size:18px;background:var(--glass)}
-#side:not([hidden])~.zoom{right:410px}
 /* bottom right: alerts + end turn */
 #br{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:392px}
 .al{display:flex;align-items:center;gap:8px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;min-height:36px;backdrop-filter:blur(8px)}
@@ -458,7 +459,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .seedr input::placeholder{text-transform:none;letter-spacing:0;color:var(--dim);font-weight:400}
 @media(max-width:1560px) and (min-width:761px){.chip b.lbl{display:none}}
 @media(max-width:1360px){.chip{font-size:12.5px;padding:0 6px;gap:4px}#top h1{font-size:15.5px}.tb button{padding:0 8px;font-size:12.5px}}
-@media(max-width:1100px){#outl{width:220px}#bl{width:220px}#side{width:340px}#side:not([hidden])~.zoom{right:360px}#cmd{left:282px;width:calc(100% - 290px)}#notifs{left:282px;right:350px}.cmd3{grid-template-columns:repeat(2,minmax(0,1fr))}.govc{grid-template-columns:1fr auto}#toasts{width:min(380px,calc(100% - 500px))}}
+@media(max-width:1100px){.cmd3{grid-template-columns:repeat(2,minmax(0,1fr))}.govc{grid-template-columns:1fr auto}#toasts{width:min(380px,calc(100% - 500px))}}
 @media(max-width:760px){
  #rail{display:none}
  #tart .tcover{object-position:62% 32%}
@@ -480,6 +481,24 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  #evdock{top:52px;left:8px;right:8px;transform:none;max-width:none;padding:6px 8px 6px 10px;gap:6px}
  #evdock button{padding:0 8px;font-size:12px}
 }
+/* escritorio: a la izquierda lo que abres, a la derecha lo que siempre está, y el centro para el mapa */
+@media(min-width:761px){
+ #wrap{--cw:264px;--lw:54px;--rw:calc(var(--cw) + 16px)}
+ #wrap:has(#side:not([hidden])){--lw:454px}#wrap:has(#cmd:not([hidden])){--lw:582px}
+ #rcol{position:absolute;right:8px;top:8px;bottom:112px;width:var(--cw);display:flex;flex-direction:column;justify-content:space-between;gap:8px;pointer-events:none;z-index:4}
+ #rcol>*{position:relative;pointer-events:auto}#outl{flex:0 1 auto;min-height:0}#bl{flex:none}
+ #side{left:54px;top:8px;width:392px;max-height:calc(100% - 16px)}
+ #cmd{left:54px;top:8px;width:min(520px,calc(100% - 62px - var(--rw)));max-height:calc(100% - 16px)}
+ #cmd.wide{width:clamp(560px,calc(100% - 268px - var(--rw)),1040px);max-width:calc(100% - 62px - var(--rw))}#cmdb{flex:0 1 auto;min-height:0}
+ .cmdnav{display:none}
+ #notifs{left:calc(var(--lw) + 8px);right:calc(var(--rw) + 8px)}
+ #sysbar,#toasts,#evdock{left:calc((var(--lw) + 100% - var(--rw))/2)}
+ #digest{right:var(--rw)}.zoom{right:calc(var(--rw) + 2px)}
+ #br{width:var(--cw)}#endw{width:100%}#endb{min-width:0;width:100%}
+ #br .al{white-space:nowrap}#br #al{position:absolute;right:calc(100% + 8px);bottom:0}
+}
+@media(min-width:761px) and (max-width:1100px){#wrap{--cw:212px}#wrap:has(#side:not([hidden])){--lw:402px}#side{width:340px}}
+@media(max-width:760px){.cmdt,#cmdw{display:none}}
 @media(min-width:761px){#al{display:flex;flex-direction:column;align-items:flex-end;gap:6px}}
 /* Ciencia paralela: columnas adaptables y catálogo accesible en móvil. */
 .science-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.science-branch{min-width:0;border-top:2px solid var(--tc)}.science-card{border-left:3px solid var(--rarity)}.sci-icon{width:42px;height:42px;flex-shrink:0;color:var(--rarity,var(--tc))}.science-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.science-entry{padding:10px;border:1px solid var(--line);border-left:3px solid var(--rarity);display:flex;flex-direction:column;gap:6px;min-width:0}.science-entry b{display:flex;align-items:center;gap:6px}.science-entry small{color:var(--dim)}.science-entry .good{color:var(--good)}
@@ -500,6 +519,8 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .phb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}.phb i{font-style:normal;font-size:11px;line-height:1.25;color:var(--dim);border-top:4px solid rgba(150,170,205,.25);padding-top:4px}.phb i.on{border-color:var(--pc);color:var(--tx)}.phb i.cur{border-top-style:dashed;border-color:var(--pc);color:var(--pc)}
 .mixb{display:flex;height:9px;border:1px solid rgba(43,117,152,.5);overflow:hidden;margin:4px 0 6px}.mixb i{display:block;height:100%}.mixl{display:grid;gap:5px}.mixr{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:4px 9px;align-items:center;font-size:12.5px}.mixr b,.mixr small{display:block}.mixr b{font:600 14px Oxanium,sans-serif}.mixr small{color:var(--dim)}.mixr .trs{grid-column:1/-1;margin:0}.embs{margin:4px 0 8px}.mixr .pemb{display:none}.rgt{display:grid;grid-template-columns:46px minmax(120px,190px) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--pc);background:var(--pan2)}.rgt .pemb{display:none}.rgn b,.rgn small{display:block}.rgn b{font:600 16px Oxanium,sans-serif}.rgn small{color:var(--dim);font-size:12px}.rgb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rgb button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;white-space:normal;padding:9px 11px}.rgb small{color:var(--dim);font-weight:400;font-size:11.5px}.rgb button[aria-pressed=true]{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 16%,var(--pan2));opacity:1}.rgb button[aria-pressed=true] b{color:var(--rc)}@media(max-width:760px){.rgt{grid-template-columns:46px minmax(0,1fr)}.rgb{grid-column:1/-1;grid-template-columns:1fr}}.mixl.row{display:flex;flex-wrap:wrap;gap:8px 22px}
 .uniq{display:block;margin-top:6px;padding:6px 8px;border:1px solid rgba(244,193,78,.35);border-radius:6px;background:rgba(244,193,78,.07);font-size:11.5px;line-height:1.35;color:var(--ink);text-align:left}.uniq b{color:var(--gold);display:block;font-size:12px;margin-bottom:2px}.uniq b::before{content:"★ "}.rc .uniq{grid-column:2;margin-top:4px}.rc .uniq b{font:700 12.5px Oxanium,sans-serif}.rc .uniq span{font-size:12px}
+/* panel compacto: todo en una columna */
+@container (max-width:640px){#cmdb{padding:14px 16px 20px}.cmd2,.cmd2w,.cmd3,.tplg,.science-branches,.science-catalog,.pol-grid,.pol-modes,.pol-auths,.pol-axes,.pol-pair{grid-template-columns:minmax(0,1fr)}.pol-vs{display:none}.govc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.govc .gctl{grid-column:1/-1}.pol-card{padding:11px}.rgt{grid-template-columns:46px minmax(0,1fr)}.rgb{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}#cmdb[data-v=doc] .cmd2{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd2w{gap:4px}.cmd2w>div>h3:first-child{margin-top:12px!important}}
 </style></head><body>
 <header id="top">
  <h1><button id="tcrest" data-nav="emp" title="Tu imperio (tecla I)" aria-label="Imperio"></button><span>Imperios del Vacío</span></h1>
@@ -509,10 +530,10 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 <div id="wrap">
  <canvas id="map" aria-label="Mapa galáctico"></canvas>
  <nav id="rail" aria-label="Paneles de mando"></nav>
- <div id="outl" class="glass"><div class="ohead"><span>Resumen del imperio</span><span id="oturn"></span></div><div id="ol"></div></div>
- <div id="bl" class="glass"><canvas id="mini" aria-label="Minimapa"></canvas><button id="mtog">Lista</button><div class="lens" id="lens"></div><div class="lleg" id="lleg" hidden></div></div>
+ <div id="rcol"><div id="outl" class="glass"><div class="ohead"><span>Resumen del imperio</span><span id="oturn"></span></div><div id="ol"></div></div>
+ <div id="bl" class="glass"><canvas id="mini" aria-label="Minimapa"></canvas><button id="mtog">Lista</button><div class="lens" id="lens"></div><div class="lleg" id="lleg" hidden></div></div></div>
  <div id="side" class="glass" hidden><button id="sx" data-a="close" aria-label="Cerrar panel">×</button><div id="pane"></div></div>
- <section id="cmd" class="glass" hidden aria-label="Centro de mando"><div class="cmdbar"><div class="cmdnav" id="cmdnav"></div><button id="cmdx" data-a="close" aria-label="Cerrar panel">×</button></div><div id="cmdb"></div></section>
+ <section id="cmd" class="glass" hidden aria-label="Centro de mando"><div class="cmdbar"><div class="cmdt" id="cmdt"></div><div class="cmdnav" id="cmdnav"></div><button id="cmdw" data-a="cmdwide"></button><button id="cmdx" data-a="close" aria-label="Cerrar panel">×</button></div><div id="cmdb"></div></section>
  <div id="notifs" aria-label="Notificaciones"></div>
  <aside id="digest" class="glass" hidden aria-live="polite"></aside>
  <div id="sysbar" class="glass" hidden></div>
@@ -607,7 +628,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <li><b>Planetas, rasgos y terraformación.</b> Cada planeta tiene un tipo (helado, oceánico, volcánico, yermo, gigante gaseoso…) y puede ocultar rasgos que se descubren al visitarlo. Los gigantes gaseosos no se colonizan, pero abastecen a cualquier nave en órbita. Puedes especializar cada colonia y, con Biología 3, terraformar su clima hacia tu temperatura ideal.</li>
   <li><b>Economía.</b> Impuestos y fábricas dan créditos; las minas, mineral, que se queda en cada planeta. Si te falta mineral en un planeta, puedes <b>importarlo</b> desde su panel pagando créditos. Las naves que superan tu <b>capacidad naval</b> (4 más 1 por planeta) y las estaciones cuestan un <b>mantenimiento</b> por turno (un 3 % de su precio; las estaciones, la mitad por nivel) que se descuenta de tus ingresos. Tus naves están <b>abastecidas</b> cerca de tus planetas y estaciones (más lejos con Propulsión y el módulo Muelle) o en órbita de un gigante gaseoso; fuera de esa zona pierden un 5 % de casco por turno, hasta un mínimo del 25 % (lente Recursos). Con impuestos por encima del 15 % la población baja.</li>
   <li><b>Ciencia.</b> Población y laboratorios investigan la rama elegida: mejores naves, industria, más planetas habitables y nuevos diseños.</li>
-  <li><b>Objetivos, sucesos y amenazas.</b> Arriba a la izquierda tienes tres objetivos con recompensa. Las anomalías, sucesos y <b>cadenas de historia</b> en tres pasos te obligan a elegir. Además, <b>leviatanes del vacío</b> protegen planetas ricos y los <b>piratas</b> pueden levantar una base destruible en la frontera.</li>
+  <li><b>Objetivos, sucesos y amenazas.</b> En «Victoria y objetivos» tienes tres objetivos con recompensa. Las anomalías, sucesos y <b>cadenas de historia</b> en tres pasos te obligan a elegir. Además, <b>leviatanes del vacío</b> protegen planetas ricos y los <b>piratas</b> pueden levantar una base destruible en la frontera.</li>
   <li><b>Victoria.</b> Al empezar eliges las formas de ganar: conquista, dominio, ciencia (con la Puerta Estelar), diplomacia, economía o puntos. El botón de puntuación de la barra superior muestra tu progreso y el de tus rivales, que también pueden ganar.</li>
   <li><b>Diplomacia.</b> Cada imperio tiene un líder con personalidad. Puedes comerciar, regalar, exigir tributo, firmar la paz o declarar la guerra. Si eres mucho más fuerte que un rival puedes convertirlo en tu <b>estado vasallo</b> (exigiéndolo con cohesión o en un tratado de paz): te paga el 20 % de sus ingresos y lucha en tus guerras, pero se independizará si se hace fuerte y te guarda rencor. Los imperios rivales también negocian alianzas, paces y guerras entre sí.</li>
   <li><b>Doctrinas, Edictos, Reliquias y Consejo.</b> Acumula <b>Cohesión</b> (tecla <kbd>T</kbd>) para adoptar Doctrinas, activar <b>Edictos</b> temporales y desbloquear una Senda de Ascensión. Excava <b>Ruinas antiguas</b> para conseguir <b>Reliquias</b> permanentes y vota leyes en el <b>Consejo Galáctico</b> (Diplomacia).</li>
@@ -1863,6 +1884,12 @@ Ingresos|Income|Rendimentos|Revenus|Einnahmen
 Investigación|Research|Investigação|Recherche|Forschung
 Puntuación|Score|Pontuação|Score|Punkte
 Victoria|Victory|Vitória|Victoire|Sieg
+Ampliar panel|Expand panel|Ampliar painel|Agrandir le panneau|Panel vergrößern
+Reducir panel|Shrink panel|Reduzir painel|Réduire le panneau|Panel verkleinern
+Victoria y objetivos|Victory and objectives|Vitória e objetivos|Victoire et objectifs|Sieg und Ziele
+Victoria, objetivos y gráficas|Victory, objectives and charts|Vitória, objetivos e gráficos|Victoire, objectifs et graphiques|Sieg, Ziele und Diagramme
+Victoria, objetivos y gráficas (tecla {0})|Victory, objectives and charts ({0} key)|Vitória, objetivos e gráficos (tecla {0})|Victoire, objectifs et graphiques (touche {0})|Sieg, Ziele und Diagramme (Taste {0})
+Cada uno da una recompensa y 5 puntos.|Each one gives a reward and 5 points.|Cada um dá uma recompensa e 5 pontos.|Chacun rapporte une récompense et 5 points.|Jedes bringt eine Belohnung und 5 Punkte.
 Doctrinas|Doctrines|Doutrinas|Doctrines|Doktrinen
 Doctrinas y gobierno|Doctrines and government|Doutrinas e governo|Doctrines et gouvernement|Doktrinen und Regierung
 Doctrina táctica de flotas|Fleet tactical doctrine|Doutrina tática de frotas|Doctrine tactique des flottes|Taktische Flottendoktrin
@@ -2255,6 +2282,12 @@ function startI18n(){document.documentElement.lang=LANG;if(LANG==='es')return;tr
 
 /* ---------- notas de parche: la más reciente primero. Añade una entrada nueva cada vez que se publique una versión ---------- */
 const PATCHES=[
+ {"v":"0.9.9","d":"2026-12-22","t":{"es":"El mapa se ve mientras juegas","en":"See the map while you play","pt":"O mapa vê-se enquanto jogas","fr":"La carte reste visible en jouant","de":"Die Karte bleibt beim Spielen sichtbar"},"i":[
+  {"es":"Los paneles ya no tapan la pantalla: se abren a la izquierda, ocupan solo lo que necesitan y puedes seguir usando el mapa.","en":"Panels no longer cover the screen: they open on the left, take only the space they need and you can keep using the map.","pt":"Os painéis já não tapam o ecrã: abrem à esquerda, ocupam só o necessário e podes continuar a usar o mapa.","fr":"Les panneaux ne couvrent plus l’écran : ils s’ouvrent à gauche, ne prennent que la place nécessaire et la carte reste utilisable.","de":"Panels verdecken den Bildschirm nicht mehr: Sie öffnen links, brauchen nur den nötigen Platz und die Karte bleibt bedienbar."},
+  {"es":"Tus planetas, tus flotas y el minimapa están ahora a la derecha, encima del fin de turno.","en":"Your planets, fleets and the minimap are now on the right, above the end turn button.","pt":"Os teus planetas, frotas e o minimapa estão agora à direita, por cima do fim do turno.","fr":"Tes planètes, tes flottes et la mini-carte sont désormais à droite, au-dessus de la fin de tour.","de":"Deine Planeten, Flotten und die Minikarte sind jetzt rechts, über dem Rundenende."},
+  {"es":"Los objetivos se han mudado a la sección Victoria y objetivos.","en":"Objectives have moved to the Victory and objectives section.","pt":"Os objetivos passaram para a secção Vitória e objetivos.","fr":"Les objectifs se trouvent maintenant dans la section Victoire et objectifs.","de":"Die Ziele findest du jetzt im Bereich Sieg und Ziele."},
+  {"es":"Un botón amplía o reduce cada panel y el juego recuerda tu elección.","en":"A button expands or shrinks each panel and the game remembers your choice.","pt":"Um botão amplia ou reduz cada painel e o jogo recorda a tua escolha.","fr":"Un bouton agrandit ou réduit chaque panneau et le jeu retient ton choix.","de":"Eine Schaltfläche vergrößert oder verkleinert jedes Panel, und das Spiel merkt sich deine Wahl."},
+  {"es":"El panel de Gobierno se divide en apartados que se pliegan.","en":"The Government panel is split into sections you can fold.","pt":"O painel de Governo divide-se em secções que se podem recolher.","fr":"Le panneau Gouvernement est divisé en sections repliables.","de":"Das Regierungspanel ist in einklappbare Abschnitte unterteilt."}]},
  {"v":"0.9.8","d":"2026-12-22","t":{"es":"Mundos especiales","en":"Special worlds","pt":"Mundos especiais","fr":"Mondes spéciaux","de":"Besondere Welten"},"i":[
   {"es":"Mundo Ciudad: un planeta entero urbanizado, con mucha más población e industria, que necesita mineral cada turno.","en":"City World: a whole planet turned into a city, with far more population and industry, that needs ore every turn.","pt":"Mundo Cidade: um planeta inteiro urbanizado, com muito mais população e indústria, que precisa de minério todos os turnos.","fr":"Monde-Cité : une planète entièrement urbanisée, bien plus peuplée et industrielle, qui a besoin de minerai à chaque tour.","de":"Stadtwelt: ein vollständig bebauter Planet mit viel mehr Bevölkerung und Industrie, der jede Runde Erz braucht."},
   {"es":"Mundo Vergel: clima ideal para cualquier especie, más crecimiento y estabilidad.","en":"Orchard World: ideal climate for any species, with more growth and stability.","pt":"Mundo Pomar: clima ideal para qualquer espécie, com mais crescimento e estabilidade.","fr":"Monde-Verger : un climat idéal pour toute espèce, avec plus de croissance et de stabilité.","de":"Gartenwelt: ideales Klima für jede Spezies, mehr Wachstum und Stabilität."},
@@ -5418,7 +5451,7 @@ function navItems(){const f=G.f[0],noRes=scienceIdle(0);
   ['mkt','mkt','Mercado','Mercado galáctico y comercio mensual (tecla '+kn('mkt')+')',G.market&&G.market.offer?'w':''],
   ['dsg','ship','Diseñador','Diseñador de naves: plantillas de naves de guerra (tecla '+kn('dsg')+')',''],
   ['log','turn','Diario','Diario de situaciones y registro (tecla '+kn('log')+')',cri?'r':bat?'w':''],
-  ['vic','star','Victoria','Victoria y gráficas (tecla '+kn('vic')+')','']];}
+  ['vic','star','Victoria y objetivos','Victoria, objetivos y gráficas (tecla '+kn('vic')+')','']];}
 function renderRail(){const r=$('#rail');if(!r)return;
  r.innerHTML=navItems().map(([k,ic,,ti,dt])=>`<button data-nav="${k}" class="${view===k?'on':''}" title="${ti}" aria-label="${ti}">${sico(ic)}${dt?`<span class="rdot${dt==='c'?'':' '+dt}"></span>`:''}</button>`).join('')+
   `<span class="rsep"></span><button data-a="find" title="Buscador galáctico (Ctrl+F)" aria-label="Buscador galáctico">${sico('find')}</button>`;
@@ -5464,11 +5497,17 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
   const stTxt=dsh?'→ '+P(dsh.dest).name+' · '+etaS(dsh)+'t':idN?`<em>${idN} sin órd.</em>`:'en guardia';
   const loc=s0.at!=null?' · '+P(s0.at).name:'';
   return `<button class="ol${on?' on':''}" data-sg="${gids.join(',')}"><span class="nm">${shipSvg(best.type,col(0),18)}Flota (${arr.length})${compTags(arr,2)}<small style="color:var(--dim)">${loc}</small></span><span class="mt">${stTxt}</span></button>`});
- const misBody=fold.mis?'':G.missions.map(m=>{const M=MIS[m.k],v=Math.max(0,Math.min(m.n,M.m()-m.base));return `<div class="mis"><span>${M.t(m.n)}</span><small>${v}/${m.n} · ${rTxt(m.r)}</small><div class="meter"><i style="width:${v/m.n*100}%"></i></div></div>`}).join('');
  const plBody=fold.pl?'':ps.map(pr_).join('');
  const flBody=fold.fl?'':(civ.map(sr).join('')+warRows.join('')||'<p class="note" style="padding:0 8px">Sin naves.</p>');
- $('#ol').innerHTML=`<button class="ofind" data-a="find"><span>Buscar planeta o flota…</span><kbd>Ctrl+F</kbd></button>`+oh('mis','Objetivos',(G.stats.mis||0)+' cumplidos')+misBody+oh('pl','Planetas',ps.length)+plBody+oh('fl','Flotas y naves',ss.length)+flBody}
+ $('#ol').innerHTML=`<button class="ofind" data-a="find"><span>Buscar planeta o flota…</span><kbd>Ctrl+F</kbd></button>`+oh('pl','Planetas',ps.length)+plBody+oh('fl','Flotas y naves',ss.length)+flBody}
 const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id)+(sel.k==='p'?plTab:''):view==='dip'?dipTab:view==='doc'?docTab:view==='log'?logTab:'');
+// ancho de cada sección: compacto por defecto, salvo las que comparan muchas cosas; se recuerda en las opciones
+const cmdWide=v=>UOPT.wide?.[v]??(v==='sci'||v==='dsg');
+// apartados plegables de Gobierno: en el panel compacto solo empieza abierta la identidad
+const cfold={};
+function foldGov(cb){let i=0;for(const h of cb.querySelectorAll('h3')){const k=h.textContent.replace(/[·\d/].*/,'').trim(),first=!i++;h.classList.add('cfh');h.dataset.cf=k;h.tabIndex=0;h.setAttribute('role','button');
+ const c=cfold[k]??(!first&&!cmdWide('doc')&&!mobile());h.classList.toggle('cf0',c);h.setAttribute('aria-expanded',!c);
+ for(let n=h.nextElementSibling;n&&n.tagName!=='H3'&&!n.querySelector('h3');n=n.nextElementSibling)n.classList.toggle('cfx',c)}}
 function renderSide(){const cmd=$('#cmd'),side=$('#side');
  if(view==='sel'){if(cmd)cmd.hidden=true;let h='';
   if(sel&&sel.k==='o'){const S=SY(Math.floor(sel.id/10));h=S&&S.ob&&S.ob[sel.id%10]?obHTML(S,sel.id%10):''}else if(sel&&sel.k==='p')h=planetHTML(P(sel.id));else{const ss=selShips();h=ss.length===1?shipHTML(ss[0]):ss.length?groupHTML(ss):''}
@@ -5480,7 +5519,9 @@ function renderSide(){const cmd=$('#cmd'),side=$('#side');
  if(view==='emp')h=empHTML();else if(view==='sci')h=sciHTML();else if(view==='doc')h=docHTML();else if(view==='log')h=logHTML();else if(view==='dip')h=dipHTML();else if(view==='mkt')h=marketHTML();else if(view==='dsg')h=dsgHTML();else if(view==='vic')h=vicHTML();
  if(!cmd)return;cmd.hidden=false;
  $('#cmdnav').innerHTML=navItems().map(([k,ic,lb,ti,dt])=>`<button data-nav="${k}" class="${view===k?'on':''}" title="${ti}">${sico(ic)}<span>${lb}</span>${dt?`<i class="cdot${dt==='c'?'':' '+dt}"></i>`:''}</button>`).join('');
- const cb=$('#cmdb'),k=viewKey(),keep=cb.dataset.k===k?cb.scrollTop:0;cb.innerHTML=h;cb.scrollTop=keep;cb.dataset.k=k}
+ const ni=navItems().find(x=>x[0]===view),w=cmdWide(view),bw=$('#cmdw');cmd.classList.toggle('wide',w);$('#cmdt').innerHTML=ni?sico(ni[1])+`<span>${ni[2]}</span>`:'';
+ bw.innerHTML=`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${w?'M13 3v10M10 8H3M6 5L3 8l3 3':'M3 3v10M6 8h7M10 5l3 3-3 3'}"/></svg>`;bw.title=w?'Reducir panel':'Ampliar panel';bw.setAttribute('aria-label',bw.title);
+ const cb=$('#cmdb'),k=viewKey(),keep=cb.dataset.k===k?cb.scrollTop:0;cb.dataset.v=view;cb.innerHTML=h;if(view==='doc'&&docTab==='gov')foldGov(cb);cb.scrollTop=keep;cb.dataset.k=k}
 const RESC={ore:'#e8c37a',fuel:'#6fd0ff'};
 const swc=c=>`<i style="background:${c}"></i>`;
 function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res','Recursos'],['dip','Diplo'],['feat','Rasgos'],['trade','Comercio']].map(([k,n])=>`<button data-lens="${k}" aria-pressed="${lens===k}" title="Vista del mapa: ${n}">${n}</button>`).join('');
@@ -5853,6 +5894,8 @@ function empHTML(){const f=G.f[0],mine=myP(),tot=k=>mine.reduce((a,p)=>a+p[k],0)
   <h3>Guía de gobernadores</h3>
   <div class="tech"><p class="note" style="margin:0">Un <b>Gobernador planetario</b> construye minas, fábricas, laboratorios, defensas y edificios únicos siguiendo la <b>especialización</b> de la colonia, despeja obstáculos, estudia biosferas provechosas e inicia excavaciones o terraformaciones cuando el tesoro supera tu <b>reserva protegida (${fmt(gRes)} cr)</b>.</p></div>
  </div></div>`}
+// objetivos en curso, con su progreso y su recompensa
+const misHTML=()=>G.missions.map(m=>{const M=MIS[m.k],v=Math.max(0,Math.min(m.n,M.m()-m.base));return `<div class="mis"><span>${M.t(m.n)}</span><small>${v}/${m.n} · ${rTxt(m.r)}</small><div class="meter"><i style="width:${v/m.n*100}%"></i></div></div>`}).join('');
 function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)),me=score(0),riv=rivals().filter(i=>G.f[i].alive);
  const meter=(v,g)=>`<div class="meter"><i style="width:${Math.min(100,v/g*100)}%"></i></div>`;
  const bestBy=fn=>riv.map(i=>({i,v:fn(i)})).sort((a,b)=>b.v-a.v)[0];
@@ -5864,7 +5907,7 @@ function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)
  const card=(k,body)=>`<div class="tech"><div class="th"><b>${VIC[k].n}</b></div><p class="note" style="margin:2px 0 8px">${VIC[k].d}</p>${body}</div>`;
  if(V.conq){const n=G.f.length-1,el=n-riv.filter(i=>!isVas(i)).length;cards.push(card('conq',`<div class="ml"><span>${tr('Rivales eliminados o sometidos')}</span><span>${el} de ${n}</span></div>${meter(el,n)}`))}
  if(V.score){const i=r.findIndex(x=>x.o===0);cards.push(card('score',`<div class="ml"><span>Tu puesto</span><span>${i+1}.º de ${r.length}</span></div>${meter(G.turn,G.opt.limit)}<p class="note">${i===0?'Vas en cabeza.':`Te faltan ${fmt(r[0].s-r[i].s)} puntos para alcanzar a ${nameOf(r[0].o)}.`}</p>`))}
- return `<div class="cmd2w"><div>${left}</div><div><h3 style="margin-top:0">Formas de ganar</h3><div style="display:grid;gap:8px">${cards.join('')}</div></div></div>`}
+ return `<div class="cmd2w"><div>${left}</div><div><h3 style="margin-top:0">Objetivos</h3><p class="note">${tr('{0} cumplidos').replace('{0}',G.stats.mis||0)} · ${tr('Cada uno da una recompensa y 5 puntos.')}</p><div class="tech">${misHTML()}</div><h3>Formas de ganar</h3><div style="display:grid;gap:8px">${cards.join('')}</div></div></div>`}
 function scienceEffect(c){return c.effect==='admin'?`+${Math.round(c.bonus*200)} ${tr('Capacidad administrativa')}`:`${c.effect==='ship'?'−':'+'}${Math.round(c.bonus*100)} % ${tr(BL[c.effect]||c.effect)}`}
 function scienceIcon(c){const n=c.track+3;return `<svg class="sci-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" opacity=".4"/><path d="${Array.from({length:n},(_,i)=>{const a=i*Math.PI*2/n;return(i?'L':'M')+(24+15*Math.cos(a)).toFixed(2)+' '+(24+15*Math.sin(a)).toFixed(2)}).join(' ')}Z" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(16 14)" fill="none" stroke="currentColor" stroke-width="1.3">${ICON[c.branch]}</g><rect x="31" y="30" width="13" height="14" rx="3" fill="#071725"/><text x="37" y="41" text-anchor="middle" fill="currentColor" font-size="11">${c.era}</text></svg>`}
 function sciHTML(){const f=G.f[0],s=f.science,rates=scienceProduction(0),sp=empireSprawl(0);
@@ -6253,7 +6296,7 @@ function getAlerts(){const f=G.f[0],a=[];
  return a}
 function renderAlerts(){const al=getAlerts();$('#al').innerHTML=G.over?'':al.map(x=>`<button class="al ${x.c||''}${autoHot===x.k?' hot':''}" data-al="${x.k}">${ico(x.i||'warn')}${x.t}</button>`).join('');
  const eb=$('#endb');if(eb)eb.classList.toggle('ready',!G.over&&!al.some(x=>x.k==='idle'||x.k==='res'||x.k==='col'));
- const br=$('#br'),sd=$('#side');if(br&&sd)sd.style.bottom=(br.offsetHeight+(mobile()?10:18))+'px'}
+ const br=$('#br'),sd=$('#side');if(br&&sd)sd.style.bottom=mobile()?br.offsetHeight+10+'px':''}
 function alertAct(k){if(autoHot===k)autoHot=null;const a=getAlerts().find(x=>x.k===k);if(!a)return;
  if(k==='bat'){openBattle(a.list[0].id);return}
  if(k==='res'){view='sci';render();return}
@@ -6286,6 +6329,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'entersys':openSys(+d.id);return;
   case 'galaxy':leaveSys();return;
   case 'close':view=null;break;
+  case 'cmdwide':UOPT.wide={...UOPT.wide,[view]:!cmdWide(view)};saveOpts();playSfx('click');break;
   case 'zin':zoomAt(cw/2,ch/2,1.3);return;
   case 'zout':zoomAt(cw/2,ch/2,1/1.3);return;
   case 'home':center(home());draw();drawMini();return;
@@ -6315,7 +6359,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'regdemo':if(regimeAction(0,'demo')){moment('La Dictadura da paso a la República.','g');log('Transición democrática: tu imperio vuelve a celebrar elecciones.','g')}break;
   case 'regelec':if(regimeAction(0,'junelec')){moment('La Junta militar convoca elecciones.','g');log('Los militares devuelven el poder: tu imperio pasa a ser una República.','g')}break;
   case 'right':if(setRight(0,d.k,d.r)){log(`${SPR(d.k).n}: ${tr(RIGHTS[d.r].n)}.`,d.r==='ser'?'r':'g');playSfx('click')}break;
-  case 'goright':view='doc';docTab='gov';playSfx('click');setTimeout(()=>document.querySelector('.rgt')?.scrollIntoView({block:'center'}),60);break;
+  case 'goright':view='doc';docTab='gov';cfold['Especies y derechos']=false;cfold[tr('Especies y derechos')]=false;playSfx('click');setTimeout(()=>document.querySelector('.rgt')?.scrollIntoView({block:'center'}),60);break;
   case 'mig':G.f[0].mig=G.f[0].mig===false;playSfx('click');break;
   case 'regsubj':regimeAction(0,'subj',d.k);break;
   case 'edict':if(toggleEdict(0,d.k)){playSfx('click');const on=hasEdict(0,d.k);log(`Edicto ${on?'activado':'desactivado'}: ${EDICTS[d.k].n}.`,on?'g':'')}break;
@@ -7293,7 +7337,7 @@ const myType=k=>myS().find(s=>s.type===k);
 const tgP=()=>G&&G.tuto?P(G.tuto.target):null;
 const TUTO=[
  {t:'Bienvenida',d:()=>`Esta es una galaxia de práctica: pequeña, sin piratas ni sorpresas. Diriges ${empA(0)} desde ${homeP()?homeP().name:'tu mundo natal'}. Empiezas viendo el interior de tu sistema estelar: tu planeta, sus vecinos y los objetos que lo rodean. Tu partida real queda guardada aparte y no se toca.`,hl:[]},
- {t:'Tu mundo natal',d:()=>`Selecciona ${homeP().name} en la lista de la izquierda o tocándolo en el mapa.`,hl:()=>[`#ol [data-sp="${homeP().id}"]`,'#mtog'],ok:()=>sel&&sel.k==='p'&&sel.id===homeP().id},
+ {t:'Tu mundo natal',d:()=>`Selecciona ${homeP().name} en la lista o tocándolo en el mapa.`,hl:()=>[`#ol [data-sp="${homeP().id}"]`,'#mtog'],ok:()=>sel&&sel.k==='p'&&sel.id===homeP().id},
  {t:'El panel del planeta',d:()=>'Se divide en pestañas: Resumen (población, impuestos, mineral), Edificios, Astillero y Más (superficie y proyectos). Pasa el ratón por cualquier cifra o botón para ver su detalle y su coste.',hl:['#pane .ptabs'],tab:'res'},
  {t:'Construye',d:()=>'Las minas dan mineral, las fábricas créditos y los laboratorios ciencia. Cada tarjeta muestra cuánto gana la siguiente y su coste con el icono de cada recurso (en rojo, lo que te falta). Construye dos edificios cualesquiera.',hl:['#pane .tiles'],tab:'edi',start:()=>({n:homeP().mines+homeP().fac+homeP().labs}),ok:s=>homeP().mines+homeP().fac+homeP().labs>=s.n+2},
  {t:'Astillero',d:()=>`En la pestaña Astillero cada nave indica para qué sirve, su daño, casco, velocidad, coste y mantenimiento. Más adelante podrás crear tus propias naves de guerra con el Diseñador (tecla ${kn('dsg')}). Construye un Explorador.`,hl:['#pane .shl'],tab:'ast',start:()=>({n:myS().length}),ok:s=>myS().length>s.n},
@@ -7478,7 +7522,7 @@ $('#findc').addEventListener('click',e=>{const ff=e.target.closest('[data-ff]');
 document.addEventListener('contextmenu',e=>{const pill=e.target.closest&&e.target.closest('.npill');if(!pill||!G)return;
  e.preventDefault();const bx=pill.querySelector('[data-nfx]');if(bx){G.notifs=(G.notifs||[]).filter(n=>n.id!==+bx.dataset.nfx);save();renderNotifs()}});
 document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&&e.target!==cv)closeCtx();
- const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ptab],[data-ltab],[data-lfilt],[data-doctab],[data-ob],[data-nf],[data-nfx]');if(!t||t.disabled||t.tagName==='INPUT'||t.tagName==='SELECT'||t.closest('.ov'))return;const d=t.dataset;
+ const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-cf],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ptab],[data-ltab],[data-lfilt],[data-doctab],[data-ob],[data-nf],[data-nfx]');if(!t||t.disabled||t.tagName==='INPUT'||t.tagName==='SELECT'||t.closest('.ov'))return;const d=t.dataset;
  if(d.nfx!=null){G.notifs=(G.notifs||[]).filter(n=>n.id!==+d.nfx);playSfx('click');save();renderNotifs();return}
  if(d.nf!=null){const n=(G.notifs||[]).find(x=>x.id===+d.nf);G.notifs=(G.notifs||[]).filter(x=>x.id!==+d.nf);
   if(n&&n.tg){const g=n.tg;if(g.bat!=null){save();renderNotifs();openBattle(g.bat);return}if(g.p!=null){const pl=P(g.p);if(pl){center(pl);sel={k:'p',id:pl.id};view='sel'}}else if(g.v){view=g.v;if(g.dtab)dipTab=g.dtab}}
@@ -7487,6 +7531,7 @@ document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&
  else if(d.ss!=null){sel={k:'s',id:+d.ss};view='sel';const s=selShips()[0];if(s&&t.closest('#outl,.list'))center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.sg!=null){const gids=d.sg.split(',').map(Number).filter(id=>G.ships.some(x=>x.id===id));if(gids.length){sel=gids.length===1?{k:'s',id:gids[0]}:{k:'g',ids:gids};view='sel';const s=selShips()[0];if(s)center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}}
  else if(d.ob!=null){sel={k:'o',id:+d.ob};view='sel';const S=SY(Math.floor(+d.ob/10));if(S&&SYSM!==S.id)openSys(S.id);playSfx('click');render()}
+ else if(d.cf){cfold[d.cf]=!t.classList.contains('cf0');playSfx('click');renderSide()}
  else if(d.fold){fold[d.fold]=!fold[d.fold];playSfx('click');renderOutl()}
  else if(d.dtab){dipTab=d.dtab;playSfx('click');render()}
  else if(d.ptab){plTab=d.ptab;playSfx('click');render()}

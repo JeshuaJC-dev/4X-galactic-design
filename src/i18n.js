@@ -1231,6 +1231,12 @@ Ingresos|Income|Rendimentos|Revenus|Einnahmen
 Investigación|Research|Investigação|Recherche|Forschung
 Puntuación|Score|Pontuação|Score|Punkte
 Victoria|Victory|Vitória|Victoire|Sieg
+Ampliar panel|Expand panel|Ampliar painel|Agrandir le panneau|Panel vergrößern
+Reducir panel|Shrink panel|Reduzir painel|Réduire le panneau|Panel verkleinern
+Victoria y objetivos|Victory and objectives|Vitória e objetivos|Victoire et objectifs|Sieg und Ziele
+Victoria, objetivos y gráficas|Victory, objectives and charts|Vitória, objetivos e gráficos|Victoire, objectifs et graphiques|Sieg, Ziele und Diagramme
+Victoria, objetivos y gráficas (tecla {0})|Victory, objectives and charts ({0} key)|Vitória, objetivos e gráficos (tecla {0})|Victoire, objectifs et graphiques (touche {0})|Sieg, Ziele und Diagramme (Taste {0})
+Cada uno da una recompensa y 5 puntos.|Each one gives a reward and 5 points.|Cada um dá uma recompensa e 5 pontos.|Chacun rapporte une récompense et 5 points.|Jedes bringt eine Belohnung und 5 Punkte.
 Doctrinas|Doctrines|Doutrinas|Doctrines|Doktrinen
 Doctrinas y gobierno|Doctrines and government|Doutrinas e governo|Doctrines et gouvernement|Doktrinen und Regierung
 Doctrina táctica de flotas|Fleet tactical doctrine|Doutrina tática de frotas|Doctrine tactique des flottes|Taktische Flottendoktrin

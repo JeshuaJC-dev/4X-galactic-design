@@ -61,7 +61,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 #rail .rdot{position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 6px var(--ac)}
 #rail .rdot.w{background:var(--warn);box-shadow:0 0 6px var(--warn)}#rail .rdot.r{background:var(--bad);box-shadow:0 0 6px var(--bad)}
 /* outliner */
-#outl{position:absolute;left:54px;top:8px;bottom:264px;width:248px;display:flex;flex-direction:column;overflow:hidden}
+#outl{position:absolute;display:flex;flex-direction:column;overflow:hidden}
 #outl[hidden]{display:none}
 .ohead{padding:6px 10px;background:linear-gradient(90deg,rgba(25,58,74,.75),rgba(10,22,32,.4));border-bottom:1px solid var(--line);font:700 11px/1 Oxanium,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
 #ol{overflow-y:auto;padding:5px 6px;flex:1}
@@ -72,27 +72,30 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .ol .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .ol .mt{color:var(--dim);font-size:11.5px;white-space:nowrap;display:flex;align-items:center;gap:4px}.ol .mt em{font-style:normal;color:var(--warn)}
 /* side panel & wide command center */
-#side{position:absolute;right:8px;top:8px;bottom:190px;width:392px;display:flex;flex-direction:column;overflow:hidden;z-index:4}
+#side{position:absolute;display:flex;flex-direction:column;overflow:hidden;z-index:4}
 #side[hidden],#cmd[hidden],#digest[hidden]{display:none}
 #sx,#cmdx{width:32px;min-height:32px;padding:0;background:rgba(10,22,32,.6);border-color:var(--line);font-size:17px;color:var(--dim);z-index:2;flex:none}
 #sx{position:absolute;right:8px;top:8px}
 #sx:hover,#cmdx:hover{color:var(--ink);border-color:var(--ac)}
 #pane{overflow-y:auto;padding:15px 15px 22px}
-#cmd{position:absolute;left:310px;top:8px;bottom:84px;width:min(1040px,calc(100% - 318px));display:flex;flex-direction:column;overflow:hidden;z-index:5;border-top:2px solid var(--ac)}
+#cmd{position:absolute;container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;z-index:5;border-top:2px solid var(--ac)}
 .cmdbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px 7px 12px;background:linear-gradient(90deg,rgba(16,44,64,.92),rgba(7,18,30,.88));border-bottom:1px solid var(--line2)}
 .cmdnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
 .cmdnav button{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;font:600 12.5px Oxanium,sans-serif;letter-spacing:.04em;background:rgba(8,20,32,.72);border-color:rgba(38,90,118,.55);color:var(--dim)}
 .cmdnav button:hover{color:var(--ink);border-color:var(--line2)}
 .cmdnav button.on{color:var(--ac);background:rgba(18,54,78,.92);border-color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac)}
 .cmdnav .cdot{width:6px;height:6px;border-radius:50%;background:var(--ac)}.cmdnav .cdot.w{background:var(--warn)}.cmdnav .cdot.r{background:var(--bad)}
+.cmdt{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font:700 14px/1 Oxanium,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ac)}
+#cmdw{width:32px;min-height:32px;padding:0;display:grid;place-items:center;background:rgba(10,22,32,.6);border-color:var(--line);color:var(--dim);flex:none}#cmdw:hover{color:var(--ink);border-color:var(--ac)}
 #cmdb{overflow-y:auto;padding:18px 22px 26px;flex:1}
+.cfh{width:100%;display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}.cfh::before{content:"▾";width:12px;color:var(--ac)}.cfh.cf0::before{content:"▸"}.cfh:hover{color:var(--ink)}.cfx{display:none!important}
 .cmd2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .cmd2w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
 .cmd3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
 .cmd3>.tech,.cmd2>.tech{margin-bottom:0}
 /* top Stellaris notification strip & second-screen digest */
-#notifs{position:absolute;left:310px;top:8px;right:408px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
-#cmd:not([hidden])~#notifs{display:none}
+#notifs{position:absolute;top:8px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#cmd.wide:not([hidden])~#notifs,#cmd.wide:not([hidden])~#sysbar{display:none}
 .npill{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;padding:4px 7px 4px 9px;background:rgba(6,17,28,.92);border:1px solid var(--nc,var(--line2));border-left:3px solid var(--nc,var(--ac));clip-path:var(--cut-sm);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.55);max-width:255px}
 .npill .ngo{background:none;border:0;padding:0;min-height:0;display:flex;align-items:center;gap:7px;text-align:left;color:var(--ink);clip-path:none}
 .npill .ngo:hover{background:none;box-shadow:none;color:#fff}
@@ -203,8 +206,8 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .bside .brow span{display:flex;align-items:center;gap:6px}
 .bconq{background:var(--pan2);border-left:3px solid var(--warn);border-radius:5px;padding:9px 12px;margin:0 0 12px;font-weight:600}
 .bconq.g{border-left-color:var(--ok)}.bconq.r{border-left-color:var(--bad)}
-/* bottom left: minimap + lenses */
-#bl{position:absolute;left:54px;bottom:8px;width:248px;padding:7px}
+/* minimap + lenses */
+#bl{position:absolute;padding:7px}
 #mini{display:block;width:100%;aspect-ratio:1.4;border-radius:4px;border:1px solid rgba(36,76,94,.6);background:#04090f;cursor:pointer;touch-action:none}
 .lens{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:7px}.lens button{min-height:28px;padding:0 5px;font-size:11px;font-weight:600;white-space:nowrap}
 .lens button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:var(--pan3)}
@@ -225,7 +228,6 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .lleg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:6px;font-size:12px;font-weight:600}.lleg[hidden]{display:none}
 .lleg span{display:flex;align-items:center;gap:4px}.lleg .i{width:14px;height:14px}.lleg i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .lleg small{flex-basis:100%;color:var(--dim);font-weight:400;font-size:11.5px}
-#wrap:has(.lleg:not([hidden])) #outl{bottom:322px}
 .zoom{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
 #sysbar{position:absolute;left:50%;top:58px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;font-size:13px;z-index:3;white-space:nowrap}
 #sysbar[hidden]{display:none}
@@ -237,7 +239,6 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .sysb button.on{border-color:var(--ac);color:var(--ac)}
 .sysb i{position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%}
 .zoom button{width:40px;min-height:40px;padding:0;font-size:18px;background:var(--glass)}
-#side:not([hidden])~.zoom{right:410px}
 /* bottom right: alerts + end turn */
 #br{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:392px}
 .al{display:flex;align-items:center;gap:8px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;min-height:36px;backdrop-filter:blur(8px)}
@@ -458,7 +459,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .seedr input::placeholder{text-transform:none;letter-spacing:0;color:var(--dim);font-weight:400}
 @media(max-width:1560px) and (min-width:761px){.chip b.lbl{display:none}}
 @media(max-width:1360px){.chip{font-size:12.5px;padding:0 6px;gap:4px}#top h1{font-size:15.5px}.tb button{padding:0 8px;font-size:12.5px}}
-@media(max-width:1100px){#outl{width:220px}#bl{width:220px}#side{width:340px}#side:not([hidden])~.zoom{right:360px}#cmd{left:282px;width:calc(100% - 290px)}#notifs{left:282px;right:350px}.cmd3{grid-template-columns:repeat(2,minmax(0,1fr))}.govc{grid-template-columns:1fr auto}#toasts{width:min(380px,calc(100% - 500px))}}
+@media(max-width:1100px){.cmd3{grid-template-columns:repeat(2,minmax(0,1fr))}.govc{grid-template-columns:1fr auto}#toasts{width:min(380px,calc(100% - 500px))}}
 @media(max-width:760px){
  #rail{display:none}
  #tart .tcover{object-position:62% 32%}
@@ -480,6 +481,24 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  #evdock{top:52px;left:8px;right:8px;transform:none;max-width:none;padding:6px 8px 6px 10px;gap:6px}
  #evdock button{padding:0 8px;font-size:12px}
 }
+/* escritorio: a la izquierda lo que abres, a la derecha lo que siempre está, y el centro para el mapa */
+@media(min-width:761px){
+ #wrap{--cw:264px;--lw:54px;--rw:calc(var(--cw) + 16px)}
+ #wrap:has(#side:not([hidden])){--lw:454px}#wrap:has(#cmd:not([hidden])){--lw:582px}
+ #rcol{position:absolute;right:8px;top:8px;bottom:112px;width:var(--cw);display:flex;flex-direction:column;justify-content:space-between;gap:8px;pointer-events:none;z-index:4}
+ #rcol>*{position:relative;pointer-events:auto}#outl{flex:0 1 auto;min-height:0}#bl{flex:none}
+ #side{left:54px;top:8px;width:392px;max-height:calc(100% - 16px)}
+ #cmd{left:54px;top:8px;width:min(520px,calc(100% - 62px - var(--rw)));max-height:calc(100% - 16px)}
+ #cmd.wide{width:clamp(560px,calc(100% - 268px - var(--rw)),1040px);max-width:calc(100% - 62px - var(--rw))}#cmdb{flex:0 1 auto;min-height:0}
+ .cmdnav{display:none}
+ #notifs{left:calc(var(--lw) + 8px);right:calc(var(--rw) + 8px)}
+ #sysbar,#toasts,#evdock{left:calc((var(--lw) + 100% - var(--rw))/2)}
+ #digest{right:var(--rw)}.zoom{right:calc(var(--rw) + 2px)}
+ #br{width:var(--cw)}#endw{width:100%}#endb{min-width:0;width:100%}
+ #br .al{white-space:nowrap}#br #al{position:absolute;right:calc(100% + 8px);bottom:0}
+}
+@media(min-width:761px) and (max-width:1100px){#wrap{--cw:212px}#wrap:has(#side:not([hidden])){--lw:402px}#side{width:340px}}
+@media(max-width:760px){.cmdt,#cmdw{display:none}}
 @media(min-width:761px){#al{display:flex;flex-direction:column;align-items:flex-end;gap:6px}}
 /* Ciencia paralela: columnas adaptables y catálogo accesible en móvil. */
 .science-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.science-branch{min-width:0;border-top:2px solid var(--tc)}.science-card{border-left:3px solid var(--rarity)}.sci-icon{width:42px;height:42px;flex-shrink:0;color:var(--rarity,var(--tc))}.science-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.science-entry{padding:10px;border:1px solid var(--line);border-left:3px solid var(--rarity);display:flex;flex-direction:column;gap:6px;min-width:0}.science-entry b{display:flex;align-items:center;gap:6px}.science-entry small{color:var(--dim)}.science-entry .good{color:var(--good)}
@@ -500,6 +519,8 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .phb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}.phb i{font-style:normal;font-size:11px;line-height:1.25;color:var(--dim);border-top:4px solid rgba(150,170,205,.25);padding-top:4px}.phb i.on{border-color:var(--pc);color:var(--tx)}.phb i.cur{border-top-style:dashed;border-color:var(--pc);color:var(--pc)}
 .mixb{display:flex;height:9px;border:1px solid rgba(43,117,152,.5);overflow:hidden;margin:4px 0 6px}.mixb i{display:block;height:100%}.mixl{display:grid;gap:5px}.mixr{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:4px 9px;align-items:center;font-size:12.5px}.mixr b,.mixr small{display:block}.mixr b{font:600 14px Oxanium,sans-serif}.mixr small{color:var(--dim)}.mixr .trs{grid-column:1/-1;margin:0}.embs{margin:4px 0 8px}.mixr .pemb{display:none}.rgt{display:grid;grid-template-columns:46px minmax(120px,190px) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--pc);background:var(--pan2)}.rgt .pemb{display:none}.rgn b,.rgn small{display:block}.rgn b{font:600 16px Oxanium,sans-serif}.rgn small{color:var(--dim);font-size:12px}.rgb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rgb button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;white-space:normal;padding:9px 11px}.rgb small{color:var(--dim);font-weight:400;font-size:11.5px}.rgb button[aria-pressed=true]{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 16%,var(--pan2));opacity:1}.rgb button[aria-pressed=true] b{color:var(--rc)}@media(max-width:760px){.rgt{grid-template-columns:46px minmax(0,1fr)}.rgb{grid-column:1/-1;grid-template-columns:1fr}}.mixl.row{display:flex;flex-wrap:wrap;gap:8px 22px}
 .uniq{display:block;margin-top:6px;padding:6px 8px;border:1px solid rgba(244,193,78,.35);border-radius:6px;background:rgba(244,193,78,.07);font-size:11.5px;line-height:1.35;color:var(--ink);text-align:left}.uniq b{color:var(--gold);display:block;font-size:12px;margin-bottom:2px}.uniq b::before{content:"★ "}.rc .uniq{grid-column:2;margin-top:4px}.rc .uniq b{font:700 12.5px Oxanium,sans-serif}.rc .uniq span{font-size:12px}
+/* panel compacto: todo en una columna */
+@container (max-width:640px){#cmdb{padding:14px 16px 20px}.cmd2,.cmd2w,.cmd3,.tplg,.science-branches,.science-catalog,.pol-grid,.pol-modes,.pol-auths,.pol-axes,.pol-pair{grid-template-columns:minmax(0,1fr)}.pol-vs{display:none}.govc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.govc .gctl{grid-column:1/-1}.pol-card{padding:11px}.rgt{grid-template-columns:46px minmax(0,1fr)}.rgb{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}#cmdb[data-v=doc] .cmd2{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd2w{gap:4px}.cmd2w>div>h3:first-child{margin-top:12px!important}}
 </style></head><body>
 <header id="top">
  <h1><button id="tcrest" data-nav="emp" title="Tu imperio (tecla I)" aria-label="Imperio"></button><span>Imperios del Vacío</span></h1>
@@ -509,10 +530,10 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 <div id="wrap">
  <canvas id="map" aria-label="Mapa galáctico"></canvas>
  <nav id="rail" aria-label="Paneles de mando"></nav>
- <div id="outl" class="glass"><div class="ohead"><span>Resumen del imperio</span><span id="oturn"></span></div><div id="ol"></div></div>
- <div id="bl" class="glass"><canvas id="mini" aria-label="Minimapa"></canvas><button id="mtog">Lista</button><div class="lens" id="lens"></div><div class="lleg" id="lleg" hidden></div></div>
+ <div id="rcol"><div id="outl" class="glass"><div class="ohead"><span>Resumen del imperio</span><span id="oturn"></span></div><div id="ol"></div></div>
+ <div id="bl" class="glass"><canvas id="mini" aria-label="Minimapa"></canvas><button id="mtog">Lista</button><div class="lens" id="lens"></div><div class="lleg" id="lleg" hidden></div></div></div>
  <div id="side" class="glass" hidden><button id="sx" data-a="close" aria-label="Cerrar panel">×</button><div id="pane"></div></div>
- <section id="cmd" class="glass" hidden aria-label="Centro de mando"><div class="cmdbar"><div class="cmdnav" id="cmdnav"></div><button id="cmdx" data-a="close" aria-label="Cerrar panel">×</button></div><div id="cmdb"></div></section>
+ <section id="cmd" class="glass" hidden aria-label="Centro de mando"><div class="cmdbar"><div class="cmdt" id="cmdt"></div><div class="cmdnav" id="cmdnav"></div><button id="cmdw" data-a="cmdwide"></button><button id="cmdx" data-a="close" aria-label="Cerrar panel">×</button></div><div id="cmdb"></div></section>
  <div id="notifs" aria-label="Notificaciones"></div>
  <aside id="digest" class="glass" hidden aria-live="polite"></aside>
  <div id="sysbar" class="glass" hidden></div>
@@ -607,7 +628,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
   <li><b>Planetas, rasgos y terraformación.</b> Cada planeta tiene un tipo (helado, oceánico, volcánico, yermo, gigante gaseoso…) y puede ocultar rasgos que se descubren al visitarlo. Los gigantes gaseosos no se colonizan, pero abastecen a cualquier nave en órbita. Puedes especializar cada colonia y, con Biología 3, terraformar su clima hacia tu temperatura ideal.</li>
   <li><b>Economía.</b> Impuestos y fábricas dan créditos; las minas, mineral, que se queda en cada planeta. Si te falta mineral en un planeta, puedes <b>importarlo</b> desde su panel pagando créditos. Las naves que superan tu <b>capacidad naval</b> (4 más 1 por planeta) y las estaciones cuestan un <b>mantenimiento</b> por turno (un 3 % de su precio; las estaciones, la mitad por nivel) que se descuenta de tus ingresos. Tus naves están <b>abastecidas</b> cerca de tus planetas y estaciones (más lejos con Propulsión y el módulo Muelle) o en órbita de un gigante gaseoso; fuera de esa zona pierden un 5 % de casco por turno, hasta un mínimo del 25 % (lente Recursos). Con impuestos por encima del 15 % la población baja.</li>
   <li><b>Ciencia.</b> Población y laboratorios investigan la rama elegida: mejores naves, industria, más planetas habitables y nuevos diseños.</li>
-  <li><b>Objetivos, sucesos y amenazas.</b> Arriba a la izquierda tienes tres objetivos con recompensa. Las anomalías, sucesos y <b>cadenas de historia</b> en tres pasos te obligan a elegir. Además, <b>leviatanes del vacío</b> protegen planetas ricos y los <b>piratas</b> pueden levantar una base destruible en la frontera.</li>
+  <li><b>Objetivos, sucesos y amenazas.</b> En «Victoria y objetivos» tienes tres objetivos con recompensa. Las anomalías, sucesos y <b>cadenas de historia</b> en tres pasos te obligan a elegir. Además, <b>leviatanes del vacío</b> protegen planetas ricos y los <b>piratas</b> pueden levantar una base destruible en la frontera.</li>
   <li><b>Victoria.</b> Al empezar eliges las formas de ganar: conquista, dominio, ciencia (con la Puerta Estelar), diplomacia, economía o puntos. El botón de puntuación de la barra superior muestra tu progreso y el de tus rivales, que también pueden ganar.</li>
   <li><b>Diplomacia.</b> Cada imperio tiene un líder con personalidad. Puedes comerciar, regalar, exigir tributo, firmar la paz o declarar la guerra. Si eres mucho más fuerte que un rival puedes convertirlo en tu <b>estado vasallo</b> (exigiéndolo con cohesión o en un tratado de paz): te paga el 20 % de sus ingresos y lucha en tus guerras, pero se independizará si se hace fuerte y te guarda rencor. Los imperios rivales también negocian alianzas, paces y guerras entre sí.</li>
   <li><b>Doctrinas, Edictos, Reliquias y Consejo.</b> Acumula <b>Cohesión</b> (tecla <kbd>T</kbd>) para adoptar Doctrinas, activar <b>Edictos</b> temporales y desbloquear una Senda de Ascensión. Excava <b>Ruinas antiguas</b> para conseguir <b>Reliquias</b> permanentes y vota leyes en el <b>Consejo Galáctico</b> (Diplomacia).</li>

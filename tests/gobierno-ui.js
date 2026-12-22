@@ -35,7 +35,7 @@ const {chromium}=require('playwright-core');
   }
   if(lang==='de')await page.click('[data-authority="corp"]');
   await page.click('#bfound');if(await page.locator('#help').isVisible())await page.click('#help [data-close]');
-  await page.keyboard.press('t');await page.click('[data-doctab="gov"]');
+  await page.keyboard.press('t');await page.click('[data-doctab="gov"]');for(const h of await page.locator('.cf0').evaluateAll(l=>l.map(e=>e.dataset.cf)))await page.locator(`.cf0[data-cf="${h}"]`).click();
   assert.equal(await page.locator('[data-a="govrecruit"]').count(),4);
   await page.locator('[data-a="govrecruit"][data-k="fis"]').click();
   assert.equal(await page.locator('[data-a="govdismiss"]').count(),1);
@@ -50,7 +50,7 @@ const {chromium}=require('playwright-core');
   assert.equal(await page.evaluate(()=>document.documentElement.lang),lang);
   if(lang==='de'){
     await page.evaluate(()=>{const g=loadGame();g.f[0].cr=1000;g.dip[1].met=true;g.dip[1].trade=true;g.dip[1].state='paz';applyLoaded(g)});
-    await page.keyboard.press('t');await page.click('[data-doctab="gov"]');await page.click('[data-a="govbranch"][data-k="1"]');
+    await page.keyboard.press('t');await page.click('[data-doctab="gov"]');for(const h of await page.locator('.cf0').evaluateAll(l=>l.map(e=>e.dataset.cf)))await page.locator(`.cf0[data-cf="${h}"]`).click();await page.click('[data-a="govbranch"][data-k="1"]');
     const branches=await page.evaluate(()=>JSON.parse(localStorage.getItem('imperios-vacio-v2')).f[0].gov.branches);assert(branches.includes(1));
   }
   console.log('OK gobierno UI',lang,mobile?'móvil':'escritorio');await context.close();

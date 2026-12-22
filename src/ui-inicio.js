@@ -228,7 +228,7 @@ const myType=k=>myS().find(s=>s.type===k);
 const tgP=()=>G&&G.tuto?P(G.tuto.target):null;
 const TUTO=[
  {t:'Bienvenida',d:()=>`Esta es una galaxia de práctica: pequeña, sin piratas ni sorpresas. Diriges ${empA(0)} desde ${homeP()?homeP().name:'tu mundo natal'}. Empiezas viendo el interior de tu sistema estelar: tu planeta, sus vecinos y los objetos que lo rodean. Tu partida real queda guardada aparte y no se toca.`,hl:[]},
- {t:'Tu mundo natal',d:()=>`Selecciona ${homeP().name} en la lista de la izquierda o tocándolo en el mapa.`,hl:()=>[`#ol [data-sp="${homeP().id}"]`,'#mtog'],ok:()=>sel&&sel.k==='p'&&sel.id===homeP().id},
+ {t:'Tu mundo natal',d:()=>`Selecciona ${homeP().name} en la lista o tocándolo en el mapa.`,hl:()=>[`#ol [data-sp="${homeP().id}"]`,'#mtog'],ok:()=>sel&&sel.k==='p'&&sel.id===homeP().id},
  {t:'El panel del planeta',d:()=>'Se divide en pestañas: Resumen (población, impuestos, mineral), Edificios, Astillero y Más (superficie y proyectos). Pasa el ratón por cualquier cifra o botón para ver su detalle y su coste.',hl:['#pane .ptabs'],tab:'res'},
  {t:'Construye',d:()=>'Las minas dan mineral, las fábricas créditos y los laboratorios ciencia. Cada tarjeta muestra cuánto gana la siguiente y su coste con el icono de cada recurso (en rojo, lo que te falta). Construye dos edificios cualesquiera.',hl:['#pane .tiles'],tab:'edi',start:()=>({n:homeP().mines+homeP().fac+homeP().labs}),ok:s=>homeP().mines+homeP().fac+homeP().labs>=s.n+2},
  {t:'Astillero',d:()=>`En la pestaña Astillero cada nave indica para qué sirve, su daño, casco, velocidad, coste y mantenimiento. Más adelante podrás crear tus propias naves de guerra con el Diseñador (tecla ${kn('dsg')}). Construye un Explorador.`,hl:['#pane .shl'],tab:'ast',start:()=>({n:myS().length}),ok:s=>myS().length>s.n},
@@ -413,7 +413,7 @@ $('#findc').addEventListener('click',e=>{const ff=e.target.closest('[data-ff]');
 document.addEventListener('contextmenu',e=>{const pill=e.target.closest&&e.target.closest('.npill');if(!pill||!G)return;
  e.preventDefault();const bx=pill.querySelector('[data-nfx]');if(bx){G.notifs=(G.notifs||[]).filter(n=>n.id!==+bx.dataset.nfx);save();renderNotifs()}});
 document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&&e.target!==cv)closeCtx();
- const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ptab],[data-ltab],[data-lfilt],[data-doctab],[data-ob],[data-nf],[data-nfx]');if(!t||t.disabled||t.tagName==='INPUT'||t.tagName==='SELECT'||t.closest('.ov'))return;const d=t.dataset;
+ const t=e.target.closest('[data-a],[data-sp],[data-ss],[data-sg],[data-fold],[data-cf],[data-v],[data-nav],[data-al],[data-p],[data-bat],[data-lens],[data-sort],[data-dtab],[data-ptab],[data-ltab],[data-lfilt],[data-doctab],[data-ob],[data-nf],[data-nfx]');if(!t||t.disabled||t.tagName==='INPUT'||t.tagName==='SELECT'||t.closest('.ov'))return;const d=t.dataset;
  if(d.nfx!=null){G.notifs=(G.notifs||[]).filter(n=>n.id!==+d.nfx);playSfx('click');save();renderNotifs();return}
  if(d.nf!=null){const n=(G.notifs||[]).find(x=>x.id===+d.nf);G.notifs=(G.notifs||[]).filter(x=>x.id!==+d.nf);
   if(n&&n.tg){const g=n.tg;if(g.bat!=null){save();renderNotifs();openBattle(g.bat);return}if(g.p!=null){const pl=P(g.p);if(pl){center(pl);sel={k:'p',id:pl.id};view='sel'}}else if(g.v){view=g.v;if(g.dtab)dipTab=g.dtab}}
@@ -422,6 +422,7 @@ document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&
  else if(d.ss!=null){sel={k:'s',id:+d.ss};view='sel';const s=selShips()[0];if(s&&t.closest('#outl,.list'))center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}
  else if(d.sg!=null){const gids=d.sg.split(',').map(Number).filter(id=>G.ships.some(x=>x.id===id));if(gids.length){sel=gids.length===1?{k:'s',id:gids[0]}:{k:'g',ids:gids};view='sel';const s=selShips()[0];if(s)center(s);if(mobile()&&t.closest('#outl'))outl=false;playSfx('click');render()}}
  else if(d.ob!=null){sel={k:'o',id:+d.ob};view='sel';const S=SY(Math.floor(+d.ob/10));if(S&&SYSM!==S.id)openSys(S.id);playSfx('click');render()}
+ else if(d.cf){cfold[d.cf]=!t.classList.contains('cf0');playSfx('click');renderSide()}
  else if(d.fold){fold[d.fold]=!fold[d.fold];playSfx('click');renderOutl()}
  else if(d.dtab){dipTab=d.dtab;playSfx('click');render()}
  else if(d.ptab){plTab=d.ptab;playSfx('click');render()}

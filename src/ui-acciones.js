@@ -18,7 +18,7 @@ function getAlerts(){const f=G.f[0],a=[];
  return a}
 function renderAlerts(){const al=getAlerts();$('#al').innerHTML=G.over?'':al.map(x=>`<button class="al ${x.c||''}${autoHot===x.k?' hot':''}" data-al="${x.k}">${ico(x.i||'warn')}${x.t}</button>`).join('');
  const eb=$('#endb');if(eb)eb.classList.toggle('ready',!G.over&&!al.some(x=>x.k==='idle'||x.k==='res'||x.k==='col'));
- const br=$('#br'),sd=$('#side');if(br&&sd)sd.style.bottom=(br.offsetHeight+(mobile()?10:18))+'px'}
+ const br=$('#br'),sd=$('#side');if(br&&sd)sd.style.bottom=mobile()?br.offsetHeight+10+'px':''}
 function alertAct(k){if(autoHot===k)autoHot=null;const a=getAlerts().find(x=>x.k===k);if(!a)return;
  if(k==='bat'){openBattle(a.list[0].id);return}
  if(k==='res'){view='sci';render();return}
@@ -51,6 +51,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'entersys':openSys(+d.id);return;
   case 'galaxy':leaveSys();return;
   case 'close':view=null;break;
+  case 'cmdwide':UOPT.wide={...UOPT.wide,[view]:!cmdWide(view)};saveOpts();playSfx('click');break;
   case 'zin':zoomAt(cw/2,ch/2,1.3);return;
   case 'zout':zoomAt(cw/2,ch/2,1/1.3);return;
   case 'home':center(home());draw();drawMini();return;
@@ -80,7 +81,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'regdemo':if(regimeAction(0,'demo')){moment('La Dictadura da paso a la República.','g');log('Transición democrática: tu imperio vuelve a celebrar elecciones.','g')}break;
   case 'regelec':if(regimeAction(0,'junelec')){moment('La Junta militar convoca elecciones.','g');log('Los militares devuelven el poder: tu imperio pasa a ser una República.','g')}break;
   case 'right':if(setRight(0,d.k,d.r)){log(`${SPR(d.k).n}: ${tr(RIGHTS[d.r].n)}.`,d.r==='ser'?'r':'g');playSfx('click')}break;
-  case 'goright':view='doc';docTab='gov';playSfx('click');setTimeout(()=>document.querySelector('.rgt')?.scrollIntoView({block:'center'}),60);break;
+  case 'goright':view='doc';docTab='gov';cfold['Especies y derechos']=false;cfold[tr('Especies y derechos')]=false;playSfx('click');setTimeout(()=>document.querySelector('.rgt')?.scrollIntoView({block:'center'}),60);break;
   case 'mig':G.f[0].mig=G.f[0].mig===false;playSfx('click');break;
   case 'regsubj':regimeAction(0,'subj',d.k);break;
   case 'edict':if(toggleEdict(0,d.k)){playSfx('click');const on=hasEdict(0,d.k);log(`Edicto ${on?'activado':'desactivado'}: ${EDICTS[d.k].n}.`,on?'g':'')}break;

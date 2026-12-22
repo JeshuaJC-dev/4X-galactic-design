@@ -18,7 +18,7 @@ function navItems(){const f=G.f[0],noRes=scienceIdle(0);
   ['mkt','mkt','Mercado','Mercado galáctico y comercio mensual (tecla '+kn('mkt')+')',G.market&&G.market.offer?'w':''],
   ['dsg','ship','Diseñador','Diseñador de naves: plantillas de naves de guerra (tecla '+kn('dsg')+')',''],
   ['log','turn','Diario','Diario de situaciones y registro (tecla '+kn('log')+')',cri?'r':bat?'w':''],
-  ['vic','star','Victoria','Victoria y gráficas (tecla '+kn('vic')+')','']];}
+  ['vic','star','Victoria y objetivos','Victoria, objetivos y gráficas (tecla '+kn('vic')+')','']];}
 function renderRail(){const r=$('#rail');if(!r)return;
  r.innerHTML=navItems().map(([k,ic,,ti,dt])=>`<button data-nav="${k}" class="${view===k?'on':''}" title="${ti}" aria-label="${ti}">${sico(ic)}${dt?`<span class="rdot${dt==='c'?'':' '+dt}"></span>`:''}</button>`).join('')+
   `<span class="rsep"></span><button data-a="find" title="Buscador galáctico (Ctrl+F)" aria-label="Buscador galáctico">${sico('find')}</button>`;
@@ -64,11 +64,17 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
   const stTxt=dsh?'→ '+P(dsh.dest).name+' · '+etaS(dsh)+'t':idN?`<em>${idN} sin órd.</em>`:'en guardia';
   const loc=s0.at!=null?' · '+P(s0.at).name:'';
   return `<button class="ol${on?' on':''}" data-sg="${gids.join(',')}"><span class="nm">${shipSvg(best.type,col(0),18)}Flota (${arr.length})${compTags(arr,2)}<small style="color:var(--dim)">${loc}</small></span><span class="mt">${stTxt}</span></button>`});
- const misBody=fold.mis?'':G.missions.map(m=>{const M=MIS[m.k],v=Math.max(0,Math.min(m.n,M.m()-m.base));return `<div class="mis"><span>${M.t(m.n)}</span><small>${v}/${m.n} · ${rTxt(m.r)}</small><div class="meter"><i style="width:${v/m.n*100}%"></i></div></div>`}).join('');
  const plBody=fold.pl?'':ps.map(pr_).join('');
  const flBody=fold.fl?'':(civ.map(sr).join('')+warRows.join('')||'<p class="note" style="padding:0 8px">Sin naves.</p>');
- $('#ol').innerHTML=`<button class="ofind" data-a="find"><span>Buscar planeta o flota…</span><kbd>Ctrl+F</kbd></button>`+oh('mis','Objetivos',(G.stats.mis||0)+' cumplidos')+misBody+oh('pl','Planetas',ps.length)+plBody+oh('fl','Flotas y naves',ss.length)+flBody}
+ $('#ol').innerHTML=`<button class="ofind" data-a="find"><span>Buscar planeta o flota…</span><kbd>Ctrl+F</kbd></button>`+oh('pl','Planetas',ps.length)+plBody+oh('fl','Flotas y naves',ss.length)+flBody}
 const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id)+(sel.k==='p'?plTab:''):view==='dip'?dipTab:view==='doc'?docTab:view==='log'?logTab:'');
+// ancho de cada sección: compacto por defecto, salvo las que comparan muchas cosas; se recuerda en las opciones
+const cmdWide=v=>UOPT.wide?.[v]??(v==='sci'||v==='dsg');
+// apartados plegables de Gobierno: en el panel compacto solo empieza abierta la identidad
+const cfold={};
+function foldGov(cb){let i=0;for(const h of cb.querySelectorAll('h3')){const k=h.textContent.replace(/[·\d/].*/,'').trim(),first=!i++;h.classList.add('cfh');h.dataset.cf=k;h.tabIndex=0;h.setAttribute('role','button');
+ const c=cfold[k]??(!first&&!cmdWide('doc')&&!mobile());h.classList.toggle('cf0',c);h.setAttribute('aria-expanded',!c);
+ for(let n=h.nextElementSibling;n&&n.tagName!=='H3'&&!n.querySelector('h3');n=n.nextElementSibling)n.classList.toggle('cfx',c)}}
 function renderSide(){const cmd=$('#cmd'),side=$('#side');
  if(view==='sel'){if(cmd)cmd.hidden=true;let h='';
   if(sel&&sel.k==='o'){const S=SY(Math.floor(sel.id/10));h=S&&S.ob&&S.ob[sel.id%10]?obHTML(S,sel.id%10):''}else if(sel&&sel.k==='p')h=planetHTML(P(sel.id));else{const ss=selShips();h=ss.length===1?shipHTML(ss[0]):ss.length?groupHTML(ss):''}
@@ -80,7 +86,9 @@ function renderSide(){const cmd=$('#cmd'),side=$('#side');
  if(view==='emp')h=empHTML();else if(view==='sci')h=sciHTML();else if(view==='doc')h=docHTML();else if(view==='log')h=logHTML();else if(view==='dip')h=dipHTML();else if(view==='mkt')h=marketHTML();else if(view==='dsg')h=dsgHTML();else if(view==='vic')h=vicHTML();
  if(!cmd)return;cmd.hidden=false;
  $('#cmdnav').innerHTML=navItems().map(([k,ic,lb,ti,dt])=>`<button data-nav="${k}" class="${view===k?'on':''}" title="${ti}">${sico(ic)}<span>${lb}</span>${dt?`<i class="cdot${dt==='c'?'':' '+dt}"></i>`:''}</button>`).join('');
- const cb=$('#cmdb'),k=viewKey(),keep=cb.dataset.k===k?cb.scrollTop:0;cb.innerHTML=h;cb.scrollTop=keep;cb.dataset.k=k}
+ const ni=navItems().find(x=>x[0]===view),w=cmdWide(view),bw=$('#cmdw');cmd.classList.toggle('wide',w);$('#cmdt').innerHTML=ni?sico(ni[1])+`<span>${ni[2]}</span>`:'';
+ bw.innerHTML=`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${w?'M13 3v10M10 8H3M6 5L3 8l3 3':'M3 3v10M6 8h7M10 5l3 3-3 3'}"/></svg>`;bw.title=w?'Reducir panel':'Ampliar panel';bw.setAttribute('aria-label',bw.title);
+ const cb=$('#cmdb'),k=viewKey(),keep=cb.dataset.k===k?cb.scrollTop:0;cb.dataset.v=view;cb.innerHTML=h;if(view==='doc'&&docTab==='gov')foldGov(cb);cb.scrollTop=keep;cb.dataset.k=k}
 const RESC={ore:'#e8c37a',fuel:'#6fd0ff'};
 const swc=c=>`<i style="background:${c}"></i>`;
 function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res','Recursos'],['dip','Diplo'],['feat','Rasgos'],['trade','Comercio']].map(([k,n])=>`<button data-lens="${k}" aria-pressed="${lens===k}" title="Vista del mapa: ${n}">${n}</button>`).join('');
@@ -453,6 +461,8 @@ function empHTML(){const f=G.f[0],mine=myP(),tot=k=>mine.reduce((a,p)=>a+p[k],0)
   <h3>Guía de gobernadores</h3>
   <div class="tech"><p class="note" style="margin:0">Un <b>Gobernador planetario</b> construye minas, fábricas, laboratorios, defensas y edificios únicos siguiendo la <b>especialización</b> de la colonia, despeja obstáculos, estudia biosferas provechosas e inicia excavaciones o terraformaciones cuando el tesoro supera tu <b>reserva protegida (${fmt(gRes)} cr)</b>.</p></div>
  </div></div>`}
+// objetivos en curso, con su progreso y su recompensa
+const misHTML=()=>G.missions.map(m=>{const M=MIS[m.k],v=Math.max(0,Math.min(m.n,M.m()-m.base));return `<div class="mis"><span>${M.t(m.n)}</span><small>${v}/${m.n} · ${rTxt(m.r)}</small><div class="meter"><i style="width:${v/m.n*100}%"></i></div></div>`}).join('');
 function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)),me=score(0),riv=rivals().filter(i=>G.f[i].alive);
  const meter=(v,g)=>`<div class="meter"><i style="width:${Math.min(100,v/g*100)}%"></i></div>`;
  const bestBy=fn=>riv.map(i=>({i,v:fn(i)})).sort((a,b)=>b.v-a.v)[0];
@@ -464,7 +474,7 @@ function vicHTML(){const V=G.opt.vic,r=ranking(),max=Math.max(1,...r.map(x=>x.s)
  const card=(k,body)=>`<div class="tech"><div class="th"><b>${VIC[k].n}</b></div><p class="note" style="margin:2px 0 8px">${VIC[k].d}</p>${body}</div>`;
  if(V.conq){const n=G.f.length-1,el=n-riv.filter(i=>!isVas(i)).length;cards.push(card('conq',`<div class="ml"><span>${tr('Rivales eliminados o sometidos')}</span><span>${el} de ${n}</span></div>${meter(el,n)}`))}
  if(V.score){const i=r.findIndex(x=>x.o===0);cards.push(card('score',`<div class="ml"><span>Tu puesto</span><span>${i+1}.º de ${r.length}</span></div>${meter(G.turn,G.opt.limit)}<p class="note">${i===0?'Vas en cabeza.':`Te faltan ${fmt(r[0].s-r[i].s)} puntos para alcanzar a ${nameOf(r[0].o)}.`}</p>`))}
- return `<div class="cmd2w"><div>${left}</div><div><h3 style="margin-top:0">Formas de ganar</h3><div style="display:grid;gap:8px">${cards.join('')}</div></div></div>`}
+ return `<div class="cmd2w"><div>${left}</div><div><h3 style="margin-top:0">Objetivos</h3><p class="note">${tr('{0} cumplidos').replace('{0}',G.stats.mis||0)} · ${tr('Cada uno da una recompensa y 5 puntos.')}</p><div class="tech">${misHTML()}</div><h3>Formas de ganar</h3><div style="display:grid;gap:8px">${cards.join('')}</div></div></div>`}
 function scienceEffect(c){return c.effect==='admin'?`+${Math.round(c.bonus*200)} ${tr('Capacidad administrativa')}`:`${c.effect==='ship'?'−':'+'}${Math.round(c.bonus*100)} % ${tr(BL[c.effect]||c.effect)}`}
 function scienceIcon(c){const n=c.track+3;return `<svg class="sci-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" opacity=".4"/><path d="${Array.from({length:n},(_,i)=>{const a=i*Math.PI*2/n;return(i?'L':'M')+(24+15*Math.cos(a)).toFixed(2)+' '+(24+15*Math.sin(a)).toFixed(2)}).join(' ')}Z" fill="none" stroke="currentColor" stroke-width="2"/><g transform="translate(16 14)" fill="none" stroke="currentColor" stroke-width="1.3">${ICON[c.branch]}</g><rect x="31" y="30" width="13" height="14" rx="3" fill="#071725"/><text x="37" y="41" text-anchor="middle" fill="currentColor" font-size="11">${c.era}</text></svg>`}
 function sciHTML(){const f=G.f[0],s=f.science,rates=scienceProduction(0),sp=empireSprawl(0);
