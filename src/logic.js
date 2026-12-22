@@ -126,7 +126,9 @@ function chooseScience(o,id){const c=SCI_CARDS[id],f=G.f[o];if(!c||!f?.alive)ret
  const s=f.science;if(s.active[c.branch]||!scienceOffers(o,c.branch).includes(id)||!scienceEligible(o,c))return false;
  s.active[c.branch]=id;syncScience(f);return true;
 }
-function autoScience(o,allowDanger=o!==0){const f=G.f[o];for(const k of Object.keys(TECH))if(!f.science.active[k]&&f.tech[k]<MAXL){
+// imperios que decide la IA: todos menos el jugador, salvo que una simulación le ponga f.bot
+const isBot=o=>o>0||!!(o===0&&G.f[0].bot);
+function autoScience(o,allowDanger=isBot(o)){const f=G.f[o];for(const k of Object.keys(TECH))if(!f.science.active[k]&&f.tech[k]<MAXL){
  const pers=RC(o).pers,prefer=pers==='agresivo'?'atk':pers==='mercader'?'trade':pers==='expansionista'?'grow':'sci';
  const cards=scienceOffers(o,k).map(id=>SCI_CARDS[id]).sort((a,b)=>(b.effect===prefer)-(a.effect===prefer)||a.cost-b.cost);
  const c=cards.find(c=>c.rarity!=='danger')||(allowDanger?cards[0]:null);if(c)chooseScience(o,c.id);
@@ -158,13 +160,13 @@ function completeScience(o,id){const f=G.f[o],s=f.science,c=SCI_CARDS[id];if(!c|
  }
 }
 function stepScience(f){
- if(!f.science)initScience(f);if(f.id!==0||f.science.auto)autoScience(f.id);
+ if(!f.science)initScience(f);if(isBot(f.id)||f.science.auto)autoScience(f.id);
  const s=f.science,rates=scienceProduction(f.id),extra=Math.max(0,f.rp||0)/3;f.rp=0;
  for(const k of Object.keys(TECH)){
   s.bank[k]+=rates[k]*(f.id?DF().sci:1)+extra;
   const id=s.active[k];if(id&&s.bank[k]>=scienceCost(f.id,id)){s.bank[k]-=scienceCost(f.id,id);completeScience(f.id,id)}
  }
- if(f.id!==0||s.auto)autoScience(f.id);
+ if(isBot(f.id)||s.auto)autoScience(f.id);
 }
 
 
@@ -293,13 +295,13 @@ function stepRegime(f){const o=f.id,g=f.gov,A=AUTHORITIES[g.authority];if(!A||g.
  if(A.elec){if(g.next==null)g.next=G.turn+ELEC_EVERY;
   if(g.ruler){g.ruler.d++;const m=factionReport(o).find(x=>x.k===g.ruler.k);if(m&&m.met)g.ruler.ok++}
   if(G.turn>=g.next){g.next=G.turn+ELEC_EVERY;const c=electionCands(o);
-   if(c.length){if(o===0)G.events.push({k:'eleccion',o:0,c});else electRuler(o,c,-1)}}}
+   if(c.length){if(!isBot(o))G.events.push({k:'eleccion',o:0,c});else electRuler(o,c,-1)}}}
  if(g.authority==='dic'){g.opp=Math.min(OPP_MAX,(g.opp||0)+.3+(g.pol?.3:0));if(g.pol)f.cr=Math.max(0,f.cr-ps.length)}
  if(o===0&&g.authority==='sup'&&G.turn%10===0&&G.dip)for(const d of G.dip)if(d&&d.met)d.op=Math.max(-60,d.op-2);
  if(!['dic','jun','sup'].includes(g.authority)){const avg=ps.reduce((a,p)=>a+stab(p),0)/ps.length;
   g.unrest=avg<35?(g.unrest||0)+1:Math.max(0,(g.unrest||0)-1);
   if(g.unrest>=COUP_T&&Math.random()<.12){g.unrest=0;
-   if(o===0)G.events.push({k:'golpe',o:0});
+   if(!isBot(o))G.events.push({k:'golpe',o:0});
    else if(f.coh>=100&&Math.random()<.5){f.coh-=100;g.resist=G.turn+10}
    else{setAuthority(o,'jun');if(G.dip?.[o]?.met)log(`Golpe de Estado en ${emp(o)}: ahora gobierna una Junta militar.`,'')}}}
  const cap=capitalOf(o),opp=g.authority==='dic'?g.opp||0:0;
@@ -873,7 +875,7 @@ function reinforce(p){const ts=troopsAt(p,p.owner);if(p.owner<0||!ts.length)retu
 function stepGround(){
  // la IA desembarca cuando sus tropas en órbita superan la guarnición, y refuerza sus planetas invadidos
  for(const p of G.planets){if(p.owner<0)continue;
-  for(const o of [...new Set(G.ships.filter(s=>s.at===p.id&&s.owner>0&&T[s.type].troop).map(s=>s.owner))]){
+  for(const o of [...new Set(G.ships.filter(s=>s.at===p.id&&isBot(s.owner)&&T[s.type].troop).map(s=>s.owner))]){
    if(o===p.owner){if(p.gb)reinforce(p);continue}
    if(landWhy(p,o))continue;const str=troopsAt(p,o).length*armyStr(o);if((p.gb&&p.gb.o===o)||str>=garOf(p)*GAR_FORT*1.15)landTroops(p,o)}}
  for(const p of G.planets){
@@ -1326,7 +1328,7 @@ const oreProd=p=>{const m=mineRate(p)*(besieged(p)?.5:1),raw=m*.6,fv=Math.min(p.
 function mktEnsure(){if(!G.market)G.market={offer:null,next:18,oreP:ORE_P,cryP:CRY_P,gasP:GAS_P,moP:MO_P};
  if(G.market.oreP==null)G.market.oreP=ORE_P;if(G.market.cryP==null)G.market.cryP=CRY_P;if(G.market.gasP==null)G.market.gasP=GAS_P;if(G.market.moP==null)G.market.moP=MO_P;return G.market}
 function mktPrice(k,sell,o=0){const m=mktEnsure(),base=k==='cry'?m.cryP:k==='gas'?m.gasP:k==='mo'?m.moP:m.oreP,gr=RU(o)==='grem'?(sell?1.15:.85):1;return Math.max(.5,Math.round(base*(sell?.75:1)*gr*10)/10)}
-function mktBuy(k,n,pid,o=0){if(n<=0||o<0||!G.f[o])return false;const m=mktEnsure(),pr=mktPrice(k,false,o),cost=Math.round(n*pr),f=G.f[o],imp=o===0?1:.6;
+function mktBuy(k,n,pid,o=0){if(n<=0||o<0||!G.f[o])return false;const m=mktEnsure(),pr=mktPrice(k,false,o),cost=Math.round(n*pr),f=G.f[o],imp=isBot(o)?.6:1;
  if(f.cr<cost)return false;
  if(k==='ore'){const p=pid!=null?P(pid):G.planets.filter(x=>x.owner===o).sort((a,b)=>b.pop-a.pop)[0];if(!p||p.owner!==o)return false;
   f.cr-=cost;p.ore+=n;m.oreP=Math.min(6.5,+(m.oreP+n*.004*imp).toFixed(3));return true}
@@ -1334,7 +1336,7 @@ function mktBuy(k,n,pid,o=0){if(n<=0||o<0||!G.f[o])return false;const m=mktEnsur
  if(k==='gas'){f.cr-=cost;f.gas=(f.gas||0)+n;m.gasP=Math.min(34,+(m.gasP+n*.08*imp).toFixed(3));return true}
  if(k==='mo'){f.cr-=cost;f.mo=(f.mo||0)+n;m.moP=Math.min(60,+(m.moP+n*.14*imp).toFixed(3));return true}
  return false}
-function mktSell(k,n,pid,o=0){if(n<=0||o<0||!G.f[o])return false;const m=mktEnsure(),pr=mktPrice(k,true,o),f=G.f[o],imp=o===0?1:.6;
+function mktSell(k,n,pid,o=0){if(n<=0||o<0||!G.f[o])return false;const m=mktEnsure(),pr=mktPrice(k,true,o),f=G.f[o],imp=isBot(o)?.6:1;
  if(k==='ore'){const p=pid!=null?P(pid):G.planets.filter(x=>x.owner===o).sort((a,b)=>b.ore-a.ore)[0];if(!p||p.owner!==o||p.ore<n)return false;
   const gain=Math.round(n*pr);p.ore-=n;f.cr+=gain;m.oreP=Math.max(1.8,+(m.oreP-n*.004*imp).toFixed(3));return gain}
  if(k==='cry'){if((f.cry||0)<n)return false;const gain=Math.round(n*pr);f.cry-=n;f.cr+=gain;m.cryP=Math.max(5,+(m.cryP-n*.05*imp).toFixed(3));return gain}
@@ -1496,7 +1498,7 @@ function enterSys(s){if(s.dest==null)return;const d=P(s.dest);if(d.sys===s.sys)r
  s.dest=tg;s.goal=tg}
 function arriveAt(s,d){if(s.owner===0){log(s.name+' llega a '+d.name+'.','',d.id);arrive(d,s)}
  // la IA no resuelve anomalías: los Tharn sacan un botín la primera vez que llegan a un mundo libre
- else if(s.owner>0&&d.owner<0&&RU(s.owner)==='saq'){const f=G.f[s.owner];if(!f.saq)f.saq=[];if(!f.saq.includes(d.id)){f.saq.push(d.id);if(Math.random()<.75)f.cr+=15}}}
+ if(isBot(s.owner)&&d.owner<0&&RU(s.owner)==='saq'){const f=G.f[s.owner];if(!f.saq)f.saq=[];if(!f.saq.includes(d.id)){f.saq.push(d.id);if(Math.random()<.75)f.cr+=15}}}
 // sin ruta posible: se queda en el planeta más cercano del sistema en el que está
 function stuck(s){const ps=SY(s.sys).pl.map(P),ok=ps.filter(q=>canEnter(s.owner,q)),q=nearest(s,ok.length?ok:ps);
  if(s.owner===0&&s.dest!=null&&(!q||q.id!==s.dest))log(`${s.name} no encuentra paso hacia ${P(s.dest).name} y se detiene en ${SY(s.sys).name}.`,'r',q?q.id:null);
@@ -1779,7 +1781,7 @@ function stepObs(){for(const S of G.sys){if(!S.ob)continue;const so=sysOwnS(S.id
    if(so>=0&&so!==ob.o){const old=ob.o;ob.o=so;if(old===0||so===0)log(`${so===0?'Tomas':`${EmpA(so)} ${vb(so,'toma','toman')}`} la estación de extracción del ${SOBJ[ob.k].n.toLowerCase()} de ${S.name}${old===0?'':''}.`,so===0?'g':'r');continue}
    const y=obYield(ob.o,ob.k),f=G.f[ob.o];if(y.cr)f.cr+=y.cr*(ob.o?DF().inc:1);if(y.sci)f.rp+=y.sci*(ob.o?DF().sci:1);if(y.cry)f.cry=(f.cry||0)+y.cry;if(y.gas)f.gas=(f.gas||0)+y.gas;if(y.mo)f.mo=(f.mo||0)+y.mo;if(y.ore){const h=obHub(ob.o,S);if(h)h.ore+=y.ore}}}
  // la IA explota los objetos de sus sistemas cuando le sobra dinero
- if(!isTuto())for(let o=1;o<G.f.length;o++){const f=G.f[o];if(!f.alive||f.cr<OB_COST.cr+260)continue;
+ if(!isTuto())for(let o=0;o<G.f.length;o++){const f=G.f[o];if(!isBot(o)||!f.alive||f.cr<OB_COST.cr+260)continue;
   for(const S of G.sys){if(!S.ob||sysOwnS(S.id)!==o)continue;const i=S.ob.findIndex(ob=>ob.o<0);if(i>=0&&buildOb(o,S.id,i))break}}}
 function endTurn(){
  if(G.over)return;OWNV++;closeCtx();if(typeof clearUndo==='function')clearUndo();const mark=G.log[0];

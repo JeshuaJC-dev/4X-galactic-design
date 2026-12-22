@@ -17,7 +17,7 @@ function startInfo(){const R=2*Math.sqrt(W*H/G.planets.length);
  return G.f.map(f=>{const h=G.planets.find(p=>p.owner===f.id),near=G.planets.filter(p=>p.owner<0&&dst(p,h)<=R);
   const others=G.planets.filter(p=>p.owner>=0&&p.owner!==f.id);
   return{race:f.race,good:near.filter(p=>hab(p,f.id)>=.6).length,ok:near.filter(p=>hab(p,f.id)>=.3).length,cap:Math.round(near.reduce((a,p)=>a+maxPop(p,f.id)*(hab(p,f.id)>0),0)),rival:Math.round(Math.min(...others.map(p=>dst(p,h))))}})}
-function simGame(race,opt){newGame(race,opt);for(const f of G.f){f.cr=450;f.res=null}const start=startInfo();const elim=G.f.map(()=>null),lead=[],gap=[];
+function simGame(race,opt){newGame(race,opt);for(const f of G.f){f.bot=true;f.cr=450;f.res=null}const start=startInfo();const elim=G.f.map(()=>null),lead=[],gap=[];
  while(!G.over){if(G.f[0].alive)ai(0);endTurn();G.f.forEach((f,i)=>{if(!f.alive&&elim[i]==null)elim[i]=G.turn});
   // líder de la puntuación al final de cada turno y su ventaja sobre el segundo (en %)
   if(!G.over){const r=ranking();lead.push(r[0].o);gap.push(r[1]?Math.round(100*(r[0].s-r[1].s)/Math.max(1,r[1].s)):100)}}
