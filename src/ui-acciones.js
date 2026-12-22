@@ -67,6 +67,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
    else if(queueShip(y,k)){playSfx('click');log(`Refuerzo en cola: +1 ${kName(0,k)} en el astillero de ${y.name}.`,'g',y.id)}break}
   case 'find':openFind();return;
   case 'exc':if(p&&p.owner===0&&startExc(p)){playSfx('build');log(`Excavación arqueológica iniciada en ${p.name} (${EXC_TURNS} turnos).`,'g',p.id)}break;
+  case 'wcls':if(p&&startWorld(p,d.k,0)){playSfx('col');log(`Empieza la obra de ${p.name}: ${WCLS[d.k].n} (${WCLS[d.k].t} t).`,'g',p.id)}break;
   case 'mega':if(p&&p.owner===0&&startMega(p,d.k)){playSfx('col');log(`Comienza el megaproyecto ${MEGAS[d.k].n} en ${p.name} (${MEGAS[d.k].t} t).`,'g',p.id);moment(`Inicias el megaproyecto ${MEGAS[d.k].n} en ${p.name}.`,'g')}break;
   case 'govpick':{const g=G.f[0].gov;if(!civicDraft)civicDraft=[...g.civics];if(civicCompatible(d.k,g))civicDraft=civicDraft.includes(d.k)?civicDraft.filter(x=>x!==d.k):[...civicDraft,d.k];break}
   case 'govreform':if(reformCivics(0,civicDraft||[]))civicDraft=null;break;

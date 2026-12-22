@@ -497,6 +497,7 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
 .pol-foot{display:flex;align-items:center;gap:12px;margin:12px 0}.pol-status{margin:12px 0;padding:10px;border:1px solid currentColor}.pol-foot .pol-status{flex:1;margin:0;display:flex;align-items:center;gap:14px}.pol-crest{display:flex;gap:2px;flex:none}.pol-crest .pol-emb{width:30px;height:30px}
 @media(max-width:760px){.pol-grid,.pol-modes,.pol-auths,.pol-axes{grid-template-columns:1fr}.pol-pair{grid-template-columns:1fr}.pol-vs{display:none}.pol-eth.pol-r{flex-direction:row;text-align:left}.pol-eth.pol-r .pol-tx{align-items:flex-start}.pol-r .pol-pips{flex-direction:row}.pol-card{padding:12px}.pol-foot{flex-direction:column;align-items:stretch}.pol-crest{flex-wrap:wrap}}
 .trs{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.trt{border:1px solid currentColor;border-radius:4px;padding:2px 7px;font-size:11.5px;line-height:1.35}.trt b{font:600 12px Oxanium,sans-serif}.trt span{color:var(--dim)}.rc .trt{width:100%}.rc .trt b,.rc .trt span{display:block}#customb label{display:block;margin-top:10px}.rc .trt b{font:600 12px Oxanium,sans-serif}.ctraits button small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.phb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}.phb i{font-style:normal;font-size:11px;line-height:1.25;color:var(--dim);border-top:4px solid rgba(150,170,205,.25);padding-top:4px}.phb i.on{border-color:var(--pc);color:var(--tx)}.phb i.cur{border-top-style:dashed;border-color:var(--pc);color:var(--pc)}
 .mixb{display:flex;height:9px;border:1px solid rgba(43,117,152,.5);overflow:hidden;margin:4px 0 6px}.mixb i{display:block;height:100%}.mixl{display:grid;gap:5px}.mixr{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:4px 9px;align-items:center;font-size:12.5px}.mixr b,.mixr small{display:block}.mixr b{font:600 14px Oxanium,sans-serif}.mixr small{color:var(--dim)}.mixr .trs{grid-column:1/-1;margin:0}.embs{margin:4px 0 8px}.mixr .pemb{display:none}.rgt{display:grid;grid-template-columns:46px minmax(120px,190px) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--pc);background:var(--pan2)}.rgt .pemb{display:none}.rgn b,.rgn small{display:block}.rgn b{font:600 16px Oxanium,sans-serif}.rgn small{color:var(--dim);font-size:12px}.rgb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rgb button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;white-space:normal;padding:9px 11px}.rgb small{color:var(--dim);font-weight:400;font-size:11.5px}.rgb button[aria-pressed=true]{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 16%,var(--pan2));opacity:1}.rgb button[aria-pressed=true] b{color:var(--rc)}@media(max-width:760px){.rgt{grid-template-columns:46px minmax(0,1fr)}.rgb{grid-column:1/-1;grid-template-columns:1fr}}.mixl.row{display:flex;flex-wrap:wrap;gap:8px 22px}
 .uniq{display:block;margin-top:6px;padding:6px 8px;border:1px solid rgba(244,193,78,.35);border-radius:6px;background:rgba(244,193,78,.07);font-size:11.5px;line-height:1.35;color:var(--ink);text-align:left}.uniq b{color:var(--gold);display:block;font-size:12px;margin-bottom:2px}.uniq b::before{content:"★ "}.rc .uniq{grid-column:2;margin-top:4px}.rc .uniq b{font:700 12.5px Oxanium,sans-serif}.rc .uniq span{font-size:12px}
 </style></head><body>
@@ -1490,6 +1491,57 @@ Sale bien.|It works out.|Corre bem.|C’est une réussite.|Es gelingt.
 Sale mal.|It goes wrong.|Corre mal.|C’est un échec.|Es geht schief.
 Efectos recientes|Recent effects|Efeitos recentes|Effets récents|Jüngste Auswirkungen
 Suceso · {0}|Event · {0}|Acontecimento · {0}|Événement · {0}|Ereignis · {0}
+Mundo especial|Special world|Mundo especial|Monde spécial|Besondere Welt
+Mundos especiales|Special worlds|Mundos especiais|Mondes spéciaux|Besondere Welten
+Mundo Ciudad|City World|Mundo Cidade|Monde-Cité|Stadtwelt
+Mundo Vergel|Orchard World|Mundo Pomar|Monde-Verger|Gartenwelt
+Hábitat orbital|Orbital Habitat|Habitat orbital|Habitat orbital|Orbitalhabitat
++60 % pob. máx., +25 % ingresos y +30 % fábricas. Pierde la biosfera y el 70 % de la minería, y consume 12 de mineral por turno.|+60% max. pop., +25% income and +30% factories. Loses its biosphere and 70% of mining, and consumes 12 ore per turn.|+60 % pop. máx., +25 % rendimentos e +30 % fábricas. Perde a biosfera e 70 % da mineração, e consome 12 de minério por turno.|+60 % de pop. max., +25 % de revenus et +30 % d’usines. Perd sa biosphère et 70 % de l’extraction, et consomme 12 de minerai par tour.|+60 % max. Bev., +25 % Einnahmen und +30 % Fabriken. Verliert die Biosphäre und 70 % des Bergbaus und verbraucht 12 Erz pro Runde.
+Clima ideal para cualquier especie, +25 % crecimiento, +15 % pob. máx., +10 % ciencia y +10 de estabilidad. −30 % fábricas.|Ideal climate for any species, +25% growth, +15% max. pop., +10% science and +10 stability. −30% factories.|Clima ideal para qualquer espécie, +25 % crescimento, +15 % pop. máx., +10 % ciência e +10 de estabilidade. −30 % fábricas.|Climat idéal pour toute espèce, +25 % de croissance, +15 % de pop. max., +10 % de science et +10 de stabilité. −30 % d’usines.|Ideales Klima für jede Spezies, +25 % Wachstum, +15 % max. Bev., +10 % Forschung und +10 Stabilität. −30 % Fabriken.
+Un anillo habitable alrededor de un gigante gaseoso: nueva colonia de hasta unos 140k, +15 % ciencia, +20 % defensas y minería de cristal y gas exótico.|A habitable ring around a gas giant: a new colony of up to about 140k, +15% science, +20% defences, and crystal and exotic gas mining.|Um anel habitável em torno de um gigante gasoso: nova colónia de até cerca de 140k, +15 % ciência, +20 % defesas e mineração de cristal e gás exótico.|Un anneau habitable autour d’une géante gazeuse : nouvelle colonie d’environ 140k au maximum, +15 % de science, +20 % de défenses et extraction de cristal et de gaz exotique.|Ein bewohnbarer Ring um einen Gasriesen: neue Kolonie mit bis zu etwa 140k, +15 % Forschung, +20 % Verteidigung sowie Abbau von Kristall und exotischem Gas.
+Cimientos|Foundations|Fundações|Fondations|Fundamente
+Primeras torres|First towers|Primeiras torres|Premières tours|Erste Türme
+Bóvedas climáticas|Climate vaults|Cúpulas climáticas|Voûtes climatiques|Klimakuppeln
+Fusión de distritos|District merger|Fusão de distritos|Fusion des districts|Verschmelzung der Bezirke
+Semillas|Seeds|Sementes|Semences|Samen
+Primeros brotes|First shoots|Primeiros rebentos|Premières pousses|Erste Triebe
+Bosques jóvenes|Young forests|Florestas jovens|Jeunes forêts|Junge Wälder
+Equilibrio|Balance|Equilíbrio|Équilibre|Gleichgewicht
+Anclajes|Anchors|Âncoras|Ancrages|Verankerung
+Costillas del anillo|Ring ribs|Costelas do anel|Armature de l’anneau|Ringrippen
+Presurización|Pressurisation|Pressurização|Pressurisation|Druckaufbau
+Llegada de colonos|Settlers arrive|Chegada de colonos|Arrivée des colons|Ankunft der Siedler
+Armazón|Framework|Armação|Charpente|Gerüst
+Ensamblaje|Assembly|Montagem|Assemblage|Montage
+Puesta en marcha|Start-up|Arranque|Mise en service|Inbetriebnahme
+No disponible aquí|Not available here|Não disponível aqui|Indisponible ici|Hier nicht verfügbar
+Ya tienes otra obra en curso|You already have another work in progress|Já tens outra obra em curso|Un autre chantier est déjà en cours|Du hast bereits ein anderes Bauvorhaben
+El sistema no es tuyo|The system is not yours|O sistema não é teu|Le système ne vous appartient pas|Das System gehört dir nicht
+El planeta no es tuyo|The planet is not yours|O planeta não é teu|La planète ne vous appartient pas|Der Planet gehört dir nicht
+Hay naves hostiles en órbita|There are hostile ships in orbit|Há naves hostis em órbita|Des vaisseaux hostiles sont en orbite|Feindliche Schiffe im Orbit
+Necesitas una colonia de 40k en el sistema|You need a 40k colony in the system|Precisas de uma colónia de 40k no sistema|Il vous faut une colonie de 40k dans le système|Du brauchst eine 40k-Kolonie im System
+Requiere {0}k de población|Requires {0}k population|Requer {0}k de população|Nécessite {0}k d’habitants|Benötigt {0}k Bevölkerung
+Termina antes la terraformación|Finish terraforming first|Termina primeiro a terraformação|Terminez d’abord la terraformation|Schließe zuerst das Terraforming ab
+Faltan recursos|Not enough resources|Faltam recursos|Ressources insuffisantes|Zu wenig Ressourcen
+Empezar la obra|Start the work|Começar a obra|Commencer le chantier|Bau beginnen
+Faltan {0} turnos|{0} turns left|Faltam {0} turnos|Encore {0} tours|Noch {0} Runden
+Faltan {0} t para completar|{0} t to complete|Faltam {0} t para concluir|Encore {0} t avant la fin|Noch {0} R bis zur Fertigstellung
+Sin mineral|Out of ore|Sem minério|Sans minerai|Ohne Erz
+rico en cristal|rich in crystal|rico em cristal|riche en cristal|reich an Kristall
+Urbe en ruinas|Ruined metropolis|Urbe em ruínas|Métropole en ruine|Ruinenmetropole
+Edén dormido|Sleeping eden|Éden adormecido|Éden endormi|Schlafendes Eden
+convertirlo en Mundo Ciudad cuesta la mitad|turning it into a City World costs half|transformá-lo em Mundo Cidade custa metade|en faire un Monde-Cité coûte moitié moins|die Umwandlung in eine Stadtwelt kostet die Hälfte
+convertirlo en Mundo Vergel cuesta la mitad|turning it into an Orchard World costs half|transformá-lo em Mundo Pomar custa metade|en faire un Monde-Verger coûte moitié moins|die Umwandlung in eine Gartenwelt kostet die Hälfte
++10 % fábricas|+10% factories|+10 % fábricas|+10 % d’usines|+10 % Fabriken
++15 % crecimiento|+15% growth|+15 % crescimento|+15 % de croissance|+15 % Wachstum
+Arquitecto de mundos|Architect of worlds|Arquiteto de mundos|Architecte de mondes|Weltenarchitekt
+Termina un mundo especial.|Complete a special world.|Conclui um mundo especial.|Terminez un monde spécial.|Vollende eine besondere Welt.
+{0} ya es un Mundo Ciudad.|{0} is now a City World.|{0} já é um Mundo Cidade.|{0} est désormais un Monde-Cité.|{0} ist jetzt eine Stadtwelt.
+{0} ya es un Mundo Vergel.|{0} is now an Orchard World.|{0} já é um Mundo Pomar.|{0} est désormais un Monde-Verger.|{0} ist jetzt eine Gartenwelt.
+{0} ya es un Hábitat orbital.|{0} is now an Orbital Habitat.|{0} já é um Habitat orbital.|{0} est désormais un Habitat orbital.|{0} ist jetzt ein Orbitalhabitat.
+Se abandona la obra de {0}.|The work on {0} is abandoned.|A obra de {0} é abandonada.|Le chantier de {0} est abandonné.|Das Bauvorhaben auf {0} wird aufgegeben.
+{0} se ha quedado sin mineral: −15 de estabilidad hasta que lo reciba.|{0} has run out of ore: −15 stability until it receives some.|{0} ficou sem minério: −15 de estabilidade até o receber.|{0} n’a plus de minerai : −15 de stabilité jusqu’à la prochaine livraison.|{0} hat kein Erz mehr: −15 Stabilität, bis welches eintrifft.
+Empieza la obra de {0}: {1} ({2} t).|Work begins on {0}: {1} ({2} t).|Começa a obra de {0}: {1} ({2} t).|Le chantier de {0} commence : {1} ({2} t).|Baubeginn auf {0}: {1} ({2} R).
 Habitantes|Inhabitants|Habitantes|Habitants|Bewohner
 Clima {0} %|Climate {0} %|Clima {0} %|Climat {0} %|Klima {0} %
 La producción, el crecimiento y la defensa usan los rasgos de quienes viven aquí. La especie que mejor soporta el clima va ganando peso.|Production, growth and defence use the traits of those who live here. The species best suited to the climate slowly gains ground.|A produção, o crescimento e a defesa usam os traços de quem vive aqui. A espécie que melhor suporta o clima vai ganhando peso.|La production, la croissance et la défense utilisent les traits de ceux qui vivent ici. L’espèce la mieux adaptée au climat gagne peu à peu du terrain.|Produktion, Wachstum und Verteidigung nutzen die Merkmale der hiesigen Bewohner. Die Spezies, die das Klima am besten verträgt, gewinnt allmählich an Gewicht.
@@ -2203,6 +2255,12 @@ function startI18n(){document.documentElement.lang=LANG;if(LANG==='es')return;tr
 
 /* ---------- notas de parche: la más reciente primero. Añade una entrada nueva cada vez que se publique una versión ---------- */
 const PATCHES=[
+ {"v":"0.9.8","d":"2026-12-22","t":{"es":"Mundos especiales","en":"Special worlds","pt":"Mundos especiais","fr":"Mondes spéciaux","de":"Besondere Welten"},"i":[
+  {"es":"Mundo Ciudad: un planeta entero urbanizado, con mucha más población e industria, que necesita mineral cada turno.","en":"City World: a whole planet turned into a city, with far more population and industry, that needs ore every turn.","pt":"Mundo Cidade: um planeta inteiro urbanizado, com muito mais população e indústria, que precisa de minério todos os turnos.","fr":"Monde-Cité : une planète entièrement urbanisée, bien plus peuplée et industrielle, qui a besoin de minerai à chaque tour.","de":"Stadtwelt: ein vollständig bebauter Planet mit viel mehr Bevölkerung und Industrie, der jede Runde Erz braucht."},
+  {"es":"Mundo Vergel: clima ideal para cualquier especie, más crecimiento y estabilidad.","en":"Orchard World: ideal climate for any species, with more growth and stability.","pt":"Mundo Pomar: clima ideal para qualquer espécie, com mais crescimento e estabilidade.","fr":"Monde-Verger : un climat idéal pour toute espèce, avec plus de croissance et de stabilité.","de":"Gartenwelt: ideales Klima für jede Spezies, mehr Wachstum und Stabilität."},
+  {"es":"Hábitat orbital: por fin puedes vivir alrededor de los gigantes gaseosos de tus sistemas.","en":"Orbital Habitat: you can finally live around the gas giants in your systems.","pt":"Habitat orbital: finalmente podes viver em torno dos gigantes gasosos dos teus sistemas.","fr":"Habitat orbital : vous pouvez enfin vivre autour des géantes gazeuses de vos systèmes.","de":"Orbitalhabitat: Endlich kannst du rund um die Gasriesen deiner Systeme leben."},
+  {"es":"Las obras y los megaproyectos avanzan en cuatro fases que se ven en el mapa del sistema.","en":"Works and megaprojects advance in four phases that you can see on the system map.","pt":"As obras e os megaprojetos avançam em quatro fases visíveis no mapa do sistema.","fr":"Les chantiers et les mégaprojets avancent en quatre phases visibles sur la carte du système.","de":"Bauvorhaben und Megaprojekte wachsen in vier Phasen, die auf der Systemkarte zu sehen sind."},
+  {"es":"Explora para encontrar urbes en ruinas y edenes dormidos: transformarlos cuesta la mitad.","en":"Explore to find ruined metropolises and sleeping edens: transforming them costs half.","pt":"Explora para encontrar urbes em ruínas e édenes adormecidos: transformá-los custa metade.","fr":"Explorez pour trouver des métropoles en ruine et des édens endormis : les transformer coûte moitié moins.","de":"Erkunde die Galaxis nach Ruinenmetropolen und schlafenden Eden: Ihre Umwandlung kostet nur die Hälfte."}]},
  {"v":"0.9.7","d":"2026-12-22","t":{"es":"Sucesos con memoria","en":"Events with memory","pt":"Acontecimentos com memória","fr":"Des événements qui ont de la mémoire","de":"Ereignisse mit Gedächtnis"},"i":[
   {"es":"42 sucesos nuevos que dependen de tu partida: las especies que gobiernas, sus derechos, tus guerras, tus convicciones y tu régimen.","en":"42 new events that depend on your game: the species you rule, their rights, your wars, your convictions and your regime.","pt":"42 acontecimentos novos que dependem da tua partida: as espécies que governas, os seus direitos, as tuas guerras, as tuas convicções e o teu regime.","fr":"42 nouveaux événements qui dépendent de votre partie : les espèces que vous gouvernez, leurs droits, vos guerres, vos convictions et votre régime.","de":"42 neue Ereignisse, die von deiner Partie abhängen: deine Spezies, ihre Rechte, deine Kriege, deine Überzeugungen und dein Regime."},
   {"es":"Cada una de las 12 especies tiene su propia historia.","en":"Each of the 12 species has its own story.","pt":"Cada uma das 12 espécies tem a sua própria história.","fr":"Chacune des 12 espèces a sa propre histoire.","de":"Jede der 12 Spezies hat ihre eigene Geschichte."},
@@ -2630,6 +2688,8 @@ const PFEATS={
  hogar:{n:'Mundo hogar abandonado',hid:true,rare:true,b:{tax:1.2,sci:1.2,pop:1.15},d:'+20 % ingresos · +20 % ciencia · +15 % pob. máx.'},
  toxica:{n:'Atmósfera tóxica',hid:true,bad:true,b:{pop:.8,grow:.85},d:'−20 % pob. máx. · −15 % crecimiento (se purifica al terraformar)'},
  fauna:{n:'Fauna peligrosa',hid:true,bad:true,b:{grow:.85,def:1.2},d:'−15 % crecimiento · +20 % defensas'},
+ urbe:{n:'Urbe en ruinas',hid:true,rare:true,b:{fac:1.1},d:'+10 % fábricas · convertirlo en Mundo Ciudad cuesta la mitad'},
+ eden:{n:'Edén dormido',hid:true,rare:true,b:{grow:1.15},d:'+15 % crecimiento · convertirlo en Mundo Vergel cuesta la mitad'},
  viltrum:{n:'Legado Viltrumita',rare:true,b:{def:1.35,ship:.85,grow:.85},d:'+35 % defensas · −15 % coste de naves · −15 % crecimiento'},
  nightcity:{n:'Metrópoli Cyberpunk',rare:true,b:{fac:1.3,tax:1.25,pop:1.15},d:'+30 % fábricas · +25 % ingresos · +15 % pob. máx.'},
  paradis:{n:'Murallas de Paradis',rare:true,b:{def:1.5,defCap:1.35},d:'+50 % defensas · +35 % límite de defensas'},
@@ -2721,14 +2781,15 @@ function primAct(p,a){const pr=p.prim;if(!pr||p.owner<0||pr.st==='done')return f
   if(p.owner===0&&G.dip)for(const i of rivals())if(G.f[i].alive&&G.dip[i]&&G.dip[i].met&&(RC(i).pers==='diplomatico'||RC(i).pers==='cientifico'))G.dip[i].op=Math.max(-100,G.dip[i].op-10);
   return true}
  return false}
-const isGas=p=>!!(PTYPES[p.ptype]&&PTYPES[p.ptype].gas);
+// un gigante gaseoso con hábitat orbital cuenta como mundo habitable
+const gasBody=p=>!!(PTYPES[p.ptype]&&PTYPES[p.ptype].gas),isGas=p=>gasBody(p)&&p.wc!=='habitat';
 const tempType=(t,id=0)=>t<20?'helado':t<40?'tundra':t<=60?(id%11<5?'oceanico':'continental'):t<=80?'arido':'volcanico';
 function syncType(p){if(p.ptype==='gaseoso'||p.ptype==='yermo')return;if(p.temp>=40&&p.temp<=60&&(p.ptype==='oceanico'||p.ptype==='continental'))return;p.ptype=tempType(p.temp,p.id)}
 const featKnown=(p,k)=>!PFEATS[k].hid||p.owner===0||!!(G&&G.visited&&G.visited[p.id]);
 const knownFeats=p=>(p.feats||[]).filter(k=>PFEATS[k]&&featKnown(p,k));
 const hiddenFeats=p=>(p.feats||[]).filter(k=>PFEATS[k]&&!featKnown(p,k));
 const RPM={def:1,fac:1,ship:1};
-function pm(p,k){let m=bioMult(p,k);{const S=G&&G.sys&&p.sys!=null?G.sys[p.sys]:null,sv=S&&S.sv&&SVAR[S.sv];if(sv&&sv.b[k])m*=sv.b[k]}if(RPM[k]&&p.owner>=0&&G&&G.f[p.owner])m*=k==='ship'?B(p.owner,k):BP(p,k);if(k==='def'&&hasRTech(p.owner,'escudo0'))m*=1.15;if(p.prim){if(p.prim.st==='done'&&k==='grow')m*=1.1;if(p.prim.st==='exp'&&(k==='mine'||k==='fac'))m*=1.25}const pt=PTYPES[p.ptype];if(pt&&pt.b[k])m*=pt.b[k];for(const f of p.feats||[])if(PFEATS[f]&&PFEATS[f].b[k])m*=PFEATS[f].b[k];const sp=p.spec&&SPECS[p.spec];if(sp&&sp.b[k])m*=sp.b[k];for(const u of p.ub||[])if(UBLD[u]&&UBLD[u].b&&UBLD[u].b[k])m*=UBLD[u].b[k];return m}
+function pm(p,k){let m=bioMult(p,k);{const S=G&&G.sys&&p.sys!=null?G.sys[p.sys]:null,sv=S&&S.sv&&SVAR[S.sv];if(sv&&sv.b[k])m*=sv.b[k]}if(RPM[k]&&p.owner>=0&&G&&G.f[p.owner])m*=k==='ship'?B(p.owner,k):BP(p,k);if(k==='def'&&hasRTech(p.owner,'escudo0'))m*=1.15;if(p.prim){if(p.prim.st==='done'&&k==='grow')m*=1.1;if(p.prim.st==='exp'&&(k==='mine'||k==='fac'))m*=1.25}const pt=PTYPES[p.ptype];if(pt&&pt.b[k])m*=pt.b[k];if(p.wc&&WCLS[p.wc].b[k])m*=WCLS[p.wc].b[k];for(const f of p.feats||[])if(PFEATS[f]&&PFEATS[f].b[k])m*=PFEATS[f].b[k];const sp=p.spec&&SPECS[p.spec];if(sp&&sp.b[k])m*=sp.b[k];for(const u of p.ub||[])if(UBLD[u]&&UBLD[u].b&&UBLD[u].b[k])m*=UBLD[u].b[k];return m}
 const DOCTRINES={
  exp:{n:'Expansión',col:'#7be08f',perks:[
   {k:'exp1',n:'Pioneros',d:'+15 % crecimiento poblacional'},
@@ -2791,6 +2852,40 @@ const MEGAS={
  megaast:{n:'Megaastillero',cr:1100,ore:700,gas:20,mo:10,t:8,col:'#f4a24e',d:'Bota hasta 2 naves/turno en este planeta y −15 % coste en su astillero.'},
  recolector:{n:'Recolector Estelar',cr:1000,ore:500,gas:15,mo:8,t:8,col:'#f4c14e',d:'+130 créditos/turno en este planeta.'}};
 const MEGA_REQ=12;
+/* ---------- mundos especiales: obras en cuatro fases que transforman un planeta ----------
+ p.wc es la clase terminada (clave de WCLS) y p.wk {k,left,t,o} la obra en curso (o = imperio que la paga). */
+const WCLS={
+ ciudad:{n:'Mundo Ciudad',col:'#ffc65a',cr:900,ore:500,cry:25,t:12,req:['ing',5],hab:.8,b:{pop:1.6,tax:1.25,fac:1.3,mine:.3},st:-4,feat:'urbe',d:'+60 % pob. máx., +25 % ingresos y +30 % fábricas. Pierde la biosfera y el 70 % de la minería, y consume 12 de mineral por turno.',ph:['Cimientos','Primeras torres','Bóvedas climáticas','Fusión de distritos']},
+ vergel:{n:'Mundo Vergel',col:'#7be08f',cr:750,ore:150,gas:15,t:12,req:['bio',5],hab:1,b:{grow:1.25,pop:1.15,sci:1.1,fac:.7},st:10,feat:'eden',d:'Clima ideal para cualquier especie, +25 % crecimiento, +15 % pob. máx., +10 % ciencia y +10 de estabilidad. −30 % fábricas.',ph:['Semillas','Primeros brotes','Bosques jóvenes','Equilibrio']},
+ habitat:{n:'Hábitat orbital',col:'#4fd8ef',cr:650,ore:350,cry:15,t:10,req:['ing',3],hab:.7,b:{pop:.5,sci:1.15,def:1.2},st:0,d:'Un anillo habitable alrededor de un gigante gaseoso: nueva colonia de hasta unos 140k, +15 % ciencia, +20 % defensas y minería de cristal y gas exótico.',ph:['Anclajes','Costillas del anillo','Presurización','Llegada de colonos']}};
+const WC_ORE=12,WC_COL=20,WC_POP=150;
+const MEGA_PH=['Cimientos','Armazón','Ensamblaje','Puesta en marcha'];
+const phaseOf=w=>Math.max(0,Math.min(3,Math.floor((w.t-w.left)/w.t*4)));
+// cada mundo de la misma clase que ya tengas encarece el siguiente un 50 %; las ruinas adecuadas lo dejan a la mitad
+function wcCost(p,k,o){const c=WCLS[k],n=G.planets.filter(q=>q.owner===o&&q.wc===k).length,m=(1+.5*n)*(c.feat&&(p.feats||[]).includes(c.feat)?.5:1),q=v=>Math.round((v||0)*m);return{cr:q(c.cr),ore:q(c.ore),cry:q(c.cry),gas:q(c.gas),mo:0}}
+// planeta que paga la obra: el propio o, en un hábitat, tu colonia más poblada del sistema
+const wcPay=(p,k,o)=>k==='habitat'?SY(p.sys).pl.map(P).filter(q=>q.owner===o&&q.pop>=WC_COL*2).sort((a,b)=>b.pop-a.pop)[0]||null:p.owner===o?p:null;
+const wcFits=(p,k)=>k==='habitat'?isGas(p)&&p.owner<0:!isGas(p)&&p.wc!=='habitat';
+function wcWhy(p,k,o){const c=WCLS[k];if(!c||p.wc||p.wk||!wcFits(p,k))return 'No disponible aquí';
+ if(TL(o,c.req[0])<c.req[1])return `Requiere ${TECH[c.req[0]].n} ${c.req[1]}`;
+ if(G.planets.some(q=>q.wk&&q.wk.o===o))return 'Ya tienes otra obra en curso';
+ if(k==='habitat'){if(sysOwnS(p.sys)!==o)return 'El sistema no es tuyo';if(G.ships.some(s=>s.at===p.id&&s.owner!==o&&T[s.type].atk>0&&hostile(o,s.owner)))return 'Hay naves hostiles en órbita'}
+ const y=wcPay(p,k,o);if(!y)return k==='habitat'?'Necesitas una colonia de 40k en el sistema':'El planeta no es tuyo';
+ if(k==='ciudad'&&p.pop<WC_POP)return `Requiere ${WC_POP}k de población`;
+ if(k==='vergel'&&(p.terra||needsTerra(p)))return 'Termina antes la terraformación';
+ return canAfford(y,wcCost(p,k,o))?'':'Faltan recursos'}
+function startWorld(p,k,o){if(wcWhy(p,k,o))return false;const c=wcCost(p,k,o),y=wcPay(p,k,o),f=G.f[o];f.cr-=c.cr;spendOre(y,c.ore);f.cry=(f.cry||0)-c.cry;f.gas=(f.gas||0)-c.gas;p.wk={k,left:WCLS[k].t,t:WCLS[k].t,o};return true}
+function finishWorld(p){const {k,o}=p.wk,c=WCLS[k];p.wk=null;
+ if(k==='habitat'){const y=wcPay(p,k,o);if(!y){p.wk={k,left:1,t:c.t,o};return}const n=Math.min(WC_COL,y.pop-10),m=mixP(y);y.pop-=n;OWNV++;Object.assign(p,{wc:k,owner:o,pop:n,mix:normMix(m,o),emb:null,tax:10,mines:4,fac:4,labs:4,def:4,ore:0,built:0,spec:null,ub:[],obs:[],gov:o===0&&!!G.f[0].govNew,queue:[],lastShip:null});}
+ else{p.wc=k;p.terra=false;if(k==='ciudad'){p.bio=null;p.obs=[];p.clr=null}if(k==='vergel')p.ptype='continental',p.feats=(p.feats||[]).filter(x=>x!=='toxica')}
+ if(o===0){log(`${p.name} ya es un ${c.n}.`,'g',p.id);moment(`${p.name} se convierte en un ${c.n}.`,'g');if(typeof pushNotif==='function')pushNotif('gov','pl',c.n,p.name,{p:p.id});if(typeof addFx==='function')addFx('pulse',p.x,p.y,c.col);if(typeof playSfx==='function')playSfx('col')}
+ else if(G.known[p.id]&&G.dip[o]?.met)log(`${p.name} ya es un ${c.n} (${emp(o)}).`,'',p.id)}
+// avanza las obras (el asedio las detiene y perder el sistema las cancela) y cobra el mineral de los Mundos Ciudad
+function stepWorlds(){for(const p of G.planets){
+ if(p.wk){const w=p.wk,ok=G.f[w.o]?.alive&&(w.k==='habitat'?p.owner<0&&sysOwnS(p.sys)===w.o:p.owner===w.o);
+  if(!ok){p.wk=null;if(w.o===0)log(`Se abandona la obra de ${p.name}.`,'r',p.id)}
+  else if(!(p.owner>=0?besieged(p):SY(p.sys).pl.map(P).some(q=>q.owner===w.o&&besieged(q)))&&--w.left<=0)finishWorld(p)}
+ if(p.wc==='ciudad'&&p.owner>=0){const had=p.hun;p.hun=oreAvail(p)<WC_ORE;if(!p.hun)spendOre(p,WC_ORE);else if(!had&&p.owner===0)log(`${p.name} se ha quedado sin mineral: −15 de estabilidad hasta que lo reciba.`,'r',p.id)}}}
 const hasDoc=(o,k)=>o>=0&&G&&G.f[o]&&Array.isArray(G.f[o].doc)&&G.f[o].doc.includes(k);
 const hasAsc=(o,k)=>o>=0&&G&&G.f[o]&&G.f[o].asc===k;
 const hasLaw=k=>!!(G&&G.council&&Array.isArray(G.council.laws)&&G.council.laws.includes(k));
@@ -2887,6 +2982,7 @@ function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  s-=(G.f[o].wx||0)*.08;if(p.occ)s-=5;
  if(p.tm)for(const m of p.tm)s+=m.s||0;if(G.f[o].tm)for(const m of G.f[o].tm)s+=m.s||0;
  if(p.spec==='fortaleza')s+=12;
+ if(p.wc)s+=WCLS[p.wc].st-(p.hun?15:0);
  s-=(G.f[o].science?.done||[]).filter(id=>SCI_CARDS[id]?.rarity==='danger').length*2;
  s+=bioMult(p,'st')+spB(p,'stab');for(const u of p.ub||[])if(UBLD[u]&&UBLD[u].st)s+=UBLD[u].st;if(p.prim){if(p.prim.st==='pro')s+=5;else if(p.prim.st==='done')s+=6;else if(p.prim.st==='exp')s-=10}if(p.errT>G.turn)s-=15;
  if(hab(p,o)<.35)s-=10;
@@ -2924,7 +3020,7 @@ const shipCostD=(p,type,ds)=>{const t=T[type],o=p.owner,dc=dsgCost(ds);let k=pm(
  if(o===0&&G&&G.crisis&&G.crisis.after==='guerra')k*=.9;
  if((type==='cru'||type==='des'||type==='aco')&&hasLaw('desarme'))k*=1.3;
  return{cr:Math.round((t.cr+dc.cr)*k),ore:Math.round((t.ore+dc.ore)*k),cry:Math.round(((t.cry||0)+dc.cry)*k),gas:Math.round((t.gas||0)*k),mo:Math.round((t.mo||0)*k)}};
-const needsTerra=(p,o=p.owner)=>!isGas(p)&&(p.temp!==(p.owner===o?domR(p):RC(o)).temp||(p.feats||[]).includes('toxica'));
+const needsTerra=(p,o=p.owner)=>!isGas(p)&&!p.wc&&(p.temp!==(p.owner===o?domR(p):RC(o)).temp||(p.feats||[]).includes('toxica'));
 const canTerra=p=>p.owner>=0&&!p.terra&&needsTerra(p)&&TL(p.owner,'bio')>=TERRA_REQ&&canAfford(p,terraCost(p.owner));
 let G=null,sel=null,view=null,lens='pol',cam={x:W/2,y:H/2,z:.7},visS=new Set(),inR=new Set(),pickRace=0;
 const P=id=>G.planets[id];
@@ -2996,7 +3092,7 @@ function stepMix(p){if(!p.mix)return;const e=Object.entries(p.mix).map(([k,s])=>
  if(hi>0)for(const k in m)if(m[k]>MIX_FLOOR)m[k]*=(1-lo)/hi;p.mix=normMix(m,p.owner)}
 const empTol=o=>TL(o,'bio')*6+(hasAsc(o,'sintetica')?25:0)+(hasRelic(o,'corazon')?15:0),tolr=o=>tolOf(RC(o))+empTol(o);
 // habitabilidad de un planeta para una especie concreta (r) dentro del imperio o; hab y maxPop hacen la media de sus habitantes
-const habR=(p,o,r)=>isGas(p)?0:Math.max(r.u==='lito'&&LITHO.includes(p.ptype)?.45:0,1-Math.abs(p.temp-r.temp)/(tolOf(r)+empTol(o)));
+const habR=(p,o,r)=>isGas(p)?0:Math.max(p.wc?WCLS[p.wc].hab:0,r.u==='lito'&&LITHO.includes(p.ptype)?.45:0,1-Math.abs(p.temp-r.temp)/(tolOf(r)+empTol(o)));
 const habM=(p,o,m)=>{let v=0;for(const k in m)v+=m[k]*habR(p,o,SPR(k));return v};
 const hab=(p,o)=>p.mix&&p.owner===o?habM(p,o,p.mix):habR(p,o,RC(o));
 const maxPopR=(p,o,r)=>isGas(p)?0:Math.max(10,Math.round((20+380*habR(p,o,r))*pm(p,'pop')*(B(o,'pop')/(RC(o).b.pop||1)*(r.b.pop||1))*obsM(p,OBS_POP)*(hasAsc(o,'biologica')?1.2:1)*(r.u==='flo'&&(p.ptype==='oceanico'||p.ptype==='continental')?1.15:1)));
@@ -3049,7 +3145,7 @@ function fitSta(s){const old=s.mhp,n=shSt(s).hp;s.mhp=n;s.hp=Math.min(n,s.hp+Mat
 function buildSta(p,o){if(!canSta(p,o))return null;pay(p,o,staPay(p,o,STA_UP[1]));const s=addShip(o,'est',p);s.slv=1;s.mods=[];s.name='Estación '+p.name;s.mhp=s.hp=shSt(s).hp;expelFrom(p,o);return s}
 function staUpWhy(s){const L=s.slv||1,n=STA_UP[L+1],p=P(s.at);if(!n)return 'Nivel máximo';if(n.req&&TL(s.owner,n.req[0])<n.req[1])return `Requiere ${TECH[n.req[0]].n} ${n.req[1]}`;if(!payable(p,s.owner,staPay(p,s.owner,n)))return 'Faltan recursos';return ''}
 function upSta(s){if(staUpWhy(s))return false;const p=P(s.at);pay(p,s.owner,staPay(p,s.owner,STA_UP[s.slv+1]));s.slv++;fitSta(s);return true}
-function modWhy(s,k){const p=P(s.at);if(k==='col'&&!isGas(p))return 'Solo en gigantes gaseosos';if(s.mods.includes(k))return 'Ya instalado';if(s.mods.length>=s.slv)return 'Sin huecos: mejora la estación';if(!payable(p,s.owner,staPay(p,s.owner,STA_MOD)))return 'Faltan recursos';return ''}
+function modWhy(s,k){const p=P(s.at);if(k==='col'&&!gasBody(p))return 'Solo en gigantes gaseosos';if(s.mods.includes(k))return 'Ya instalado';if(s.mods.length>=s.slv)return 'Sin huecos: mejora la estación';if(!payable(p,s.owner,staPay(p,s.owner,STA_MOD)))return 'Faltan recursos';return ''}
 function addMod(s,k){if(!STAMOD[k]||modWhy(s,k))return false;const p=P(s.at);pay(p,s.owner,staPay(p,s.owner,STA_MOD));s.mods.push(k);fitSta(s);return true}
 // Posturas de flota, veteranía, almirantes y tropas
 const POSTS={agr:{n:'Agresiva',d:'Combate con normalidad.'},def:{n:'Defensiva',d:'−20 % de daño recibido y −10 % de ataque.'},eva:{n:'Evasiva',d:'Se retira a tu planeta más cercano si el enemigo es claramente más fuerte.'},ase:{n:'Asedio',d:'En órbita de un planeta enemigo sin naves que lo defiendan: −50 % de producción, la población baja y se pierden edificios.'}};
@@ -3414,6 +3510,8 @@ function newGame(race,opt){
  for(let k=0;k<nWorm;k++){const cands=sys.filter(q=>!usedW.has(q.id));if(cands.length<2)break;
   const a=cands[RNG()*cands.length|0],far=cands.filter(q=>q.id!==a.id&&dst(a,q)>W*.5).sort((x,y)=>dst(a,y)-dst(a,x));
   const b=far[Math.min(far.length-1,RNG()*Math.min(4,far.length)|0)];if(b){worms.push([a.id,b.id]);usedW.add(a.id);usedW.add(b.id)}}
+ // restos de mundos especiales: una urbe en ruinas y un edén dormido (dos de cada en galaxias grandes)
+ {const MR=seeded(opt.seed+'|mundos'),l=planets.filter(p=>!homes.includes(p)&&!protectedP.has(p)&&!isGas(p));for(let i=0;i<(opt.size==='l'||opt.size==='xl'?4:2)&&l.length;i++)l.splice(MR()*l.length|0,1)[0].feats.push(i%2?'eden':'urbe')}
  RNG=Math.random;
  G={turn:1,W,H,opt,sys,planets,lanes,nebs,worms,ships:[],f:rs.map((r,i)=>({id:i,race:r,cr:i?DIFF[opt.diff].cr:400,alive:true,tech:{fis:0,ing:0,bio:0},res:i?null:'ing',rp:0,cry:20,gas:0,mo:0,coh:0,doc:[],asc:null,edicts:[],relics:[],loadout:{w:['laser','cinetica','misil'][r%3],d:['escudo','blindaje','punto'][r%3]}})),known:{},visited:{},events:[],battles:[],log:[],nid:1,over:null};
  if(opt.custom)G.custom=Object.assign({art:'el',lead:'Líder Supremo',pers:'diplomatico'},opt.custom);
@@ -3846,6 +3944,12 @@ function ai(o){
   for(const tr of pref){const idx=DOCTRINES[tr].perks.findIndex((_,j)=>canPickPerk(o,tr,j));if(idx>=0){unlockPerk(o,tr,idx);break}}}
  if(canAscend(o)){const ap=({agresivo:'energetica',cientifico:'energetica',mercader:'sintetica',diplomatico:'sintetica',expansionista:'biologica'})[RC(o).pers]||'sintetica';pickAsc(o,ap)}
  autoScience(o,true);governmentAI(o);
+ // mundos especiales: hábitats en gigantes gaseosos propios, ciudad en los más poblados y vergel en mundos perfectos; compra lo que le falte
+ if(f.cr>800&&techSum(o)>=7&&!G.planets.some(q=>q.wk&&q.wk.o===o)){
+  const go=(k,l)=>{for(const q of l){const w=wcWhy(q,k,o);if(w&&w!=='Faltan recursos')continue;const c=wcCost(q,k,o),y=wcPay(q,k,o),d={ore:Math.ceil(c.ore-oreAvail(y)),cry:Math.ceil(c.cry-(f.cry||0)),gas:Math.ceil(c.gas-(f.gas||0))};
+    let need=c.cr+120;for(const x in d)if(d[x]>0)need+=d[x]*mktPrice(x,false)*1.3;if(f.cr<need)return false;
+    if(d.ore>0)buyOre(y,d.ore);if(d.cry>0)buyCry(o,d.cry);if(d.gas>0)buyGas(o,d.gas);return startWorld(q,k,o)}return false};
+  go('habitat',G.planets.filter(q=>isGas(q)&&q.owner<0&&sysOwnS(q.sys)===o))||go('ciudad',mine.filter(q=>q.pop>=220))||go('vergel',mine.filter(q=>!needsTerra(q)))}
  for(const p of mine){p.tax=p.pop>maxPop(p)*.85?14:8;
   if(!p.spec&&p.pop>=70){const cnt=k=>mine.filter(x=>x.spec===k).length;
    if(p.yard&&cnt('astillero')<1)p.spec='astillero';
@@ -4025,7 +4129,7 @@ function endTurn(){
  for(const p of G.planets)battle(p);
  if(!isTuto())stepGround();
  let inc=0;for(const p of G.planets)if(p.owner>=0){const r=econ(p);if(p.owner===0)inc+=r}
- stepObs();
+ stepObs();stepWorlds();
  for(const f of G.f){if(!f.alive)continue;const tn=tradeNet(f.id);f.trd=tn.tot;f.cr+=f.id?tn.tot*DF().inc:tn.tot;if(!f.id)inc+=tn.tot;
   if(f.id===0)for(const r of tn.routes){if(r.cut&&!r.src.tcut)log(`Ruta comercial de ${r.src.name} cortada: hay naves hostiles en el camino.`,'r',r.src.id);r.src.tcut=r.cut}}
  // mantenimiento de naves y estaciones: si no llega el dinero, las tripulaciones sin paga dañan las naves
@@ -5169,7 +5273,7 @@ function planetSvg(p,s){const k=G.known[p.id];
  const body=ak&&hasArt(ak)?`<image href="${ART[ak]}" x="4.2" y="4.2" width="55.6" height="55.6"/>`:`<defs><radialGradient id="pg${p.id}" cx=".35" cy=".35"><stop offset="0" stop-color="hsl(${hue} 70% 76%)"/><stop offset="1" stop-color="hsl(${hue} 45% 20%)"/></radialGradient></defs><circle cx="32" cy="32" r="25" fill="url(#pg${p.id})"/>`;
  const rBack=rings?'<path d="M2 32a30 8.5 0 0 1 60 0" fill="none" stroke="rgba(215,225,245,.38)" stroke-width="2.5" transform="rotate(-18 32 32)"/>':'';
  const rFront=rings?'<path d="M2 32a30 8.5 0 0 0 60 0" fill="none" stroke="rgba(215,225,245,.55)" stroke-width="2.5" transform="rotate(-18 32 32)"/>':'';
- return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none">${rBack}${body}${rFront}${o>=0?`<circle cx="32" cy="32" r="29.5" fill="none" stroke="${col(o)}" stroke-width="3"/>`:''}</svg>`}
+ return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none">${rBack}${body}${rFront}${p.wc==='habitat'?'<ellipse cx="32" cy="32" rx="30" ry="9" fill="none" stroke="#4fd8ef" stroke-width="2.5" transform="rotate(-18 32 32)"/>':p.wc?`<circle cx="32" cy="32" r="26" fill="${p.wc==='ciudad'?'rgba(28,30,48,.5)':'none'}" stroke="${WCLS[p.wc].col}" stroke-width="2"/>`:''}${o>=0?`<circle cx="32" cy="32" r="29.5" fill="none" stroke="${col(o)}" stroke-width="3"/>`:''}</svg>`}
 const dot=o=>`<span class="dot" style="background:${o!==-1?col(o):'#56607a'}"></span>`;
 const myP=()=>G.planets.filter(p=>p.owner===0),myS=()=>G.ships.filter(s=>s.owner===0&&!isSta(s));
 const home=()=>myP()[0]||G.planets[0];
@@ -5387,7 +5491,8 @@ function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res
 
 function yields(p){return `<div class="yl"><span title="Créditos por turno">${ico('cr')}+${income(p).toFixed(0)}</span><span title="Investigación por turno">${ico('sci')}+${research(p).toFixed(0)}</span><span title="Mineral por turno${p.dOre<=0&&p.mines>0?' (extracción profunda 30 %)':''}">${ico('ore')}+${oreProd(p).toFixed(0)}</span></div>`}
 function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(p),wp=wormPair(p.id);
- let b=`<div class="badges"><span class="bdg" title="${pt.d}"><b>${pt.n}</b> <small>${pt.d}</small></span>`;
+ let b=`<div class="badges"><span class="bdg" title="${pt.d}"><b>${pt.n}</b> <small>${p.wc==='habitat'?'rico en cristal':pt.d}</small></span>`;
+ if(p.wc)b+=`<span class="bdg" style="border-color:${WCLS[p.wc].col}88;color:${WCLS[p.wc].col}" title="${WCLS[p.wc].d}"><b>${WCLS[p.wc].n}</b></span>`;
  for(const k of kf){const f=PFEATS[k];b+=`<span class="bdg ${f.bad?'bad':'good'}" title="${f.d}"><b>${f.n}</b> <small>${f.d}</small></span>`}
  if(wp!=null)b+=`<span class="bdg" style="border-color:rgba(182,140,255,.55);color:#cfaeff"><b>Agujero de gusano</b> <small>→ ${P(wp).name} (salto en 1 t)</small></span>`;
  if(p.prim&&(p.owner===0||G.visited[p.id]))b+=`<span class="bdg" style="border-color:#7be08f;color:#7be08f"><b>Nativos: ${p.prim.n}</b> <small>${p.prim.era} · ${PRIM_ST[p.prim.st]}</small></span>`;
@@ -5445,9 +5550,16 @@ function excHTML(p){
  if(p.excDone||!((p.feats||[]).includes('ruinas')||(p.feats||[]).includes('hogar')))return '';
  const ok=canExc(p);
  return `<h3>Excavación arqueológica</h3><div class="tile"><b>Excavar restos antiguos</b><small>${EXC_COST.cr} cr · ${EXC_TURNS} turnos · otorga una Reliquia permanente del imperio</small><div class="btns"><button class="${ok?'pri':''}" data-a="exc" ${ok?'':'disabled'}>Iniciar excavación</button></div></div>`}
+// obras de mundos especiales: la actual, la terminada o las que se pueden empezar aquí
+function phaseBar(w,names,col){const f=phaseOf(w);return `<div class="phb" style="--pc:${col}">${names.map((n,i)=>`<i class="${i<f?'on':i===f?'cur':''}"><span>${n}</span></i>`).join('')}</div>`}
+function worldHTML(p){
+ if(p.wc){const c=WCLS[p.wc];return `<h3>Mundo especial</h3><div class="tech on" style="border-color:${c.col}"><div class="th"><b style="color:${c.col}">${c.n}</b><span class="${p.hun?'bad':'good'}">${p.hun?'Sin mineral':'Activo'}</span></div><p class="note" style="margin:4px 0 0">${c.d}</p></div>`}
+ if(p.wk){const c=WCLS[p.wk.k];return p.wk.o!==0?'':`<h3>Mundo especial</h3><div class="tile"><b style="color:${c.col}">${c.n}</b><small>Faltan ${p.wk.left} turnos</small>${phaseBar(p.wk,c.ph,c.col)}</div>`}
+ const l=Object.keys(WCLS).filter(k=>wcFits(p,k)&&(k!=='habitat'||sysOwnS(p.sys)===0));if(!l.length)return '';
+ return `<h3>Mundos especiales</h3>`+l.map(k=>{const c=WCLS[k],w=wcWhy(p,k,0),y=wcPay(p,k,0);return `<div class="tile" style="margin-bottom:6px"><b style="color:${c.col}">${c.n}</b><small>${c.d}</small><small>${costH(wcCost(p,k,0),y)} · ${c.t} t</small><div class="btns"><button class="${w?'':'pri'}" data-a="wcls" data-k="${k}" ${w?'disabled':''}>${w||'Empezar la obra'}</button></div></div>`}).join('')}
 function megaHTML(p){
  if(p.megaDone){const m=MEGAS[p.megaDone];return `<h3>Megaproyecto</h3><div class="tech on" style="border-color:${m.col}"><div class="th"><b style="color:${m.col}">${m.n}</b><span class="good">Activo</span></div><p class="note" style="margin:4px 0 0">${m.d}</p></div>`}
- if(p.mega){const m=MEGAS[p.mega.k];return `<h3>Megaproyecto</h3><p class="res">Construyendo <b>${m.n}</b>: faltan ${p.mega.left} turno${p.mega.left>1?'s':''}.</p>`}
+ if(p.mega){const m=MEGAS[p.mega.k];return `<h3>Megaproyecto</h3><p class="res">Construyendo <b>${m.n}</b>: faltan ${p.mega.left} turno${p.mega.left>1?'s':''}.</p>${phaseBar({...p.mega,t:m.t},MEGA_PH,m.col)}`}
  if(!p.yard)return '';
  const lv=techSum(0);
  if(lv<MEGA_REQ)return `<h3>Megaproyectos</h3><p class="note">Se desbloquean al alcanzar ${MEGA_REQ} niveles totales de ciencia (${lv}/${MEGA_REQ}).</p>`;
@@ -5524,7 +5636,7 @@ function planetHTML(p){
   return `<div class="hd">${planetSvg(p,60)}<div><h2>${sk?p.name:'Sistema sin explorar'}</h2><p class="sub">${dot(-1)}${sk?'Planeta sin explorar':'Fuera del alcance de tus sensores'}</p></div></div>${sysNavHTML(p)}${sendHTML(p)}
   <div class="tech" style="margin-top:12px"><b>Datos desconocidos</b><p class="note" style="margin:4px 0 0">El tipo de mundo, su habitabilidad, su veta de mineral y posibles rasgos permanecen ocultos hasta que entre en el alcance de tus sensores.</p><p class="note" style="margin:6px 0 0">Envía un <b>Explorador</b> (o activa su <i>Exploración automática</i>) para cartografiar este sector.</p></div>${orbitHTML(p)}`}
  if(!own){const ownerTxt=isGas(p)?'Gigante gaseoso · no habitable':o<0?'Sin colonizar':emp(o)+' · '+RC(o).n;
-  return `<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${dot(o)}${ownerTxt}</p></div></div>${sysNavHTML(p)}${sendHTML(p)}${featBadges(p)}${isGas(p)?`<div class="kv" style="margin-top:8px"><div><small>Habitabilidad</small><b class="bad">No habitable</b></div></div><p class="note">No se puede colonizar, pero sí reclamar con una estación orbital.${G.visited[p.id]&&p.dCry>0?` Rico en cristal (${fmt(p.dCry)}): una estación con módulo Colector extrae +${CRY_COL} por turno.`:''}${!G.visited[p.id]?' Sin visitar: puede esconder una anomalía.':''}</p>`:`${tempBar(p)}
+  return `<div class="hd">${planetSvg(p,60)}<div><h2>${p.name}</h2><p class="sub">${dot(o)}${ownerTxt}</p></div></div>${sysNavHTML(p)}${sendHTML(p)}${featBadges(p)}${isGas(p)?worldHTML(p):''}${isGas(p)?`<div class="kv" style="margin-top:8px"><div><small>Habitabilidad</small><b class="bad">No habitable</b></div></div><p class="note">No se puede colonizar, pero sí reclamar con una estación orbital.${G.visited[p.id]&&p.dCry>0?` Rico en cristal (${fmt(p.dCry)}): una estación con módulo Colector extrae +${CRY_COL} por turno.`:''}${!G.visited[p.id]?' Sin visitar: puede esconder una anomalía.':''}</p>`:`${tempBar(p)}
   <div class="kv" style="margin-top:12px"><div><small>Población máx. para ti</small><b>${maxPop(p,0)}k</b></div><div><small>Veta de mineral</small><b>${fmt(p.dOre)}</b></div>${G.visited[p.id]&&p.dCry>0?`<div><small>Veta de cristal</small><b>${fmt(p.dCry)}</b></div>`:''}${G.visited[p.id]&&p.dGas>0?`<div><small>Veta de gas exótico</small><b>${fmt(p.dGas)}</b></div>`:''}${G.visited[p.id]&&p.dMo>0?`<div><small>Veta de materia oscura</small><b>${fmt(p.dMo)}</b></div>`:''}${k&&k.o>=0?`<div><small>Población</small><b>${k.pop}k</b></div><div><small>Defensas</small><b>${k.def}</b></div>`:''}</div>${o<0?bestSpHTML(p):''}${k&&k.mix?`<h3>Habitantes</h3>${(l=>mixBar(l)+`<p class="note" style="margin:4px 0 0">${l.map(x=>x.r.n+' '+Math.round(x.s*100)+' %').join(' · ')}</p>`)(Object.entries(k.mix).map(([q,s])=>({r:SPR(q),s})).sort((a,b)=>b.s-a.s))}`:''}${k&&k.o>=0?invHTML(p):''}${besieged(p)&&inR.has(p.id)?'<p class="note bad">Bajo asedio: produce la mitad y pierde población.</p>':''}
   <p class="note">${inR.has(p.id)?'Bajo la vigilancia de tus sensores.':'Datos del turno '+k.t+'.'}${!G.visited[p.id]&&k.o<0?' Sin visitar: puede esconder rasgos o anomalías.':''}${k.o<0?' Lleva un colonizador con colonos para fundar una colonia.':''}</p>`}${o>0&&G.dip[o].met&&!G.dip[o].vas?((G.dip[o].clms||[]).includes(p.id)?`<p class="note good">${tr('Reclamas este sistema.')}</p>`:`<div class="acts">${claimBtn(o,p.id)}</div>`):''}${staHTML(p)}${orbitHTML(p)}`}
  const g=growth(p)*100,mp=maxPop(p),st_=stab(p),stLbl=st_>=75?'Próspero (+10 % prod.)':st_>=40?'Estable':st_>=25?'Inestable (−20 % prod.)':'¡Disturbios! (−20 % prod.)',stCls=st_>=75?'good':st_<40?'bad':'';
@@ -5549,7 +5661,7 @@ function planetHTML(p){
   ast+=`<p class="note" style="margin:0 0 8px">Tienes <b>${rc('cr',fmt(fcr))}</b> y <b>${rc('ore',fmt(oreAvail(p)))}</b> disponibles (${fmt(p.ore)} locales). El mantenimiento solo se paga por las naves que superen tu capacidad naval (${navCap(0)}); las estaciones pagan siempre.</p>${(()=>{const tp=(G.f[0].tpls||[]);return `<h3>Tus plantillas</h3>${tp.length?`<div class="shl">${tp.map(t=>shipCard(p,t.h+'@'+t.id,q,qFull)).join('')}</div>`:'<p class="note">Aún no tienes plantillas de naves de guerra.</p>'}<div class="acts" style="margin:6px 0 4px"><button data-v="dsg">Abrir el diseñador de naves (${kn('dsg')})</button></div><h3>Diseños estándar</h3>`})()}<div class="shl">${BUILDABLE.map(id=>shipCard(p,id,q,qFull)).join('')}</div>`;
   if(p.lastShip&&unl(0,p.lastShip))ast+=`<div class="acts" style="margin-top:8px"><button data-a="qrep" ${qFull&&(!canBuildHere(p)||!canAfford(p,shipCost(p,p.lastShip)))?'disabled':''}>Repetir último (${escH(kName(0,p.lastShip))})</button>${q.length>1?'<button data-a="qclr">Vaciar cola</button>':''}</div>`;
   if(q.length)ast+=`<h3>Cola de construcción (${q.length}/8)</h3><div class="qlist">${q.map((k,i)=>{const c=shipCost(p,k);return `<div class="qi"><span><small style="color:var(--dim)">#${i+1}</small>${shipSvg(kType(k),col(0),18)}<b>${escH(kName(0,k))}</b> <small style="color:var(--dim)">${rc('cr',c.cr)}${rc('ore',c.ore)}${c.cry?rc('cry',c.cry):''}${c.gas?rc('gas',c.gas):''}${c.mo?rc('mo',c.mo):''}</small></span><button data-a="qdel" data-i="${i}" aria-label="Quitar de la cola">×</button></div>`}).join('')}</div>`}
- const mas=surfHTML(p)+excHTML(p)+terraHTML(p)+megaHTML(p);
+ const mas=surfHTML(p)+excHTML(p)+terraHTML(p)+worldHTML(p)+megaHTML(p);
  const tabs=[['res','Resumen',resumen],['edi','Edificios',edif],['ast','Astillero'+(p.queue&&p.queue.length?' ('+p.queue.length+')':''),ast],['mas','Más'+(mas?'':''),mas||'<p class="note">Este planeta no tiene superficie especial, ruinas ni proyectos disponibles ahora mismo. Los megaproyectos aparecen cuando tienes astillero y suficiente ciencia.</p>']];
  if(!tabs.some(t=>t[0]===plTab))plTab='res';
  return head+`<div class="tabs ptabs">${tabs.map(([k,n])=>`<button data-ptab="${k}" aria-pressed="${plTab===k}">${n}</button>`).join('')}</div>`+tabs.find(t=>t[0]===plTab)[2]}
@@ -6081,6 +6193,7 @@ function logHTML(){const bs=(G.battles||[]).slice(0,6);
    sits.push(`<div class="sit"><div><b>Cadena: ${cn} (${ch.step}/3)</b><small>${ch.queued?'Suceso pendiente':'Siguiente fase en '+Math.max(1,ch.nextTurn-G.turn)+' t'}</small></div>${ch.p!=null?`<button data-p="${ch.p}">Ver</button>`:''}</div>`)}
   if(G.council&&G.council.vote){const v=G.council.vote;sits.push(`<div class="sit"><div><b>Consejo: ${v.repeal?'Derogar':'Aprobar'} ${LAWS[v.law].n}</b><small>Quedan ${v.left} t · tu voto: ${v.votes[0]?({yes:'a favor',no:'en contra',abs:'abstención'}[v.votes[0]]):'pendiente'}</small></div><button data-a="gocon">Votar</button></div>`)}
   for(const p of myP().filter(x=>x.exc))sits.push(`<div class="sit"><div><b style="color:#f4c14e">Excavación en ${p.name}</b><small>Faltan ${p.exc.left} t para descubrir una Reliquia</small></div><button data-sp="${p.id}">Ver</button></div>`);
+  for(const p of G.planets.filter(x=>x.wk&&x.wk.o===0))sits.push(`<div class="sit"><div><b style="color:${WCLS[p.wk.k].col}">${WCLS[p.wk.k].n} (${p.name})</b><small>Faltan ${p.wk.left} t para completar</small></div><button data-sp="${p.id}">Ver</button></div>`);
   for(const p of myP().filter(x=>x.mega))sits.push(`<div class="sit"><div><b style="color:${MEGAS[p.mega.k].col}">${MEGAS[p.mega.k].n} (${p.name})</b><small>Faltan ${p.mega.left} t para completar</small></div><button data-sp="${p.id}">Ver</button></div>`);
   for(const p of myP().filter(x=>stab(x)<40))sits.push(`<div class="sit"><div><b class="bad">Estabilidad baja en ${p.name} (${stab(p)} %)</b><small>Baja impuestos, refuerza defensas o activa Ley Marcial</small></div><button data-sp="${p.id}">Ver</button></div>`);
   for(const p of myP().filter(x=>x.terra)){const rate=hasAsc(0,'biologica')?10:5;sits.push(`<div class="sit"><div><b>Terraformando ${p.name}</b><small>${p.temp}° → ${domR(p).temp}° (~${Math.max(1,Math.ceil(Math.abs(domR(p).temp-p.temp)/rate))} t)</small></div><button data-sp="${p.id}">Ver</button></div>`)}
@@ -6187,6 +6300,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
    else if(queueShip(y,k)){playSfx('click');log(`Refuerzo en cola: +1 ${kName(0,k)} en el astillero de ${y.name}.`,'g',y.id)}break}
   case 'find':openFind();return;
   case 'exc':if(p&&p.owner===0&&startExc(p)){playSfx('build');log(`Excavación arqueológica iniciada en ${p.name} (${EXC_TURNS} turnos).`,'g',p.id)}break;
+  case 'wcls':if(p&&startWorld(p,d.k,0)){playSfx('col');log(`Empieza la obra de ${p.name}: ${WCLS[d.k].n} (${WCLS[d.k].t} t).`,'g',p.id)}break;
   case 'mega':if(p&&p.owner===0&&startMega(p,d.k)){playSfx('col');log(`Comienza el megaproyecto ${MEGAS[d.k].n} en ${p.name} (${MEGAS[d.k].t} t).`,'g',p.id);moment(`Inicias el megaproyecto ${MEGAS[d.k].n} en ${p.name}.`,'g')}break;
   case 'govpick':{const g=G.f[0].gov;if(!civicDraft)civicDraft=[...g.civics];if(civicCompatible(d.k,g))civicDraft=civicDraft.includes(d.k)?civicDraft.filter(x=>x!==d.k):[...civicDraft,d.k];break}
   case 'govreform':if(reformCivics(0,civicDraft||[]))civicDraft=null;break;
@@ -6650,6 +6764,27 @@ function syncSysBar(){const b=$('#sysbar');if(!b)return;const S=sysV()?camSys():
  if(S)b.innerHTML=`<span><b>${S.name}</b> · ${STARS[S.cls].n}${svOf(S)&&sysKnown(S.id)?' · <span style="color:#ffc65a">'+svOf(S).n+'</span>':''} · ${S.pl.length} cuerpo${S.pl.length>1?'s':''}</span><button data-a="galaxy">Vista galáctica</button>`}
 function sysNavHTML(p){const S=SY(p.sys);if(!S||!sysKnown(S.id))return '';
  return `${svOf(S)&&sysKnown(S.id)?`<div class="svb" title="${svOf(S).x}"><b>${svOf(S).n}</b><span>${svOf(S).d}</span></div>`:''}<div class="sysnav"><span>Sistema <b>${S.name}</b> · ${STARS[S.cls].n.toLowerCase()}</span><span class="sysb">${S.pl.map(id=>{const q=P(id),k=G.known[id],o=q.owner===0?0:k?k.o:-2;return `<button data-sp="${id}" class="${id===p.id?'on':''}" title="${q.name}">${ROMAN[q.orb]||'·'}${o>=0?`<i style="background:${col(o)}"></i>`:''}</button>`}).join('')}<button data-a="entersys" data-id="${S.id}" title="Ver el sistema en el mapa">◎</button></span></div>${S.ob&&S.ob.length&&sysKnown(S.id)?`<div class="obnav">${S.ob.map((ob,i)=>`<button data-ob="${obKey(S.id,i)}" class="${sel&&sel.k==='o'&&sel.id===obKey(S.id,i)?'on':''}" title="${SOBJ[ob.k].n}${ob.o>=0?' · explotado':' · sin explotar'}">${obIcon(ob.k,18)}<span>${SOBJ[ob.k].n}</span>${ob.o>=0?`<i style="background:${col(ob.o)}"></i>`:''}</button>`).join('')}</div>`:''}`}
+// obras y mundos especiales sobre el disco del planeta: anillo por fases, ciudad, vergel, hábitat y megaproyectos
+function wcRing(x,y,r,a0,a1,w,c,dash){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.ellipse(x,y,r*1.62,r*.5,-.32,a0,a1);ctx.stroke();ctx.setLineDash([])}
+function drawHabitat(x,y,r,front){const a=front?0:Math.PI;ctx.save();if(!front)ctx.globalAlpha*=.6;wcRing(x,y,r,a,a+Math.PI,Math.max(2,r*.22),'#26384f');wcRing(x,y,r,a,a+Math.PI,Math.max(1,r*.07),'#4fd8ef');wcRing(x,y,r*1.06,a,a+Math.PI,Math.max(1,r*.05),'#ffe2a0',[r*.05+1,r*.13+1]);ctx.restore()}
+function drawWorld(p,x,y,r){const t=performance.now(),c=p.wc&&WCLS[p.wc].col;
+ if(p.wc==='ciudad'){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.fillStyle='rgba(28,30,48,.62)';ctx.fillRect(x-r,y-r,2*r,2*r);const q=Math.max(2.6,r*.16);
+   ctx.strokeStyle='rgba(255,198,90,.34)';ctx.lineWidth=Math.max(.5,r*.025);ctx.beginPath();for(let i=-6;i<=6;i++){ctx.moveTo(x+i*q-r*.3,y-r);ctx.lineTo(x+i*q+r*.3,y+r);ctx.moveTo(x-r,y+i*q);ctx.lineTo(x+r,y+i*q)}ctx.stroke();
+   for(let i=0;i<46;i++){const u=((i*73+p.id*31)%97)/97,v=((i*41+p.id*17)%89)/89,k=Math.max(.9,r*(i%7?.045:.085));ctx.fillStyle=i%5?'rgba(255,214,130,.9)':'rgba(140,232,255,.9)';ctx.fillRect(x-r+u*2*r,y-r+v*2*r,k,k)}
+   ctx.restore()}
+ if(p.wc==='ciudad'||p.wc==='vergel'){ctx.save();ctx.strokeStyle=rgba(c,.75);ctx.shadowColor=c;ctx.shadowBlur=r*.6;ctx.lineWidth=Math.max(1.3,r*.09);ctx.beginPath();ctx.arc(x,y,r+1.5,0,7);ctx.stroke();ctx.restore()}
+ if(p.wc==='vergel'&&r>6)for(let i=0;i<7;i++){const a=i*.9+t/9000,q=r*(1.18+.1*Math.sin(t/900+i));ctx.fillStyle=rgba(i%2?'#d8ffb0':'#7be08f',.75);ctx.beginPath();ctx.arc(x+Math.cos(a)*q,y+Math.sin(a)*q,Math.max(.8,r*.045),0,7);ctx.fill()}
+ if(p.wc==='habitat')drawHabitat(x,y,r,true);
+ const m=p.wk||(p.mega&&{...p.mega,t:MEGAS[p.mega.k].t});
+ if(m){const cc=p.wk?WCLS[m.k].col:MEGAS[m.k].col,f=phaseOf(m),R=r*1.34+3,g=.14;ctx.save();ctx.lineWidth=Math.max(1.6,r*.12);
+  for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2+g/2,b=a+Math.PI/2-g;ctx.strokeStyle=i<f?cc:i===f?rgba(cc,.45+.3*Math.sin(t/300)):'rgba(150,170,205,.25)';ctx.setLineDash(i<f?[]:[3,3]);ctx.beginPath();ctx.arc(x,y,R,a,b);ctx.stroke();
+   if(i<f){ctx.setLineDash([]);ctx.lineWidth=1;for(let k=0;k<5;k++){const q=a+(b-a)*k/4;ctx.beginPath();ctx.moveTo(x+Math.cos(q)*(R-r*.12),y+Math.sin(q)*(R-r*.12));ctx.lineTo(x+Math.cos(q)*(R+r*.14),y+Math.sin(q)*(R+r*.14));ctx.stroke()}ctx.lineWidth=Math.max(1.6,r*.12)}}
+  ctx.setLineDash([]);for(let i=0;i<3;i++){const a=t/1400+i*2.1;ctx.fillStyle='#fff';ctx.fillRect(x+Math.cos(a)*(R+r*.24)-1,y+Math.sin(a)*(R+r*.24)-1,2,2)}ctx.restore()}
+ if(p.megaDone){const k=p.megaDone,cc=MEGAS[k].col,R=r*1.4+4;ctx.save();ctx.strokeStyle=cc;ctx.fillStyle=cc;ctx.lineWidth=Math.max(1.2,r*.07);
+  if(k==='matriz'){ctx.globalAlpha=.4;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.stroke();ctx.globalAlpha=1;for(let i=0;i<3;i++){const a=t/6000+i*2.094,X=x+Math.cos(a)*R,Y=y+Math.sin(a)*R,q=Math.max(3,r*.24);ctx.beginPath();ctx.arc(X,Y,q,a-1.1,a+1.1);ctx.stroke();ctx.beginPath();ctx.arc(X,Y,Math.max(1.2,r*.07),0,7);ctx.fill()}}
+  else if(k==='megaast'){ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x,y,R+r*.2,0,7);ctx.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*R,y+Math.sin(a)*R);ctx.lineTo(x+Math.cos(a+.2)*(R+r*.2),y+Math.sin(a+.2)*(R+r*.2));ctx.stroke()}for(const a of [0,2.09,4.19])ctx.fillRect(x+Math.cos(a)*(R+r*.1)-r*.11,y+Math.sin(a)*(R+r*.1)-r*.11,r*.22,r*.22)}
+  else{const S_=SY(p.sys),[sx,sy]=w2s(S_.x,S_.y),a0=Math.atan2(sy-y,sx-x);for(let i=-2;i<=2;i++){const a=a0+i*.3;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(x,y,R,a-.12,a+.12);ctx.lineWidth=Math.max(2.5,r*.2);ctx.stroke();ctx.globalAlpha=.3;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*R,y+Math.sin(a)*R);ctx.lineTo(x+Math.cos(a0)*r,y+Math.sin(a0)*r);ctx.stroke()}}
+  ctx.restore()}}
 function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}syncSysBar();const me=col(0),ids=new Set(selIds()),hi=UOPT.fx==='alta',NE=NEON.on();
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#04060e';ctx.fillRect(0,0,cw,ch);NEON.begin();if(hi)ensureBloom();
  const SV=sysV(),SS=SV?SY(SYSM):null;
@@ -6705,6 +6840,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
    continue}
   const r=pr(p),o=p.owner===0?0:k.o,hue=215-p.temp*1.9,hb=hab(p,0),gas=isGas(p),ak=planetArt(p),im=ak&&IMG[ak],rings=(p.feats||[]).includes('anillos');
   if(rings){ctx.save();ctx.translate(x,y);ctx.rotate(-.32);ctx.strokeStyle='rgba(215,225,245,.34)';ctx.lineWidth=Math.max(1,r*.2);ctx.beginPath();ctx.ellipse(0,0,r*1.55,r*.38,0,Math.PI,Math.PI*2);ctx.stroke();ctx.restore()}
+  if(p.wc==='habitat')drawHabitat(x,y,r,false);
   if(im&&im.complete&&im.naturalWidth){const d=r*2.227;ctx.drawImage(im,x-d/2,y-d/2,d,d)}
   else{const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,`hsl(${hue} 70% 76%)`);g.addColorStop(1,`hsl(${hue} 45% 24%)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
   // luz de la estrella, atmósfera por tipo y luces nocturnas de ciudad en planetas colonizados
@@ -6740,7 +6876,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   if(G.crisis&&G.crisis.active&&G.crisis.p===p.id){ctx.strokeStyle=col(CRI);ctx.lineWidth=2.5;ctx.setLineDash([6,3]);ctx.beginPath();ctx.arc(x,y,r+16,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11.5px "IBM Plex Sans",sans-serif';label('Nexo de la Crisis',x,y-r-21,col(CRI))}
   if(o>=0&&(o===0||inR.has(p.id))&&besieged(p)){ctx.strokeStyle='#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([2,4]);ctx.beginPath();ctx.arc(x,y,r+8,0,7);ctx.stroke();ctx.setLineDash([])}
   if(p.gb&&(o===0||p.gb.o===0||inR.has(p.id))){const ph=(performance.now()/600)%1;ctx.strokeStyle=rgba(col(p.gb.o),.9-.6*ph);ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+6+ph*10,0,7);ctx.stroke();ctx.font='700 11px "IBM Plex Sans",sans-serif';label('Combate terrestre',x,y-r-14,'#ffb347')}
-  if(p.megaDone&&o===0){ctx.strokeStyle=MEGAS[p.megaDone].col;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r+11,0,7);ctx.stroke()}
+  if(p.wc||p.megaDone||p.mega||p.wk)drawWorld(p,x,y,r);
   if(typeof LEG_FEATS!=='undefined'&&(p.feats||[]).some(fk=>LEG_FEATS.has(fk))){ctx.save();ctx.strokeStyle='#f4c14e';ctx.lineWidth=2;ctx.shadowColor='#f4c14e';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,r+8.5,0,7);ctx.stroke();ctx.fillStyle='#f4c14e';ctx.font='700 11px Oxanium,sans-serif';ctx.fillText('★',x+r+8,y-r-4);ctx.restore()}
   if(isSel||isHov){ctx.save();const rr=r+11,a0=isSel?(performance.now()/2400)%(Math.PI*2):0;
    ctx.strokeStyle=isSel?col(0):'rgba(255,255,255,.55)';ctx.lineWidth=isSel?2:1.4;
@@ -6833,7 +6969,7 @@ function tipFor(h){if(!h)return '';
   const mv=movers();if(mv.length&&!mv.every(s=>s.at===p.id)){const tr=trip(mv,p);t+=`<br><span class="${tr.ok?'good':'bad'}">Clic derecho: mover · ${tripTxt(tr)}</span>`}
   return t}
  const o=p.owner===0?0:k.o,hb=Math.round(hab(p,0)*100),pt=PTYPES[p.ptype],kf=knownFeats(p);
- let t=`<b>${p.name}</b> <span style="color:var(--dim)">· ${pt.n}</span><br>${dot(o)}${isGas(p)?'No habitable':o<0?'Libre':emp(o)}`;
+ let t=`<b>${p.name}</b> <span style="color:var(--dim)">· ${pt.n}</span>${p.wc?`<br><span style="color:${WCLS[p.wc].col}">${WCLS[p.wc].n}</span>`:''}<br>${dot(o)}${isGas(p)?'No habitable':o<0?'Libre':emp(o)}`;
  if(!isGas(p))t+=`<br>${p.temp}° · habitable para ti <span class="${hb>=60?'good':hb<25?'bad':'warn'}">${hb} %</span>`;
  if(p.owner===0&&p.spec)t+=`<br><span style="color:${SPECS[p.spec].col}">Enfoque: ${SPECS[p.spec].n}</span>`;
  if(kf.length)t+=`<br><span style="color:var(--dim)">${kf.map(x=>PFEATS[x].n).join(' · ')}</span>`;
@@ -7103,6 +7239,7 @@ const ACH=[
  {k:'peace',n:'Rama de olivo',d:'Firma la paz con un imperio.',c:()=>(G.stats.peace||0)>=1},
  {k:'trade',n:'Rutas comerciales',d:'Comercia con tres imperios a la vez.',c:()=>G.dip.filter(d=>d&&d.trade).length>=3},
  {k:'relic',n:'Arqueología estelar',d:'Consigue una reliquia.',c:()=>(G.f[0].relics||[]).length>0},
+ {k:'mundo',n:'Arquitecto de mundos',d:'Termina un mundo especial.',c:()=>G.planets.some(p=>p.owner===0&&p.wc)},
  {k:'mega',n:'Obra titánica',d:'Termina un megaproyecto.',c:()=>G.planets.some(p=>p.owner===0&&p.megaDone)},
  {k:'crisis',n:'Amanecer',d:'Sigue en pie cuando la Crisis Galáctica sea derrotada.',c:()=>!!(G.crisis&&G.crisis.defeated)&&G.f[0].alive},
  {k:'t200',n:'Larga vida',d:'Llega al turno 200.',c:()=>G.turn>=200},
@@ -7322,7 +7459,7 @@ function renderFind(q){const s=String(q||'').trim().toLowerCase(),res=[];
   const isLeg=kn&&typeof LEG_FEATS!=='undefined'&&(p.feats||[]).some(fk=>LEG_FEATS.has(fk));
   if(findFilter==='leg'&&!isLeg)continue;
   if(findFilter==='my'&&p.owner!==0)continue;
-  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',isLeg?'legendario':'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:''].join(' ').toLowerCase();
+  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',isLeg?'legendario':'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:'',kn&&p.wc?WCLS[p.wc].n:''].join(' ').toLowerCase();
   if(!s||tags.includes(s)){const sub=(isLeg?'★ Legendario · ':'')+(!kn?'Sin explorar':p.owner===0?`${PTYPES[p.ptype].n} · tuyo · ${fmt(p.pop)}k`:p.owner>0?`${PTYPES[p.ptype].n} · ${emp(p.owner)}`:`${PTYPES[p.ptype].n} · ${isGas(p)?'gas':Math.round(hab(p,0)*100)+'% hab.'}`);
    res.push({k:'p',id:p.id,o:kn?p.owner:-1,name:p.name,sub,pri:isLeg?-.5:p.owner===0?0:kn?1:2})}}
  if(findFilter==='all'||findFilter==='ship')for(const sh of myS()){const tags=(sh.name+' '+T[sh.type].n+(sh.at!=null?' '+P(sh.at).name:'')).toLowerCase();

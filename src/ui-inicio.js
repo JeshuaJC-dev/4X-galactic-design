@@ -176,6 +176,7 @@ const ACH=[
  {k:'peace',n:'Rama de olivo',d:'Firma la paz con un imperio.',c:()=>(G.stats.peace||0)>=1},
  {k:'trade',n:'Rutas comerciales',d:'Comercia con tres imperios a la vez.',c:()=>G.dip.filter(d=>d&&d.trade).length>=3},
  {k:'relic',n:'Arqueología estelar',d:'Consigue una reliquia.',c:()=>(G.f[0].relics||[]).length>0},
+ {k:'mundo',n:'Arquitecto de mundos',d:'Termina un mundo especial.',c:()=>G.planets.some(p=>p.owner===0&&p.wc)},
  {k:'mega',n:'Obra titánica',d:'Termina un megaproyecto.',c:()=>G.planets.some(p=>p.owner===0&&p.megaDone)},
  {k:'crisis',n:'Amanecer',d:'Sigue en pie cuando la Crisis Galáctica sea derrotada.',c:()=>!!(G.crisis&&G.crisis.defeated)&&G.f[0].alive},
  {k:'t200',n:'Larga vida',d:'Llega al turno 200.',c:()=>G.turn>=200},
@@ -395,7 +396,7 @@ function renderFind(q){const s=String(q||'').trim().toLowerCase(),res=[];
   const isLeg=kn&&typeof LEG_FEATS!=='undefined'&&(p.feats||[]).some(fk=>LEG_FEATS.has(fk));
   if(findFilter==='leg'&&!isLeg)continue;
   if(findFilter==='my'&&p.owner!==0)continue;
-  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',isLeg?'legendario':'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:''].join(' ').toLowerCase();
+  const tags=[p.name,kn?PTYPES[p.ptype].n:'sin explorar',kn?knownFeats(p).map(k=>PFEATS[k].n).join(' '):'',isLeg?'legendario':'',p.owner===0&&p.spec?SPECS[p.spec].n:'',p.megaDone?MEGAS[p.megaDone].n:'',kn&&p.wc?WCLS[p.wc].n:''].join(' ').toLowerCase();
   if(!s||tags.includes(s)){const sub=(isLeg?'★ Legendario · ':'')+(!kn?'Sin explorar':p.owner===0?`${PTYPES[p.ptype].n} · tuyo · ${fmt(p.pop)}k`:p.owner>0?`${PTYPES[p.ptype].n} · ${emp(p.owner)}`:`${PTYPES[p.ptype].n} · ${isGas(p)?'gas':Math.round(hab(p,0)*100)+'% hab.'}`);
    res.push({k:'p',id:p.id,o:kn?p.owner:-1,name:p.name,sub,pri:isLeg?-.5:p.owner===0?0:kn?1:2})}}
  if(findFilter==='all'||findFilter==='ship')for(const sh of myS()){const tags=(sh.name+' '+T[sh.type].n+(sh.at!=null?' '+P(sh.at).name:'')).toLowerCase();

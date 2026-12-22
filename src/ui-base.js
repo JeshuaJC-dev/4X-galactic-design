@@ -38,7 +38,7 @@ function planetSvg(p,s){const k=G.known[p.id];
  const body=ak&&hasArt(ak)?`<image href="${ART[ak]}" x="4.2" y="4.2" width="55.6" height="55.6"/>`:`<defs><radialGradient id="pg${p.id}" cx=".35" cy=".35"><stop offset="0" stop-color="hsl(${hue} 70% 76%)"/><stop offset="1" stop-color="hsl(${hue} 45% 20%)"/></radialGradient></defs><circle cx="32" cy="32" r="25" fill="url(#pg${p.id})"/>`;
  const rBack=rings?'<path d="M2 32a30 8.5 0 0 1 60 0" fill="none" stroke="rgba(215,225,245,.38)" stroke-width="2.5" transform="rotate(-18 32 32)"/>':'';
  const rFront=rings?'<path d="M2 32a30 8.5 0 0 0 60 0" fill="none" stroke="rgba(215,225,245,.55)" stroke-width="2.5" transform="rotate(-18 32 32)"/>':'';
- return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none">${rBack}${body}${rFront}${o>=0?`<circle cx="32" cy="32" r="29.5" fill="none" stroke="${col(o)}" stroke-width="3"/>`:''}</svg>`}
+ return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" style="flex:none">${rBack}${body}${rFront}${p.wc==='habitat'?'<ellipse cx="32" cy="32" rx="30" ry="9" fill="none" stroke="#4fd8ef" stroke-width="2.5" transform="rotate(-18 32 32)"/>':p.wc?`<circle cx="32" cy="32" r="26" fill="${p.wc==='ciudad'?'rgba(28,30,48,.5)':'none'}" stroke="${WCLS[p.wc].col}" stroke-width="2"/>`:''}${o>=0?`<circle cx="32" cy="32" r="29.5" fill="none" stroke="${col(o)}" stroke-width="3"/>`:''}</svg>`}
 const dot=o=>`<span class="dot" style="background:${o!==-1?col(o):'#56607a'}"></span>`;
 const myP=()=>G.planets.filter(p=>p.owner===0),myS=()=>G.ships.filter(s=>s.owner===0&&!isSta(s));
 const home=()=>myP()[0]||G.planets[0];

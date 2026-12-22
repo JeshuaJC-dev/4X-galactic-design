@@ -341,6 +341,27 @@ function syncSysBar(){const b=$('#sysbar');if(!b)return;const S=sysV()?camSys():
  if(S)b.innerHTML=`<span><b>${S.name}</b> · ${STARS[S.cls].n}${svOf(S)&&sysKnown(S.id)?' · <span style="color:#ffc65a">'+svOf(S).n+'</span>':''} · ${S.pl.length} cuerpo${S.pl.length>1?'s':''}</span><button data-a="galaxy">Vista galáctica</button>`}
 function sysNavHTML(p){const S=SY(p.sys);if(!S||!sysKnown(S.id))return '';
  return `${svOf(S)&&sysKnown(S.id)?`<div class="svb" title="${svOf(S).x}"><b>${svOf(S).n}</b><span>${svOf(S).d}</span></div>`:''}<div class="sysnav"><span>Sistema <b>${S.name}</b> · ${STARS[S.cls].n.toLowerCase()}</span><span class="sysb">${S.pl.map(id=>{const q=P(id),k=G.known[id],o=q.owner===0?0:k?k.o:-2;return `<button data-sp="${id}" class="${id===p.id?'on':''}" title="${q.name}">${ROMAN[q.orb]||'·'}${o>=0?`<i style="background:${col(o)}"></i>`:''}</button>`}).join('')}<button data-a="entersys" data-id="${S.id}" title="Ver el sistema en el mapa">◎</button></span></div>${S.ob&&S.ob.length&&sysKnown(S.id)?`<div class="obnav">${S.ob.map((ob,i)=>`<button data-ob="${obKey(S.id,i)}" class="${sel&&sel.k==='o'&&sel.id===obKey(S.id,i)?'on':''}" title="${SOBJ[ob.k].n}${ob.o>=0?' · explotado':' · sin explotar'}">${obIcon(ob.k,18)}<span>${SOBJ[ob.k].n}</span>${ob.o>=0?`<i style="background:${col(ob.o)}"></i>`:''}</button>`).join('')}</div>`:''}`}
+// obras y mundos especiales sobre el disco del planeta: anillo por fases, ciudad, vergel, hábitat y megaproyectos
+function wcRing(x,y,r,a0,a1,w,c,dash){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.ellipse(x,y,r*1.62,r*.5,-.32,a0,a1);ctx.stroke();ctx.setLineDash([])}
+function drawHabitat(x,y,r,front){const a=front?0:Math.PI;ctx.save();if(!front)ctx.globalAlpha*=.6;wcRing(x,y,r,a,a+Math.PI,Math.max(2,r*.22),'#26384f');wcRing(x,y,r,a,a+Math.PI,Math.max(1,r*.07),'#4fd8ef');wcRing(x,y,r*1.06,a,a+Math.PI,Math.max(1,r*.05),'#ffe2a0',[r*.05+1,r*.13+1]);ctx.restore()}
+function drawWorld(p,x,y,r){const t=performance.now(),c=p.wc&&WCLS[p.wc].col;
+ if(p.wc==='ciudad'){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.fillStyle='rgba(28,30,48,.62)';ctx.fillRect(x-r,y-r,2*r,2*r);const q=Math.max(2.6,r*.16);
+   ctx.strokeStyle='rgba(255,198,90,.34)';ctx.lineWidth=Math.max(.5,r*.025);ctx.beginPath();for(let i=-6;i<=6;i++){ctx.moveTo(x+i*q-r*.3,y-r);ctx.lineTo(x+i*q+r*.3,y+r);ctx.moveTo(x-r,y+i*q);ctx.lineTo(x+r,y+i*q)}ctx.stroke();
+   for(let i=0;i<46;i++){const u=((i*73+p.id*31)%97)/97,v=((i*41+p.id*17)%89)/89,k=Math.max(.9,r*(i%7?.045:.085));ctx.fillStyle=i%5?'rgba(255,214,130,.9)':'rgba(140,232,255,.9)';ctx.fillRect(x-r+u*2*r,y-r+v*2*r,k,k)}
+   ctx.restore()}
+ if(p.wc==='ciudad'||p.wc==='vergel'){ctx.save();ctx.strokeStyle=rgba(c,.75);ctx.shadowColor=c;ctx.shadowBlur=r*.6;ctx.lineWidth=Math.max(1.3,r*.09);ctx.beginPath();ctx.arc(x,y,r+1.5,0,7);ctx.stroke();ctx.restore()}
+ if(p.wc==='vergel'&&r>6)for(let i=0;i<7;i++){const a=i*.9+t/9000,q=r*(1.18+.1*Math.sin(t/900+i));ctx.fillStyle=rgba(i%2?'#d8ffb0':'#7be08f',.75);ctx.beginPath();ctx.arc(x+Math.cos(a)*q,y+Math.sin(a)*q,Math.max(.8,r*.045),0,7);ctx.fill()}
+ if(p.wc==='habitat')drawHabitat(x,y,r,true);
+ const m=p.wk||(p.mega&&{...p.mega,t:MEGAS[p.mega.k].t});
+ if(m){const cc=p.wk?WCLS[m.k].col:MEGAS[m.k].col,f=phaseOf(m),R=r*1.34+3,g=.14;ctx.save();ctx.lineWidth=Math.max(1.6,r*.12);
+  for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2+g/2,b=a+Math.PI/2-g;ctx.strokeStyle=i<f?cc:i===f?rgba(cc,.45+.3*Math.sin(t/300)):'rgba(150,170,205,.25)';ctx.setLineDash(i<f?[]:[3,3]);ctx.beginPath();ctx.arc(x,y,R,a,b);ctx.stroke();
+   if(i<f){ctx.setLineDash([]);ctx.lineWidth=1;for(let k=0;k<5;k++){const q=a+(b-a)*k/4;ctx.beginPath();ctx.moveTo(x+Math.cos(q)*(R-r*.12),y+Math.sin(q)*(R-r*.12));ctx.lineTo(x+Math.cos(q)*(R+r*.14),y+Math.sin(q)*(R+r*.14));ctx.stroke()}ctx.lineWidth=Math.max(1.6,r*.12)}}
+  ctx.setLineDash([]);for(let i=0;i<3;i++){const a=t/1400+i*2.1;ctx.fillStyle='#fff';ctx.fillRect(x+Math.cos(a)*(R+r*.24)-1,y+Math.sin(a)*(R+r*.24)-1,2,2)}ctx.restore()}
+ if(p.megaDone){const k=p.megaDone,cc=MEGAS[k].col,R=r*1.4+4;ctx.save();ctx.strokeStyle=cc;ctx.fillStyle=cc;ctx.lineWidth=Math.max(1.2,r*.07);
+  if(k==='matriz'){ctx.globalAlpha=.4;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.stroke();ctx.globalAlpha=1;for(let i=0;i<3;i++){const a=t/6000+i*2.094,X=x+Math.cos(a)*R,Y=y+Math.sin(a)*R,q=Math.max(3,r*.24);ctx.beginPath();ctx.arc(X,Y,q,a-1.1,a+1.1);ctx.stroke();ctx.beginPath();ctx.arc(X,Y,Math.max(1.2,r*.07),0,7);ctx.fill()}}
+  else if(k==='megaast'){ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x,y,R+r*.2,0,7);ctx.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*R,y+Math.sin(a)*R);ctx.lineTo(x+Math.cos(a+.2)*(R+r*.2),y+Math.sin(a+.2)*(R+r*.2));ctx.stroke()}for(const a of [0,2.09,4.19])ctx.fillRect(x+Math.cos(a)*(R+r*.1)-r*.11,y+Math.sin(a)*(R+r*.1)-r*.11,r*.22,r*.22)}
+  else{const S_=SY(p.sys),[sx,sy]=w2s(S_.x,S_.y),a0=Math.atan2(sy-y,sx-x);for(let i=-2;i<=2;i++){const a=a0+i*.3;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(x,y,R,a-.12,a+.12);ctx.lineWidth=Math.max(2.5,r*.2);ctx.stroke();ctx.globalAlpha=.3;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*R,y+Math.sin(a)*R);ctx.lineTo(x+Math.cos(a0)*r,y+Math.sin(a0)*r);ctx.stroke()}}
+  ctx.restore()}}
 function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}syncSysBar();const me=col(0),ids=new Set(selIds()),hi=UOPT.fx==='alta',NE=NEON.on();
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#04060e';ctx.fillRect(0,0,cw,ch);NEON.begin();if(hi)ensureBloom();
  const SV=sysV(),SS=SV?SY(SYSM):null;
@@ -396,6 +417,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
    continue}
   const r=pr(p),o=p.owner===0?0:k.o,hue=215-p.temp*1.9,hb=hab(p,0),gas=isGas(p),ak=planetArt(p),im=ak&&IMG[ak],rings=(p.feats||[]).includes('anillos');
   if(rings){ctx.save();ctx.translate(x,y);ctx.rotate(-.32);ctx.strokeStyle='rgba(215,225,245,.34)';ctx.lineWidth=Math.max(1,r*.2);ctx.beginPath();ctx.ellipse(0,0,r*1.55,r*.38,0,Math.PI,Math.PI*2);ctx.stroke();ctx.restore()}
+  if(p.wc==='habitat')drawHabitat(x,y,r,false);
   if(im&&im.complete&&im.naturalWidth){const d=r*2.227;ctx.drawImage(im,x-d/2,y-d/2,d,d)}
   else{const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,`hsl(${hue} 70% 76%)`);g.addColorStop(1,`hsl(${hue} 45% 24%)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
   // luz de la estrella, atmósfera por tipo y luces nocturnas de ciudad en planetas colonizados
@@ -431,7 +453,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   if(G.crisis&&G.crisis.active&&G.crisis.p===p.id){ctx.strokeStyle=col(CRI);ctx.lineWidth=2.5;ctx.setLineDash([6,3]);ctx.beginPath();ctx.arc(x,y,r+16,0,7);ctx.stroke();ctx.setLineDash([]);ctx.font='700 11.5px "IBM Plex Sans",sans-serif';label('Nexo de la Crisis',x,y-r-21,col(CRI))}
   if(o>=0&&(o===0||inR.has(p.id))&&besieged(p)){ctx.strokeStyle='#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([2,4]);ctx.beginPath();ctx.arc(x,y,r+8,0,7);ctx.stroke();ctx.setLineDash([])}
   if(p.gb&&(o===0||p.gb.o===0||inR.has(p.id))){const ph=(performance.now()/600)%1;ctx.strokeStyle=rgba(col(p.gb.o),.9-.6*ph);ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+6+ph*10,0,7);ctx.stroke();ctx.font='700 11px "IBM Plex Sans",sans-serif';label('Combate terrestre',x,y-r-14,'#ffb347')}
-  if(p.megaDone&&o===0){ctx.strokeStyle=MEGAS[p.megaDone].col;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,r+11,0,7);ctx.stroke()}
+  if(p.wc||p.megaDone||p.mega||p.wk)drawWorld(p,x,y,r);
   if(typeof LEG_FEATS!=='undefined'&&(p.feats||[]).some(fk=>LEG_FEATS.has(fk))){ctx.save();ctx.strokeStyle='#f4c14e';ctx.lineWidth=2;ctx.shadowColor='#f4c14e';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,r+8.5,0,7);ctx.stroke();ctx.fillStyle='#f4c14e';ctx.font='700 11px Oxanium,sans-serif';ctx.fillText('★',x+r+8,y-r-4);ctx.restore()}
   if(isSel||isHov){ctx.save();const rr=r+11,a0=isSel?(performance.now()/2400)%(Math.PI*2):0;
    ctx.strokeStyle=isSel?col(0):'rgba(255,255,255,.55)';ctx.lineWidth=isSel?2:1.4;
@@ -524,7 +546,7 @@ function tipFor(h){if(!h)return '';
   const mv=movers();if(mv.length&&!mv.every(s=>s.at===p.id)){const tr=trip(mv,p);t+=`<br><span class="${tr.ok?'good':'bad'}">Clic derecho: mover · ${tripTxt(tr)}</span>`}
   return t}
  const o=p.owner===0?0:k.o,hb=Math.round(hab(p,0)*100),pt=PTYPES[p.ptype],kf=knownFeats(p);
- let t=`<b>${p.name}</b> <span style="color:var(--dim)">· ${pt.n}</span><br>${dot(o)}${isGas(p)?'No habitable':o<0?'Libre':emp(o)}`;
+ let t=`<b>${p.name}</b> <span style="color:var(--dim)">· ${pt.n}</span>${p.wc?`<br><span style="color:${WCLS[p.wc].col}">${WCLS[p.wc].n}</span>`:''}<br>${dot(o)}${isGas(p)?'No habitable':o<0?'Libre':emp(o)}`;
  if(!isGas(p))t+=`<br>${p.temp}° · habitable para ti <span class="${hb>=60?'good':hb<25?'bad':'warn'}">${hb} %</span>`;
  if(p.owner===0&&p.spec)t+=`<br><span style="color:${SPECS[p.spec].col}">Enfoque: ${SPECS[p.spec].n}</span>`;
  if(kf.length)t+=`<br><span style="color:var(--dim)">${kf.map(x=>PFEATS[x].n).join(' · ')}</span>`;

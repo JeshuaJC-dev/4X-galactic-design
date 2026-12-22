@@ -859,6 +859,57 @@ Sale bien.|It works out.|Corre bem.|C’est une réussite.|Es gelingt.
 Sale mal.|It goes wrong.|Corre mal.|C’est un échec.|Es geht schief.
 Efectos recientes|Recent effects|Efeitos recentes|Effets récents|Jüngste Auswirkungen
 Suceso · {0}|Event · {0}|Acontecimento · {0}|Événement · {0}|Ereignis · {0}
+Mundo especial|Special world|Mundo especial|Monde spécial|Besondere Welt
+Mundos especiales|Special worlds|Mundos especiais|Mondes spéciaux|Besondere Welten
+Mundo Ciudad|City World|Mundo Cidade|Monde-Cité|Stadtwelt
+Mundo Vergel|Orchard World|Mundo Pomar|Monde-Verger|Gartenwelt
+Hábitat orbital|Orbital Habitat|Habitat orbital|Habitat orbital|Orbitalhabitat
++60 % pob. máx., +25 % ingresos y +30 % fábricas. Pierde la biosfera y el 70 % de la minería, y consume 12 de mineral por turno.|+60% max. pop., +25% income and +30% factories. Loses its biosphere and 70% of mining, and consumes 12 ore per turn.|+60 % pop. máx., +25 % rendimentos e +30 % fábricas. Perde a biosfera e 70 % da mineração, e consome 12 de minério por turno.|+60 % de pop. max., +25 % de revenus et +30 % d’usines. Perd sa biosphère et 70 % de l’extraction, et consomme 12 de minerai par tour.|+60 % max. Bev., +25 % Einnahmen und +30 % Fabriken. Verliert die Biosphäre und 70 % des Bergbaus und verbraucht 12 Erz pro Runde.
+Clima ideal para cualquier especie, +25 % crecimiento, +15 % pob. máx., +10 % ciencia y +10 de estabilidad. −30 % fábricas.|Ideal climate for any species, +25% growth, +15% max. pop., +10% science and +10 stability. −30% factories.|Clima ideal para qualquer espécie, +25 % crescimento, +15 % pop. máx., +10 % ciência e +10 de estabilidade. −30 % fábricas.|Climat idéal pour toute espèce, +25 % de croissance, +15 % de pop. max., +10 % de science et +10 de stabilité. −30 % d’usines.|Ideales Klima für jede Spezies, +25 % Wachstum, +15 % max. Bev., +10 % Forschung und +10 Stabilität. −30 % Fabriken.
+Un anillo habitable alrededor de un gigante gaseoso: nueva colonia de hasta unos 140k, +15 % ciencia, +20 % defensas y minería de cristal y gas exótico.|A habitable ring around a gas giant: a new colony of up to about 140k, +15% science, +20% defences, and crystal and exotic gas mining.|Um anel habitável em torno de um gigante gasoso: nova colónia de até cerca de 140k, +15 % ciência, +20 % defesas e mineração de cristal e gás exótico.|Un anneau habitable autour d’une géante gazeuse : nouvelle colonie d’environ 140k au maximum, +15 % de science, +20 % de défenses et extraction de cristal et de gaz exotique.|Ein bewohnbarer Ring um einen Gasriesen: neue Kolonie mit bis zu etwa 140k, +15 % Forschung, +20 % Verteidigung sowie Abbau von Kristall und exotischem Gas.
+Cimientos|Foundations|Fundações|Fondations|Fundamente
+Primeras torres|First towers|Primeiras torres|Premières tours|Erste Türme
+Bóvedas climáticas|Climate vaults|Cúpulas climáticas|Voûtes climatiques|Klimakuppeln
+Fusión de distritos|District merger|Fusão de distritos|Fusion des districts|Verschmelzung der Bezirke
+Semillas|Seeds|Sementes|Semences|Samen
+Primeros brotes|First shoots|Primeiros rebentos|Premières pousses|Erste Triebe
+Bosques jóvenes|Young forests|Florestas jovens|Jeunes forêts|Junge Wälder
+Equilibrio|Balance|Equilíbrio|Équilibre|Gleichgewicht
+Anclajes|Anchors|Âncoras|Ancrages|Verankerung
+Costillas del anillo|Ring ribs|Costelas do anel|Armature de l’anneau|Ringrippen
+Presurización|Pressurisation|Pressurização|Pressurisation|Druckaufbau
+Llegada de colonos|Settlers arrive|Chegada de colonos|Arrivée des colons|Ankunft der Siedler
+Armazón|Framework|Armação|Charpente|Gerüst
+Ensamblaje|Assembly|Montagem|Assemblage|Montage
+Puesta en marcha|Start-up|Arranque|Mise en service|Inbetriebnahme
+No disponible aquí|Not available here|Não disponível aqui|Indisponible ici|Hier nicht verfügbar
+Ya tienes otra obra en curso|You already have another work in progress|Já tens outra obra em curso|Un autre chantier est déjà en cours|Du hast bereits ein anderes Bauvorhaben
+El sistema no es tuyo|The system is not yours|O sistema não é teu|Le système ne vous appartient pas|Das System gehört dir nicht
+El planeta no es tuyo|The planet is not yours|O planeta não é teu|La planète ne vous appartient pas|Der Planet gehört dir nicht
+Hay naves hostiles en órbita|There are hostile ships in orbit|Há naves hostis em órbita|Des vaisseaux hostiles sont en orbite|Feindliche Schiffe im Orbit
+Necesitas una colonia de 40k en el sistema|You need a 40k colony in the system|Precisas de uma colónia de 40k no sistema|Il vous faut une colonie de 40k dans le système|Du brauchst eine 40k-Kolonie im System
+Requiere {0}k de población|Requires {0}k population|Requer {0}k de população|Nécessite {0}k d’habitants|Benötigt {0}k Bevölkerung
+Termina antes la terraformación|Finish terraforming first|Termina primeiro a terraformação|Terminez d’abord la terraformation|Schließe zuerst das Terraforming ab
+Faltan recursos|Not enough resources|Faltam recursos|Ressources insuffisantes|Zu wenig Ressourcen
+Empezar la obra|Start the work|Começar a obra|Commencer le chantier|Bau beginnen
+Faltan {0} turnos|{0} turns left|Faltam {0} turnos|Encore {0} tours|Noch {0} Runden
+Faltan {0} t para completar|{0} t to complete|Faltam {0} t para concluir|Encore {0} t avant la fin|Noch {0} R bis zur Fertigstellung
+Sin mineral|Out of ore|Sem minério|Sans minerai|Ohne Erz
+rico en cristal|rich in crystal|rico em cristal|riche en cristal|reich an Kristall
+Urbe en ruinas|Ruined metropolis|Urbe em ruínas|Métropole en ruine|Ruinenmetropole
+Edén dormido|Sleeping eden|Éden adormecido|Éden endormi|Schlafendes Eden
+convertirlo en Mundo Ciudad cuesta la mitad|turning it into a City World costs half|transformá-lo em Mundo Cidade custa metade|en faire un Monde-Cité coûte moitié moins|die Umwandlung in eine Stadtwelt kostet die Hälfte
+convertirlo en Mundo Vergel cuesta la mitad|turning it into an Orchard World costs half|transformá-lo em Mundo Pomar custa metade|en faire un Monde-Verger coûte moitié moins|die Umwandlung in eine Gartenwelt kostet die Hälfte
++10 % fábricas|+10% factories|+10 % fábricas|+10 % d’usines|+10 % Fabriken
++15 % crecimiento|+15% growth|+15 % crescimento|+15 % de croissance|+15 % Wachstum
+Arquitecto de mundos|Architect of worlds|Arquiteto de mundos|Architecte de mondes|Weltenarchitekt
+Termina un mundo especial.|Complete a special world.|Conclui um mundo especial.|Terminez un monde spécial.|Vollende eine besondere Welt.
+{0} ya es un Mundo Ciudad.|{0} is now a City World.|{0} já é um Mundo Cidade.|{0} est désormais un Monde-Cité.|{0} ist jetzt eine Stadtwelt.
+{0} ya es un Mundo Vergel.|{0} is now an Orchard World.|{0} já é um Mundo Pomar.|{0} est désormais un Monde-Verger.|{0} ist jetzt eine Gartenwelt.
+{0} ya es un Hábitat orbital.|{0} is now an Orbital Habitat.|{0} já é um Habitat orbital.|{0} est désormais un Habitat orbital.|{0} ist jetzt ein Orbitalhabitat.
+Se abandona la obra de {0}.|The work on {0} is abandoned.|A obra de {0} é abandonada.|Le chantier de {0} est abandonné.|Das Bauvorhaben auf {0} wird aufgegeben.
+{0} se ha quedado sin mineral: −15 de estabilidad hasta que lo reciba.|{0} has run out of ore: −15 stability until it receives some.|{0} ficou sem minério: −15 de estabilidade até o receber.|{0} n’a plus de minerai : −15 de stabilité jusqu’à la prochaine livraison.|{0} hat kein Erz mehr: −15 Stabilität, bis welches eintrifft.
+Empieza la obra de {0}: {1} ({2} t).|Work begins on {0}: {1} ({2} t).|Começa a obra de {0}: {1} ({2} t).|Le chantier de {0} commence : {1} ({2} t).|Baubeginn auf {0}: {1} ({2} R).
 Habitantes|Inhabitants|Habitantes|Habitants|Bewohner
 Clima {0} %|Climate {0} %|Clima {0} %|Climat {0} %|Klima {0} %
 La producción, el crecimiento y la defensa usan los rasgos de quienes viven aquí. La especie que mejor soporta el clima va ganando peso.|Production, growth and defence use the traits of those who live here. The species best suited to the climate slowly gains ground.|A produção, o crescimento e a defesa usam os traços de quem vive aqui. A espécie que melhor suporta o clima vai ganhando peso.|La production, la croissance et la défense utilisent les traits de ceux qui vivent ici. L’espèce la mieux adaptée au climat gagne peu à peu du terrain.|Produktion, Wachstum und Verteidigung nutzen die Merkmale der hiesigen Bewohner. Die Spezies, die das Klima am besten verträgt, gewinnt allmählich an Gewicht.
