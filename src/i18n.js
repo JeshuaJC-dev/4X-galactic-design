@@ -989,6 +989,16 @@ Sonido|Sound|Som|Son|Ton
 Mapa galáctico|Galaxy map|Mapa galáctico|Carte galactique|Galaxiekarte
 Paneles de mando|Command panels|Painéis de comando|Panneaux de commande|Befehlsfenster
 Minimapa|Minimap|Minimapa|Mini-carte|Minikarte
+Fronteras de cada imperio|Borders of each empire|Fronteiras de cada império|Frontières de chaque empire|Grenzen jedes Imperiums
+Dónde puede vivir tu especie|Where your species can live|Onde a tua espécie pode viver|Où ton espèce peut vivre|Wo deine Spezies leben kann
+Vetas de mineral|Ore veins|Veios de minério|Filons de minerai|Erzadern
+Amigos, enemigos y amenazas|Friends, enemies and threats|Amigos, inimigos e ameaças|Amis, ennemis et menaces|Freunde, Feinde und Bedrohungen
+Hallazgos, peligros y agujeros de gusano|Discoveries, dangers and wormholes|Achados, perigos e buracos de verme|Découvertes, dangers et trous de ver|Funde, Gefahren und Wurmlöcher
+Rutas comerciales|Trade routes|Rotas comerciais|Routes commerciales|Handelsrouten
+automático|automatic|automático|automatique|automatisch
+Modo del mapa automático|Automatic map mode|Modo do mapa automático|Mode de carte automatique|Automatischer Kartenmodus
+cambia según lo que haces|changes with what you are doing|muda conforme o que fazes|change selon ce que tu fais|wechselt je nachdem, was du tust
+la galaxia en pequeño, a la derecha|a small view of the galaxy, on the right|a galáxia em pequeno, à direita|la galaxie en petit, à droite|die Galaxie im Kleinen, rechts
 Cerrar panel|Close panel|Fechar painel|Fermer le panneau|Fenster schließen
 Acercar|Zoom in|Aproximar|Zoom avant|Vergrößern
 Alejar|Zoom out|Afastar|Zoom arrière|Verkleinern

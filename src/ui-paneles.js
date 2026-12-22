@@ -1,7 +1,7 @@
 /* ---------- render ---------- */
 const CMD_VIEWS=new Set(['emp','sci','doc','dip','mkt','dsg','log','vic']);
 const NCAT={sci:'#4fd8ef',col:'#4fe896',gov:'#2ec4a6',dip:'#f0b44c',mkt:'#ff9f43',war:'#ff645a'};
-function render(){senDirty=true;
+function render(){senDirty=true;syncLens();
  document.documentElement.style.setProperty('--ac',col(0));
  renderTop();renderRail();renderOutl();renderSide();renderNotifs();if(typeof renderDigest==='function')renderDigest();renderAlerts();renderLens();draw();drawMini();
  renderAuto();tutoTick();checkAch();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
@@ -91,13 +91,22 @@ function renderSide(){const cmd=$('#cmd'),side=$('#side');
  const cb=$('#cmdb'),k=viewKey(),keep=cb.dataset.k===k?cb.scrollTop:0;cb.dataset.v=view;cb.innerHTML=h;if(view==='doc'&&docTab==='gov')foldGov(cb);cb.scrollTop=keep;cb.dataset.k=k}
 const RESC={ore:'#e8c37a',fuel:'#6fd0ff'};
 const swc=c=>`<i style="background:${c}"></i>`;
-function renderLens(){$('#lens').innerHTML=[['pol','Mapa'],['hab','Clima'],['res','Recursos'],['dip','Diplo'],['feat','Rasgos'],['trade','Comercio']].map(([k,n])=>`<button data-lens="${k}" aria-pressed="${lens===k}" title="Vista del mapa: ${n}">${n}</button>`).join('');
+/* modos del mapa: el jugador puede fijar uno (lensU); si no, el mapa elige el que ayuda a lo que está haciendo (lensAuto) */
+let lensU=null,lensCtx='',lensMute=false;
+const LENS=[['pol','Mapa','Fronteras de cada imperio'],['hab','Clima','Dónde puede vivir tu especie'],['res','Recursos','Vetas de mineral'],['dip','Diplomacia','Amigos, enemigos y amenazas'],['feat','Rasgos','Hallazgos, peligros y agujeros de gusano'],['trade','Comercio','Rutas comerciales']];
+function lensAuto(){if(UOPT.alens===false)return null;if(view==='dip')return 'dip';if(view==='mkt')return 'trade';
+ if(view==='sel'&&sel&&(sel.k==='s'||sel.k==='g')){const l=selShips();if(l.length&&l.every(s=>s.type==='col'))return 'hab';if(l.length&&l.every(s=>s.type==='car'))return 'res'}return null}
+function syncLens(){const a=lensAuto(),c=a||'';if(c!==lensCtx){lensCtx=c;lensMute=false}lens=lensU||(a&&!lensMute?a:'pol')}
+// pulsar el modo activo lo apaga; pulsar otro lo deja fijo
+function pickLens(k){if(k===lens||k==='pol'){lensU=null;lensMute=true}else lensU=k;render()}
+function renderLens(){const au=!lensU&&lens!=='pol',cur=LENS.find(x=>x[0]===lens);
+ $('#lens').innerHTML=LENS.map(([k,n,d],i)=>`<button data-lens="${k}" class="${au&&lens===k?'au':''}" aria-pressed="${lens===k}" aria-label="${tr(n)}" title="${tr(n)}: ${tr(d)} (${kn('l'+(i+1))})">${sico('l'+k)}<span>${n}</span></button>`).join('');
  const lg=$('#lleg');lg.hidden=lens==='pol';
- lg.innerHTML=lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><small>Veta de mineral de cada planeta</small>`
+ lg.innerHTML=(lens==='pol'?'':`<b class="lgt">${sico('l'+lens)}<span>${cur[1]}</span>${au?`<em>${tr('automático')}</em>`:''}</b>`)+(lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><small>Veta de mineral de cada planeta</small>`
   :lens==='hab'?`<span>${swc('#7be08f')}Buena</span><span>${swc('#f4c14e')}Media</span><span>${swc('#ff7b6b')}Mala</span><small>Habitabilidad para tu especie</small>`
   :lens==='dip'?`<span>${swc(col(0))}Tuyo</span><span>${swc('#7be08f')}Paz</span><span>${swc('#ff6b5b')}Guerra</span><span>${swc('#ff9340')}Piratas</span><span>${swc('#d95bff')}Bestias</span><small>Relaciones diplomáticas y amenazas</small>`
   :lens==='trade'?(()=>{const tn=tradeNet(0),lu=G.f[0].logUsed||0,lc=logCap(0);return `<span>${swc(col(0))}Ruta</span><span>${swc('#ff6b5b')}Cortada</span><span>${swc('#f4c14e')}Centro</span><small>+${fmt(tn.tot)} cr/turno${tn.mult>1?` (×${tn.mult.toFixed(1)})`:''}${tn.cut?` · ${tn.cut} cortada${tn.cut>1?'s':''}`:''}. Red logística: ${Math.round(lu)}/${lc} min/t. Alcance ${TRADE_R}.</small>`})()
-  :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be08f;margin-right:4px"></i>Biosfera</span><span><i style="display:inline-block;width:7px;height:7px;background:#ff7b6b;margin-right:4px"></i>Obstáculo</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:''}
+  :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be08f;margin-right:4px"></i>Biosfera</span><span><i style="display:inline-block;width:7px;height:7px;background:#ff7b6b;margin-right:4px"></i>Obstáculo</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:'')}
 
 function yields(p){return `<div class="yl"><span title="Créditos por turno">${ico('cr')}+${income(p).toFixed(0)}</span><span title="Investigación por turno">${ico('sci')}+${research(p).toFixed(0)}</span><span title="Mineral por turno${p.dOre<=0&&p.mines>0?' (extracción profunda 30 %)':''}">${ico('ore')}+${oreProd(p).toFixed(0)}</span></div>`}
 function featBadges(p){const pt=PTYPES[p.ptype],kf=knownFeats(p),hf=hiddenFeats(p),wp=wormPair(p.id);

@@ -206,7 +206,8 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .bside .brow span{display:flex;align-items:center;gap:6px}
 .bconq{background:var(--pan2);border-left:3px solid var(--warn);border-radius:5px;padding:9px 12px;margin:0 0 12px;font-weight:600}
 .bconq.g{border-left-color:var(--ok)}.bconq.r{border-left-color:var(--bad)}
-/* minimap + lenses */
+/* minimap (opcional, UOPT.mini) + lenses */
+:root:not([data-mini="1"]) #mini{display:none}:root:not([data-mini="1"]) .lens{margin-top:0}
 #bl{position:absolute;padding:7px}
 #mini{display:block;width:100%;aspect-ratio:1.4;border-radius:4px;border:1px solid rgba(36,76,94,.6);background:#04090f;cursor:pointer;touch-action:none}
 .lens{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:7px}.lens button{min-height:28px;padding:0 5px;font-size:11px;font-weight:600;white-space:nowrap}
@@ -225,10 +226,9 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .findi{width:100%;font:500 15px 'IBM Plex Sans',sans-serif;color:var(--ink);background:var(--pan2);border:1px solid var(--line);border-radius:5px;padding:9px 12px;margin:0 0 10px}
 .findl{display:grid;gap:4px;max-height:340px;overflow:auto}
 .seg.tac button{min-height:32px;padding:4px 8px;font-size:12.5px}
-.lleg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:6px;font-size:12px;font-weight:600}.lleg[hidden]{display:none}
+.lleg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:6px;font-size:12px;font-weight:600}.lleg[hidden]{display:none!important}.lgt{flex-basis:100%;display:flex;align-items:center;gap:6px;color:var(--ac);font:700 12px Oxanium,sans-serif;letter-spacing:.07em;text-transform:uppercase}.lgt em{margin-left:auto;font:400 11px 'IBM Plex Sans',sans-serif;letter-spacing:0;text-transform:none;color:var(--dim)}
 .lleg span{display:flex;align-items:center;gap:4px}.lleg .i{width:14px;height:14px}.lleg i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .lleg small{flex-basis:100%;color:var(--dim);font-weight:400;font-size:11.5px}
-.zoom{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
 #sysbar{position:absolute;left:50%;top:58px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:6px 8px 6px 14px;font-size:13px;z-index:3;white-space:nowrap}
 #sysbar[hidden]{display:none}
 #sysbar button{padding:4px 10px;font-size:12px}
@@ -238,7 +238,6 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .sysb button{min-width:30px;padding:3px 7px;font-size:12px;position:relative}
 .sysb button.on{border-color:var(--ac);color:var(--ac)}
 .sysb i{position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%}
-.zoom button{width:40px;min-height:40px;padding:0;font-size:18px;background:var(--glass)}
 /* bottom right: alerts + end turn */
 #br{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:392px}
 .al{display:flex;align-items:center;gap:8px;background:var(--glass);border-color:var(--line);font-weight:600;font-size:13px;min-height:36px;backdrop-filter:blur(8px)}
@@ -468,7 +467,6 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  #top{flex-wrap:wrap;gap:4px 8px}#top h1{font-size:15px}#res{order:3;flex-basis:100%}.tb button{padding:0 9px;min-height:32px}
  #outl{left:8px;right:8px;top:56px;bottom:86px;width:auto;z-index:4}
  #bl{left:8px;top:8px;bottom:auto;width:auto;padding:4px;display:flex;flex-wrap:wrap;gap:4px}.lleg{flex-basis:100%;margin:0 2px 2px}.lleg small{display:none}#mini{display:none}.lens{margin:0;display:flex;overflow-x:auto;max-width:calc(100vw - 96px);scrollbar-width:none;padding-right:12px;mask-image:linear-gradient(90deg,#000 calc(100% - 14px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 14px),transparent)}.lens button{flex:none}#mtog{display:block;min-height:32px;font-size:12.5px}
- .zoom{display:none}
  #side{left:6px;right:6px;bottom:94px;top:auto;width:auto;max-height:54%;z-index:4}
  #cmd{left:6px;right:6px;top:54px;bottom:72px;width:auto;z-index:6}#cmdb{padding:14px}
  #notifs{left:8px;right:8px;top:48px}
@@ -493,7 +491,11 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  .cmdnav{display:none}
  #notifs{left:calc(var(--lw) + 8px);right:calc(var(--rw) + 8px)}
  #sysbar,#toasts,#evdock{left:calc((var(--lw) + 100% - var(--rw))/2)}
- #digest{right:var(--rw)}.zoom{right:calc(var(--rw) + 2px)}
+ #digest{right:var(--rw)}
+ #bl{padding:0;background:none;border:0;box-shadow:none;clip-path:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:column;gap:6px}
+ .lens{grid-template-columns:repeat(6,1fr);gap:4px;order:2}.lens button{min-height:36px;padding:0;display:grid;place-items:center;color:var(--dim);background:var(--glass)}.lens button span{display:none}.lens button .i{width:18px;height:18px}.lens button:hover{color:var(--ink)}
+ .lens button.au{border-style:dashed}
+ .lleg{order:1;margin:0;padding:8px 10px;background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--ac)}
  #br{width:var(--cw)}#endw{width:100%}#endb{min-width:0;width:100%}
  #br .al{white-space:nowrap}#br #al{position:absolute;right:calc(100% + 8px);bottom:0}
 }
@@ -537,7 +539,6 @@ h3.sec:first-of-type{border:0;padding-top:0;margin-top:6px}
  <div id="notifs" aria-label="Notificaciones"></div>
  <aside id="digest" class="glass" hidden aria-live="polite"></aside>
  <div id="sysbar" class="glass" hidden></div>
- <div class="zoom"><button data-a="zin" aria-label="Acercar">+</button><button data-a="zout" aria-label="Alejar">−</button><button data-a="home" aria-label="Centrar en tu mundo natal" style="font-size:13px">⌂</button></div>
  <div id="br"><div id="al"></div><div id="endw"><div id="autow"><button id="autob" aria-pressed="false"></button><button id="autos"></button><button id="autoo" title="Velocidad y cuándo se detiene" aria-label="Opciones del avance automático"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/></svg></button></div><button id="endb" class="pri"><b>Fin del turno</b><small id="endt2"></small></button></div></div>
  <div id="toasts"></div>
  <div id="tip" class="glass" hidden></div>

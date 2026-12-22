@@ -14,7 +14,7 @@ function ensureSens(){const q=G.turn+'|'+G.ships.length+'|'+OWNV+'|'+col(0);if(!
  const sc=Math.min(1.5,2560/Math.max(x1-x0,y1-y0));scv.width=Math.ceil((x1-x0)*sc);scv.height=Math.ceil((y1-y0)*sc);senB=[x0,y0,scv.width/sc,scv.height/sc];
  sctx.setTransform(sc,0,0,sc,-x0*sc,-y0*sc);sctx.fillStyle=col(0);for(const [x,y,r] of m.values()){sctx.beginPath();sctx.arc(x,y,r,0,7);sctx.fill()}}
 function ensureTerr(){
- const tstep=W>1500?4:TSTEP,k=W+'x'+H+'|'+G.planets.map(p=>p.owner===0?0:(G.known[p.id]?G.known[p.id].o:-1)).join(',');
+ const tstep=W>1500?4:TSTEP,k=W+'x'+H+'|'+G.planets.map(p=>p.owner===0?0:(G.known[p.id]?G.known[p.id].o:-1)).join(',')+(lens==='dip'?G.f.map(f=>relCol(f.id)).join():'');
  if(k===tKey)return;tKey=k;
  const tw=Math.ceil((W+TPAD*2)/tstep),th=Math.ceil((H+TPAD*2)/tstep);
  if(tcv.width!==tw||tcv.height!==th){tcv.width=tw;tcv.height=th}
@@ -26,7 +26,7 @@ function ensureTerr(){
   let bo=-1,bd=maxD2;for(let i=0;i<pts.length;i++){const dx=wx-pts[i].x,dy=wy-pts[i].y,d2=dx*dx+dy*dy;if(d2<bd){bd=d2;bo=pts[i].o}}
   if(bo>=0)grid[gy*tw+gx]=bo}}
  const img=tctx.createImageData(tw,th),d=img.data;
- const pal=G.f.map(f=>{const h=col(f.id);return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]});
+ const pal=G.f.map(f=>{const h=lens==='dip'?relCol(f.id):col(f.id);return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]});
  for(let gy=0;gy<th;gy++)for(let gx=0;gx<tw;gx++){
   const idx=gy*tw+gx,o=grid[idx];if(o<0)continue;
   const edge=gx===0||gy===0||gx===tw-1||gy===th-1||grid[idx-1]!==o||grid[idx+1]!==o||grid[idx-tw]!==o||grid[idx+tw]!==o;
@@ -139,6 +139,7 @@ function drawGal(){const tn=lens==='trade'?tradeNet(0):null;
   else if(lens==='res'){const o=v.ps.filter(p=>(p.owner===0||G.known[p.id])&&!isGas(p)).reduce((a,p)=>a+Math.max(0,p.dOre),0);if(o>0){rc=RESC.ore;rw=1+Math.min(6,o/700);lt+=' · '+fk(o)}}
   else if(lens==='feat'){const w=wormOf(S.id)!=null&&v.known,kf=v.ps.some(p=>knownFeats(p).length),hf=v.ps.some(p=>G.known[p.id]&&hiddenFeats(p).length);rc=w?'#b68cff':kf?'#7be08f':hf?'#f4c14e':null;if(rc)lc=rc}
   else if(tn){const hb=tn.hubs.filter(h=>h.p.sys===S.id);if(hb.length){rc='#f4c14e';lc=rc;lt+=' · +'+fmt(hb.reduce((a,h)=>a+h.v,0))}}
+  if(rc&&lens!=='pol'&&lens!=='dip'){const hr=lens==='res'?22+rw*7:44,gr=ctx.createRadialGradient(x,y,r,x,y,hr);gr.addColorStop(0,rgba(rc,.42));gr.addColorStop(1,rgba(rc,0));ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,hr,0,7);ctx.fill()}
   if(rc){ctx.strokeStyle=rc;ctx.lineWidth=rw;ctx.beginPath();ctx.arc(x,y,r+5+rw/2,0,7);ctx.stroke()}
   const n=v.ps.length;v.ps.forEach((p,i)=>{const a=Math.PI*.5+(i-(n-1)/2)*.48,rr=r+10,px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr,k=G.known[p.id],ow=p.owner===0?0:k?k.o:-2;
    ctx.fillStyle=ow>=0?col(ow):ow===-1?(isGas(p)?'#8f9bb8':'#d2dbef'):'#3a4460';ctx.beginPath();ctx.arc(px,py,ow>=0?2.7:1.9,0,7);ctx.fill();
@@ -369,7 +370,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
  if(!SV){ctx.strokeStyle='rgba(120,150,210,.06)';ctx.lineWidth=1;ctx.beginPath();
  for(let gx=0;gx<=W;gx+=100){const [a,b]=w2s(gx,0),[,d]=w2s(gx,H);ctx.moveTo(a,b);ctx.lineTo(a,d)}
  for(let gy=0;gy<=H;gy+=100){const [a,b]=w2s(0,gy),[c]=w2s(W,gy);ctx.moveTo(a,b);ctx.lineTo(c,b)}ctx.stroke()}
- if(!SV&&lens==='pol'){ensureTerr();const [tx0,ty0]=w2s(-TPAD,-TPAD);ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(tcv,tx0,ty0,(W+TPAD*2)*cam.z,(H+TPAD*2)*cam.z*tlt());ctx.restore()}
+ if(!SV&&(lens==='pol'||lens==='dip')){ensureTerr();const [tx0,ty0]=w2s(-TPAD,-TPAD);ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(tcv,tx0,ty0,(W+TPAD*2)*cam.z,(H+TPAD*2)*cam.z*tlt());ctx.restore()}
  // Rutas estelares (hipervías): con NEON WebGL2 cuando efectos altos, o trazo 2D
  if(!SV&&isLanes()){
   if(NE){for(const [a,b] of G.lanes){if(!sysKnown(a)&&!sysKnown(b))continue;const A=SY(a),B=SY(b),[x1,y1]=w2s(A.x,A.y),[x2,y2]=w2s(B.x,B.y);NEON.line(x1,y1,x2,y2,'#6ba8ef',.34,1.2,4,0)}}

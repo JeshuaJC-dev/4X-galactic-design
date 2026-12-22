@@ -22,7 +22,7 @@ function renderAlerts(){const al=getAlerts();$('#al').innerHTML=G.over?'':al.map
 function alertAct(k){if(autoHot===k)autoHot=null;const a=getAlerts().find(x=>x.k===k);if(!a)return;
  if(k==='bat'){openBattle(a.list[0].id);return}
  if(k==='res'){view='sci';render();return}
- if(k==='trade'){lens='trade';render();return}
+ if(k==='trade'){lensU='trade';render();return}
  if(k==='doc'){view='doc';render();return}
  if(k==='con'){view='dip';dipTab='con';render();return}
  if(k==='mkt'){view='mkt';render();return}

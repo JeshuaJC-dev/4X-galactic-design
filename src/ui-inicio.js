@@ -433,7 +433,7 @@ document.addEventListener('click',e=>{if(!G)return;if(!e.target.closest('#ctx')&
  else if(d.al){playSfx('click');alertAct(d.al)}
  else if(d.bat!=null){t.classList.contains('toast')&&t.remove();playSfx('click');openBattle(+d.bat)}
  else if(d.p!=null){const p=P(+d.p);center(p);sel={k:'p',id:p.id};view='sel';t.classList.contains('toast')&&t.remove();playSfx('click');render()}
- else if(d.lens){lens=d.lens;playSfx('click');render()}
+ else if(d.lens){playSfx('click');pickLens(d.lens)}
  else if(d.sort){if(plSort.k===d.sort)plSort.dir*=-1;else{plSort.k=d.sort;plSort.dir=d.sort==='name'?1:-1}playSfx('click');render()}
  else act(d)});
 const pane=$('#pane'),wrapEl=$('#wrap');
@@ -470,7 +470,7 @@ document.addEventListener('keydown',e=>{
  else if(a==='hold'){if(movers().length)act({a:'hold'})}
  else if(a==='opt')openOpts();
  else if(['sci','emp','log','dip','vic','doc','mkt','dsg'].includes(a)){view=view===a?null:a;render()}
- else if(a[0]==='l'&&a.length===2){lens=['pol','hab','res','dip','feat','trade'][+a[1]-1];render()}});
+ else if(a[0]==='l'&&a.length===2)pickLens(LENS[+a[1]-1][0])});
 // M: de un sistema a la galaxia y de la galaxia al sistema bajo el ratón, al seleccionado o al último abierto
 function toggleMap(){if(SYSM!=null){leaveSys();return}
  const sid=hov&&hov.k==='sys'&&sysKnown(hov.id)?hov.id:sel&&sel.k==='p'&&sysKnown(P(sel.id).sys)?P(sel.id).sys:lastSys!=null?lastSys:home().sys;openSys(sid)}
@@ -487,6 +487,8 @@ function renderOpts(){const b=$('#optb');if(!b)return;
   <h3 class="sub">Desplazar el mapa con el borde de la pantalla</h3>${seg('edge',[[false,'No',''],[true,'Sí','al llevar el ratón al borde']])}
   <p class="note">El avance automático tiene su propia velocidad en el botón de ajustes junto a «Auto».</p>`;
  else if(optTab==='graf')h=`<h3 class="sub">Efectos visuales</h3>${seg('fx',[['alta','Altos','galaxia pintada, brillos y rutas animadas'],['baja','Bajos','más rápido en equipos modestos']])}
+  <h3 class="sub">Modo del mapa automático</h3>${seg('alens',[[true,'Sí','cambia según lo que haces'],[false,'No','']])}
+  <h3 class="sub">Minimapa</h3>${seg('mini',[[false,'No',''],[true,'Sí','la galaxia en pequeño, a la derecha']])}
   <h3 class="sub">Perspectiva del mapa</h3>${seg('incl',[[false,'Cenital','vista desde arriba'],[true,'Inclinada','la galaxia y los sistemas se ven en ángulo']])}
   <h3 class="sub">Nombres en el mapa galáctico</h3>${seg('labels',[['todas','Todos los sistemas explorados',''],['importantes','Solo los habitados','']])}`;
  else if(optTab==='acc')h=`<h3 class="sub">Tamaño del texto</h3>${seg('txt',[['normal','Normal','predeterminado'],['grande','Grande','+15 % más legible'],['xl','Muy grande','+30 % en paneles y botones']])}
@@ -502,6 +504,7 @@ function renderOpts(){const b=$('#optb');if(!b)return;
 function applyOpts(){if(!(UOPT.anim in ANIMT))UOPT.anim='normal';GLIDE_T=ANIMT[UOPT.anim];
  document.documentElement.dataset.txt=UOPT.txt||'normal';
  document.documentElement.dataset.hc=UOPT.hc?'1':'';
+ document.documentElement.dataset.mini=UOPT.mini?'1':'';
  for(const k in SHIPC)delete SHIPC[k];
  if(G){tKey='';render();draw();drawMini()}}
 $('#optc').addEventListener('click',e=>{const t=e.target.closest('button,input');if(!t)return;
@@ -563,7 +566,7 @@ try{if(sessionStorage.getItem('imperios-vacio-reabrir')!=null){sessionStorage.re
   return ''}
  function hide(){TT.hidden=true;cur=null}
  function place(el){const r=el.getBoundingClientRect(),w=TT.offsetWidth,h=TT.offsetHeight,vw=innerWidth,vh=innerHeight;
-  let x=Math.min(vw-w-8,Math.max(8,r.left)),y=r.bottom+6;if(y+h>vh-8)y=Math.max(8,r.top-h-6);TT.style.left=x+'px';TT.style.top=y+'px'}
+  let x=Math.min(vw-w-8,Math.max(8,r.left)),y=r.bottom+6;if(y+h>vh-8||(el.closest('#lens')&&!mobile()))y=Math.max(8,r.top-h-6);TT.style.left=x+'px';TT.style.top=y+'px'}
  document.addEventListener('pointerover',e=>{if(!G||e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('[data-tt],[title],[data-title]');
   if(!el||el===cur||el.closest('#tt'))return;if(!el)return hide();
   let html='';if(el.dataset.tt)html=ttTop(el.dataset.tt);else{if(el.hasAttribute('title')){el.dataset.title=el.getAttribute('title');el.removeAttribute('title')}const t=el.dataset.title;if(t)html=`<p>${t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])}</p>`}

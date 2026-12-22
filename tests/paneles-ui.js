@@ -15,6 +15,9 @@ async function size(b,W,H){const p=await b.newPage({viewport:{width:W,height:H}}
   await p.reload();await p.click('#tcont');await p.click('#rail [data-nav="emp"]');ok((await st()).w===w.w,'recuerda el ancho al recargar');await p.click('#cmdw');ok((await st()).w===a.w,'y lo vuelve a reducir');
   await p.click('#rail [data-nav="vic"]');ok(await p.locator('#cmdb .mis').count()>0,'los objetivos están en Victoria y objetivos');
   await p.click('#rail [data-nav="doc"]');await p.click('[data-doctab="gov"]');const h=p.locator('#cmdb .cf0').first(),k=await h.getAttribute('data-cf');await h.click();ok(await p.locator(`#cmdb [data-cf="${k}"]:not(.cf0)`).count()===1,`el apartado «${k}» se despliega`);
+  const len=()=>p.evaluate(()=>{const b=document.querySelector('#lens [aria-pressed="true"]');return b.dataset.lens+(b.classList.contains('au')?'*':'')});
+  await p.click('#rail [data-nav="dip"]');ok(await len()==='dip*','Diplomacia activa sola su modo de mapa');await p.click('#lens [data-lens="dip"]');ok(await len()==='pol','y se puede apagar');
+  await p.click('#ol [data-ss]:has-text("COL")');ok(await len()==='hab*','un colonizador activa el clima');await p.click('#lens [data-lens="res"]');await p.click('#rail [data-nav="mkt"]');ok(await len()==='res','el modo elegido a mano se mantiene');await p.click('#lens [data-lens="pol"]');ok(await len()==='pol','y vuelve al normal');
   await p.click('#ol [data-sp]');ok(await p.evaluate(()=>document.querySelector('#side').getBoundingClientRect().right<innerWidth/2),'el planeta seleccionado se abre a la izquierda')}
  else ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'el móvil no se desborda');
  if(er.length)throw Error(er.join('\n'));await p.close()}
