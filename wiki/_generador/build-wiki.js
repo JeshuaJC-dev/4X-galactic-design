@@ -163,7 +163,7 @@ const CATDESC = { 'Anomalías': 'Hallazgos al explorar planetas: tú eliges qué
 write('Eventos/Eventos.md', fm({ tipo: 'índice', tags: ['índice'] }) + `# Eventos\n\nEl juego tiene **${Object.keys(EV).length} eventos** con decisiones. Cada nota muestra la imagen del evento, lo que ocurre y las opciones con su riesgo.\n\n` +
   Object.keys(CATDESC).map((c) => `## ${c}\n\n${CATDESC[c]}\n\n${(byCat[c] || []).map((k) => `- [[${evTitle[k]}]]`).join('\n')}\n`).join('\n') +
   `\n## Cadenas\n\n${Object.values(CHAINS).map((n) => `- [[${n}]]`).join('\n')}\n\n` +
-  (noImg.length ? `## Eventos sin imagen\n\n${noImg.map((n) => `- ${n}`).join('\n')}\n\nLas imágenes pendientes están en [[Imágenes por crear]].\n` : '') + '\nVolver a [[00 Inicio]]\n');
+  (noImg.length ? `## Eventos sin imagen\n\n${noImg.map((n) => `- ${n}`).join('\n')}\n` : '') + '\nVolver a [[00 Inicio]]\n');
 
 /* ---------- SISTEMAS ---------- */
 write('Sistemas/Doctrinas.md', fm({ tipo: 'sistema', tags: ['sistema'] }) + '# Doctrinas\n\nLas doctrinas se adoptan con Cohesión y dan rasgos permanentes al imperio.\n\n' +
@@ -184,7 +184,7 @@ write('Sistemas/Naves.md', fm({ tipo: 'sistema', tags: ['sistema'] }) + '# Naves
 write('Sistemas/Crisis galáctica.md', fm({ tipo: 'sistema', tags: ['sistema'] }) + '# Crisis galáctica\n\n' + Object.values(CRISIS || {}).map((c) => `## ${c.n}\n\n${c.d || ''}\n`).join('\n') + '\nVer también [[Eventos]].\n');
 
 /* ---------- ROADMAP y documentos ---------- */
-const DOCS = [['ROADMAP.md', 'Hoja de ruta'], ['IMAGENES-POR-CREAR.md', 'Imágenes por crear'], ['ASSETS.md', 'Lista de imágenes'], ['CAMBIOS-IA.md', 'Registro de cambios de las IA'], ['README.md', 'Presentación del proyecto'], ['AGENTS.md', 'Guía técnica para agentes']];
+const DOCS = [['ROADMAP.md', 'Hoja de ruta'], ['README.md', 'Presentación del proyecto']];
 fs.rmSync(path.join(WIKI, 'Documentos'), { recursive: true, force: true });
 for (const [src, name] of DOCS) {
   const f = path.join(ROOT, src); if (!fs.existsSync(f)) { warn.push('Falta ' + src); continue; }
@@ -204,9 +204,6 @@ ${img('portada', 700)}## Por dónde empezar
 | Las ${RACES.length} especies y sus rasgos | [[Razas]] |
 | Los ${Object.keys(EV).length} eventos con sus imágenes y decisiones | [[Eventos]] |
 | Qué falta por hacer | [[Hoja de ruta]] |
-| Imágenes pendientes de crear | [[Imágenes por crear]] |
-| Qué han cambiado las IA últimamente | [[Registro de cambios de las IA]] |
-| Cómo funciona el código | [[Guía técnica para agentes]] |
 
 ## Reglas del juego
 

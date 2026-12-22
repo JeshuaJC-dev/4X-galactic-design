@@ -143,6 +143,4 @@ Planetas únicos con su propio suceso.
 - Crisis Galáctica (crisis)
 - Secuelas de la Crisis Galáctica (crisis_after)
 
-Las imágenes pendientes están en [[Imágenes por crear]].
-
 Volver a [[00 Inicio]]
