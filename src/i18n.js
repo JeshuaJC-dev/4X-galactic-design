@@ -1597,6 +1597,145 @@ En pausa (precio fuera de límite)|Paused (price out of limit)|Em pausa (preço 
 En pausa (tope de almacén)|Paused (stock limit reached)|Em pausa (limite de armazém)|En pause (seuil de stock)|Pausiert (Bestandslimit)
 En pausa (reserva protegida)|Paused (protected reserve)|Em pausa (reserva protegida)|En pause (réserve protégée)|Pausiert (Reserve geschützt)
 Oferta y demanda galáctica en tiempo real: tus operaciones y las de los imperios rivales mueven los precios; cada turno tienden un 8 % hacia su valor base.|Real-time galactic supply and demand: your trades and rival empires move prices; each turn prices drift 8% back toward their base value.|Oferta e procura galáctica em tempo real: as suas operações e as dos impérios rivais movem os preços; a cada turno voltam 8% ao valor base.|Offre et demande galactiques en temps réel : vos échanges et ceux des empires rivaux font bouger les prix ; chaque tour ils reviennent de 8 % vers leur base.|Galaktisches Angebot und Nachfrage in Echtzeit: Deine Geschäfte und rivalisierende Imperien bewegen die Preise; jede Runde kehren sie um 8 % zum Basiswert zurück.
+Federación|Federation|Federação|Fédération|Föderation
+Unión Galáctica|Galactic Union|União Galáctica|Union galactique|Galaktische Union
+Alianza Marcial|Martial Alliance|Aliança Marcial|Alliance martiale|Kriegsbund
+Liga Comercial|Trade League|Liga Comercial|Ligue commerciale|Handelsliga
+Red Científica|Science Network|Rede Científica|Réseau scientifique|Wissenschaftsnetz
+Unión Galáctica de {0}|Galactic Union of {0}|União Galáctica de {0}|Union galactique de {0}|Galaktische Union von {0}
+Alianza Marcial de {0}|Martial Alliance of {0}|Aliança Marcial de {0}|Alliance martiale de {0}|Kriegsbund von {0}
+Liga Comercial de {0}|Trade League of {0}|Liga Comercial de {0}|Ligue commerciale de {0}|Handelsliga von {0}
+Red Científica de {0}|Science Network of {0}|Rede Científica de {0}|Réseau scientifique de {0}|Wissenschaftsnetz von {0}
+Un bloque estable en el que todos opinan.|A stable bloc where everyone has a say.|Um bloco estável em que todos opinam.|Un bloc stable où chacun a son mot à dire.|Ein stabiler Block, in dem alle mitreden.
+Ejércitos que entrenan y luchan juntos.|Armies that train and fight together.|Exércitos que treinam e lutam juntos.|Des armées qui s’entraînent et combattent ensemble.|Armeen, die gemeinsam üben und kämpfen.
+Mercados comunes y aduanas abiertas.|Common markets and open customs.|Mercados comuns e alfândegas abertas.|Des marchés communs et des douanes ouvertes.|Gemeinsame Märkte und offene Zölle.
+Laboratorios que comparten todo lo que descubren.|Laboratories that share everything they discover.|Laboratórios que partilham tudo o que descobrem.|Des laboratoires qui partagent toutes leurs découvertes.|Labore, die alle Entdeckungen teilen.
+ingresos de planetas|planet income|receitas dos planetas|revenus des planètes|Planeteneinkommen
+Un bloque de imperios con leyes propias: alianza entre todos, ventajas que crecen con el tiempo y una flota común. A cambio, la guerra ya no la decides solo.|A bloc of empires with its own laws: an alliance between all, benefits that grow over time and a common fleet. In exchange, you no longer decide on war alone.|Um bloco de impérios com leis próprias: aliança entre todos, vantagens que crescem com o tempo e uma frota comum. Em troca, já não decides a guerra sozinho.|Un bloc d’empires doté de ses propres lois : alliance entre tous, avantages qui grandissent avec le temps et flotte commune. En échange, tu ne décides plus seul de faire campagne.|Ein Block von Imperien mit eigenen Gesetzen: Bündnis unter allen, wachsende Vorteile und eine gemeinsame Flotte. Dafür entscheidest du nicht mehr allein über Krieg.
+Elige qué tipo quieres fundar|Choose which type to found|Escolhe o tipo que queres criar|Choisis le type à créer|Wähle den Typ, den du gründen willst
+Con quién|With whom|Com quem|Avec qui|Mit wem
+Fundar|Found|Criar|Créer|Gründen
+Aún no conoces a ningún imperio.|You have not met any empire yet.|Ainda não conheces nenhum império.|Tu ne connais encore aucun empire.|Du kennst noch kein Imperium.
+Sin contacto|No contact|Sem contacto|Aucun contact|Kein Kontakt
+Es tu vasallo|They are your vassal|É teu vassalo|C’est ton vassal|Ist dein Vasall
+Ya está en una federación|Already in a federation|Já está numa federação|Déjà dans une fédération|Bereits in einer Föderation
+No estáis en paz|You are not at peace|Não estão em paz|Vous n’êtes pas en paix|Ihr habt keinen Frieden
+Su opinión de ti es baja|Their opinion of you is low|A opinião deles sobre ti é baixa|Leur opinion de toi est basse|Ihre Meinung von dir ist niedrig
+Otras federaciones|Other federations|Outras federações|Autres fédérations|Andere Föderationen
+Unidad|Unity|Coesão interna|Unité|Einigkeit
+preside|presiding|preside|préside|Vorsitz
+Desconocido|Unknown|Desconhecido|Inconnu|Unbekannt
+Tú|You|Tu|Toi|Du
+Tu imperio|Your empire|O teu império|Ton empire|Dein Imperium
+Estás en guerra con este bloque.|You are at war with this bloc.|Estás em guerra com este bloco.|Tu es en guerre contre ce bloc.|Du bist mit diesem Block im Krieg.
+Pedir la entrada|Ask to join|Pedir a entrada|Demander à entrer|Beitritt beantragen
+Ya estás en una federación|You are already in a federation|Já estás numa federação|Tu es déjà dans une fédération|Du bist bereits in einer Föderation
+No admite más miembros|It takes no more members|Não admite mais membros|N’accepte plus de membres|Nimmt keine Mitglieder mehr auf
+Estás en guerra con un miembro|You are at war with a member|Estás em guerra com um membro|Tu es en guerre contre un membre|Du bist mit einem Mitglied im Krieg
+Han rechazado tu petición hace poco|They turned you down recently|Recusaram o teu pedido há pouco|Ta demande a été refusée récemment|Dein Antrag wurde kürzlich abgelehnt
+Se abstienen|Abstaining|Abstêm-se|S’abstiennent|Enthalten sich
+Se aprobaría|Would pass|Seria aprovado|Serait adopté|Würde angenommen
+Se rechazaría|Would fail|Seria rejeitado|Serait rejeté|Würde abgelehnt
+Flota común|Common fleet|Frota comum|Flotte commune|Gemeinsame Flotte
+Presidencia|Presidency|Presidência|Présidence|Vorsitz
+relevo en|change in|mudança em|relève dans|Wechsel in
+La unidad sube si los miembros se aprecian o comparten enemigo. Cuanto mayor es, antes sube de nivel; si cae a cero, alguien se marcha.|Unity rises when members like each other or share an enemy. The higher it is, the sooner the level rises; if it drops to zero, someone leaves.|A coesão sobe se os membros se estimam ou partilham um inimigo. Quanto maior for, mais depressa sobe de nível; se chegar a zero, alguém sai.|L’unité monte si les membres s’apprécient ou partagent un ennemi. Plus elle est haute, plus vite le niveau monte ; à zéro, quelqu’un s’en va.|Die Einigkeit steigt, wenn Mitglieder sich mögen oder einen Feind teilen. Je höher sie ist, desto schneller steigt die Stufe; fällt sie auf null, tritt jemand aus.
+Aprobado|Passed|Aprovado|Adopté|Angenommen
+Rechazado|Rejected|Rejeitado|Rejeté|Abgelehnt
+Miembros|Members|Membros|Membres|Mitglieder
+Expulsar|Expel|Expulsar|Exclure|Ausschließen
+Expulsar…|Expel…|Expulsar…|Exclure…|Ausschließen…
+Admitir|Admit|Admitir|Admettre|Aufnehmen
+Proponer un nuevo miembro|Propose a new member|Propor um novo membro|Proposer un nouveau membre|Neues Mitglied vorschlagen
+Leyes|Laws|Leis|Lois|Gesetze
+Pulsa una opción para someterla a votación.|Press an option to put it to the vote.|Carrega numa opção para a levar a votação.|Appuie sur une option pour la soumettre au vote.|Drücke eine Option, um darüber abstimmen zu lassen.
+Como presides, proponer es gratis.|Since you preside, proposing is free.|Como presides, propor é grátis.|Comme tu présides, proposer est gratuit.|Da du den Vorsitz hast, sind Vorschläge kostenlos.
+Proponer sin presidir cuesta cohesión|Proposing without presiding costs cohesion|Propor sem presidir custa coesão|Proposer sans présider coûte de la cohésion|Vorschläge ohne Vorsitz kosten Zusammenhalt
+Turnos hasta poder cambiar otra ley|Turns until another law can change|Turnos até poder mudar outra lei|Tours avant de pouvoir changer une autre loi|Runden bis zur nächsten Gesetzesänderung
+Nuevos miembros|New members|Novos membros|Nouveaux membres|Neue Mitglieder
+Cuota para la flota|Fleet contribution|Quota para a frota|Contribution à la flotte|Flottenbeitrag
+Libre|Free|Livre|Libre|Frei
+Cada miembro declara sus guerras y las libra solo|Each member declares its wars and fights them alone|Cada membro declara as suas guerras e luta sozinho|Chaque membre déclare ses conflits et les mène seul|Jedes Mitglied erklärt und führt seine Kriege allein
+Mayoría|Majority|Maioria|Majorité|Mehrheit
+Se vota y, si gana el sí, entran todos|It is voted and, if yes wins, everyone joins|Vota-se e, se ganhar o sim, entram todos|On vote et, si le oui l’emporte, tous y vont|Es wird abgestimmt; gewinnt das Ja, ziehen alle mit
+Unanimidad|Unanimity|Unanimidade|Unanimité|Einstimmigkeit
+Un solo voto en contra la impide|A single vote against blocks it|Um só voto contra impede-a|Un seul vote contre l’empêche|Eine Gegenstimme verhindert ihn
+Un solo voto en contra lo impide|One vote against is enough to block it|Um só voto contra impede-o|Un seul vote contre suffit à l’empêcher|Eine Gegenstimme verhindert es
+Basta con más votos a favor que en contra|More votes for than against is enough|Bastam mais votos a favor do que contra|Il suffit de plus de voix pour que contre|Mehr Stimmen dafür als dagegen genügen
+Rotación|Rotation|Rotação|Rotation|Rotation
+Cambia de miembro cada 20 turnos|Moves to another member every 20 turns|Muda de membro a cada 20 turnos|Change de membre tous les 20 tours|Wechselt alle 20 Runden das Mitglied
+El más fuerte|The strongest|O mais forte|Le plus fort|Der Stärkste
+La ocupa el de mayor poder militar|Held by the greatest military power|Ocupada pelo de maior poder militar|Tenue par la plus grande puissance militaire|Hat die größte Militärmacht
+Elección|Election|Eleição|Élection|Wahl
+La gana el miembro mejor valorado|Won by the best regarded member|Ganha o membro mais bem visto|Gagnée par le membre le mieux vu|Gewinnt das angesehenste Mitglied
+Sin cuota|No contribution|Sem quota|Sans contribution|Kein Beitrag
+No hay flota común nueva|No new common ships|Não há novas naves comuns|Pas de nouveaux vaisseaux communs|Keine neuen gemeinsamen Schiffe
+De los ingresos de cada miembro|Of each member’s income|Das receitas de cada membro|Des revenus de chaque membre|Vom Einkommen jedes Mitglieds
+Flota más rápida, pero resta unidad|Faster fleet, but lowers unity|Frota mais rápida, mas reduz a coesão|Flotte plus rapide, mais réduit l’unité|Schnellere Flotte, senkt aber die Einigkeit
+Vigente|In force|Em vigor|En vigueur|In Kraft
+Tu voto para presidir|Your vote for the presidency|O teu voto para presidir|Ton vote pour présider|Deine Stimme für den Vorsitz
+Se desbloquea en el nivel 2. La manda quien preside y no paga mantenimiento.|Unlocked at level 2. Commanded by whoever presides, with no upkeep.|Desbloqueia-se no nível 2. Comanda-a quem preside e não paga manutenção.|Se débloque au niveau 2. Commandée par qui préside, sans entretien.|Ab Stufe 2. Der Vorsitz befehligt sie, ohne Unterhalt.
+La manda quien preside y no paga mantenimiento.|Commanded by whoever presides, with no upkeep.|Comanda-a quem preside e não paga manutenção.|Commandée par qui préside, sans entretien.|Der Vorsitz befehligt sie, ohne Unterhalt.
+La mandas tú mientras presidas: la tienes en el mapa como una flota más.|You command it while you preside: it is on the map like any other fleet.|Comandas tu enquanto presidires: está no mapa como mais uma frota.|Tu la commandes tant que tu présides : elle est sur la carte comme toute autre flotte.|Du befehligst sie, solange du den Vorsitz hast: Sie steht wie jede Flotte auf der Karte.
+Próxima nave|Next ship|Próxima nave|Prochain vaisseau|Nächstes Schiff
+Ver la flota común|View the common fleet|Ver a frota comum|Voir la flotte commune|Gemeinsame Flotte zeigen
+Abandonar la federación|Leave the federation|Sair da federação|Quitter la fédération|Föderation verlassen
+Confirmar: abandonar la federación|Confirm: leave the federation|Confirmar: sair da federação|Confirmer : quitter la fédération|Bestätigen: Föderation verlassen
+Pierdes la alianza con todos y sus ventajas, y su opinión de ti baja 15.|You lose the alliance with everyone and its benefits, and their opinion of you drops by 15.|Perdes a aliança com todos e as suas vantagens, e a opinião deles sobre ti desce 15.|Tu perds l’alliance avec tous et ses avantages, et leur opinion de toi baisse de 15.|Du verlierst das Bündnis mit allen samt Vorteilen, und ihre Meinung von dir sinkt um 15.
+federado contigo|in your federation|federado contigo|dans ta fédération|in deiner Föderation
+atacarle es enfrentarte a todo el bloque|attacking them means facing the whole bloc|atacá-lo é enfrentar todo o bloco|l’attaquer, c’est affronter tout le bloc|ein Angriff richtet sich gegen den ganzen Block
+Tu federación votaría a favor|Your federation would vote in favour|A tua federação votaria a favor|Ta fédération voterait pour|Deine Föderation würde zustimmen
+Tu federación votaría en contra|Your federation would vote against|A tua federação votaria contra|Ta fédération voterait contre|Deine Föderation würde ablehnen
+Entrarán en guerra contigo|They will go to war with you|Entrarão em guerra contigo|Entreront en conflit avec toi|Diese treten gegen dich in den Krieg ein
+Votación en la federación|Federation vote|Votação na federação|Vote de la fédération|Abstimmung in der Föderation
+La votación ya ha terminado.|The vote is already over.|A votação já terminou.|Le vote est déjà terminé.|Die Abstimmung ist schon vorbei.
+{0} propone a «{1}»:|{0} proposes to “{1}”:|{0} propõe a «{1}»:|{0} propose à « {1} » :|{0} schlägt „{1}“ vor:
+Votar a favor|Vote in favour|Votar a favor|Voter pour|Dafür stimmen
+Votar en contra|Vote against|Votar contra|Voter contre|Dagegen stimmen
+Decide el resto|The others decide|Decidem os outros|Les autres décident|Die anderen entscheiden
+Si se aprueba, entráis todos en la guerra|If it passes, you all go to war|Se for aprovada, entram todos na guerra|S’il est adopté, vous entrez tous dans le conflit|Bei Annahme zieht ihr alle in den Krieg
+Se exige unanimidad: tu voto la impide|Unanimity is required: your vote blocks it|Exige-se unanimidade: o teu voto impede-a|L’unanimité est exigée : ton vote l’empêche|Einstimmigkeit nötig: Deine Stimme verhindert es
+La propuesta sale adelante. {0}|The proposal passes. {0}|A proposta é aprovada. {0}|La proposition est adoptée. {0}|Der Vorschlag wird angenommen. {0}
+La propuesta no sale adelante. {0}|The proposal fails. {0}|A proposta é rejeitada. {0}|La proposition est rejetée. {0}|Der Vorschlag scheitert. {0}
+Invitación de {0}|Invitation from {0}|Convite de {0}|Invitation de {0}|Einladung von {0}
+Te invitan a entrar en «{0}».|They invite you to join “{0}”.|Convidam-te a entrar em «{0}».|On t’invite à rejoindre « {0} ».|Du wirst eingeladen, „{0}“ beizutreten.
+La invitación ya no es válida.|The invitation is no longer valid.|O convite já não é válido.|L’invitation n’est plus valable.|Die Einladung gilt nicht mehr.
+Entrar en la federación|Join the federation|Entrar na federação|Rejoindre la fédération|Der Föderation beitreten
+Alianza con todos sus miembros y sus ventajas, pero sus leyes también te obligan|An alliance with all its members and its benefits, but its laws bind you too|Aliança com todos os membros e as suas vantagens, mas as leis também te obrigam|Alliance avec tous ses membres et ses avantages, mais ses lois t’engagent aussi|Bündnis mit allen Mitgliedern samt Vorteilen, aber ihre Gesetze gelten auch für dich
+Entras en la federación.|You join the federation.|Entras na federação.|Tu rejoins la fédération.|Du trittst der Föderation bei.
+Su opinión baja un poco|Their opinion drops slightly|A opinião deles desce um pouco|Leur opinion baisse un peu|Ihre Meinung sinkt etwas
+Prefieres seguir por tu cuenta.|You prefer to go it alone.|Preferes continuar sozinho.|Tu préfères continuer seul.|Du gehst lieber deinen eigenen Weg.
+Fundasteis juntos una federación|You founded a federation together|Fundaram juntos uma federação|Vous avez fondé une fédération ensemble|Ihr habt gemeinsam eine Föderation gegründet
+Abandonaste la federación|You left the federation|Abandonaste a federação|Tu as quitté la fédération|Du hast die Föderation verlassen
+Presides la federación|You preside over the federation|Presides à federação|Tu présides la fédération|Du führst die Föderation
+Dejas la presidencia|You leave the presidency|Deixas a presidência|Tu quittes la présidence|Du gibst den Vorsitz ab
+La federación sube de nivel|The federation levels up|A federação sobe de nível|La fédération monte de niveau|Die Föderation steigt auf
+Nueva federación|New federation|Nova federação|Nouvelle fédération|Neue Föderation
+Fundas la federación «{0}» con {1}.|You found the federation “{0}” with {1}.|Fundas a federação «{0}» com {1}.|Tu fondes la fédération « {0} » avec {1}.|Du gründest die Föderation „{0}“ mit {1}.
+{0} y {1} fundan «{2}».|{0} and {1} found “{2}”.|{0} e {1} fundam «{2}».|{0} et {1} fondent « {2} ».|{0} und {1} gründen „{2}“.
+{0} y {1} fundan la federación «{2}».|{0} and {1} found the federation “{2}”.|{0} e {1} fundam a federação «{2}».|{0} et {1} fondent la fédération « {2} ».|{0} und {1} gründen die Föderation „{2}“.
+{0} entra en «{1}».|{0} joins “{1}”.|{0} entra em «{1}».|{0} rejoint « {1} ».|{0} tritt „{1}“ bei.
+{0} entran en «{1}».|{0} join “{1}”.|{0} entram em «{1}».|{0} rejoignent « {1} ».|{0} treten „{1}“ bei.
+{0} entra en la federación «{1}».|{0} joins the federation “{1}”.|{0} entra na federação «{1}».|{0} rejoint la fédération « {1} ».|{0} tritt der Föderation „{1}“ bei.
+{0} entran en la federación «{1}».|{0} join the federation “{1}”.|{0} entram na federação «{1}».|{0} rejoignent la fédération « {1} ».|{0} treten der Föderation „{1}“ bei.
+{0} preside ahora «{1}».|{0} now presides over “{1}”.|{0} preside agora a «{1}».|{0} préside désormais « {1} ».|{0} führt nun „{1}“.
+{0} presiden ahora «{1}».|{0} now preside over “{1}”.|{0} presidem agora a «{1}».|{0} président désormais « {1} ».|{0} führen nun „{1}“.
+La federación «{0}» se disuelve.|The federation “{0}” is dissolved.|A federação «{0}» dissolve-se.|La fédération « {0} » est dissoute.|Die Föderation „{0}“ löst sich auf.
+{0} abandona «{1}».|{0} leaves “{1}”.|{0} abandona «{1}».|{0} quitte « {1} ».|{0} verlässt „{1}“.
+{0} abandonan «{1}».|{0} leave “{1}”.|{0} abandonam «{1}».|{0} quittent « {1} ».|{0} verlassen „{1}“.
+{0} es expulsado de «{1}».|{0} is expelled from “{1}”.|{0} é expulso de «{1}».|{0} est exclu de « {1} ».|{0} wird aus „{1}“ ausgeschlossen.
+{0} es expulsada de «{1}».|{0} has been expelled from “{1}”.|{0} é expulsa de «{1}».|{0} est exclue de « {1} ».|{0} wurde aus „{1}“ ausgeschlossen.
+{0} son expulsados de «{1}».|{0} are expelled from “{1}”.|{0} são expulsos de «{1}».|{0} sont exclus de « {1} ».|{0} werden aus „{1}“ ausgeschlossen.
+«{0}» entra unida en guerra contra {1}.|“{0}” goes to war united against {1}.|«{0}» entra unida em guerra contra {1}.|« {0} » entre unie en conflit contre {1}.|„{0}“ zieht geschlossen in den Krieg gegen {1}.
+«{0}» acude en defensa de {1}.|“{0}” comes to the defence of {1}.|«{0}» acorre em defesa de {1}.|« {0} » vient défendre {1}.|„{0}“ eilt {1} zu Hilfe.
+{0} firma la paz por su cuenta: baja la unidad de «{1}».|{0} signs a separate peace: the unity of “{1}” drops.|{0} assina a paz por conta própria: desce a coesão de «{1}».|{0} signe une paix séparée : l’unité de « {1} » baisse.|{0} schließt einen Separatfrieden: Die Einigkeit von „{1}“ sinkt.
+{0} firman la paz por su cuenta: baja la unidad de «{1}».|{0} sign a separate peace: the unity of “{1}” drops.|{0} assinam a paz por conta própria: desce a coesão de «{1}».|{0} signent une paix séparée : l’unité de « {1} » baisse.|{0} schließen einen Separatfrieden: Die Einigkeit von „{1}“ sinkt.
+«{0}» aprueba: {1} ({2}).|“{0}” approves: {1} ({2}).|«{0}» aprova: {1} ({2}).|« {0} » adopte : {1} ({2}).|„{0}“ beschließt: {1} ({2}).
+«{0}» rechaza: {1} ({2}).|“{0}” rejects: {1} ({2}).|«{0}» rejeita: {1} ({2}).|« {0} » rejette : {1} ({2}).|„{0}“ lehnt ab: {1} ({2}).
+«{0}» rechaza tu entrada ({1}).|“{0}” rejects your entry ({1}).|«{0}» rejeita a tua entrada ({1}).|« {0} » refuse ton entrée ({1}).|„{0}“ lehnt deinen Beitritt ab ({1}).
+«{0}» sube al nivel {1}.|“{0}” rises to level {1}.|«{0}» sobe ao nível {1}.|« {0} » passe au niveau {1}.|„{0}“ steigt auf Stufe {1}.
+«{0}» alcanza el nivel {1}.|“{0}” reaches level {1}.|«{0}» atinge o nível {1}.|« {0} » atteint le niveau {1}.|„{0}“ erreicht Stufe {1}.
+«{0}» bota una nave para la flota común: {1}.|“{0}” launches a ship for the common fleet: {1}.|«{0}» lança uma nave para a frota comum: {1}.|« {0} » lance un vaisseau pour la flotte commune : {1}.|„{0}“ stellt ein Schiff für die gemeinsame Flotte in Dienst: {1}.
 Modo segunda pantalla|Second-screen mode|Modo segundo ecrã|Mode second écran|Zweitbildschirm-Modus
 solo decisiones clave y amenazas|key decisions and threats only|apenas decisões-chave e ameaças|décisions clés et menaces uniquement|nur Schlüsselentscheidungen und Bedrohungen
 Atención completa|Full attention|Atenção total|Attention complète|Volle Aufmerksamkeit
@@ -1613,6 +1752,57 @@ Sin combates recientes.|No recent battles.|Sem combates recentes.|Aucun combat r
 Armada|Fleet|Armada|Flotte|Flotte
 Máx ({0})|Max ({0})|Máx ({0})|Max ({0})|Max ({0})
 Todo ({0})|All ({0})|Tudo ({0})|Tout ({0})|Alles ({0})
+Ver la batalla en 3D|Watch the battle in 3D|Ver a batalha em 3D|Voir la bataille en 3D|Schlacht in 3D ansehen
+Estilo de las naves|Ship style|Estilo das naves|Style des vaisseaux|Schiffsstil
+Batalla en 3D|3D battle|Batalha em 3D|Bataille en 3D|3D-Schlacht
+Preparando la batalla…|Preparing the battle…|A preparar a batalha…|Préparation de la bataille…|Schlacht wird vorbereitet …
+Volver al informe|Back to the report|Voltar ao relatório|Retour au rapport|Zurück zum Bericht
+Las flotas toman posiciones|The fleets take up positions|As frotas tomam posições|Les flottes prennent position|Die Flotten gehen in Stellung
+Ronda {0} de {1}|Round {0} of {1}|Ronda {0} de {1}|Manche {0} sur {1}|Runde {0} von {1}
+Se dibujan {0} de las {1} naves|Showing {0} of the {1} ships|São mostradas {0} das {1} naves|{0} vaisseaux affichés sur {1}|{0} von {1} Schiffen dargestellt
+Fin de la batalla|End of the battle|Fim da batalha|Fin de la bataille|Ende der Schlacht
+{0} nave perdida|{0} ship lost|{0} nave perdida|{0} vaisseau perdu|{0} Schiff verloren
+{0} naves perdidas|{0} ships lost|{0} naves perdidas|{0} vaisseaux perdus|{0} Schiffe verloren
+Sin bajas|No losses|Sem baixas|Aucune perte|Keine Verluste
+Repetir|Replay|Repetir|Revoir|Wiederholen
+Seguir|Resume|Continuar|Reprendre|Fortsetzen
+Tu flota|Your fleet|A tua frota|Ta flotte|Deine Flotte
+No se ha podido descargar el visor de batallas. Comprueba la conexión.|The battle viewer could not be downloaded. Check your connection.|Não foi possível descarregar o visualizador de batalhas. Verifica a ligação.|Impossible de télécharger la visionneuse de batailles. Vérifie ta connexion.|Der Schlachtbetrachter konnte nicht geladen werden. Prüfe deine Verbindung.
+Este navegador no puede mostrar la batalla en 3D.|This browser cannot show the battle in 3D.|Este navegador não consegue mostrar a batalha em 3D.|Ce navigateur ne peut pas afficher la bataille en 3D.|Dieser Browser kann die Schlacht nicht in 3D anzeigen.
+Informe de batalla · turno {0}|Battle report · turn {0}|Relatório de batalha · turno {0}|Rapport de bataille · tour {0}|Schlachtbericht · Runde {0}
+Combate en {0}|Battle at {0}|Combate em {0}|Combat à {0}|Gefecht bei {0}
+Tu flota ({0})|Your fleet ({0})|A tua frota ({0})|Ta flotte ({0})|Deine Flotte ({0})
+Desarrollo ronda a ronda ({0} rondas)|Round by round ({0} rounds)|Ronda a ronda ({0} rondas)|Manche par manche ({0} manches)|Runde für Runde ({0} Runden)
+Desarrollo ronda a ronda ({0} ronda)|Round by round ({0} round)|Ronda a ronda ({0} ronda)|Manche par manche ({0} manche)|Runde für Runde ({0} Runde)
+Solo defensas planetarias.|Planetary defenses only.|Apenas defesas planetárias.|Défenses planétaires uniquement.|Nur planetare Verteidigung.
+Pausa|Pause|Pausa|Pause|Pause
+Ir a {0}|Go to {0}|Ir para {0}|Aller à {0}|Zu {0}
+Bestias del Vacío|Void Beasts|Feras do Vazio|Bêtes du Vide|Leerenbestien
+Crisis Galáctica|Galactic Crisis|Crise Galáctica|Crise galactique|Galaktische Krise
+Vanguardia abisal|Abyssal Vanguard|Vanguarda abissal|Avant-garde abyssale|Abgrundvorhut
+Leviatán del vacío|Void Leviathan|Leviatã do vazio|Léviathan du vide|Leerenleviathan
+Corsario pirata|Pirate Corsair|Corsário pirata|Corsaire pirate|Piratenkorsar
+Base pirata|Pirate base|Base pirata|Base pirate|Piratenbasis
+Nexo de la Crisis|Crisis Nexus|Nexo da Crise|Nexus de la Crise|Krisennexus
+Derrota|Defeat|Derrota|Défaite|Niederlage
+· intacta|· intact|· intacta|· intact|· unversehrt
+· intactas|· intact|· intactas|· intacts|· unversehrt
+−{0} daño|−{0} damage|−{0} dano|−{0} dégâts|−{0} Schaden
+−{0} daño ·|−{0} damage ·|−{0} dano ·|−{0} dégâts ·|−{0} Schaden ·
+−{0} nave|−{0} ship|−{0} nave|−{0} vaisseau|−{0} Schiff
+−{0} naves|−{0} ships|−{0} naves|−{0} vaisseaux|−{0} Schiffe
+−{0} def.|−{0} def.|−{0} def.|−{0} déf.|−{0} Vert.
+ataque {0} · Láser/Escudos|attack {0} · Laser/Shields|ataque {0} · Laser/Escudos|attaque {0} · Laser/Boucliers|Angriff {0} · Laser/Schilde
+ataque {0} · Láser/Blindaje|attack {0} · Laser/Armor|ataque {0} · Laser/Blindagem|attaque {0} · Laser/Blindage|Angriff {0} · Laser/Panzerung
+ataque {0} · Láser/Punto de defensa|attack {0} · Laser/Point defense|ataque {0} · Laser/Defesa de ponto|attaque {0} · Laser/Défense rapprochée|Angriff {0} · Laser/Punktverteidigung
+ataque {0} · Misiles/Escudos|attack {0} · Missiles/Shields|ataque {0} · Mísseis/Escudos|attaque {0} · Missiles/Boucliers|Angriff {0} · Raketen/Schilde
+ataque {0} · Misiles/Blindaje|attack {0} · Missiles/Armor|ataque {0} · Mísseis/Blindagem|attaque {0} · Missiles/Blindage|Angriff {0} · Raketen/Panzerung
+ataque {0} · Misiles/Punto de defensa|attack {0} · Missiles/Point defense|ataque {0} · Mísseis/Defesa de ponto|attaque {0} · Missiles/Défense rapprochée|Angriff {0} · Raketen/Punktverteidigung
+Cinética|Kinetic|Cinética|Cinétique|Kinetik
+ataque {0} · Cinética/Escudos|attack {0} · Kinetic/Shields|ataque {0} · Cinética/Escudos|attaque {0} · Cinétique/Boucliers|Angriff {0} · Kinetik/Schilde
+ataque {0} · Cinética/Blindaje|attack {0} · Kinetic/Armor|ataque {0} · Cinética/Blindagem|attaque {0} · Cinétique/Blindage|Angriff {0} · Kinetik/Panzerung
+ataque {0} · Cinética/Punto de defensa|attack {0} · Kinetic/Point defense|ataque {0} · Cinética/Defesa de ponto|attaque {0} · Cinétique/Défense rapprochée|Angriff {0} · Kinetik/Punktverteidigung
+ataque {0}|attack {0}|ataque {0}|attaque {0}|Angriff {0}
 {0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}`;
 const TRD={},TRP={};
 for(const l of Object.keys(LANGS))if(l!=='es'){TRD[l]=new Map();TRP[l]=[]}

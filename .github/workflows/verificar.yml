@@ -30,6 +30,8 @@ jobs:
             node $test
             if ($LASTEXITCODE -ne 0) { throw "Falló $test" }
           }
+          $env:SOLO = 'reglas'; node batalla3d.js; $env:SOLO = $null
+          if ($LASTEXITCODE -ne 0) { throw 'Falló batalla3d' }
           node jugar.js 50
           if ($LASTEXITCODE -ne 0) { throw 'Falló escritorio' }
           node -e "process.argv=['node','jugar.js','15','{}','','movil'];require('./jugar.js')"

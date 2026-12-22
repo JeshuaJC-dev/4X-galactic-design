@@ -23,6 +23,8 @@ El código fuente está en `src/` y se junta en `index.html` con:
 python3 build.py
 ```
 
+Las batallas en 3D son un archivo aparte (`batalla3d.js`), que solo se descarga al ver una. Su código está en `src/batalla3d/` y se genera con `construir.sh`.
+
 No edites `index.html` a mano: se sobrescribe al compilar.
 
 En `tests/` hay pruebas automáticas con Playwright que juegan partidas completas y comprueban cada forma de ganar.

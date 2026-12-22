@@ -64,6 +64,9 @@ const UNIQ={dipl:{c:1,n:'Diplomáticos',d:'+20 de opinión en cada primer contac
  flota:{c:2,n:'Flota hogar',d:'Sus naves se reparan un 10 % por turno en cualquier lugar y sus colonizadores cuestan la mitad.'},
  mic:{c:1,n:'Micelio',d:'Sus planetas con 50k habitantes se extienden solos a los planetas libres de su sistema.'}};
 const RU=o=>o>=0&&G&&G.f&&G.f[o]?RC(o).u||null:null;
+// estilo de las naves de cada especie, en el orden de RACES; la especie propia elige el suyo (custom.sh)
+const SHIPK=['a','b','vey','sol','lum','tha','jes','ond','gra','syl','var','myr'];
+function shipSty(o){return o<0||!G?'b':o===0&&G.custom?(SHIPK.includes(G.custom.sh)?G.custom.sh:'a'):SHIPK[G.f[o].race]||'a'}
 const uniqHTML=r=>r&&r.u&&UNIQ[r.u]?`<span class="uniq"><b>${UNIQ[r.u].n}</b> <span>${UNIQ[r.u].d}</span></span>`:'';
 const LITHO=['arido','volcanico','yermo'];
 const bTxt=b=>Object.entries(b).map(([k,v])=>ADDB.includes(k)?`${v>0?'+':'−'}${Math.abs(v)}${k==='tol'?'°':''} ${BL[k]}`:`${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)} % ${BL[k]}`).join(' · ');
@@ -560,6 +563,9 @@ function stepWorlds(){for(const p of G.planets){
  if(p.wc==='ciudad'&&p.owner>=0){const had=p.hun;p.hun=oreAvail(p)<WC_ORE;if(!p.hun)spendOre(p,WC_ORE);else if(!had&&p.owner===0)log(`${p.name} se ha quedado sin mineral: −15 de estabilidad hasta que lo reciba.`,'r',p.id)}}}
 const hasDoc=(o,k)=>o>=0&&G&&G.f[o]&&Array.isArray(G.f[o].doc)&&G.f[o].doc.includes(k);
 const hasAsc=(o,k)=>o>=0&&G&&G.f[o]&&G.f[o].asc===k;
+// federaciones (G.feds, ver federaciones.js): tipos, con la ventaja por nivel de cada uno, y consulta rápida
+const FEDT={uni:{n:'Unión Galáctica',d:'Un bloque estable en el que todos opinan.',col:'#4fd8ef',b:{coh:.03,stab:1}},mar:{n:'Alianza Marcial',d:'Ejércitos que entrenan y luchan juntos.',col:'#ff6b5b',b:{atk:.02,ship:.02}},com:{n:'Liga Comercial',d:'Mercados comunes y aduanas abiertas.',col:'#f4c14e',b:{cr:.025}},sci:{n:'Red Científica',d:'Laboratorios que comparten todo lo que descubren.',col:'#b48cff',b:{sci:.03}}};
+const fedOf=o=>G&&G.feds&&G.feds.length&&G.feds.find(f=>f.m.includes(o))||null,sameFed=(a,b)=>{const f=fedOf(a);return !!f&&a!==b&&f.m.includes(b)},fedB=(o,k)=>{const f=fedOf(o);return f?(FEDT[f.t].b[k]||0)*f.lv:0};
 const hasLaw=k=>!!(G&&G.council&&Array.isArray(G.council.laws)&&G.council.laws.includes(k));
 const hasEdict=(o,k)=>o>=0&&G&&G.f[o]&&Array.isArray(G.f[o].edicts)&&G.f[o].edicts.includes(k);
 const hasRelic=(o,k)=>o>=0&&G&&G.f[o]&&Array.isArray(G.f[o].relics)&&G.f[o].relics.includes(k);
@@ -645,7 +651,7 @@ function canMega(p,k){const m=MEGAS[k];if(!m||p.owner<0||!p.yard||p.mega||p.mega
  return canAfford(p,{cr:m.cr,ore:m.ore,gas:m.gas||0,mo:m.mo||0})}
 function startMega(p,k){if(!canMega(p,k))return false;const m=MEGAS[k],f=G.f[p.owner];f.cr-=m.cr;spendOre(p,m.ore);if(m.gas)f.gas=(f.gas||0)-m.gas;if(m.mo)f.mo=(f.mo||0)-m.mo;p.mega={k,left:m.t};return true}
 function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
- let s=75+governmentBonus(o,'stab')+factionStability(o)+governorBonus(p,'stab')+(10-p.tax)*1.5+Math.min(15,p.def*1.2);
+ let s=75+fedB(o,'stab')+governmentBonus(o,'stab')+factionStability(o)+governorBonus(p,'stab')+(10-p.tax)*1.5+Math.min(15,p.def*1.2);
  const gv=G.f[o].gov;if(gv){if(gv.authority==='dic')s+=(gv.pol?10:0)-Math.max(0,(gv.opp||0)-30)*.3;if(gv.purge>G.turn)s+=12;if(gv.resist>G.turn)s-=10}
  if(p.subj)s-=p.subj.m==='som'?20:5;
  if(p.mis>G.turn)s+=15;
@@ -668,7 +674,7 @@ const docCost=n=>Math.round(60*(n+1)**1.45);
 function cohRate(o){if(o<0||!G||!G.f[o]||!G.f[o].alive)return 0;const ps=G.planets.filter(p=>p.owner===o);
  const pop=ps.reduce((a,p)=>a+p.pop,0),pz=o===0?rivals().filter(i=>G.f[i].alive&&G.dip&&G.dip[i]&&G.dip[i].met&&G.dip[i].state==='paz').length:0;
  const up=(G.f[o].edicts||[]).reduce((a,k)=>a+(EDICTS[k]?EDICTS[k].up:0),0),ubC=ps.reduce((a,p)=>a+(p.ub||[]).reduce((b,u)=>b+(UBLD[u]&&UBLD[u].coh||0),0),0);
- return factionCohesion(o)+(2+ps.length*1.2+pop/120+pz*.8+ubC+(hasRelic(o,'corona')?3:0))*(1+.08*TL(o,'bio'))*(1+governmentBonus(o,'coh'))-up}
+ return factionCohesion(o)+(2+ps.length*1.2+pop/120+pz*.8+ubC+(hasRelic(o,'corona')?3:0))*(1+.08*TL(o,'bio'))*(1+governmentBonus(o,'coh'))*(1+fedB(o,'coh'))-up}
 function canUnlockDoc(o){const f=G&&G.f[o];if(!f||!f.alive)return false;const n=(f.doc||[]).length;return n<12&&(f.coh||0)>=docCost(n)}
 function canPickPerk(o,tree,idx){const f=G.f[o];if(!f)return false;const ds=f.doc||[],pk=DOCTRINES[tree].perks[idx];
  if(ds.includes(pk.k))return false;if(idx>0&&!ds.includes(DOCTRINES[tree].perks[idx-1].k))return false;return (f.coh||0)>=docCost(ds.length)}
@@ -698,7 +704,7 @@ let G=null,sel=null,view=null,lens='pol',cam={x:W/2,y:H/2,z:.7},visS=new Set(),i
 const P=id=>G.planets[id];
 const CB_COLS=['#56b4e9','#e69f00','#009e73','#cc79a7','#f0e442','#d55e00','#0072b2','#b8c4d8'];
 const RC=o=>(o===0&&G&&G.custom)?G.custom:RACES[G.f[o].race],col=o=>o<-1?NEUT[o].col:(typeof UOPT!=='undefined'&&UOPT.cb)?CB_COLS[o%CB_COLS.length]:RC(o).col,emp=o=>o<-1?NEUT[o].emp:RC(o).emp;
-const B=(o,k)=>o<0?1:(RC(o).b[k]||1)*(k==='ship'?1-governmentBonus(o,k):1+governmentBonus(o,k))*(k==='ship'?Math.max(.5,1-scienceBonus(o,k)):1+scienceBonus(o,k)),TL=(o,k)=>o<0?0:G.f[o].tech[k];
+const B=(o,k)=>o<0?1:(RC(o).b[k]||1)*(k==='ship'?1-governmentBonus(o,k):1+governmentBonus(o,k))*(k==='ship'?Math.max(.5,1-scienceBonus(o,k)):1+scienceBonus(o,k))*(k==='ship'?1-fedB(o,k):1+fedB(o,k)),TL=(o,k)=>o<0?0:G.f[o].tech[k];
 // ---------- habitantes por especie ----------
 // p.mix (y s.cargo.mix en los colonos embarcados) guarda la parte de cada especie {clave:0..1}, o null si todos son de la especie del dueño.
 // La clave es el índice en RACES (como texto) o 'x' para la especie propia del jugador. p.pop sigue siendo el total.
@@ -778,7 +784,7 @@ function boardMix(p,n,any){if(!p.mix)return{n,m:mixP(p)};const own=spKey(p.owner
 const cargoMix=s=>s.cargo.mix||{[spKey(s.owner)]:1};
 const cap=p=>Math.floor((10+p.pop*.4)*obsM(p,OBS_CAP));
 const capDef=p=>Math.floor((4+p.pop*.1)*pm(p,'defCap')*(hasDoc(p.owner,'sup3')?1.25:1));
-const income=p=>{const o=p.owner,lm=(hasLaw('librecom')?1.1:1)*(hasLaw('carrera')?.9:1)*(hasDoc(o,'pro2')?1.15:1)*(hasEdict(o,'fomento')?.85:1)*(o===0&&G&&G.crisis&&G.crisis.after==='paz'?1.15:1)*stabMult(p);
+const income=p=>{const o=p.owner,lm=(1+fedB(o,'cr'))*(hasLaw('librecom')?1.1:1)*(hasLaw('carrera')?.9:1)*(hasDoc(o,'pro2')?1.15:1)*(hasEdict(o,'fomento')?.85:1)*(o===0&&G&&G.crisis&&G.crisis.after==='paz'?1.15:1)*stabMult(p);
  const facM=(hasAsc(o,'sintetica')?1.2:1)*(hasEdict(o,'sobrecarga')?1.25:1);
  return (p.pop*p.tax*.008*BP(p,'tax')*pm(p,'tax')+p.fac*.5*(1+.08*TL(o,'ing'))*pm(p,'fac')*(1+governorBonus(p,'fac'))*facM)*lm+(p.megaDone==='recolector'?130:0)};
 const research=p=>{const o=p.owner,m=(hasDoc(o,'dis2')?1.15:1)*(hasDoc(o,'dis3')?1.12:1)*(hasAsc(o,'energetica')?1.2:1)*(hasLaw('ciencia')&&isPeaceMajority(o)?1.15:1)*(hasEdict(o,'fomento')?1.2:1)*(hasEdict(o,'armada')?.85:1)*(hasRelic(o,'orbe')?1.15:1)*(hasRelic(o,'nucleo')?1.15:1)*(hasRTech(o,'cuant')?1.15:1)*stabMult(p);
@@ -1216,8 +1222,8 @@ function addNeut(o,type,p,lv){lv=lv||{fis:0,ing:0};const t=T[type],m=st(type,o,l
 // las estaciones pagan siempre la mitad por nivel
 const UPK=.04;
 const upkOf=s=>{const t=T[s.type];return t.npc||s.owner<0?0:t.cr*UPK*(t.fixed?.5*(s.slv||1):1)*B(s.owner,'ship')*(RC(s.owner).b.upk||1)};
-const navCap=o=>4+G.planets.filter(p=>p.owner===o).length;
-function upkeep(o){let st=0,tot=0,n=0;for(const s of G.ships){if(s.owner!==o)continue;if(isSta(s))st+=upkOf(s);else{tot+=upkOf(s);n++}}
+const navCap=o=>(fedOf(o)?.lv>=2?6:4)+G.planets.filter(p=>p.owner===o).length;
+function upkeep(o){let st=0,tot=0,n=0;for(const s of G.ships){if(s.owner!==o||s.fed)continue;if(isSta(s))st+=upkOf(s);else{tot+=upkOf(s);n++}}
  const cap=navCap(o);return st+(n>cap?tot*(n-cap)/n:0)}
 function moment(m,c){if(!G.moments)G.moments=[];G.moments.push({t:G.turn,m,c:c||''});if(G.moments.length>150)G.moments.splice(1,1)}
 function log(m,c,p,b){G.log.unshift({t:G.turn,m,c:c||'',p:p==null?null:p,b:b==null?null:b});if(G.log.length>180)G.log.length=180}
@@ -1535,16 +1541,22 @@ function battle(p){
  const initDef=p.owner>=0?p.def:0;
  const start=rec?os.map(o=>{const ss=here.filter(s=>s.owner===o);return{o,ships:cntBy(ss),tot:ss.length,def:p.owner===o?Math.ceil(p.def):0,atk:Math.round(atkOf(o)),lo:loadoutOf(o)}}):null;
  const wmx={},dmx={};for(const o of os){const ss=here.filter(s=>s.owner===o);wmx[o]=mixOf(ss,o,'w',p.owner===o?p.def*2:0);dmx[o]=mixOf(ss,o,'d',p.owner===o?p.def*8:0)}
+ // para el visor 3D: casco inicial, bandos enfrentados y reparto de armas y defensas
+ const hp0={};if(rec)for(const s of here)hp0[s.owner]=(hp0[s.owner]||0)+Math.max(0,s.hp);
+ // bandos para el visor: 0 y 1; -1 si solo pasaba por allí y no tiene enemigos en la batalla
+ const foes=o=>os.filter(q=>hostile(o,q)),lead=os.includes(0)&&foes(0).length?0:os.find(o=>foes(o).length)??os[0],team={[lead]:0};for(const o of foes(lead))team[o]=1;for(const o of os)if(team[o]==null)team[o]=!foes(o).length?-1:foes(o).some(q=>team[q]===1)?0:1;
+ const mx2=m=>Object.fromEntries(Object.entries(m).map(([k,v])=>[k,+v.toFixed(2)]));
+ const view=rec?{pt:p.ptype,pp:p.pop>0?1:0,po:p.owner,team,wm:Object.fromEntries(os.map(o=>[o,mx2(wmx[o])])),dm:Object.fromEntries(os.map(o=>[o,mx2(dmx[o])]))}:null;
  const rounds=[];
  for(let r=0;r<10;r++){
   const live=os.filter(o=>here.some(s=>s.owner===o&&s.hp>0)||(p.owner===o&&p.def>0));
   const dmg={};live.forEach(o=>dmg[o]=0);let any=false;
   for(const o of live){const a=atkOf(o),en=live.filter(x=>hostile(o,x));if(!a||!en.length)continue;any=true;for(const e of en)dmg[e]+=a*(o<0||e<0?matchupMult(o,e):mixMult(wmx[o],dmx[e]))*rnd(.8,1.2)/en.length}
   if(!any)break;
-  const bAlive=rec?Object.fromEntries(live.map(o=>[o,here.filter(s=>s.owner===o&&s.hp>0).length])):null;
+  const bAlive=rec?Object.fromEntries(live.map(o=>[o,here.filter(s=>s.owner===o&&s.hp>0).length])):null,bUp=rec?here.filter(s=>s.hp>0):null;
   const bDef=p.def;
   for(const o of live){let d=dmg[o];const arm=p.owner===o?8*(1+.12*TL(o,'ing'))*pm(p,'def')*defM(o):8;while(d>0){const tg=here.filter(s=>s.owner===o&&s.hp>0),hd=p.owner===o&&p.def>0,n=tg.length+(hd?1:0);if(!n)break;const k=Math.random()*n|0,c=Math.min(d,6);if(k<tg.length)tg[k].hp-=c*dmgTaken(tg[k],adm[o]);else p.def=Math.max(0,p.def-c/arm);d-=c}}
-  if(rec){const rDmg={},rLost={},rDef={};for(const o of live){rDmg[o]=Math.round(dmg[o]);rLost[o]=bAlive[o]-here.filter(s=>s.owner===o&&s.hp>0).length;if(p.owner===o&&bDef>p.def)rDef[o]=Math.max(0,Math.ceil(bDef)-Math.ceil(p.def))}rounds.push({r:r+1,dmg:rDmg,lost:rLost,def:rDef})}
+  if(rec){const rDmg={},rLost={},rDef={};for(const o of live){rDmg[o]=Math.round(dmg[o]);rLost[o]=bAlive[o]-here.filter(s=>s.owner===o&&s.hp>0).length;if(p.owner===o&&bDef>p.def)rDef[o]=Math.max(0,Math.ceil(bDef)-Math.ceil(p.def))}const kt={},hf={};for(const s of bUp)if(s.hp<=0){const k=kt[s.owner]||(kt[s.owner]={});k[s.type]=(k[s.type]||0)+1}for(const o of os)if(hp0[o])hf[o]=+(here.reduce((a,s)=>a+(s.owner===o?Math.max(0,s.hp):0),0)/hp0[o]).toFixed(3);rounds.push({r:r+1,dmg:rDmg,lost:rLost,def:rDef,kt,hf})}
  }
  const deadPbase=here.filter(s=>s.type==='pbase'&&s.hp<=0);
  const deadMon=here.filter(s=>s.type==='mon'&&s.hp<=0);
@@ -1600,7 +1612,7 @@ function battle(p){
    const defLost=st0.def>0?Math.max(0,st0.def-defLeft):0;
    return{o,start:st0,lost:{ships:cntBy(lostS),tot:lostS.length,def:defLost},left:{ships:cntBy(leftS),tot:leftS.length,def:defLeft}}});
   const mineL=here.filter(s=>s.owner===0&&s.hp<=0).length,enL=here.filter(s=>hostile(0,s.owner)&&s.hp<=0).length;
-  const rep={id:G.nid++,t:G.turn,p:p.id,pn:p.name,pin,sides,rounds,conq,unseen:pin,win:pin?(conq?conq.to===0:enL>=mineL):null};
+  const rep={id:G.nid++,t:G.turn,p:p.id,pn:p.name,pin,sides,rounds,view,conq,unseen:pin,win:pin?(conq?conq.to===0:enL>=mineL):null};
   G.battles.unshift(rep);if(G.battles.length>25)G.battles.length=25;bid=rep.id;
   if(typeof addFx==='function')addFx('bat',p.x,p.y,col(os[0]),col(os[1]??os[0]));
   if(pin){pushNotif('war','warn','Combate en '+p.name,rep.win?'Victoria':'Derrota',{bat:bid});if(typeof playSfx==='function')playSfx('bat')}}
@@ -1786,7 +1798,7 @@ function stepObs(){for(const S of G.sys){if(!S.ob)continue;const so=sysOwnS(S.id
 function endTurn(){
  if(G.over)return;OWNV++;closeCtx();if(typeof clearUndo==='function')clearUndo();const mark=G.log[0];
  for(const f of G.f)f.logUsed=0;
- if(!isTuto()){diplo();stepWar();stepThreats()}
+ if(!isTuto()){diplo();FH.step();stepWar();stepThreats()}
  {const taken=new Set(G.ships.filter(s=>s.owner===0&&s.auto&&s.type==='exp'&&s.dest!=null).map(s=>s.dest));
   for(const s of G.ships)if(s.owner===0&&s.auto&&s.type==='exp'&&s.dest==null)autoExplore(s,taken)}
  {const takenC=new Set(G.ships.filter(s=>s.owner===0&&s.type==='col'&&(s.goal!=null||s.dest!=null)).map(s=>s.goal??s.dest));

@@ -17,6 +17,8 @@ const PERS={
  ['La Voz Única','cientifico','Ya sabíamos que vendríais. Os escuchamos desde hace tiempo.','Vuestros pensamientos se han vuelto hostiles. Respondemos igual.'],
  ['Capitana Ysra Vel','agresivo','No tenemos hogar, solo rumbo. ¿Qué rumbo tomáis vosotros?','La Armada nunca retrocede.'],
  ['El Primer Esporo','expansionista','Crecemos despacio. Crecemos siempre.','Os cubriremos como cubrimos la roca.']].forEach((x,i)=>{const r=RACES[i];r.lead=x[0];r.pers=x[1];r.hi=x[2];r.wq=x[3]});
+// enganches de las federaciones: federaciones.js los sustituye; sin él, no hacen nada
+const FH={go:()=>true,war(){},join(){},peace(){},canPeace:()=>true,ask:()=>false,step(){}};
 const aidKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 const getAid=(a,b)=>G.aidip&&G.aidip[aidKey(a,b)];
 const hostile=(a,b)=>a!==b&&a!==-1&&b!==-1&&(a<-1||b<-1?((a===PIR&&b===0)||(b===PIR&&a===0)?!(G.pirates&&G.pirates.truce>G.turn):true):a===0||b===0?G.dip[a||b].state==='war':(getAid(a,b)?getAid(a,b).state==='war':true));
@@ -45,7 +47,7 @@ function initMeta(){
  for(let i=1;i<G.dip.length;i++)if(G.dip[i]){const d=G.dip[i];if(d.ally===undefined)d.ally=false;if(d.open===undefined)d.open=false;if(d.def===undefined)d.def=false;if(d.guar===undefined)d.guar=false;if(d.emb===undefined)d.emb=false;if(d.trust===undefined)d.trust=0;if(!Array.isArray(d.mem))d.mem=[];if(d.claim===undefined)d.claim=null;if(!Array.isArray(d.clms))d.clms=d.myClaim!=null?[d.myClaim]:[];delete d.myClaim;if(d.state==='war')warOf(i);if(d.triCd===undefined)d.triCd=0;if(d.spy===undefined)d.spy=0;if(d.spyCd===undefined)d.spyCd=0}
  if(!G.market)G.market={offer:null,next:18,oreP:ORE_P,cryP:CRY_P};
  if(G.market.oreP==null)G.market.oreP=ORE_P;if(G.market.cryP==null)G.market.cryP=CRY_P;
- if(!G.aidip)G.aidip={};
+ if(!G.aidip)G.aidip={};if(!Array.isArray(G.feds))G.feds=[];
  for(let i=1;i<G.f.length;i++)for(let j=i+1;j<G.f.length;j++){const k=aidKey(i,j);if(!G.aidip[k])G.aidip[k]={state:'paz',op:Math.round((PERS[RC(i).pers].base+PERS[RC(j).pers].base)/2),since:G.turn,truce:0}}
  if(!G.pirates)G.pirates={base:null,nextRaid:0,truce:0,slain:0,spawned:false};
  if(!G.chains)G.chains={active:null,done:{}};
@@ -72,7 +74,7 @@ const VAS_TRIB=.2,VAS_COH=40,VAS_SC=.25;
 const isVas=i=>!!(i>0&&G.dip&&G.dip[i]&&G.dip[i].vas);
 const vassals=()=>rivals().filter(i=>G.f[i].alive&&isVas(i));
 const vasAccept=i=>{const d=G.dip[i],r=ratio(i);return r<=.25||(r<=.45&&(d.op+(d.trust||0)*.5)>=-10)};
-const vasDemandOk=i=>{const d=G.dip[i];return !!(d&&d.met&&G.f[i].alive&&d.state==='paz'&&!d.vas&&!d.emb&&(G.f[0].coh||0)>=VAS_COH)};
+const vasDemandOk=i=>{const d=G.dip[i];return !!(d&&d.met&&G.f[i].alive&&d.state==='paz'&&!d.vas&&!d.emb&&!sameFed(0,i)&&(G.f[0].coh||0)>=VAS_COH)};
 const vasTrib=i=>Math.max(0,Math.round(G.planets.filter(p=>p.owner===i).reduce((a,p)=>a+income(p),0)*VAS_TRIB));
 // el vasallo acompaña tus guerras y firma la paz cuando tú la firmas
 function vasWars(i){for(const j of rivals()){if(j===i||!G.f[j].alive)continue;const ad=getAid(i,j);if(!ad)continue;
@@ -111,7 +113,7 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
  if(d.state==='paz'&&(d.trade||d.def||d.ally||d.open))d.trust=Math.min(50,(d.trust||0)+.15);
  if(d.trade&&d.state==='paz'&&!d.emb){const tc=hasLaw('librecom')?25:15;G.f[0].cr+=tc*(RU(0)==='dipl'?2:1);f.cr+=tc*(RU(i)==='dipl'?2:1)}
  if(d.emb&&d.state==='paz')f.cr=Math.max(0,f.cr-15);
- if(d.ally&&d.state==='paz'){G.f[0].cr+=15;f.cr+=15;if(d.op<20){d.ally=false;addMem(i,'Alianza disuelta por desconfianza',0,-8);expelBorder(0,i);log(`Se disuelve tu alianza con ${emp(i)} por pérdida de confianza.`,'r')}}
+ if(d.ally&&d.state==='paz'){G.f[0].cr+=15;f.cr+=15;if(d.op<20&&!sameFed(0,i)){d.ally=false;addMem(i,'Alianza disuelta por desconfianza',0,-8);expelBorder(0,i);log(`Se disuelve tu alianza con ${emp(i)} por pérdida de confianza.`,'r')}}
  if(d.def&&d.state==='paz'&&d.op<0){d.def=false;expelBorder(0,i);log(`Se disuelve el pacto defensivo con ${emp(i)}.`,'r')}
  if(d.open&&d.state==='paz'&&d.op<-10){d.open=false;expelBorder(0,i);log(`${emp(i)} cierra sus fronteras contigo.`,'r')}
  // reclamación territorial en fronteras tensas
@@ -120,7 +122,8 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
   if(bp){d.claim=bp.id;addMem(i,`Reclama tu sistema ${bp.name}`,-8,0);log(`${emp(i)} presenta una reclamación territorial sobre ${bp.name}.`,'r',bp.id)}}
  const r=ratio(i);
  if(d.state==='paz'){
-  if(G.turn>d.truce&&G.turn-d.since>=5&&d.op<pe.war+(d.claim!=null?10:0)&&r>pe.ratio){declare(i);continue}
+  if(sameFed(0,i))continue;
+  if(G.turn>d.truce&&G.turn-d.since>=5&&d.op<pe.war+(d.claim!=null?10:0)&&r>pe.ratio&&FH.go(i,0)){declare(i);FH.war(i,0);continue}
   // dilema triangular: comercio simultáneo con dos rivales en guerra
   if(d.trade&&!d.emb&&d.op<65&&(d.triCd||0)<G.turn&&Math.random()<.08){
    const foe=rivals().find(j=>j!==i&&G.f[j].alive&&G.dip[j]&&G.dip[j].met&&G.dip[j].state==='paz'&&G.dip[j].trade&&getAid(i,j)&&getAid(i,j).state==='war');
@@ -140,20 +143,21 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
   d.op=Math.max(-100,Math.min(100,d.op));
   const knows=G.dip&&(G.dip[i].met||G.dip[j].met);
   if(d.state==='ali'){G.f[i].cr+=10;G.f[j].cr+=10;
-   if(d.op<5){d.state='paz';d.since=G.turn;expelBorder(i,j);if(knows)log(`Se disuelve la alianza entre ${emp(i)} y ${emp(j)}.`)}}
+   if(d.op<5&&!sameFed(i,j)){d.state='paz';d.since=G.turn;expelBorder(i,j);if(knows)log(`Se disuelve la alianza entre ${emp(i)} y ${emp(j)}.`)}}
   else if(d.state==='paz'){
    const pwR=power(i)/Math.max(1,power(j));
-   if(G.turn>d.truce&&G.turn-d.since>=10&&(d.op<(pe1.war+pe2.war)/2+15||(Math.max(pwR,1/pwR)>1.5&&d.op<5&&Math.random()<.08))){
+   if(G.turn>d.truce&&G.turn-d.since>=10&&(d.op<(pe1.war+pe2.war)/2+15||(Math.max(pwR,1/pwR)>1.5&&d.op<5&&Math.random()<.08))&&FH.go(pwR>=1?i:j,pwR>=1?j:i)){
     d.state='war';d.since=G.turn;if(knows){log(`${emp(i)} y ${emp(j)} entran en guerra.`,'');moment(`${EmpA(i)} y ${empA(j)} entran en guerra.`)}
     // llamada defensiva al jugador si protege a alguno de los dos
     for(const [vic,atk] of [[i,j],[j,i]]){const dv=G.dip[vic],da=G.dip[atk];
      if(dv&&da&&dv.met&&da.met&&da.state==='paz'&&(dv.def||dv.guar||dv.ally||dv.vas)&&!G.events.some(e=>e.k==='def_call'&&e.o===vic&&e.foe===atk)){
-      G.events.push({k:'def_call',o:vic,foe:atk})}}}
+      G.events.push({k:'def_call',o:vic,foe:atk})}}
+    FH.war(pwR>=1?i:j,pwR>=1?j:i)}
    else if(d.op>=28&&G.turn-d.since>=12&&Math.random()<.08){
     d.state='ali';d.since=G.turn;if(knows){log(`${emp(i)} y ${emp(j)} firman una alianza.`,'');moment(`${EmpA(i)} y ${empA(j)} forman una alianza.`)}}
-  }else if(d.state==='war'&&G.turn-d.since>=18&&Math.random()<(Math.max(G.f[i].wx||0,G.f[j].wx||0)>=100?1:.05+.0015*((G.f[i].wx||0)+(G.f[j].wx||0)))){settleOcc(i,j);
+  }else if(d.state==='war'&&G.turn-d.since>=18&&FH.canPeace(i,j)&&Math.random()<(Math.max(G.f[i].wx||0,G.f[j].wx||0)>=100?1:.05+.0015*((G.f[i].wx||0)+(G.f[j].wx||0)))){settleOcc(i,j);
    d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-15);expelBorder(i,j);
-   if(knows)log(`${emp(i)} y ${emp(j)} firman la paz.`,'')}}}}
+   if(knows)log(`${emp(i)} y ${emp(j)} firman la paz.`,'');FH.peace(i,j)}}}}
 function stepThreats(){
  if(!G.pirates)G.pirates={base:null,nextRaid:0,truce:0,slain:0,spawned:false};
  const hp=homeP();
@@ -198,7 +202,7 @@ function stepCrisis(){
  const trig=G.opt.scen==='bastion'?12:Math.max(85,Math.min(130,Math.round((G.opt.limit||200)*.62)));
  if(!G.crisis.active){
   if(G.turn>=trig&&(G.opt.scen==='bastion'||Math.random()<.22)){
-   const k=Math.random()<.5?'enjambre':'maquinas',hp=homeP();
+   const k=Math.random()<.5?'enjambre':'maquinas',hp=homeP()||G.ships.find(s=>s.owner===0)||G.planets[0];
    const cands=G.planets.filter(p=>!isGas(p)&&p.owner!==0).sort((a,b)=>(a.owner<0?-200:0)-(b.owner<0?-200:0)+dst(b,hp)-dst(a,hp));
    const bp=cands[0];if(!bp)return;
    if(bp.owner>=0){bp.owner=-1;bp.pop=0;bp.mix=null;bp.emb=null;bp.def=0;bp.spec=null;bp.terra=false;bp.exc=null;bp.mega=null;bp.queue=[]}
@@ -321,7 +325,7 @@ function makePeace(i,t={base:'quo'}){const d=G.dip[i],kept=t.base==='quo'&&!t.va
  if(t.vas){makeVassal(i,'peace');extra+=' Se convierte en tu estado vasallo.'}
  else if(!(t.ask||[]).length&&t.rep!=='win')addMem(i,'Tratado de paz firmado',5,4);
  d.clms=(d.clms||[]).filter(id=>P(id).owner===i);
- expelBorder(0,i);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.${extra}`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g')}
+ expelBorder(0,i);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.${extra}`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g');FH.peace(0,i)}
 function offerPeace(i,t){const d=G.dip[i];if(d.ask>G.turn)return false;if(peaceWhy(i,t)){d.ask=G.turn+3;log(`${emp(i)} rechaza tus condiciones de paz.`,'r');return false}makePeace(i,t);return true}
 // desgaste de cada imperio: sube en guerra y baja en paz; al llegar a 100 hay que buscar la paz
 function stepWar(){for(const p of G.planets)if(p.occ&&(p.owner<0||!G.f[p.occ.f]?.alive||!hostile(p.owner,p.occ.f)||G.turn-p.occ.t>=OCC_T))p.occ=null;
@@ -332,7 +336,7 @@ function declare(i){const d=G.dip[i],cb=aiCB(i);d.state='war';d.trade=false;d.op
  // aliados y pactos defensivos acuden en tu defensa
  for(const j of rivals()){if(j===i||!G.f[j].alive)continue;const dj=G.dip[j],ad=getAid(j,i);
   if(dj&&(dj.ally||dj.def)&&dj.state==='paz'&&ad&&ad.state!=='war'){ad.state='war';ad.since=G.turn;ad.op=-50;addMem(j,`Acudió a tu defensa contra ${RC(i).n}`,10,10);log(`${EmpA(j)} ${vb(j,'cumple','cumplen')} su pacto y ${vb(j,'declara','declaran')} la guerra a ${emp(i)} para defenderte.`,'g')}}}
-function playerDeclareWar(i,cb='sin'){const d=G.dip[i];if(!canCB(i,cb))cb='sin';const C=CB[cb];
+function playerDeclareWar(i,cb='sin',voted){const d=G.dip[i];if(sameFed(0,i))return false;{const fd=fedOf(0);if(fd&&fd.laws.guerra!=='lib'&&!voted)return FH.ask(i,cb)}if(!canCB(i,cb))cb='sin';const C=CB[cb];
  if(d.truce>G.turn){globalTrust(-15,`Rompiste la tregua con ${RC(i).n}`);d.op=Math.max(-100,d.op-20)}
  if(d.ally||d.def)globalTrust(-12,`Traicionaste tu pacto con ${RC(i).n}`);
  d.state='war';d.trade=false;d.open=false;d.def=false;d.guar=false;d.ally=false;d.since=G.turn;
@@ -341,7 +345,8 @@ function playerDeclareWar(i,cb='sin'){const d=G.dip[i];if(!canCB(i,cb))cb='sin';
  log(`Declaras la guerra a ${emp(i)}. Motivo: ${C.n}.`,'r');moment(`Declaras la guerra a ${empA(i)}.`,'r');
  // coalición defensiva: aliados de la IA atacada pueden intervenir
  for(const j of rivals()){if(j===i||!G.f[j].alive)continue;const ad=getAid(i,j),dj=G.dip[j];
-  if(ad&&ad.state==='ali'&&dj&&dj.met&&dj.state==='paz'&&!dj.ally&&!dj.def){declare(j);log(`${EmpA(j)} ${vb(j,'entra','entran')} en guerra para defender a su aliado ${emp(i)}.`,'r')}}}
+  if(ad&&ad.state==='ali'&&dj&&dj.met&&dj.state==='paz'&&!dj.ally&&!dj.def){declare(j);log(`${EmpA(j)} ${vb(j,'entra','entran')} en guerra para defender a su aliado ${emp(i)}.`,'r')}}
+ FH.war(0,i,cb);return true}
 const tradeOk=i=>!G.dip[i].emb&&(G.dip[i].op+(G.dip[i].trust||0)*.4)>=15;
 const openOk=i=>{const d=G.dip[i];return d&&d.met&&d.state==='paz'&&!d.open&&!d.emb&&(d.op+(d.trust||0)*.4)>=18};
 const defOk=i=>{const d=G.dip[i];return d&&d.met&&d.state==='paz'&&!d.ally&&!d.def&&!d.emb&&(d.op+(d.trust||0)*.5)>=32};
@@ -550,8 +555,8 @@ const EV={
   {l:c=>`Romper comercio con ${RC(c.e.foe).n}`,h:c=>`+18 opinión y +8 confianza con ${RC(c.o).n} · −25 opinión y −10 confianza con ${RC(c.e.foe).n}`,f:c=>{const f=c.e.foe;G.dip[f].trade=false;addMem(c.o,`Cortaste comercio con ${RC(f).n}`,18,8);addMem(f,`Rompiste comercio por presión de ${RC(c.o).n}`,-25,-10);return `Cortas el comercio con ${emp(f)}. ${EmpA(c.o)} lo ${vb(c.o,'celebra','celebran')}.`}},
   {l:c=>`Imponer embargo a ${RC(c.o).n}`,h:c=>`Embargo contra ${RC(c.o).n} · +20 opinión con ${RC(c.e.foe).n}`,f:c=>{toggleEmb(c.o);addMem(c.e.foe,`Embargaste a su enemigo ${RC(c.o).n}`,20,8);return `Impones un embargo comercial a ${emp(c.o)} en apoyo a ${emp(c.e.foe)}.`}}]},
  def_call:{art:'dip',t:c=>`Llamada defensiva de ${emp(c.o)}`,d:c=>`${emp(c.e.foe)} ha atacado a ${emp(c.o)}. ${RC(c.o).lead} invoca vuestro pacto y pide que entres en guerra a su lado.`,o:[
-  {l:c=>`Cumplir el pacto y declarar guerra a ${RC(c.e.foe).n}`,h:c=>`Entras en guerra contra ${RC(c.e.foe).n} · +25 opinión y +15 confianza con ${RC(c.o).n}`,f:c=>{const f=c.e.foe;G.dip[f].state='war';G.dip[f].trade=false;G.dip[f].open=false;G.dip[f].def=false;G.dip[f].ally=false;G.dip[f].since=G.turn;addMem(f,`Entraste en guerra por ${RC(c.o).n}`,-30,-5);addMem(c.o,'Cumpliste el pacto defensivo',25,15);moment(`Acudes a defender a ${empA(c.o)} contra ${empA(f)}.`,'g');return `Honras tu palabra y entras en guerra contra ${emp(f)}.`}},
-  {l:'Abandonar el pacto',h:'Rompes el acuerdo · −35 opinión, −20 confianza y −10 confianza global',f:c=>{const d=G.dip[c.o];d.def=false;d.guar=false;d.ally=false;expelBorder(0,c.o);addMem(c.o,'Nos abandonaste ante una invasión',-35,-20);globalTrust(-10,`Abandonaste a ${RC(c.o).n}`);return `Te niegas a intervenir. Tu reputación diplomática se resiente en toda la galaxia.`}}]},
+  {l:c=>`Cumplir el pacto y declarar guerra a ${RC(c.e.foe).n}`,h:c=>`Entras en guerra contra ${RC(c.e.foe).n} · +25 opinión y +15 confianza con ${RC(c.o).n}`,f:c=>{const f=c.e.foe;G.dip[f].state='war';G.dip[f].trade=false;G.dip[f].open=false;G.dip[f].def=false;G.dip[f].ally=false;G.dip[f].since=G.turn;addMem(f,`Entraste en guerra por ${RC(c.o).n}`,-30,-5);addMem(c.o,'Cumpliste el pacto defensivo',25,15);FH.join(c.o,f);moment(`Acudes a defender a ${empA(c.o)} contra ${empA(f)}.`,'g');return `Honras tu palabra y entras en guerra contra ${emp(f)}.`}},
+  {l:'Abandonar el pacto',h:'Rompes el acuerdo · −35 opinión, −20 confianza y −10 confianza global',f:c=>{const d=G.dip[c.o];if(sameFed(0,c.o))fedLeave(0);d.def=false;d.guar=false;d.ally=false;expelBorder(0,c.o);addMem(c.o,'Nos abandonaste ante una invasión',-35,-20);globalTrust(-10,`Abandonaste a ${RC(c.o).n}`);return `Te niegas a intervenir. Tu reputación diplomática se resiente en toda la galaxia.`}}]},
  /* piratas */
  piratas:{t:'Piratas en la frontera',d:c=>`Corsarios sin bandera han levantado una base armada en ${c.p.name}. Asaltan rutas comerciales y colonias poco defendidas.`,o:[
   {l:'Pagar peaje pirata',h:'120 créditos · 15 turnos de tregua con los piratas',ok:()=>G.f[0].cr>=120,f:()=>{G.f[0].cr-=120;G.pirates.truce=G.turn+15;return 'Los corsarios aceptan el soborno y dejarán en paz tus mundos durante 15 turnos.'}},

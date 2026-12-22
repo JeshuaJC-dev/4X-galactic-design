@@ -11,10 +11,10 @@ const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[
 opt.vic=normVic(opt.vic);opt.limit=+opt.limit||200;
 const CUST_COLS=['#4fd8ef','#ff6b5b','#f4c14e','#7be08f','#a68bff','#ff8fd0','#ff9340','#efe6cf'];
 const CUST_MAX=5;
-let cust={n:'Aurelianos',emp:'Mancomunidad Aureliana',col:'#4fd8ef',temp:50,tol:40,ts:['beli','noma','este'],u:null};
+let cust={n:'Aurelianos',emp:'Mancomunidad Aureliana',col:'#4fd8ef',temp:50,tol:40,ts:['beli','noma','este'],u:null,sh:'a'};
 const custPts=()=>2-cust.ts.reduce((a,id)=>a+TRAITS[id].c,0)-(cust.u?UNIQ[cust.u].c:0);
 function buildCustomRace(){const b=mixTraits(cust.ts);
- return{n:(cust.n||'Personalizada').trim().slice(0,20),emp:(cust.emp||'Imperio Estelar').trim().slice(0,28),col:cust.col,temp:cust.temp,tol:cust.tol,t:[...cust.ts],b,u:cust.u,d:'Especie personalizada.',art:'el',lead:'Comandante Supremo',pers:'diplomatico'}}
+ return{n:(cust.n||'Personalizada').trim().slice(0,20),emp:(cust.emp||'Imperio Estelar').trim().slice(0,28),col:cust.col,temp:cust.temp,tol:cust.tol,t:[...cust.ts],b,u:cust.u,sh:cust.sh,d:'Especie personalizada.',art:'el',lead:'Comandante Supremo',pers:'diplomatico'}}
 function renderCustom(){const box=$('#customb');box.hidden=pickRace!=='custom';if(box.hidden)return;
  const pts=custPts();
  box.innerHTML=`<div class="th" style="margin-bottom:10px"><b style="color:var(--gold)">Creador de imperio propio</b><span class="${pts<0?'bad':'good'}">Puntos disponibles: <b>${pts}</b></span></div>
@@ -24,9 +24,11 @@ function renderCustom(){const box=$('#customb');box.hidden=pickRace!=='custom';i
  <div><label>Clima ideal: <b id="ctempl">${cust.temp}° (${climate(cust.temp)})</b> · Tolerancia ±${tolOf({tol:cust.tol,b:mixTraits(cust.ts)})}°</label><input id="ctemp" type="range" min="10" max="90" step="5" value="${cust.temp}"><div class="seg" style="margin-top:6px">${[30,40,50].map(v=>`<button data-ctol="${v}" aria-pressed="${cust.tol===v}">±${v}°</button>`).join('')}</div></div></div>
  ${[['Ventajas',1],['Defectos (devuelven puntos)',-1]].map(([h,sg])=>`<label>${h}</label><div class="ctraits">${Object.entries(TRAITS).filter(([,t])=>t.c*sg>0).map(([id,t])=>{const on=cust.ts.includes(id),n=Math.abs(t.c);return `<button data-ct="${id}" aria-pressed="${on}" class="${on?(sg<0?'danger':'pri'):''}"><b>${t.n}</b> <span>${sg<0?'(+1 pt)':n>1?'(2 pts)':'(1 pt)'}</span><small>${bTxt(t.b)}</small></button>`}).join('')}</div>`).join('')}<small class="note">Máximo 5 rasgos. Dos rasgos sobre lo mismo se sustituyen.</small>
  <label>Mecánica única (opcional, elige una)</label>
- <div class="ctraits">${Object.entries(UNIQ).map(([k,u])=>`<button data-cu="${k}" aria-pressed="${cust.u===k}" class="${cust.u===k?'pri':''}" title="${u.d}"><span>${u.n}</span> <span>${u.c>1?'(2 pts)':'(1 pt)'}</span></button>`).join('')}</div>${uniqHTML(cust)}`;
+ <div class="ctraits">${Object.entries(UNIQ).map(([k,u])=>`<button data-cu="${k}" aria-pressed="${cust.u===k}" class="${cust.u===k?'pri':''}" title="${u.d}"><span>${u.n}</span> <span>${u.c>1?'(2 pts)':'(1 pt)'}</span></button>`).join('')}</div>${uniqHTML(cust)}
+ <label>Estilo de las naves</label>
+ <div class="cships">${SHIPK.map((k,i)=>`<button data-csh="${k}" aria-pressed="${cust.sh===k}">${shipSvg('cru',cust.col,46,k)}<span>${RACES[i].n}</span></button>`).join('')}</div>${fleetHTML(cust.sh,cust.col)}`;
  $('#bfound').disabled=pts<0||(identityDraft&&!validIdentity(identityDraft))}
-function renderRaces(){$('#races').innerHTML=RACES.map((r,i)=>`<button class="rc" data-r="${i}" aria-pressed="${i===pickRace}" style="border-color:${i===pickRace?r.col:'var(--line)'}">${portrait(i,68)}<b style="color:${r.col}">${r.n}${r.lvl?' <span class="good" style="font-size:11px;font-weight:600">★ Sencilla</span>':''}</b><small>${r.emp} · clima ideal ${r.temp}° (±${tolOf(r)}°)</small><small>${r.d}<br><span style="color:var(--ink)">${traits(r)}</span></small>${uniqHTML(r)}</button>`).join('')+
+function renderRaces(){$('#races').innerHTML=RACES.map((r,i)=>`<button class="rc" data-r="${i}" aria-pressed="${i===pickRace}" style="border-color:${i===pickRace?r.col:'var(--line)'}">${portrait(i,68)}<b style="color:${r.col}">${r.n}${r.lvl?' <span class="good" style="font-size:11px;font-weight:600">★ Sencilla</span>':''}</b><small>${r.emp} · clima ideal ${r.temp}° (±${tolOf(r)}°)</small><small>${r.d}<br><span style="color:var(--ink)">${traits(r)}</span></small>${uniqHTML(r)}${fleetHTML(SHIPK[i],r.col)}</button>`).join('')+
  `<button class="rc" data-r="custom" aria-pressed="${pickRace==='custom'}" style="border-color:${pickRace==='custom'?'var(--gold)':'var(--line)'}"><div class="port" style="width:68px;height:68px;--c:var(--gold);display:grid;place-items:center;font:700 28px Oxanium,sans-serif;color:var(--gold)">✦</div><b style="color:var(--gold)">Imperio propio</b><small>Crea tu propia especie y elige sus rasgos</small><small>Nombre, color, clima ideal y sistema de puntos equilibrado.</small></button>`;
  if(pickRace!=='custom')$('#bfound').disabled=false;renderCustom();renderSteps()}
 function renderSetup(){renderRaces();renderIdentitySetup();
@@ -78,6 +80,7 @@ function openSetup(){$('#seedi').value='';renderSetup();document.querySelectorAl
 $('#races').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)return;pickRace=b.dataset.r==='custom'?'custom':+b.dataset.r;renderRaces()});
 $('#customb').addEventListener('click',e=>{const cc=e.target.closest('[data-cc]');if(cc){cust.col=cc.dataset.cc;renderCustom();return}
  const tl=e.target.closest('[data-ctol]');if(tl){cust.tol=+tl.dataset.ctol;renderCustom();return}
+ const sh=e.target.closest('[data-csh]');if(sh){cust.sh=sh.dataset.csh;renderCustom();return}
  const cu=e.target.closest('[data-cu]');if(cu){cust.u=cust.u===cu.dataset.cu?null:cu.dataset.cu;renderCustom();return}
  const ct=e.target.closest('[data-ct]');if(ct){const id=ct.dataset.ct,ks=Object.keys(TRAITS[id].b);if(cust.ts.includes(id))cust.ts=cust.ts.filter(x=>x!==id);else{const rest=cust.ts.filter(x=>!Object.keys(TRAITS[x].b).some(k=>ks.includes(k)));if(rest.length>=CUST_MAX)return;cust.ts=[...rest,id]}renderCustom()}});
 $('#customb').addEventListener('input',e=>{if(e.target.id==='cn')cust.n=e.target.value;else if(e.target.id==='ce')cust.emp=e.target.value;else if(e.target.id==='ctemp'){cust.temp=+e.target.value;const el=$('#ctempl');if(el)el.textContent=`${cust.temp}° (${climate(cust.temp)})`}});
@@ -386,7 +389,7 @@ $('#evo').addEventListener('click',ev=>{const b=ev.target.closest('[data-ev]');i
  const e=G.events[0];if(!e)return;const c=evCtx(e),res=EV[e.k].o[+v].f(c);G.events.shift();G.stats.ev++;checkMissions();pruneSel();save();
  $('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="next">Continuar</button>`;$('#evo .res').textContent=res;$('#evo button').focus();render()});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.ov').hidden=true});
-$('#batc').addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){$('#batc').hidden=true;return}
+$('#batc').addEventListener('click',e=>{const v=e.target.closest('[data-bat3d]');if(v){open3D(+v.dataset.bat3d);return}const c=e.target.closest('[data-close]');if(c){$('#batc').hidden=true;return}
  const g=e.target.closest('[data-batgo]');if(g){$('#batc').hidden=true;const pl=P(+g.dataset.batgo);center(pl);sel={k:'p',id:pl.id};view='sel';render()}});
 let findFilter='all';
 function openFind(){if(!G)return;setAuto(false);findFilter='all';$('#findc').hidden=false;const inp=$('#findi');inp.value='';

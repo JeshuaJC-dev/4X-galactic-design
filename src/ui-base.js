@@ -17,12 +17,16 @@ function portrait(i,sz=64,cls=''){const ak=RACEART[i],c=(RACES[i]&&RACES[i].col)
  if(ak&&hasArt(ak))return `<div class="port${cls?' '+cls:''}" style="width:${sz}px;height:${sz}px;--c:${c}"><img src="${ART[ak]}" alt=""><span class="pemb">${emblem(i,Math.max(14,Math.min(20,Math.round(sz*.26))))}</span></div>`;
  return `<div class="port${cls?' '+cls:''}" style="width:${sz}px;height:${sz}px;--c:${c};display:grid;place-items:center">${emblem(i,Math.round(sz*.78))}</div>`}
 const SHIP={exp:'M10 0L-6 4-3 0-6-4Z',col:'M9 0C9 5-5 6-8 3L-6 0-8-3C-5-6 9-5 9 0Z',car:'M10 0L7 5H-8V-5H7Z',tro:'M9 0L6 4H-3L-5 6H-9V-6H-5L-3-4H6Z',est:'M8 0L4 7H-4L-8 0-4-7H4Z',fra:'M10 0L-7 6-4 0-7-6Z',cru:'M11 0L2 3-2 8H-8L-6 0-8-8H-2L2-3Z',des:'M12 0L4 2 0 7H-9L-6 2-10 0-6-2-9-7H0L4-2Z',aco:'M12-3V3L5 5 2 10H-10L-8 4-12 0-8-4-10-10H2L5-5Z',vil:'M12 0L-2 4-10 9-5 0-10-9-2-4Z',cyb:'M11 0L5 6H-4L-10 4-7 0-10-4-4-6H5Z',tit:'M11-5V5L4 9H-8L-11 4V-4L-8-9H4Z',sai:'M9 0C9 6 2 8-5 6L-9 0-5-6C2-8 9-6 9 0Z',kyb:'M0-11A11 11 0 1 0 0 11A11 11 0 1 0 0-11ZM4-3A3 3 0 1 0 4 3A3 3 0 1 0 4-3Z',halo:'M0-11A11 11 0 1 0 0 11A11 11 0 1 0 0-11ZM0-6A6 6 0 1 1 0 6A6 6 0 1 1 0-6Z',pir:'M11 0L-4 8-1 2-9 5-5 0-9-5-1-2-4-8Z',pbase:'M10 0L6 4 8 9 2 7 0 11-2 7-8 9-6 4-10 0-6-4-8-9-2-7 0-11 2-7 8-9 6-4Z',mon:'M11 0C8 5 2 6-1 3L-10 8-6 2-11 0-6-2-10-8-1-3C2-6 8-5 11 0Z',cri_s:'M12 0L2 5-3 9-6 3-11 0-6-3-3-9 2-5Z',cri_q:'M0-12L3-4 11-6 5 0 11 6 3 4 0 12-3 4-11 6-5 0-11-6-3-4Z'};
-function shipSvg(t,c,s=30){const ak=SHIPART[t];
+// las naves de guerra tienen dibujo propio por especie: o es el imperio o la clave de un estilo de SHIPK
+const WARART={fra:'fragata',cru:'crucero',des:'destructor',aco:'acorazado'};
+function shipArt(t,o=0){const k=WARART[t]&&`flota-${typeof o==='string'?o:shipSty(o)}-${WARART[t]}`;return k&&hasArt(k)?k:SHIPART[t]}
+const fleetHTML=(k,c)=>`<span class="flt" aria-hidden="true">${Object.keys(WARART).map((t,i)=>shipSvg(t,c,34+i*8,k)).join('')}</span>`;
+function shipSvg(t,c,s=30,o=0){const ak=shipArt(t,o);
  if(ak&&hasArt(ak)){const lock=c==='#56607a',sz=Math.round(s*1.25),fl=lock?'grayscale(1) brightness(.5) opacity(.75)':`drop-shadow(0 0 ${s>28?4:2}px ${c})`;
   return `<span class="shipi" style="width:${sz}px;height:${sz}px"><img src="${ART[ak]}" alt="" aria-hidden="true" style="filter:${fl}"></span>`}
  return `<svg width="${s}" height="${s}" viewBox="-13 -13 26 26" aria-hidden="true" style="flex:none"><path d="${SHIP[t]}" fill="${c}" stroke="#04060e" stroke-width="1"/></svg>`}
-function tintedShip(type,c){const ak=SHIPART[type],im=ak&&IMG[ak];if(!im||!im.complete||!im.naturalWidth)return null;
- const key=type+'|'+c;if(SHIPC[key])return SHIPC[key];
+function tintedShip(type,c,o=0){const ak=shipArt(type,o),im=ak&&IMG[ak];if(!im||!im.complete||!im.naturalWidth)return null;
+ const key=ak+'|'+c;if(SHIPC[key])return SHIPC[key];
  const cv_=document.createElement('canvas');cv_.width=im.naturalWidth;cv_.height=im.naturalHeight;
  const g=cv_.getContext('2d');g.drawImage(im,0,0);
  g.globalCompositeOperation='source-atop';g.fillStyle=rgba(c,.34);g.fillRect(0,0,cv_.width,cv_.height);

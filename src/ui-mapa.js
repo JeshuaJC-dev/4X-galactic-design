@@ -113,7 +113,7 @@ function sysSum(S){const ps=S.pl.map(P);let o=-1,bp=-1,known=false,mine=false;
  for(const p of ps){const k=G.known[p.id],ow=p.owner===0?0:k?k.o:-1,pop=p.owner===0?p.pop:k?k.pop:0;if(p.owner===0||k)known=true;if(ow===0)mine=true;if(ow>=0&&pop>bp){bp=pop;o=ow}}
  if(o<0){const st=G.ships.find(s=>isSta(s)&&s.at!=null&&P(s.at).sys===S.id&&visS.has(s.id));if(st)o=st.owner}
  return{ps,o,known,mine}}
-const relCol=o=>o===0?col(0):o>0?(G.dip[o].met?(G.dip[o].state==='war'?'#ff6b5b':'#7be08f'):'#6d7894'):'#ff9340';
+const relCol=o=>o===0?col(0):o>0?(G.dip[o].met?(G.dip[o].state==='war'?'#ff6b5b':sameFed(0,o)?'#7fa8ff':'#7be08f'):'#6d7894'):'#ff9340';
 // semilla determinista para el cielo de cada sistema
 function seedRng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 let vigC=null,vigK='';
@@ -442,7 +442,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
     if(hb){ctx.strokeStyle='#f4c14e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.stroke();lc='#f4c14e';lt+=` · centro +${fmt(hb.v)}`}
     else if(rt){lc=rt.cut?'#ff7b6b':rt.hub?'rgba(220,228,245,.9)':'#8d97b0';lt+=rt.cut?' · cortada':rt.hub?` · +${rt.v.toFixed(1)}`:' · sin red'}}else lc='rgba(145,155,180,.45)'}
   else if(lens==='hab'){const hc=gas?'#5d6882':habCol(hb);ctx.strokeStyle=hc;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke();lc=hc;lt+=gas?' · gas':' · '+Math.round(hb*100)+'%'}
-  else if(lens==='dip'){const dc=o===0?col(0):o>0?(G.dip[o].met?(G.dip[o].state==='war'?'#ff6b5b':'#7be08f'):'#6d7894'):'#434d68';
+  else if(lens==='dip'){const dc=o===0?col(0):o>0?(G.dip[o].met?(G.dip[o].state==='war'?'#ff6b5b':sameFed(0,o)?'#7fa8ff':'#7be08f'):'#6d7894'):'#434d68';
    if(o>=0){ctx.strokeStyle=dc;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.stroke()}lc=dc}
   else if(lens==='feat'){const kf=knownFeats(p),hf=hiddenFeats(p),wp=wormPair(p.id),badF=kf.find(x=>PFEATS[x].bad);
    if(surfKnown(p)){const d=r+12;ctx.lineWidth=1.5;ctx.strokeStyle='#05070f';if(p.bio){ctx.fillStyle=BIOS[p.bio].col;ctx.beginPath();ctx.arc(x+d*.72,y-d*.72,4.5,0,7);ctx.fill();ctx.stroke()}if((p.obs||[]).length){ctx.fillStyle='#ff7b6b';ctx.fillRect(x-d*.72-4,y-d*.72-4,8,8);ctx.strokeRect(x-d*.72-4,y-d*.72-4,8,8)}}
@@ -481,7 +481,7 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
   if(!fr&&dsh){const nx=routeOf(dsh).pts.find(q=>q&&Math.hypot(q[0]-dsh.x,q[1]-dsh.y)>.3);if(nx)a=Math.atan2((nx[1]-dsh.y)*tlt(),nx[0]-dsh.x)}
   else if(!fr&&s0.ang!=null)a=Math.atan2(Math.sin(s0.ang)*tlt(),Math.cos(s0.ang));
   const on=arr.some(s=>ids.has(s.id));
-  const c_=col(s0.owner),spImg=tintedShip(best.type,c_);
+  const c_=col(s0.owner),spImg=tintedShip(best.type,c_,s0.owner);
   ctx.save();ctx.translate(x,y);
   if(on){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,15*sc,0,7);ctx.stroke()}
   ctx.rotate(a);

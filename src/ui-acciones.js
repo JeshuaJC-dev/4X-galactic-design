@@ -158,7 +158,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'dclaim':{if(claimEnemy(+d.id,d.k!=null?+d.k:null))playSfx('click');break}
   case 'dtrib':{const i=+d.id,dd=G.dip[i];dd.ask=G.turn+5;if(tribOk(i)){const n=100+G.turn*2,pay=Math.min(n,Math.floor(G.f[i].cr));G.f[i].cr-=pay;G.f[0].cr+=pay;addMem(i,'Tributo exigido',-20,-6);log(`${emp(i)} paga un tributo de ${pay} créditos.`,'g')}else{addMem(i,'Intento de extorsión',-15,-4);log(`${emp(i)} se niega a pagar tributo.`,'r')}break}
   case 'dwar':{const i=+d.id;confirmWar=confirmWar===i?0:i;render();return}
-  case 'dwarcb':{const i=+d.id;if(!canCB(i,d.k))break;playerDeclareWar(i,d.k);confirmWar=0;delete PZ[i];fillMissions();break}
+  case 'dwarcb':{const i=+d.id;if(!canCB(i,d.k))break;const fw=fedOf(0),ok=playerDeclareWar(i,d.k);if(!ok&&fw&&fw.laws.guerra!=='lib'){dipTab='fed';playSfx('alert')}confirmWar=0;delete PZ[i];fillMissions();break}
   case 'pz':{const i=+d.id,t=pzOf(i),k=d.k;if(k==='quo'||k==='bla'){t.base=k;t.vas=false}else if(k==='vas')t.vas=!t.vas;else if(k==='win'||k==='pay')t.rep=t.rep===k?'':k;else{const p=+k.slice(1);t.ask=t.ask.includes(p)?t.ask.filter(x=>x!==p):[...t.ask,p]}playSfx('click');render();return}
   case 'pzsign':{const i=+d.id;if(offerPeace(i,pzOf(i))){delete PZ[i];playSfx('col')}break}
   case 'dvas':{if(demandVassal(+d.id))playSfx('col');break}
@@ -176,6 +176,14 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'land':{const pl=P(+d.id);if(pl&&landTroops(pl,0)){playSfx('bat');if(typeof addFx==='function')addFx('bat',pl.x,pl.y,col(0),col(pl.owner))}break}
   case 'garinf':{const pl=P(+d.id);if(pl&&reinforce(pl))playSfx('build');break}
   case 'dally':{const i=+d.id;if(makeAlly(i))playSfx('col');break}
+  case 'fedtype':FEDK=d.k;break;
+  case 'fedfound':{if(fedFound(FEDK,+d.id))playSfx('col');break}
+  case 'fedask':{const fd=G.feds.find(f=>f.id===+d.id);playSfx(fedAsk(fd)?'col':'alert');break}
+  case 'fedopen':fedOpen=fedOpen===d.k?null:d.k;break;
+  case 'fedlaw':case 'fedadd':case 'fedkick':{fedOpen=null;playSfx(fedPropose(fedOf(0),d.a.slice(3),d.a==='fedlaw'?d.k:+d.k,0)?'col':'alert');break}
+  case 'fedsup':{const fd=fedOf(0);if(fd)fd.end=+d.id;break}
+  case 'fedgo':{const l=fedFleet(fedOf(0));if(l.length){sel=l.length>1?{k:'g',ids:l.map(s=>s.id)}:{k:'s',id:l[0].id};view='sel';center(l[0])}break}
+  case 'fedleave':if(fedOut!==G.turn)fedOut=G.turn;else{fedOut=0;fedLeave(0);playSfx('alert')}break;
   case 'dcall':{if(callAlly(+d.id,+d.k))playSfx('alert');break}
   case 'spy':{if(runSpyOp(+d.id,d.k))playSfx('click');break}
   case 'buymkt':{if(buyMarket())playSfx('col');break}

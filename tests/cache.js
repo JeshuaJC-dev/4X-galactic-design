@@ -1,7 +1,7 @@
 const { chromium } = require('playwright-core');
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
-const allowed = new Set(['index.html','sw.js','manifest.webmanifest','iconos/icono-192.png','iconos/icono-512.png','iconos/icono-maskable-512.png','iconos/apple-touch-icon.png']);
+const allowed = new Set(['index.html','batalla3d.js','naves3d/vey.js','sw.js','manifest.webmanifest','iconos/icono-192.png','iconos/icono-512.png','iconos/icono-maskable-512.png','iconos/apple-touch-icon.png']);
 const server = http.createServer((req,res) => {
   const name = new URL(req.url,'http://localhost').pathname.slice(1) || 'index.html';
   if (!allowed.has(name)) { res.writeHead(404); res.end(); return; }
@@ -26,10 +26,14 @@ const server = http.createServer((req,res) => {
     });
     const retained = await page.evaluate(() => caches.has('otra-aplicacion'));
     const cleaned = await page.evaluate(async () => !(await caches.has('imperios-antigua')));
+    // el visor de batallas se guarda al usarlo: solo la última versión y disponible sin conexión
+    const viewer = await page.evaluate(async () => { const n = async () => { await new Promise(r => setTimeout(r, 300)); for (const k of await caches.keys()) if (k.startsWith('imperios-v')) return (await (await caches.open(k)).keys()).filter(r => /batalla3d/.test(r.url)).map(r => new URL(r.url).search) };
+      const zero = (await n()).length; await (await fetch('/batalla3d.js?v=1')).text(); await n(); await (await fetch('/batalla3d.js?v=2')).text(); return zero === 0 && (await n()).join() === '?v=2' });
     await ctx.setOffline(true);
+    const viewerOff = await page.evaluate(async () => (await (await fetch('/batalla3d.js?v=3')).text()).length > 1e6);
     await page.reload();
     const offline = await page.locator('#tnew').isVisible();
-    console.log({retained,cleaned,offline});
-    if (!retained || !cleaned || !offline) process.exitCode = 1;
+    console.log({retained,cleaned,offline,viewer,viewerOff});
+    if (!retained || !cleaned || !offline || !viewer || !viewerOff) process.exitCode = 1;
   } finally { if(browser) await browser.close(); server.close(); }
 })().catch(e => { console.error(e); server.close(); process.exitCode=1; });
