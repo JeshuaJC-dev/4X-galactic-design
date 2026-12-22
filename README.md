@@ -26,5 +26,4 @@ En `tests/` hay pruebas automáticas con Playwright que juegan partidas completa
 
 ## Documentación
 
-- `ROADMAP.md`: ideas y prioridades para completar el juego.
 - `wiki/`: guía del juego (especies, eventos y reglas).

@@ -183,8 +183,8 @@ write('Sistemas/Naves.md', fm({ tipo: 'sistema', tags: ['sistema'] }) + '# Naves
   `## ${v.n}\n\n${img(shipImg(k, v), 300)}${Object.entries(v).filter(([a]) => TL[a] && v[a]).map(([a, b]) => `- **${TL[a]}:** ${b}`).join('\n')}\n`).join('\n') + '\nVolver a [[00 Inicio]]\n');
 write('Sistemas/Crisis galáctica.md', fm({ tipo: 'sistema', tags: ['sistema'] }) + '# Crisis galáctica\n\n' + Object.values(CRISIS || {}).map((c) => `## ${c.n}\n\n${c.d || ''}\n`).join('\n') + '\nVer también [[Eventos]].\n');
 
-/* ---------- ROADMAP y documentos ---------- */
-const DOCS = [['ROADMAP.md', 'Hoja de ruta'], ['README.md', 'Presentación del proyecto']];
+/* ---------- documentos ---------- */
+const DOCS = [['README.md', 'Presentación del proyecto']];
 fs.rmSync(path.join(WIKI, 'Documentos'), { recursive: true, force: true });
 for (const [src, name] of DOCS) {
   const f = path.join(ROOT, src); if (!fs.existsSync(f)) { warn.push('Falta ' + src); continue; }
@@ -203,7 +203,6 @@ ${img('portada', 700)}## Por dónde empezar
 |---|---|
 | Las ${RACES.length} especies y sus rasgos | [[Razas]] |
 | Los ${Object.keys(EV).length} eventos con sus imágenes y decisiones | [[Eventos]] |
-| Qué falta por hacer | [[Hoja de ruta]] |
 
 ## Reglas del juego
 

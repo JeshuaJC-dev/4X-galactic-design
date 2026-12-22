@@ -14,7 +14,6 @@ Juego de estrategia espacial **4X por turnos**, para un jugador, en el navegador
 |---|---|
 | Las 12 especies y sus rasgos | [[Razas]] |
 | Los 63 eventos con sus imágenes y decisiones | [[Eventos]] |
-| Qué falta por hacer | [[Hoja de ruta]] |
 
 ## Reglas del juego
 
