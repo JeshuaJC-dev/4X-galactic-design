@@ -25,17 +25,23 @@ jobs:
       - name: Probar mecánicas y navegador
         working-directory: tests
         run: |
-          $tests = @('victorias.js','vasallos.js','invasion.js','plantillas.js','guardados.js','cache.js','ciencia.js','ciencia-ui.js','gobierno.js','gobierno-ui.js','flotas.js','flotas-ui.js')
-          foreach ($test in $tests) {
-            node $test
-            if ($LASTEXITCODE -ne 0) { throw "Falló $test" }
+          # si una prueba falla, su salida se publica como aviso de la ejecución
+          function Probar($nombre, [string[]]$orden) {
+            $t = [Diagnostics.Stopwatch]::StartNew()
+            & node @orden 2>&1 | ForEach-Object { "$_" } | Tee-Object -Variable salida
+            $codigo = $LASTEXITCODE
+            Write-Output "== $nombre · $([int]$t.Elapsed.TotalSeconds) s"
+            if ($codigo -ne 0) {
+              $fin = ($salida | Select-Object -Last 25) -join '%0A'
+              Write-Output "::error title=Falló ${nombre}::$fin"
+              exit 1
+            }
           }
-          $env:SOLO = 'reglas'; node batalla3d.js; $env:SOLO = $null
-          if ($LASTEXITCODE -ne 0) { throw 'Falló batalla3d' }
-          node jugar.js 50
-          if ($LASTEXITCODE -ne 0) { throw 'Falló escritorio' }
-          node -e "process.argv=['node','jugar.js','15','{}','','movil'];require('./jugar.js')"
-          if ($LASTEXITCODE -ne 0) { throw 'Falló móvil' }
+          $tests = @('victorias.js','vasallos.js','invasion.js','plantillas.js','guardados.js','cache.js','ciencia.js','ciencia-ui.js','gobierno.js','gobierno-ui.js','flotas.js','flotas-ui.js')
+          foreach ($test in $tests) { Probar $test @($test) }
+          $env:SOLO = 'reglas'; Probar 'batalla3d' @('batalla3d.js'); $env:SOLO = $null
+          Probar 'escritorio' @('jugar.js', '50')
+          Probar 'móvil' @('-e', "process.argv=['node','jugar.js','15','{}','','movil'];require('./jugar.js')")
 
       - name: Comprobar idiomas
         working-directory: tests
