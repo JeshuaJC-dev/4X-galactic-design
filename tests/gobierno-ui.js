@@ -1,3 +1,4 @@
+const recargar=require('./recargar.js');
 const assert=require('node:assert/strict'),path=require('node:path');
 const {chromium}=require('playwright-core');
 (async()=>{
@@ -44,7 +45,7 @@ const {chromium}=require('playwright-core');
   assert.equal(saved.leaders.length,1);assert.equal(saved.leaders[0].target,'ing');if(mobile)assert.equal(saved.gestalt,'machine');
   await page.locator('#cmdb').evaluate(e=>e.scrollTop=0);
   await page.screenshot({path:path.join(__dirname,'gobierno-'+lang+'-'+(mobile?'movil':'escritorio')+'.png')});
-  await page.reload();await page.click('#tcont');
+  await recargar(page);
   const loaded=await page.evaluate(()=>JSON.parse(localStorage.getItem('imperios-vacio-v2')).f[0].gov);
   assert.deepEqual(loaded,saved);assert.deepEqual(errors,[]);
   assert.equal(await page.evaluate(()=>document.documentElement.lang),lang);

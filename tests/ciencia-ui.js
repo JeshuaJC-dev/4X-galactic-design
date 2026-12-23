@@ -1,4 +1,5 @@
 // Selección, persistencia, catálogo, traducciones y diseño de ciencia en escritorio/móvil.
+const recargar=require('./recargar.js');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const path = require('node:path');
@@ -30,7 +31,7 @@ const path = require('node:path');
     const texts=await page.locator('.science-branches').innerText();
     assert(!texts.includes('Siguiente nivel'));assert(!texts.includes('en reserva'));
    }
-   await page.reload();await page.click('#tcont');
+   await recargar(page);
    const loaded=await page.evaluate(()=>JSON.parse(localStorage.getItem('imperios-vacio-v2')).f[0].science);
    assert.deepEqual(loaded,snapshot);
    if(lang==='es'&&!mobile){

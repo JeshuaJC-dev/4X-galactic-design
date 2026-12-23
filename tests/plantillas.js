@@ -1,5 +1,6 @@
 // Comprueba el diseñador de naves: crear una plantilla, construirla, editarla y modernizar la nave.
 // Uso: node tests/plantillas.js
+const recargar=require('./recargar.js');
 const { chromium } = require('playwright-core');
 const path = require('path');
 (async () => {
@@ -16,7 +17,7 @@ const path = require('path');
   await page.click('#endb'); await resolve();
   // recursos y ciencia para desbloquear cascos y componentes
   await page.evaluate(() => { const G = JSON.parse(localStorage.getItem('imperios-vacio-v2')); Object.assign(G.f[0], { cr: 4000, cry: 2000 }); G.f[0].tech = { fis: 4, ing: 3, bio: 1 }; for (const p of G.planets) if (p.owner === 0) p.ore = 20000; localStorage.setItem('imperios-vacio-v2', JSON.stringify(G)); });
-  await page.reload(); await page.click('#tcont');
+  await recargar(page);
   if (await page.locator('#help').isVisible()) await page.click('#help [data-close]');
   await page.keyboard.press('b'); await page.waitForTimeout(150);
   await page.click('[data-a="dsgnew"][data-k="cru"]');

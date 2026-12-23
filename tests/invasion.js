@@ -1,5 +1,6 @@
 // Comprueba la invasión planetaria: desembarco con transportes, combate terrestre de varios turnos y conquista.
 // Uso: node tests/invasion.js
+const recargar=require('./recargar.js');
 const { chromium } = require('playwright-core');
 const path = require('path');
 (async () => {
@@ -27,7 +28,7 @@ const path = require('path');
     G.known[p.id] = { o: 1, pop: Math.round(p.pop), def: p.def, t: G.turn };
     localStorage.setItem('imperios-vacio-v2', JSON.stringify(G)); return p.id;
   }, +process.env.TRO || 8);
-  await page.reload(); await page.click('#tcont');
+  await recargar(page);
   if (await page.locator('#help').isVisible()) await page.click('#help [data-close]');
   const st = () => page.evaluate(id => { const G = JSON.parse(localStorage.getItem('imperios-vacio-v2')), p = G.planets[id]; return { owner: p.owner, def: Math.round(p.def), gar: p.gar == null ? null : Math.round(p.gar), gb: p.gb && { str: Math.round(p.gb.str), r: p.gb.r }, pop: Math.round(p.pop), tro: G.ships.filter(s => s.owner === 0 && s.type === 'tro' && s.at === id).length }; }, tid);
   const open = () => page.evaluate(id => { const b = document.createElement('button'); b.dataset.sp = id; document.body.appendChild(b); b.click(); b.remove(); }, tid);

@@ -1,10 +1,11 @@
 // Precursores en el navegador: marca en la galaxia, ruina en el sistema, suceso, Diario, expedición, final y arma. FOTOS=carpeta guarda capturas.
+const recargar=require('./recargar.js');
 const {chromium}=require('playwright-core'),path=require('path'),assert=require('node:assert/strict'),D=process.env.FOTOS,K='imperios-vacio-v2';
 async function one(b,lang,W,H,civ){const cx=await b.newContext({viewport:{width:W,height:H}}),p=await cx.newPage(),er=[];p.setDefaultTimeout(30000);p.on('pageerror',e=>er.push(e.message));await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  await p.addInitScript(l=>{localStorage.setItem('imperios-vacio-tutorial','1');localStorage.setItem('imperios-vacio-opciones',JSON.stringify({lang:l}))},lang);await p.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/')+'?menu=fija');
  const foto=async n=>{if(D){await p.waitForTimeout(500);await p.screenshot({path:path.join(D,`${civ}-${lang}-${n}.png`)})}},G=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),K);
  // cambia la partida guardada y la vuelve a cargar
- const pon=async(fn,a)=>{await p.evaluate(({K,fn,a})=>{const g=JSON.parse(localStorage.getItem(K));(0,eval)('('+fn+')')(g,a);window.__no=1;localStorage.setItem(K,JSON.stringify(g))},{K,fn:fn.toString(),a});await p.reload();await p.locator('#tcont').click()};
+ const pon=async(fn,a)=>{await p.evaluate(({K,fn,a})=>{const g=JSON.parse(localStorage.getItem(K));(0,eval)('('+fn+')')(g,a);window.__no=1;localStorage.setItem(K,JSON.stringify(g))},{K,fn:fn.toString(),a});await recargar(p)};
  await p.evaluate(()=>{newGame(0,{seed:'PRU',rivals:2,size:'s',crisis:'off'});save()});
  // pista marcada en el mapa y suceso al llegar
  await pon((g,civ)=>{const h=g.planets.find(q=>q.owner===0),t=g.planets.filter(q=>q.owner<0&&q.sys!==h.sys&&q.ptype!=='gaseoso').sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y));g.turn=20;g.f[0].cr=2000;g.f[0].coh=300;for(const q of t.slice(0,3))g.known[q.id]={t:20,o:-1,pop:0,def:0};
