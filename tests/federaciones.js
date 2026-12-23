@@ -52,6 +52,11 @@ return function(assert){
  const e=setup('FED-3');const A=fedNew('mar',[1,2],'A'),C=fedNew('uni',[3,4],'C');A.laws.guerra='may';fedHost(1,3);FH.war(1,3);for(const a of [1,2])for(const b of [3,4])assert.equal(getAid(a,b).state,'war');A.lead=1;C.lead=3;FH.peace(1,3);getAid(1,3).state='paz';assert.equal(getAid(2,4).state,'paz');
  // guardados antiguos
  delete G.feds;initMeta();assert.deepEqual(G.feds,[]);
+ // liga: solo aparece si el jugador domina; hace las paces entre sus miembros y se defiende unida
+ {setup('LIGA',4);G.turn=60;G.feds=[];Object.assign(getAid(1,2),{state:'war',op:-60});stepLiga();assert(!ligaFd(),'sin dominio no hay liga');for(let i=0;i<40;i++)addShip(0,'cru',G.planets.find(p=>p.owner===0));assert(ligaShare()>.5);G.dip[4].vas=true;stepLiga();
+  const L=ligaFd();assert(L&&L.m.length===3&&!L.m.includes(0)&&!L.m.includes(4));assert(!hostile(1,2)&&allied(1,2));assert.equal(G.events.filter(e=>e.k==='liga').length,1);stepLiga();assert.equal(G.feds.length,1);
+  const c={e:{k:'liga',o:L.lead},o:L.lead};G.f[0].coh=10;assert(!EV.liga.o[1].ok(c));G.f[0].coh=100;const op=G.dip[1].op;EV.liga.o[1].f(c);assert(G.dip[1].truce===80&&G.dip[1].op>op&&G.f[0].coh===60);
+  playerDeclareWar(L.m[1],'sin',true);assert(L.m.every(i=>hostile(0,i)),'atacar a uno es atacar a todos');for(let i=0;i<30&&!G.over;i++){endTurn();G.events=[]}}
  // la IA las funda y la partida sigue siendo coherente
  let made=0,wars=0,lv=0,big=0;for(let s=0;s<6;s++){newGame(s,{seed:'FEDIA'+s,rivals:5,crisis:'off',size:'m'});for(let t=0;t<130&&!G.over;t++){endTurn();
    for(const e of G.events){const c={e,o:e.o,p:e.p!=null?P(e.p):null,s:e.s!=null?G.ships.find(x=>x.id===e.s)||null:null};if(e.k==='fedvote'||e.k==='fedinv')EV[e.k].o[0].f(c)}G.events=[];

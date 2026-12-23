@@ -30,7 +30,7 @@ function renderNotifs(){const box=$('#notifs');if(!box)return;
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
  const tc=$('#tcrest');if(tc){tc.innerHTML=emblem(f.race,20);tc.style.borderColor=col(0);tc.title=RC(0).emp+' · Imperio (tecla '+kn('emp')+')'}
  const ot=$('#oturn');if(ot)ot.textContent=(isIron()?'⛨ HIERRO · ':'')+'T'+G.turn;
- const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,upk=upkeep(0),mka=estMktAuto(0),net=inc-upk+mka+branchIncome(0)-civilUpkeep(0),oreR=mp.reduce((a,p)=>a+oreProd(p),0);
+ const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,upk=upkeep(0),mka=estMktAuto(0),net=inc-upk+mka+branchIncome(0)+corpCr(0)+debCr(0)-civilUpkeep(0),oreR=mp.reduce((a,p)=>a+oreProd(p),0);
  const sciRates=scienceProduction(0),rs=Object.keys(TECH).map(k=>`<span style="color:${TC[k]}">${sico(k)}${fmt(sciRates[k])}</span>`).join(' · ');
  $('#res').innerHTML=
  `<button class="chip${view==='emp'?' on':''}" data-v="emp" data-tt="cr">${ico('cr')}<b>${fmt(f.cr)}</b><em${net<0?' class="bad"':''}>${net<0?'−':'+'}${fmt(Math.abs(net))}</em></button>`+
@@ -68,7 +68,7 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
  const plBody=fold.pl?'':ps.map(pr_).join('');
  const flBody=fold.fl?'':(fltRows(ids)+civ.map(sr).join('')+warRows.join('')||'<p class="note" style="padding:0 8px">Sin naves.</p>');
  $('#ol').innerHTML=`<button class="ofind" data-a="find"><span>Buscar planeta o flota…</span><kbd>Ctrl+F</kbd></button>`+oh('pl','Planetas',ps.length)+plBody+oh('fl','Flotas y naves',ss.length)+flBody}
-const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id)+(sel.k==='p'?plTab:''):view==='dip'?dipTab:view==='doc'?docTab:view==='log'?logTab:'');
+const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id)+(sel.k==='p'?plTab:''):view==='dip'?dipTab:view==='doc'?docTab:view==='log'?logTab:view==='mkt'?mktTab:'');
 // ancho de cada sección: compacto por defecto, salvo las que comparan muchas cosas; se recuerda en las opciones
 const cmdWide=v=>UOPT.wide?.[v]??(v==='sci'||v==='dsg');
 // apartados plegables de Gobierno: en el panel compacto solo empieza abierta la identidad
@@ -106,6 +106,7 @@ function renderLens(){const au=!lensU&&lens!=='pol',cur=LENS.find(x=>x[0]===lens
  lg.innerHTML=(lens==='pol'?'':`<b class="lgt">${sico('l'+lens)}<span>${cur[1]}</span>${au?`<em>${tr('automático')}</em>`:''}</b>`)+(lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><small>Veta de mineral de cada planeta</small>`
   :lens==='hab'?`<span>${swc('#7be08f')}Buena</span><span>${swc('#f4c14e')}Media</span><span>${swc('#ff7b6b')}Mala</span><small>Habitabilidad para tu especie</small>`
   :lens==='dip'?`<span>${swc(col(0))}Tuyo</span><span>${swc('#7be08f')}Paz</span>${fedOf(0)?`<span>${swc('#7fa8ff')}Federación</span>`:''}<span>${swc('#ff6b5b')}Guerra</span><span>${swc('#ff9340')}Piratas</span><span>${swc('#d95bff')}Bestias</span><small>Relaciones diplomáticas y amenazas</small>`
+  :lens==='trade'&&view==='mkt'&&mktTab==='co'?`<small>${tr('Rutas de las compañías entre sus filiales y su sede.')}</small>`
   :lens==='trade'?(()=>{const tn=tradeNet(0),lu=G.f[0].logUsed||0,lc=logCap(0);return `<span>${swc(col(0))}Ruta</span><span>${swc('#ff6b5b')}Cortada</span><span>${swc('#f4c14e')}Centro</span><small>+${fmt(tn.tot)} cr/turno${tn.mult>1?` (×${tn.mult.toFixed(1)})`:''}${tn.cut?` · ${tn.cut} cortada${tn.cut>1?'s':''}`:''}. Red logística: ${Math.round(lu)}/${lc} min/t. Alcance ${TRADE_R}.</small>`})()
   :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be08f;margin-right:4px"></i>Biosfera</span><span><i style="display:inline-block;width:7px;height:7px;background:#ff7b6b;margin-right:4px"></i>Obstáculo</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:'')}
 
@@ -684,7 +685,8 @@ function mktAutoHTML(){const f=G.f[0],ma=ensureMktAuto(f),net=estMktAuto(0),gRes
      <label>${a.dir==='buy'?'Hasta tener':'Conservar'} <select data-mka="${k}:stk">${optSel('stk',[0,...info.ss],'')}</select></label>
     </div>`:''}
    </div>`}).join('')}</div>`}
-function marketHTML(){const m=mktEnsure(),o=m.offer,f=G.f[0],mp=myP(),tn=tradeNet(0),H=m.h||{o:[],c:[],g:[],m:[]};
+function marketHTML(){if(mktTab==='pr')return `<h2>Mercado galáctico</h2>${mktTabs()}${loanHTML()}`;if(mktTab==='co')return `<h2>Mercado galáctico</h2>${mktTabs()}${corpHTML()}`;
+ const m=mktEnsure(),o=m.offer,f=G.f[0],mp=myP(),tn=tradeNet(0),H=m.h||{o:[],c:[],g:[],m:[]};
  if(mktPid==null||!mp.some(x=>x.id===mktPid))mktPid=mp[0]?mp[0].id:null;
  const tp=mktPid!=null?P(mktPid):null;
  const cb=mktPrice('cry',false),cs=mktPrice('cry',true),gb=mktPrice('gas',false),gs=mktPrice('gas',true),mb=mktPrice('mo',false),ms=mktPrice('mo',true),ob=mktPrice('ore',false),os=mktPrice('ore',true);
@@ -723,7 +725,7 @@ function marketHTML(){const m=mktEnsure(),o=m.offer,f=G.f[0],mp=myP(),tn=tradeNe
   :`<div class="tech on"><div class="th"><b>${o.n}</b><span class="warn">${o.left} t</span></div><p class="note" style="margin:4px 0 10px">${o.d}</p><div class="acts"><button class="pri" data-a="buymkt" ${f.cr>=o.cr?'':'disabled'}>Adquirir <small>${o.cr} cr</small></button></div></div>`;
  const logBox=`<h3>Red comercial y logística</h3><p class="note" style="margin:0 0 8px">Ancho de banda usado: <b>${Math.round(f.logUsed||0)}/${logCap(0)}</b> min/t · Comercio ×${tn.mult.toFixed(1)}.${tn.cut?` <span class="bad">${tn.cut} ruta(s) cortada(s).</span>`:''}${far?` ${far} fuera de red.`:''} <button class="lnk" data-lens="trade">Ver lente Comercio</button></p>`+
   (rs.length?`<div class="tech">${rs.slice(0,8).map(r=>`<div class="ml"><span>${r.src.name} → ${r.hub.p.name}</span><span class="${r.cut?'bad':'good'}">${r.cut?'cortada':'+'+r.v.toFixed(1)+' cr'}</span></div>`).join('')}</div>`:'<p class="note">Aún no tienes rutas comerciales.</p>');
- return `<h2>Mercado galáctico</h2><p class="sub" style="margin-bottom:10px">Oferta y demanda galáctica en tiempo real: tus operaciones y las de los imperios rivales mueven los precios; cada turno tienden un 8 % hacia su valor base.</p>
+ return `<h2>Mercado galáctico</h2>${mktTabs()}<p class="sub" style="margin-bottom:10px">Oferta y demanda galáctica en tiempo real: tus operaciones y las de los imperios rivales mueven los precios; cada turno tienden un 8 % hacia su valor base.</p>
   <div class="kv" style="grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:14px"><div><small>Créditos</small><b>${fmt(f.cr)}</b></div><div><small>Cristal</small><b>${fmt(f.cry||0)} <span class="good" style="font-size:.8em">+${fmt(cryRate(0))}</span></b></div><div><small>Gas exótico</small><b>${fmt(f.gas||0)} <span class="good" style="font-size:.8em">+${fmt(gasRate(0))}</span></b></div><div><small>Materia oscura</small><b>${fmt(f.mo||0)} <span class="good" style="font-size:.8em">+${fmt(moRate(0))}</span></b></div><div><small>Mineral</small><b>${fmt(totOre)} <span class="good" style="font-size:.8em">+${fmt(oreR)}</span></b></div><div><small>Comercio</small><b>+${fmt(tn.tot)} cr</b></div></div>
   <div class="cmd2w"><div><h3 style="margin-top:0">Operaciones al contado</h3>${spot}<h3>Subastas y mercenarios</h3>${auc}</div><div>${mktAutoHTML()}${logBox}</div></div>`}
 // botón para reclamar el sistema enemigo más cercano
@@ -808,10 +810,11 @@ function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]
   ${d.state==='war'?warHTML(i,wait):''}${d.truce>G.turn&&d.state==='paz'?`<p class="note">Tregua: ${d.truce-G.turn} turnos (romperla daña tu confianza global).</p>`:''}<div class="acts">`;
   if(d.vas){
    h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
-   h+=`<button data-a="dfree" data-id="${i}" title="Dejan de pagarte tributo y de luchar en tus guerras (+25 opinión).">Conceder la independencia</button>`;
+   h+=`<button data-a="dfree" data-id="${i}" title="Dejan de pagarte tributo y de luchar en tus guerras (+25 opinión).">Conceder la independencia</button>`;if(corpOn())h+=`<button data-a="prgo">Préstamos</button>`;
   }else if(d.state==='paz'){
    h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
-   h+=`<button data-a="dvas" data-id="${i}" class="${vasDemandOk(i)&&vasAccept(i)&&!wait?'pri':''}" ${vasDemandOk(i)&&!wait?'':'disabled'} title="Pasa a ser tu estado vasallo: te paga el ${Math.round(VAS_TRIB*100)} % de sus ingresos, lucha en tus guerras y no puede atacarte. Solo acepta si eres mucho más fuerte.">Exigir vasallaje <small>${vasAccept(i)?'· aceptarían':'· se negarían'} · ${VAS_COH} coh</small></button>`;
+   h+=`<button data-a="dvas" data-id="${i}" class="${vasDemandOk(i)&&vasAccept(i)&&!wait?'pri':''}" ${vasDemandOk(i)&&!wait?'':'disabled'} title="Pasa a ser tu estado vasallo: te paga el ${Math.round(VAS_TRIB*100)} % de sus ingresos, lucha en tus guerras y no puede atacarte. Solo acepta si eres mucho más fuerte, y cada vasallo que ya tienes lo pone más difícil.">Exigir vasallaje <small>${vasAccept(i)?'· aceptarían':'· se negarían'} · ${vasCoh()} coh</small></button>`;
+   if(corpOn()&&!d.emb)h+=`<button data-a="prgo">Préstamos</button>`;
    if(!d.emb)h+=d.trade?`<button data-a="dcancel" data-id="${i}">Cancelar comercio</button>`:`<button data-a="dtrade" data-id="${i}">Proponer comercio <small>${tradeOk(i)?'· aceptarían':'· rechazarían'}</small></button>`;
    if(!d.emb&&d.op>=10){const cd=(d.trdCd||0)>G.turn,hp0=myP().some(x=>x.ore>=150);
     h+=`<button data-a="doreb" data-id="${i}" ${!cd&&G.f[0].cr>=360?'':'disabled'} title="Compra 150 de mineral a este imperio (+4 opinión)">Comprar 150 min <small>360 cr</small></button>`;

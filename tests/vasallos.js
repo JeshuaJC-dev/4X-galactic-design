@@ -24,7 +24,7 @@ const path = require('path');
     const h = G.ships.find(s => s.owner === 0 && s.type);
     for (let k = 0; k < 40; k++) G.ships.push(Object.assign(JSON.parse(JSON.stringify(h)), { id: 90000 + k, type: 'cru', hp: 400, mhp: 400, dest: null, goal: null, grp: 0 }));
     Object.assign(G.dip[1], { met: true, state: 'paz', op: 10, truce: 0, since: 0, ask: 0 });
-    Object.assign(G.dip[2], { met: true, state: 'war', op: -40, truce: 0, since: 1, ask: 0 });
+    Object.assign(G.dip[2], { met: true, state: 'war', op: -40, truce: 0, since: 1, ask: 0, war: { by: 0, cb: 'sub', t: 1, k: 900, l: 0 } }); // una guerra claramente ganada
     if (G.dip[3]) Object.assign(G.dip[3], { met: true, state: 'war', op: -40, truce: 0, since: G.turn, ask: 0 });
     localStorage.setItem('imperios-vacio-v2', JSON.stringify(G));
   });

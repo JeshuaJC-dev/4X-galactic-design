@@ -18,7 +18,6 @@ tags: [raza]
 
 - 🟢 **Mineros natos**: Minería +40 %
 - 🟢 **Piel de coraza**: Casco +25 %
-- 🟢 **Manos hábiles**: Fábricas +20 %
 - 🟢 **Gregarios**: Población máxima +15 %
 - 🔴 **Desdeñan el saber**: Ciencia −15 %
 

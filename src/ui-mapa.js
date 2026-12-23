@@ -314,7 +314,7 @@ function drawSysIn(){
  for(const id of S.pl){const p=P(id),d=Math.hypot(p.x-S.x,p.y-S.y)*cam.z,k=G.known[id],o=p.owner===0?0:k?k.o:-1;
   ctx.strokeStyle=o>=0?rgba(col(o),.3):'rgba(170,190,230,.13)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,d,d*T,0,0,7);ctx.stroke()}
  drawSysVar(S,x,y,r,T,'pre');
- drawObs(S);
+ drawObs(S);drawCorpSys(S);
  // salidas de las rutas: una línea que se pierde hacia el sistema vecino
  for(const j of jl){const [jx,jy]=w2s(j.pt.x,j.pt.y),isH=hov&&hov.k==='jp'&&hov.from===S.id&&hov.id===j.id,dx=jx-x,dy=jy-y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,jc=j.w?'#b68cff':'#8cb9ff',L=Math.max(cw,ch)*.4;
   if(NE){const K=8;for(let i=0;i<K;i++){const a0=7+L*i/K,a1=7+L*(i+1)/K;NEON.line(jx+ux*a0,jy+uy*a0,jx+ux*a1,jy+uy*a1,isH?'#ffffff':jc,(isH?.9:.6)*(1-i/K),1,3,j.w?1:2,j.w?7:80,j.w?5:40,a0)}}
@@ -404,12 +404,12 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
    for(const s of mv){const r=routeOf(s,hp.id,cap);if(r.ok){const [a,b]=w2s(s.x,s.y);poly(r.pts.slice(1),a,b)}}
    ctx.setLineDash([]);label((hov.k==='sys'?hp.name+' · ':'')+tripTxt(tr),c,e-(SV?pr(hp):starPx(SY(hp.sys)))-14,tr.ok?'#fff':'#ff7b6b')}}
  // planets
- if(!SV&&lens==='trade'){const tn=tradeNet(0);ctx.save();ctx.lineCap='round';
+ if(!SV&&lens==='trade'&&!(view==='mkt'&&mktTab==='co')){const tn=tradeNet(0);ctx.save();ctx.lineCap='round';
   for(const r of tn.routes){if(!r.hub||r.ids.length<2)continue;ctx.strokeStyle=r.cut?'rgba(255,107,91,.85)':col(0);ctx.globalAlpha=r.cut?1:.75;ctx.lineWidth=r.cut?2:1.5+Math.min(4,r.v/4);ctx.setLineDash(r.cut?[6,5]:[]);
    ctx.beginPath();r.ids.forEach((id,i)=>{const q=P(id),[x,y]=w2s(q.x,q.y);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
   ctx.setLineDash([]);ctx.globalAlpha=1;for(const h of tn.hubs){const [x,y]=w2s(h.p.x,h.p.y);ctx.strokeStyle='#f4c14e';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.beginPath();ctx.ellipse(x,y,TRADE_R*cam.z,TRADE_R*cam.z*tlt(),0,0,7);ctx.stroke()}
   ctx.restore()}
- if(SV)drawSysIn();else drawGal();
+ if(SV)drawSysIn();else{drawGal();drawCorps()}
  if(SV)for(const id of SS.pl){const p=P(id),[x,y]=w2s(p.x,p.y);if(x<-60||y<-60||x>cw+60||y>ch+60)continue;
   const k=G.known[p.id],disc=p.owner===0||!!k;
   const isSel=sel&&sel.k==='p'&&sel.id===p.id,isHov=hov&&hov.k==='p'&&hov.id===p.id;
@@ -522,6 +522,7 @@ function hit(sx,sy){let b=null,bd=15;for(const t of stacks){const d=Math.hypot(t
  bd=13;for(const S of [SY(SYSM)]){const [cx,cy]=w2s(S.x,S.y);
   if(Math.hypot(cx-sx,cy-sy)<Math.max(9,sunR(S)))return{k:'sys',id:S.id};
   for(const j of jumpList(S.id)){const [x,y]=w2s(j.pt.x,j.pt.y),d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;b={k:'jp',from:S.id,id:j.id}}}}
+ if(!b){const q=corpHit(sx,sy);if(q)return q}
  if(!b&&ruinHit(sx,sy))return{k:'ruin',id:SYSM};
  return b}
 const hKey=h=>!h?'':h.k==='st'?'st'+h.t.ids.join():h.k+(h.from??'')+'|'+h.id;
@@ -535,6 +536,7 @@ function tap(x,y,btn){closeCtx();const h=hit(x,y),mv=movers();
   if(mv.length&&!mv.every(s=>s.at===pb)){if(btn===2){orderMove(mv,pb);render()}else openCtxSys(x,y,h.id);return}
   if(btn===2)return;if(sk&&!sysV())openSys(S.id);sel={k:'p',id:pb};view='sel';render();return}
  if(h&&h.k==='jp'){if(btn===2&&mv.length){orderMove(mv,primaryBody(h.id));render();return}openSys(h.id,true);return}
+ if(h&&h.k==='corp'){if(btn===2)return;corpShow(h.id);return}
  if(h&&h.k==='ruin'){if(btn===2)return;view='log';logTab='pre';render();return}
  if(h&&h.k==='ob'){if(btn===2)return;selectHit(h);render();return}
  if(h&&h.k==='p'&&mv.length&&!mv.every(s=>s.at===h.id)){if(btn===2){orderMove(mv,h.id);render()}else openCtx(x,y,h.id);return}
@@ -542,6 +544,7 @@ function tap(x,y,btn){closeCtx();const h=hit(x,y),mv=movers();
  if(!h){sel=null;if(view==='sel')view=null;render();return}
  selectHit(h);if(mobile())outl=false;render()}
 function tipFor(h){if(!h)return '';
+ if(h.k==='corp')return corpTip(h);
  if(h.k==='ruin')return `<b>La ruina precursora</b><br><span style="color:${precC().col}">${precC().n}</span><br><span style="color:var(--dim)">Clic: abrir su historia</span>`;
  if(h.k==='ob'){const S=SY(Math.floor(h.id/10)),ob=S.ob[h.id%10];return `<b>${SOBJ[ob.k].n}</b><br><span style="color:var(--dim)">${ob.o>=0?(ob.o===0?'Tu estación de extracción':'Estación de '+emp(ob.o)):'Sin explotar'} · ${yTxt(obYield(ob.o>=0?ob.o:0,ob.k))}/t</span>`}
  if(h.k==='sys'){const S=SY(h.id),v=sysSum(S),mv=movers();

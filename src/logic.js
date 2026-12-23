@@ -2,16 +2,16 @@ const $=s=>document.querySelector(s);
 const KEY='imperios-vacio-v2',OPTKEY='imperios-vacio-opciones',MAXL=8;let W=1400,H=1000;
 const RACES=[
  {n:'Humanos',u:'dipl',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:32,t:['adap','noma'],lvl:1,d:'Adaptables e inquietos: arraigan en climas muy variados y sus naves llegan antes que nadie. Sin defectos: la mejor opción para empezar.'},
- {n:'Kessari',u:'guer',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:54,t:['beli','fabr','tosc'],d:'Reptiles de mundos desérticos, con una cultura guerrera: temibles en el campo de batalla y hábiles en la forja, pero desprecian el estudio.'},
+ {n:'Kessari',u:'guer',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:54,t:['beli','fabr','tosc','este'],d:'Reptiles de mundos desérticos, con una cultura guerrera: temibles en el campo de batalla y hábiles en la forja, pero desprecian el estudio.'},
  {n:'Vey',u:'enj',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:48,t:['prol','aust','derr','frag'],d:'Insectoides de mundos fríos que se multiplican sin descanso. Sus tripulaciones viven con casi nada, pero sus naves son endebles y su colmena gasta todo lo que gana.'},
  {n:'Solanos',u:'grem',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:41,t:['merc','mine','docl','conf'],d:'Mercaderes e ingenieros mineros de mundos templados y cálidos. Prefieren pagar a luchar y descuidan sus defensas.'},
  {n:'Lumini',u:'cri',emp:'Concordia Lumini',col:'#ff8fd0',temp:18,tol:64,t:['erud','fabr','muro','frag'],d:'Seres cristalinos de mundos helados, obsesionados con el saber y hábiles artesanos. Sus ciudades son fortalezas, pero sus naves se quiebran con facilidad.'},
- {n:'Tharn',u:'saq',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:38,t:['noma','mine','aust','conf'],d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y apenas fortifican sus mundos.'},
+ {n:'Tharn',u:'saq',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:38,t:['noma','mine','aust','conf','revo'],d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y apenas fortifican sus mundos.'},
  {n:'Jesuitas',u:'mis',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:57,t:['erud','unid','long','greg','frag'],d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Sus maestros viven siglos, pero sus naves son frágiles.'},
  {n:'Ondari',u:'flo',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:28,t:['greg','deli','docl'],d:'Anfibios de mundos oceánicos: muy exigentes con el clima y poco dados a la guerra, pero sus ciudades rebosan de gente.'},
- {n:'Grakk',u:'lito',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:52,t:['mine','cora','fabr','greg','tosc'],d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de colonias y desdeñan la ciencia.'},
+ {n:'Grakk',u:'lito',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:52,t:['mine','cora','greg','tosc'],d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de colonias y desdeñan la ciencia.'},
  {n:'Syllar',u:'tel',emp:'Red Syllar',col:'#b6e340',temp:35,tol:55,t:['vigi','erud','fabr','unid','docl'],d:'Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra.'},
- {n:'Varuun',u:'flota',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:35,t:['nava','noma','derr','conf'],d:'Nacidos en flotas generacionales: construyen naves más baratas y veloces que nadie, pero el dinero se les va en ellas y descuidan sus mundos.'},
+ {n:'Varuun',u:'flota',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:35,t:['nava','noma','derr','conf','este'],d:'Nacidos en flotas generacionales: construyen naves más baratas y veloces que nadie, pero el dinero se les va en ellas y descuidan sus mundos.'},
  {n:'Myrr',u:'mic',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:42,t:['muro','unid','lent','efim'],d:'Una red de hongos que convierte cada colonia en una fortaleza viva. Unida como nadie, pero lenta, y ningún individuo dura mucho.'}];
 ['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
 // Rasgos de especie: c es su coste en puntos en el imperio propio (negativo: defecto que devuelve puntos) y b sus efectos.
@@ -247,7 +247,7 @@ function civilUpkeep(o){return (G.f[o].gov?.leaders.length||0)*2}
 function stepRaces(){for(const f of G.f){if(!f.alive)continue;stepMigration(f);stepRights(f);const u=RU(f.id);
  if(u==='cri'&&(f.cry||0)>40){const c=Math.min(4,f.cry-40);f.cry-=c;f.rp=(f.rp||0)+c*4}
  if(u==='tel'&&f.id===0&&G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(d&&!d.met&&G.f[i].alive){d.met=true;d.since=G.turn;if(RU(i)==='dipl')d.op=Math.min(100,d.op+20);log(`Vuestras mentes rozan las de ${empA(i)}: primer contacto telepático.`,'g')}}
- if(u==='mic'&&G.turn%6===f.id%6)for(const p of G.planets.filter(q=>q.owner===f.id&&q.pop>=50)){
+ if(u==='mic'&&G.turn%4===f.id%4)for(const p of G.planets.filter(q=>q.owner===f.id&&q.pop>=50)){
   if(sysOwner(p)!==f.id)continue;const q=SY(p.sys).pl.map(P).find(x=>x&&x.owner<0&&!isGas(x)&&hab(x,f.id)>=.3&&!(staAt(x)&&staAt(x).owner!==f.id)&&!G.ships.some(s=>s.at===x.id&&s.owner!==f.id&&T[s.type].atk>0));
   if(!q||Math.random()>.6)continue;q.owner=f.id;OWNV++;q.pop=8;q.mix=null;q.tax=10;q.built=false;q.spec=null;q.gov=false;q.terra=false;p.pop-=8;expelFrom(q,f.id);
   if(f.id===0)log(`El micelio se extiende de ${p.name} a ${q.name}: nueva colonia.`,'g',q.id);break}}}
@@ -697,7 +697,7 @@ function isPeaceMajority(o){if(o<0||!G||!G.f[o])return false;const others=G.f.fi
 const terraCost=o=>{let m=1;if(hasAsc(o,'biologica'))m*=.5;if(hasLaw('ecologia'))m*=.7;return{cr:Math.round(COST.terra.cr*m),ore:Math.round(COST.terra.ore*m)}};
 const strCost=(o,k)=>{const c=COST[k],m=(hasDoc(o,'pro3')?.8:1)*(hasRelic(o,'forja')?.85:1);return{cr:Math.max(1,Math.round(c.cr*m)),ore:Math.round(c.ore*m)}};
 const shipCost=(p,key)=>shipCostD(p,kType(key),kTpl(p.owner,key));
-const shipCostD=(p,type,ds)=>{const t=T[type],o=p.owner,dc=dsgCost(ds);let k=pm(p,'ship');
+const shipCostD=(p,type,ds)=>{const t=T[type],o=p.owner,dc=dsgCost(ds);let k=pm(p,'ship')*(G.f[o]?.cship||1);
  if(type==='col'&&hasDoc(o,'exp2'))k*=.8;
  if(type==='col'&&RU(o)==='flota')k*=.5;
  if(t.atk&&hasDoc(o,'sup2'))k*=.85;
@@ -859,7 +859,7 @@ const armyStr=o=>Math.round(ARMY*(1+.08*TL(o,'fis'))*B(o,'atk'));
 const garMax=p=>p.owner<0?0:Math.round((8+p.pop/6+p.def*2)*(1+.08*TL(p.owner,'ing'))*BP(p,'def')*(hasLaw('defensa')?1.25:1)*(hasEdict(p.owner,'marcial')?1.2:1)*(hasUb(p,'escudo')?UBLD.escudo.gar:1));
 const garOf=p=>p.owner<0?0:Math.round(p.gar??garMax(p));
 // transportes de tropas necesarios (con margen) para tomar un planeta poblado; 0 en colonias diminutas
-const troopsNeed=(p,o)=>p.pop<25?0:Math.max(1,Math.ceil((p.owner>=0?garOf(p):8+p.pop/6)*1.3/(o!=null&&o>=0?armyStr(o):ARMY)));
+const troopsNeed=(p,o)=>p.pop<25?0:Math.max(1,Math.ceil((p.owner>=0?garOf(p):8+p.pop/6)*1.45/(o!=null&&o>=0?armyStr(o):ARMY)));
 const troopsAt=(p,o)=>G.ships.filter(s=>s.at===p.id&&s.owner===o&&T[s.type].troop&&(s.dest==null||s.dest===p.id));
 const invOdds=(a,d)=>a>=d*1.6?'victoria segura':a>=d*1.25?'favorable':a>=d*.9?'igualada':'desfavorable';
 // por qué no se puede desembarcar todavía ('' si se puede)
@@ -867,11 +867,11 @@ function landWhy(p,o){if(p.owner<0||!hostile(o,p.owner))return 'paz';if(p.pop<25
  if(p.def>=1)return 'def';if(G.ships.some(s=>s.at===p.id&&s.owner===p.owner&&T[s.type].atk>0))return 'flota';if(!troopsAt(p,o).length)return 'tropas';return ''}
 function conquerPlanet(p,w,quiet){const old=p.owner,was=mixP(p),pop0=p.pop;OWNV++;
  const gOn=w===0&&!!(G.f[0]&&G.f[0].govNew);
- if(w>=0&&RU(w)==='guer'){const loot=Math.round(p.pop*4+p.ore*.5);G.f[w].cr+=loot;p.ore*=.5;if(w===0)log(`Botín de guerra en ${p.name}: +${loot} créditos.`,'g',p.id)}
+ if(w>=0&&RU(w)==='guer'){const loot=Math.round(p.pop*2.5+p.ore*.5);G.f[w].cr+=loot;p.ore*=.5;if(w===0)log(`Botín de guerra en ${p.name}: +${loot} créditos.`,'g',p.id)}
  p.mis=w>=0&&RU(w)==='mis'?G.turn+25:0;
  p.subj=w>=0&&old>=0&&G.f[w]?.gov?.authority==='sup'&&(was[spKey(w)]||0)<.5?{m:'som',t:G.turn}:null;p.riot=0;
  Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,occ:w>=0&&old>=0&&!(p.occ&&p.occ.f===w)?{f:old,t:G.turn}:null,tax:10,spec:gOn?autoSpecFor(p):null,gov:gOn,govLast:gOn?'Gobernador asignado':'',terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,mix:normMix(was,w),emb:null,tm:null});
- expelFrom(p,w);if(w>=0&&old>=0){addWx(old,5+20*pop0/Math.max(1,pop0+G.planets.reduce((a,q)=>a+(q.owner===old?q.pop:0),0)));addWx(w,-3)}
+ expelFrom(p,w);if(w>=0&&old>=0){G.f[old].hit={o:w,t:G.turn};addWx(old,5+20*pop0/Math.max(1,pop0+G.planets.reduce((a,q)=>a+(q.owner===old?q.pop:0),0)));addWx(w,-3)}
  if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r');
  if(!quiet&&(w===0||old===0||inR.has(p.id)))log(`${emp(w)} conquista ${p.name}, que era de ${emp(old)}.`,w===0?'g':old===0?'r':'',p.id);
  if(!quiet&&w===0&&p.mix)log(`${p.name} conserva a sus habitantes: ${popsOf(p).slice(0,3).map(x=>x.r.n+' '+Math.round(x.s*100)+' %').join(' · ')}.`,'',p.id);
@@ -1235,8 +1235,10 @@ const upkOf=s=>{const t=T[s.type];return t.npc||s.owner<0?0:t.cr*UPK*(t.fixed?.5
 const navCap=o=>(fedOf(o)?.lv>=2?6:4)+G.planets.filter(p=>p.owner===o).length;
 function upkeep(o){let st=0,tot=0,n=0;for(const s of G.ships){if(s.owner!==o||s.fed)continue;if(isSta(s))st+=upkOf(s);else{tot+=upkOf(s);n++}}
  const cap=navCap(o);return st+(n>cap?tot*(n-cap)/n:0)}
-function moment(m,c){if(!G.moments)G.moments=[];G.moments.push({t:G.turn,m,c:c||''});if(G.moments.length>150)G.moments.splice(1,1)}
-function log(m,c,p,b){G.log.unshift({t:G.turn,m,c:c||'',p:p==null?null:p,b:b==null?null:b});if(G.log.length>180)G.log.length=180}
+function moment(m,c){m=alDel(m);if(!G.moments)G.moments=[];G.moments.push({t:G.turn,m,c:c||''});if(G.moments.length>150)G.moments.splice(1,1)}
+// contrae «a el» y «de el» delante del nombre de un imperio (en los demás idiomas, el diccionario necesita el texto tal cual)
+const alDel=m=>typeof LANG==='undefined'||LANG==='es'?m.replace(/(^|\s)([Aa]|[Dd]e) el (?=[A-Z])/g,(q,s,a)=>s+a+'l '):m;
+function log(m,c,p,b){m=alDel(m);G.log.unshift({t:G.turn,m,c:c||'',p:p==null?null:p,b:b==null?null:b});if(G.log.length>180)G.log.length=180}
 function pushNotif(cat,ic,title,sub='',tg=null){if(!G||isTuto())return;if(!Array.isArray(G.notifs))G.notifs=[];
  const ex=G.notifs.find(n=>n.cat===cat&&n.title===title);
  if(ex){ex.t=G.turn;ex.exp=G.turn+6;ex.sub=sub;if(tg)ex.tg=tg;ex.cnt=(ex.cnt||1)+1;return}
@@ -1344,7 +1346,7 @@ const CRY_P=10,CRY_COL=5,CRY_MINE=.05,GAS_P=16,GAS_COL=4,GAS_MINE=.04,MO_P=28,MO
 const oreProd=p=>{const m=mineRate(p)*(besieged(p)?.5:1),raw=m*.6,fv=Math.min(p.dOre,raw);return fv+(raw-fv)*DEEP_MINE};
 function mktEnsure(){if(!G.market)G.market={offer:null,next:18,oreP:ORE_P,cryP:CRY_P,gasP:GAS_P,moP:MO_P};
  if(G.market.oreP==null)G.market.oreP=ORE_P;if(G.market.cryP==null)G.market.cryP=CRY_P;if(G.market.gasP==null)G.market.gasP=GAS_P;if(G.market.moP==null)G.market.moP=MO_P;return G.market}
-function mktPrice(k,sell,o=0){const m=mktEnsure(),base=k==='cry'?m.cryP:k==='gas'?m.gasP:k==='mo'?m.moP:m.oreP,gr=RU(o)==='grem'?(sell?1.15:.85):1;return Math.max(.5,Math.round(base*(sell?.75:1)*gr*10)/10)}
+function mktPrice(k,sell,o=0){const m=mktEnsure(),base=k==='cry'?m.cryP:k==='gas'?m.gasP:k==='mo'?m.moP:m.oreP,gr=(RU(o)==='grem'?(sell?1.15:.85):1)*(!sell&&(G.f[o]?.natT||0)>G.turn?NAT_MK:1);return Math.max(.5,Math.round(base*(sell?.75:1)*gr*10)/10)}
 function mktBuy(k,n,pid,o=0){if(n<=0||o<0||!G.f[o])return false;const m=mktEnsure(),pr=mktPrice(k,false,o),cost=Math.round(n*pr),f=G.f[o],imp=isBot(o)?.6:1;
  if(f.cr<cost)return false;
  if(k==='ore'){const p=pid!=null?P(pid):G.planets.filter(x=>x.owner===o).sort((a,b)=>b.pop-a.pop)[0];if(!p||p.owner!==o)return false;
@@ -1468,7 +1470,7 @@ function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
  if(p.dGas>0){const gg=Math.min(p.dGas,m*GAS_MINE);p.dGas-=gg;f.gas=(f.gas||0)+gg}
  if(p.dMo>0){const mm=Math.min(p.dMo,m*MO_MINE);p.dMo-=mm;f.mo=(f.mo||0)+mm}
  const inc=income(p)*(sg?.5:1);f.cr+=p.owner?inc*DF().inc:inc;
- if(sg){const sq=G.ships.find(s=>s.at===p.id&&s.owner>=0&&T[s.type].atk>0&&RU(s.owner)==='saq'&&hostile(s.owner,p.owner));if(sq){const ro=Math.min(p.ore,10);p.ore-=ro;G.f[sq.owner].cr+=inc+ro*2}}
+ if(sg){const sq=G.ships.find(s=>s.at===p.id&&s.owner>=0&&T[s.type].atk>0&&RU(s.owner)==='saq'&&hostile(s.owner,p.owner));if(sq){const ro=Math.min(p.ore,10);p.ore-=ro;G.f[sq.owner].cr+=inc*.5+ro}}
  stepSurface(p);
  if(p.terra){const trg=domR(p).temp,df=trg-p.temp,rate=hasAsc(p.owner,'biologica')?10:5;if(df)p.temp+=Math.sign(df)*Math.min(rate,Math.abs(df));syncType(p);
   if(p.temp===trg){const tx=(p.feats||[]).indexOf('toxica');if(tx>=0)p.feats.splice(tx,1);p.terra=false;if(p.owner===0){log(`Terraformación completada en ${p.name}: ${p.temp}° (${PTYPES[p.ptype].n.toLowerCase()}).`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,'#7be08f');if(typeof playSfx==='function')playSfx('col')}}}
@@ -1517,7 +1519,7 @@ function enterSys(s){if(s.dest==null)return;const d=P(s.dest);if(d.sys===s.sys)r
  s.dest=tg;s.goal=tg}
 function arriveAt(s,d){if(s.owner===0){log(s.name+' llega a '+d.name+'.','',d.id);arrive(d,s)}
  // la IA no resuelve anomalías: los Tharn sacan un botín la primera vez que llegan a un mundo libre
- if(isBot(s.owner)&&d.owner<0&&RU(s.owner)==='saq'){const f=G.f[s.owner];if(!f.saq)f.saq=[];if(!f.saq.includes(d.id)){f.saq.push(d.id);if(Math.random()<.75)f.cr+=15}}}
+ if(isBot(s.owner)&&d.owner<0&&RU(s.owner)==='saq'){const f=G.f[s.owner];if(!f.saq)f.saq=[];if(!f.saq.includes(d.id)){f.saq.push(d.id);if(Math.random()<.5)f.cr+=10}}}
 // sin ruta posible: se queda en el planeta más cercano del sistema en el que está
 function stuck(s){const ps=SY(s.sys).pl.map(P),ok=ps.filter(q=>canEnter(s.owner,q)),q=nearest(s,ok.length?ok:ps);
  if(s.owner===0&&s.dest!=null&&(!q||q.id!==s.dest))log(`${s.name} no encuentra paso hacia ${P(s.dest).name} y se detiene en ${SY(s.sys).name}.`,'r',q?q.id:null);
@@ -1667,8 +1669,8 @@ function ai(o){
  let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
  // transportes que quiere tener: los que pida su objetivo de guerra o el planeta que ya asedia (hasta 24)
  let needTro=f.war&&P(f.war.tg).owner>=0?troopsNeed(P(f.war.tg),o):0;
- for(const q of G.planets)if(q.owner>=0&&q.owner!==o&&hostile(o,q.owner)&&q.pop>=25&&myS.some(x=>x.at===q.id&&T[x.type].atk>0))needTro=Math.max(needTro,troopsNeed(q,o));
- const wantTro=Math.min(24,Math.max(Math.min(3,1+Math.floor(nWar/5)),needTro+1));
+ for(const q of G.planets)if(q.owner>=0&&q.owner!==o&&hostile(o,q.owner)&&q.pop>=25&&myS.some(x=>x.at===q.id&&T[x.type].atk>0))needTro+=troopsNeed(q,o);
+ const wantTro=Math.min(30,Math.max(Math.min(3,1+Math.floor(nWar/5)),needTro+1));
  for(const y of mine.filter(p=>p.yard)){
   if(cols.length<Math.min(colLim,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
   else if(mine.length>=2&&cars.length<Math.max(1,Math.floor(mine.length/4))&&f.cr>260&&mine.some(p=>p.ore>300)&&y.ore<180){const ca=buildShip(y,'car');if(ca){ca.auto=true;cars.push(ca)}}
@@ -1729,7 +1731,8 @@ function ai(o){
  for(const s of idle.filter(s=>{const q=P(s.at);return q.owner>=0&&hostile(o,q.owner)}))s.post='ase';
  const tros=myS.filter(s=>T[s.type].troop&&s.dest==null&&s.at!=null);
  for(const tg of G.planets.filter(q=>q.owner>=0&&hostile(o,q.owner)&&G.ships.some(x=>x.at===q.id&&x.owner===o&&T[x.type].atk>0))){
-  const need=troopsNeed(tg)-G.ships.filter(x=>x.owner===o&&T[x.type].troop&&(x.at===tg.id||x.goal===tg.id||x.dest===tg.id)).length;
+  if(tg.def>=1||G.ships.some(x=>x.at===tg.id&&x.owner===tg.owner&&T[x.type].atk>0))continue; // primero se gana la órbita
+  const need=troopsNeed(tg,o)-G.ships.filter(x=>x.owner===o&&T[x.type].troop&&(x.at===tg.id||x.goal===tg.id||x.dest===tg.id)).length;
   for(const t of tros.filter(t=>t.at!==tg.id).sort((a,b)=>dst(a,tg)-dst(b,tg)).slice(0,Math.max(0,need)))sendToward(t,tg)}
  // 3. ataque: reunir la flota en un planeta propio y lanzarla cuando haya ventaja clara
  if(f.war&&(P(f.war.tg).owner<0||!hostile(o,P(f.war.tg).owner)||P(f.war.rally).owner!==o||G.turn-f.war.t>40))f.war=null;
@@ -1748,8 +1751,9 @@ function ai(o){
   const tg=nearest(c,cand,p=>defOf(p)*6-p.pop*.5);
   if(tg){const rally=nearest(tg,rallies.filter(q=>reachFrom(q.id,tg.id)));if(rally)f.war={tg:tg.id,rally:rally.id,t:G.turn}}}
  if(f.war){const tg=P(f.war.tg),rally=P(f.war.rally),at=pool.filter(s=>s.at===rally.id),gp=at.reduce((a,s)=>a+shSt(s).atk,0);
-  if(at.length>=2&&gp>=defOf(tg)*atkR+10){for(const s of at){s.post='eva';sendToward(s,tg)}
-   const tr=tros.filter(t=>t.at===rally.id).slice(0,troopsNeed(tg,o));for(const t of tr)sendToward(t,tg);f.war=null}
+  const nt=troopsNeed(tg,o),tr=tros.filter(t=>t.at===rally.id).slice(0,nt);
+  if(at.length>=2&&gp>=defOf(tg)*atkR+10&&(tr.length>=nt||G.turn-f.war.t>=12)){for(const s of at){s.post='eva';sendToward(s,tg)}
+   for(const t of tr)sendToward(t,tg);f.war=null}
   else{for(const s of pool)if(s.at!==rally.id){s.post='agr';sendToward(s,rally)}
    for(const t of tros)if(t.dest==null&&t.at!==rally.id&&P(t.at).owner===o)sendToward(t,rally)}}
 }
@@ -1841,7 +1845,7 @@ function endTurn(){
  for(const p of G.planets)if(p.owner===0&&p.yard&&p.queue&&p.queue.length){
   while(canBuildHere(p)&&p.queue.length){const nt=p.queue[0];if(!unl(0,nt)||!canAfford(p,shipCost(p,nt)))break;p.queue.shift();const sh=buildShip(p,nt);if(sh)log(`${sh.name} sale del astillero de ${p.name} (cola).`,'g',p.id)}}
  if(typeof fltPost==='function')fltPost();
- if(!isTuto()){inc+=stepAutoMarket(0);stepGovernors()}
+ if(!isTuto()){if(typeof corpStep==='function')inc+=corpStep();if(typeof debStep==='function')inc+=debStep();inc+=stepAutoMarket(0);stepGovernors()}
  inc+=stepGovernment();
  stepRaces();
  for(const f of G.f){if(!f.alive)continue;f.coh=(f.coh||0)+cohRate(f.id);

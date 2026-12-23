@@ -19,6 +19,7 @@ tags: [raza]
 - 🟢 **Sanguinarios**: Ataque +25 %
 - 🟢 **Manos hábiles**: Fábricas +20 %
 - 🔴 **Desdeñan el saber**: Ciencia −15 %
+- 🔴 **Poco fértiles**: Crecimiento −15 %
 
 **Mecánica única · Sangre guerrera:** Sus naves ganan experiencia el doble de rápido y cada planeta conquistado deja un botín de créditos.
 

@@ -73,8 +73,10 @@ function record(){const h=G.hist;if(h.t[h.t.length-1]===G.turn)return;h.t.push(G
 const VAS_TRIB=.2,VAS_COH=40,VAS_SC=.25;
 const isVas=i=>!!(i>0&&G.dip&&G.dip[i]&&G.dip[i].vas);
 const vassals=()=>rivals().filter(i=>G.f[i].alive&&isVas(i));
-const vasAccept=i=>{const d=G.dip[i],r=ratio(i);return r<=.25||(r<=.45&&(d.op+(d.trust||0)*.5)>=-10)};
-const vasDemandOk=i=>{const d=G.dip[i];return !!(d&&d.met&&G.f[i].alive&&d.state==='paz'&&!d.vas&&!d.emb&&!sameFed(0,i)&&(G.f[0].coh||0)>=VAS_COH)};
+// cada vasallo que ya tienes hace que los demás se resistan más a someterse
+const vasHard=()=>1+.35*vassals().length,vasCoh=()=>VAS_COH+25*vassals().length;
+const vasAccept=i=>{const d=G.dip[i],r=ratio(i)*vasHard();return r<=.2||(r<=.35&&(d.op+(d.trust||0)*.5)>=-10)};
+const vasDemandOk=i=>{const d=G.dip[i];return !!(d&&d.met&&G.f[i].alive&&d.state==='paz'&&!d.vas&&!d.emb&&!sameFed(0,i)&&(G.f[0].coh||0)>=vasCoh())};
 const vasTrib=i=>Math.max(0,Math.round(G.planets.filter(p=>p.owner===i).reduce((a,p)=>a+income(p),0)*VAS_TRIB));
 // el vasallo acompaña tus guerras y firma la paz cuando tú la firmas
 function vasWars(i){for(const j of rivals()){if(j===i||!G.f[j].alive)continue;const ad=getAid(i,j);if(!ad)continue;
@@ -86,7 +88,7 @@ function makeVassal(i,how){const d=G.dip[i];
  addMem(i,how==='peace'?'Vasallaje impuesto en la paz':how==='offer'?'Se ofrecieron como vasallos':'Juraron vasallaje',how==='offer'?8:-10,0);
  log(`${EmpA(i)} ${vb(i,'pasa','pasan')} a ser tu estado vasallo: te ${vb(i,'pagará','pagarán')} el ${Math.round(VAS_TRIB*100)} % de sus ingresos y ${vb(i,'luchará','lucharán')} en tus guerras.`,'g');
  moment(`${EmpA(i)} ${vb(i,'jura','juran')} vasallaje a tu imperio.`,'g');G.stats.vas=(G.stats.vas||0)+1}
-function demandVassal(i){if(!vasDemandOk(i))return false;const d=G.dip[i];G.f[0].coh-=VAS_COH;d.ask=G.turn+5;
+function demandVassal(i){if(!vasDemandOk(i))return false;const d=G.dip[i];G.f[0].coh-=vasCoh();d.ask=G.turn+5;
  if(vasAccept(i)){makeVassal(i,'demand');return true}
  addMem(i,'Exigiste su vasallaje',-20,-8);log(`${EmpA(i)} ${vb(i,'rechaza','rechazan')} someterse a tu imperio.`,'r');return false}
 function releaseVassal(i){const d=G.dip[i];if(!d||!d.vas)return false;d.vas=false;d.truce=G.turn+20;
@@ -155,7 +157,7 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
     FH.war(pwR>=1?i:j,pwR>=1?j:i)}
    else if(d.op>=28&&G.turn-d.since>=12&&Math.random()<.08){
     d.state='ali';d.since=G.turn;if(knows){log(`${emp(i)} y ${emp(j)} firman una alianza.`,'');moment(`${EmpA(i)} y ${empA(j)} forman una alianza.`)}}
-  }else if(d.state==='war'&&G.turn-d.since>=18&&FH.canPeace(i,j)&&Math.random()<(Math.max(G.f[i].wx||0,G.f[j].wx||0)>=100?1:.05+.0015*((G.f[i].wx||0)+(G.f[j].wx||0)))){settleOcc(i,j);
+  }else if(d.state==='war'&&G.turn-d.since>=18&&FH.canPeace(i,j)&&Math.random()<(Math.max(G.f[i].wx||0,G.f[j].wx||0)>=100?1:.05+.0015*((G.f[i].wx||0)+(G.f[j].wx||0)))*(Math.max(power(i)/Math.max(1,power(j)),power(j)/Math.max(1,power(i)))>=REND_P?.35:1)){settleOcc(i,j);
    d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-15);expelBorder(i,j);
    if(knows)log(`${emp(i)} y ${emp(j)} firman la paz.`,'');FH.peace(i,j)}}}}
 function stepThreats(){
@@ -309,10 +311,12 @@ function peaceCost(i,t){const cb=warOf(i).by===0?warOf(i).cb:'def',mine=occBy(0,
  let c=12;if(t.base==='bla'||t.vas)c+=his.length*10-(t.vas?0:mine.length*8);else for(const p of mine)c+=cl.includes(p.id)?1:cb==='sin'?6:3;
  if(t.base!=='bla'&&!t.vas)c-=his.length*4;
  if(!t.vas)for(const id of t.ask||[]){const p=P(id);if(p&&p.owner===i&&!(t.base==='bla'&&p.occ&&p.occ.f===0))c+=(18+60*plVal(p)/tot)*(cb==='rec'?.7:1)}
- if(t.vas)c+=cb==='sub'?22:36;if(t.rep==='win')c+=14;if(t.rep==='pay')c-=18;return Math.round(c)}
-const PEACE_T=4;
+ if(t.vas)c+=(cb==='sub'?22:36)+10*vassals().length;if(t.rep==='win')c+=14;if(t.rep==='pay')c-=18;return Math.round(c)}
+// solo se somete quien ha perdido la guerra (marcador) o no tiene nada que hacer contra tu flota
+const PEACE_T=4,VAS_WS=30,vasBeat=i=>warScore(i)>=VAS_WS||ratio(i)<=.15;
 function peaceWhy(i,t){const d=G.dip[i];if(d.state!=='war')return 'no hay guerra';if(G.turn-d.since<(t.vas?6:PEACE_T))return 'la guerra acaba de empezar';
  if(t.rep==='pay'&&G.f[0].cr<peaceRepCr(i))return 'te faltan créditos';if((t.ask||[]).length>=G.planets.filter(p=>p.owner===i).length&&!t.vas)return 'no entregarán todos sus sistemas';
+ if(t.vas&&!vasBeat(i))return 'antes tienes que derrotarlos';
  return peaceWill(i)>=peaceCost(i,t)?null:'piden mejores condiciones'}
 function givePlanet(p,to){const was=mixP(p);Object.assign(p,{owner:to,def:0,spec:null,terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,occ:null,subj:null,riot:0,gov:false,emb:null,mix:p.pop>0?normMix(was,to):null});
  OWNV++;p.gar=garMax(p)*.5;const sa=staAt(p);if(sa&&sa.owner>=0)sa.owner=to}
@@ -327,9 +331,23 @@ function makePeace(i,t={base:'quo'}){const d=G.dip[i],kept=t.base==='quo'&&!t.va
  else if(!(t.ask||[]).length&&t.rep!=='win')addMem(i,'Tratado de paz firmado',5,4);
  d.clms=(d.clms||[]).filter(id=>P(id).owner===i);
  expelBorder(0,i);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.${extra}`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g');FH.peace(0,i)}
+// liga de los imperios libres contra el jugador (la forma federaciones.js)
+const ligaFd=()=>(G.feds||[]).find(fd=>fd.liga),ligaM=()=>{const fd=ligaFd();return fd?fd.m.filter(i=>i):[]},ligaName=()=>{const fd=ligaFd();return fd?tr(FEDT[fd.t].n+' de {0}').replace('{0}',fd.s):tr('Liga de los libres')};
+const rendOk=i=>G.f[i].alive&&G.dip[i].state==='war'&&!isVas(i);
 function offerPeace(i,t){const d=G.dip[i];if(d.ask>G.turn)return false;if(peaceWhy(i,t)){d.ask=G.turn+3;log(`${emp(i)} rechaza tus condiciones de paz.`,'r');return false}makePeace(i,t);return true}
+/* rendición: un imperio que ha perdido casi todo a manos de otro mucho más fuerte deja de luchar.
+   f.pk es lo máximo que llegó a valer y f.pn sus planetas entonces, f.hit quién le quitó el último planeta y cuándo, y f.rendT el turno desde el que puede volver a ofrecérselo al jugador */
+const REND_F=.45,REND_P=2.5,empVal=o=>G.planets.reduce((a,p)=>a+(p.owner===o?plVal(p):0),0);
+function annexEmp(i,w){const ps=G.planets.filter(p=>p.owner===i);for(const p of ps){givePlanet(p,w);p.tm=(p.tm||[]).concat({s:-12,t:G.turn+15})}
+ G.ships=G.ships.filter(s=>s.owner!==i||s.fed||isSta(s));for(const s of G.ships)if(s.owner===i&&isSta(s))s.owner=w;G.f[i].alive=false;G.f[i].war=null;OWNV++}
+function rendTo(i){const f=G.f[i],v=empVal(i),pk=f.pk||0;n=G.planets.filter(p=>p.owner===i).length;if(!v||pk<110||(v>=pk*REND_F&&n>f.pn*REND_F))return -1;
+ const h=f.hit;return h&&G.turn-h.t<=25&&G.f[h.o]?.alive&&hostile(h.o,i)&&power(h.o)>=REND_P*power(i)?h.o:-1}
+function stepRend(){for(const f of G.f){if(!f.alive)continue;f.pk=Math.max(f.pk||0,empVal(f.id));f.pn=Math.max(f.pn||0,G.planets.filter(p=>p.owner===f.id).length);if(!isBot(f.id)||isVas(f.id))continue;
+ const w=rendTo(f.id);if(w<0)continue;
+ if(!isBot(w)){if((f.rendT||0)<=G.turn&&!G.events.some(e=>e.k==='rend'&&e.o===f.id)){f.rendT=G.turn+12;G.events.push({k:'rend',o:f.id})}continue}
+ const kn=f.id===0||w===0||G.dip[f.id]?.met||G.dip[w]?.met;annexEmp(f.id,w);if(kn){log(`${EmpA(f.id)} se ${vb(f.id,'rinde','rinden')} ante ${empA(w)}, que se ${vb(w,'queda','quedan')} con todos sus mundos.`,'r');moment(`${EmpA(f.id)} se ${vb(f.id,'rinde','rinden')} ante ${empA(w)}.`,'r')}}}
 // desgaste de cada imperio: sube en guerra y baja en paz; al llegar a 100 hay que buscar la paz
-function stepWar(){for(const p of G.planets)if(p.occ&&(p.owner<0||!G.f[p.occ.f]?.alive||!hostile(p.owner,p.occ.f)||G.turn-p.occ.t>=OCC_T))p.occ=null;
+function stepWar(){stepRend();for(const p of G.planets)if(p.occ&&(p.owner<0||!G.f[p.occ.f]?.alive||!hostile(p.owner,p.occ.f)||G.turn-p.occ.t>=OCC_T))p.occ=null;
  for(const f of G.f){if(!f.alive)continue;const w=warsOf(f.id);if(!w.length){addWx(f.id,-2);continue}
   addWx(f.id,(.5+.15*(w.length-1))*wxMult(f.id,w));
   if(f.id===0&&f.wx>=100&&!G.events.some(e=>e.k==='agot')){const i=w.filter(j=>!isVas(j)&&G.dip[j]?.met).sort((a,b)=>warScore(a)-warScore(b))[0];if(i!=null)G.events.push({k:'agot',o:i})}}}
@@ -536,6 +554,13 @@ const EV={
  vasoffer:{art:'dip',t:c=>`Juramento de ${emp(c.o)}`,d:c=>`${RC(c.o).lead}: «Vuestro poder no tiene rival en esta región. Os ofrecemos nuestra lealtad a cambio de vuestra protección.»`,o:[
   {l:'Aceptar el vasallaje',h:c=>`Te pagarán el ${Math.round(VAS_TRIB*100)} % de sus ingresos (unos ${vasTrib(c.o)} cr/t) y lucharán en tus guerras`,f:c=>{if(!G.f[c.o].alive||G.dip[c.o].state!=='paz')return 'La oferta ya no es válida.';makeVassal(c.o,'offer');return 'Un nuevo estado vasallo se une a tu imperio.'}},
   {l:'Rechazar',h:'Mejora un poco su opinión',f:c=>{G.dip[c.o].op+=5;return 'Les aseguras que su independencia está a salvo.'}}]},
+ liga:{art:'dip',t:'Una liga contra ti',d:c=>`Con más de la mitad del poder de la galaxia en tus manos, los imperios libres han olvidado sus disputas y se han unido en «${ligaName()}». Si atacas a uno, lucharás contra todos.`,o:[
+  {l:'Aceptar el desafío',h:'+25 de cohesión · −10 de opinión con sus miembros',f:()=>{G.f[0].coh+=25;for(const i of ligaM())addMem(i,'Te burlaste de su liga',-10,-4);return 'Que vengan. Tu pueblo cierra filas.'}},
+  {l:'Ofrecer garantías',h:'Cuesta 40 de cohesión · tregua de 20 turnos y +12 de opinión con los miembros que estén en paz contigo',ok:()=>(G.f[0].coh||0)>=40,f:()=>{G.f[0].coh-=40;for(const i of ligaM())if(G.dip[i].state==='paz'){G.dip[i].truce=Math.max(G.dip[i].truce||0,G.turn+20);addMem(i,'Diste garantías a su liga',12,6)}return 'Aceptan tu palabra. De momento.'}}]},
+ rend:{art:'dip',t:c=>`Rendición de ${emp(c.o)}`,d:c=>`${RC(c.o).lead}: «Hemos perdido casi todos nuestros mundos y ya no podemos defender los que quedan. Decidid qué será de nuestro pueblo.»`,o:[
+  {l:'Convertirlos en vasallos',h:c=>`Conservas lo que ocupas · te pagarán el ${Math.round(VAS_TRIB*100)} % de sus ingresos y lucharán en tus guerras`,ok:c=>rendOk(c.o),f:c=>{for(const p of occBy(0,c.o))p.occ=null;makeVassal(c.o,'peace');expelBorder(0,c.o);return 'Su líder jura lealtad ante tus almirantes.'}},
+  {l:'Anexionar sus mundos',h:c=>`Planetas que ganas: ${G.planets.filter(p=>p.owner===c.o).length} · −12 de estabilidad en ellos durante 15 turnos · −12 de opinión con los demás imperios`,ok:c=>rendOk(c.o),f:c=>{annexEmp(c.o,0);G.dip[c.o].state='paz';for(const i of rivals())if(i!==c.o&&G.f[i].alive&&G.dip[i].met)addMem(i,'Te anexionaste un imperio entero',-12,-4);moment(`${EmpA(c.o)} se ${vb(c.o,'rinde','rinden')} y anexionas todos sus mundos.`,'g');return 'Sus últimos mundos pasan a ser tuyos.'}},
+  {l:'Rechazar la rendición',h:'La guerra continúa',f:()=>'La guerra continúa.'}]},
  scioffer:{art:'dip',t:c=>`Propuesta de ${emp(c.o)}`,d:c=>`${RC(c.o).lead} propone intercambiar datos científicos: ambos imperios ganaríais 80 de investigación.`,o:[
   {l:'Aceptar',h:'+80 de investigación para ambos',f:c=>{G.f[0].rp+=80;G.f[c.o].rp+=80;G.dip[c.o].op+=5;return 'Intercambio completado. +80 de investigación.'}},
   {l:'Rechazar',h:'Ellos no ganan nada',f:()=>'Rechazas la oferta.'}]},

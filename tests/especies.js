@@ -16,7 +16,7 @@ return function(assert){
  // Humanos: comercio con socios rinde el doble y +20 al primer contacto
  R('Humanos');assert.equal(RU(0),'dipl');
  // Kessari: experiencia doble y botín
- R('Kessari');const foe=G.planets.find(p=>p.owner===1);const cr0=f.cr,pop=foe.pop;conquerPlanet(foe,0,true);assert(f.cr>=cr0+Math.round(pop*4));
+ R('Kessari');const foe=G.planets.find(p=>p.owner===1);const cr0=f.cr,pop=foe.pop;conquerPlanet(foe,0,true);assert(f.cr>=cr0+Math.round(pop*2.5));
  // Jesuitas: planetas conquistados más estables
  R('Jesuitas');const foe2=G.planets.find(p=>p.owner===2);conquerPlanet(foe2,0,true);assert(foe2.mis>G.turn);foe2.tax=40;const s1=stab(foe2);foe2.mis=0;assert.equal(stab(foe2),s1-15);
  // Solanos: mercado

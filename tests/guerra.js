@@ -40,6 +40,16 @@ return function(assert){
  A.owner=0;A.occ={f:1,t:G.turn};d.state='paz';stepWar();assert(!A.occ);d.state='war';A.occ={f:1,t:G.turn-OCC_T};stepWar();assert(!A.occ);
  // guardado antiguo: una sola reclamación y guerra sin datos
  delete d.clms;d.war=undefined;d.myClaim=X.id;d.state='war';initMeta();assert.deepEqual(d.clms,[X.id]);assert(!('myClaim' in d)&&d.war);
+ // vasallaje: hay que haberlos vencido, y cada vasallo encarece el siguiente
+ {newGame(0,{seed:'REN',rivals:3});const V={base:'quo',ask:[],rep:'',vas:true},g=G.f[1],e=G.dip[1],fl=n=>{for(let i=0;i<n;i++)addShip(0,'cru',capitalOf(0))};G.turn=60;for(const j of [1,2,3]){G.dip[j].met=true;G.dip[j].truce=0}
+  Object.assign(e,{state:'war',since:20,war:{by:0,cb:'sub',t:20,k:0,l:0}});fl(2);G.f[1].wx=100;assert.equal(peaceWhy(1,V),'antes tienes que derrotarlos');const c0=peaceCost(1,V),k0=vasCoh();G.dip[2].vas=true;assert.equal(peaceCost(1,V),c0+10);assert(vasCoh()>k0);G.dip[2].vas=false;
+  // rendición: solo tras perder más de la mitad ante alguien mucho más fuerte
+  const l=G.planets.filter(p=>p.owner<0&&!isGas(p)).slice(0,6);for(const p of l){p.owner=1;p.pop=120}OWNV++;G.events=[];stepRend();assert.equal(rendTo(1),-1);fl(30);assert(!G.events.length);
+  for(const p of l.slice(0,5))conquerPlanet(p,0,true);assert.equal(rendTo(1),0);stepRend();stepRend();assert.equal(G.events.filter(x=>x.k==='rend').length,1,'un solo aviso');
+  const sv=JSON.stringify(G),R=EV.rend.o,cx={o:1,e:{k:'rend',o:1}};assert(R[0].ok(cx));R[0].f(cx);assert(isVas(1)&&l.slice(0,5).every(p=>p.owner===0&&!p.occ));
+  G=JSON.parse(sv);R[1].f(cx);assert(!G.f[1].alive&&!own(1).length&&!G.ships.some(s=>s.owner===1));assert(stab(P(l[5].id))<stab(P(l[5].id))+13&&P(l[5].id).tm);assert(!R[0].ok(cx),'no vale dos veces');for(let i=0;i<4;i++){endTurn();G.events=[]}
+  // entre IAs, el vencedor se queda con todo; a un vasallo tuyo no le pasa
+  G=JSON.parse(sv);G.events=[];Object.assign(e,{});G.f[1].hit={o:2,t:G.turn};getAid(1,2).state='war';for(let i=0;i<40;i++)addShip(2,'cru',capitalOf(2));G.dip[1].vas=true;stepRend();assert(G.f[1].alive);G.dip[1].vas=false;const n2=own(2).length,n1=own(1).length;stepRend();assert(!G.f[1].alive);assert.equal(own(2).length,n2+n1)}
  // partidas largas sin errores
  for(const s of ['A','B']){newGame(0,{seed:s,rivals:4});for(let i=0;i<120&&!G.over;i++){endTurn();G.events=[]}for(const x of G.f)assert(!(x.wx<0||x.wx>100)&&!Number.isNaN(x.wx||0))}
 }`);

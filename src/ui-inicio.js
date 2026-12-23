@@ -122,6 +122,8 @@ const HELP=[
  ['find','Explorar','Los sistemas lejanos empiezan sin explorar. Envía exploradores, o ponlos en automático, para descubrir planetas, rasgos y anomalías. Pulsa una estrella para abrir su mapa y Esc para volver a la galaxia.'],
  ['pl','Colonizar','Un colonizador con colonos funda una colonia donde el clima lo permita. Cada mundo tiene su tipo, sus rasgos y su especialización. Más adelante puedes terraformarlo o convertirlo en un mundo especial.'],
  ['cr','Economía','Los impuestos, las fábricas y el comercio dan créditos; las minas, mineral y cristal. Las naves que superan tu capacidad naval cuestan mantenimiento cada turno. Si no puedes pagarlo, la flota se deteriora.'],
+ ['mkt','Compañías','Empresas independientes abren filiales en los sistemas de todos. Compra sus acciones en Mercado para cobrar dividendos. Con 51 de las 100 mandas en ella, y puedes cortar el suministro a un rival.'],
+ ['mkt','Préstamos','Los rivales también se mueven por dinero. En Mercado › Préstamos prestas y pides. Si alguien no te paga, te quedas con sus acciones o sus minas. También puedes nacionalizar una filial, pero otras se marcharán.'],
  ['sci','Ciencia','Las tres ramas investigan a la vez. Al terminar una tecnología eliges la siguiente entre varias cartas. Algunas son peligrosas y restan estabilidad.'],
  ['doc','Gobierno','La cohesión sirve para adoptar doctrinas, activar edictos y elegir una senda de ascensión. Tu identidad política decide qué te piden las facciones, y cada especie de tus mundos tiene sus propios derechos.'],
  ['turn','Situaciones','Lo que puede salir mal tiene una barra en el Diario: una rebelión, la falta de dinero o una gran amenaza. Allí ves cuánto avanza cada turno, por qué, y qué puedes hacer para frenarla.'],
@@ -129,7 +131,7 @@ const HELP=[
  ['ship','Guerra','Para conquistar un mundo poblado, destruye sus defensas, echa a sus naves y desembarca transportes de tropas contra su guarnición. La postura de cada flota decide si ataca, defiende, se retira o asedia.'],
  ['flt','Flotas','Crea tus modelos en el Diseñador y agrupa las naves en el gestor de flotas, que repone las bajas. Cada arma es buena contra una defensa y mala contra otra. Las batallas se pueden ver en 3D.'],
  ['warn','Amenazas','Hay piratas y leviatanes desde el principio. A media partida despierta una amenaza distinta en cada galaxia, y más tarde puede llegar la Crisis Galáctica. No tienes por qué vencerlas en solitario.'],
- ['star','Victoria','Ganas por conquista si eliminas o conviertes en vasallos a todos los rivales, o por puntos si tienes la mejor puntuación en el último turno. La barra superior muestra tu puesto.'],
+ ['star','Victoria','Ganas por conquista si eliminas o conviertes en vasallos a todos los rivales, o por puntos si tienes la mejor puntuación en el último turno. Si reúnes más de la mitad del poder de la galaxia, los demás se unirán contra ti.'],
  ['play','Avisos y turnos','Abajo a la derecha aparece lo que necesita tu atención. El botón Auto pasa los turnos solo y se detiene cuando ocurre algo importante.']];
 function openHelp(){helpKeys();$('#helpg').innerHTML=HELP.map(([i,t,d])=>`<section><h3>${ico(i)}<span>${t}</span></h3><p>${d}</p></section>`).join('');$('#helpi').textContent=G?G.f.length>2?`${G.f.length-1} imperios rivales compiten contigo por ${G.planets.length} planetas.`:`Un imperio rival compite contigo por ${G.planets.length} planetas.`:'Varios imperios rivales compiten contigo por los planetas de la galaxia.';$('#help').hidden=false}
 $('#tcont').onclick=()=>{$('#titlec').hidden=true;render();if(G.over)showEnd();else showEvent()};
@@ -385,7 +387,7 @@ function showEvent(){const box=$('#evc');let e=G.events[0];
  const wasOpen=evActive;evActive=true;evFold=false;$('#evdock').hidden=true;
  if(!e.k){$('#evart').innerHTML=ANOMART;$('#evt').textContent=e.t;$('#evd').textContent=e.d;$('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="old">Continuar</button>`;$('#evo .res').textContent=e.r;syncEvBar(e.t,e.p!=null?P(e.p):null,false);box.hidden=false;return}
  const E=EV[e.k],c=evCtx(e),eak=(typeof SUC!=='undefined'&&SUC[e.k]?.img)||EVART[e.k],title=typeof E.t==='function'?E.t(c):E.t;
- $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:E.prec?preArt():E.mid?sitArt(E.mid):eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
+ $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:E.corp?coArt():E.prec?preArt():E.mid?sitArt(E.mid):eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
  $('#evt').textContent=title;$('#evd').textContent=typeof E.d==='function'?E.d(c):E.d;
  syncEvBar(title,c.p,E.art==='dip');
  $('#evo').innerHTML=E.o.map((o,i)=>{const ok=!o.ok||o.ok(c),l=typeof o.l==='function'?o.l(c):o.l,h=typeof o.h==='function'?o.h(c):o.h;return `<button class="opt" data-ev="${i}" ${ok?'':'disabled'}><b>${l}</b>${h?`<small>${h}</small>`:''}</button>`}).join('');
@@ -458,7 +460,7 @@ wrapEl.addEventListener('change',e=>{const ds=e.target.dataset.dslot;if(ds&&DSG)
  if(e.target.dataset.leaderassign!=null){if(assignCivil(0,+e.target.dataset.leaderassign,e.target.value)){save();render()}return}
  if(e.target.dataset.gspec!=null){const pl=P(+e.target.dataset.gspec);if(pl&&pl.owner===0){pl.spec=e.target.value||null;playSfx('click');save();render()}return}
  if(e.target.dataset.mka){const [mk,mf]=e.target.dataset.mka.split(':'),ma=ensureMktAuto(G.f[0]);if(ma[mk]){ma[mk][mf]=+e.target.value;ma[mk].st='';playSfx('click');save();render()}return}
- if(e.target.dataset.a==='tax'){save();render()}else if(e.target.dataset.a==='mktp'){mktPid=+e.target.value;render()}});
+ if(e.target.dataset.a==='tax'){save();render()}else if(e.target.dataset.a==='mktp'){mktPid=+e.target.value;render()}else if(e.target.dataset.a==='codoor')act({a:'codoor'})});
 // tecla normalizada: la reasignación usa e.key en minúsculas
 const normK=e=>e.key===' '||e.key==='Spacebar'?' ':e.key.toLowerCase();
 document.addEventListener('keydown',e=>{
@@ -564,8 +566,8 @@ try{if(sessionStorage.getItem('imperios-vacio-reabrir')!=null){sessionStorage.re
  const top=(arr,fn,f2,n=6)=>arr.map(p=>({p,v:fn(p)})).sort((a,b)=>b.v-a.v).slice(0,n).filter(x=>x.v>0).map(x=>row(x.p.name,f2(x.v))).join('');
  function ttTop(k){const f=G.f[0],mp=myP();
   if(k==='cr'){const pl=mp.reduce((a,p)=>a+income(p),0),tr=tradeNet(0).tot,mka=estMktAuto(0),gCnt=mp.filter(p=>p.gov).length;let st=0,sh=0,n=0;for(const x of G.ships){if(x.owner!==0)continue;if(isSta(x))st+=upkOf(x);else{sh+=upkOf(x);n++}}
-   const cap=navCap(0),over=n>cap?sh*(n-cap)/n:0,net=pl+tr-st-over+mka+branchIncome(0)-civilUpkeep(0);
-   return `<h4>Créditos por turno</h4>${row('Impuestos y fábricas ('+mp.length+' planetas)',sg(pl))}${row('Comercio',sg(tr))}${row(tr('Sucursales comerciales'),sg(branchIncome(0)))}${row(tr('Mantenimiento civil'),sg(-civilUpkeep(0)))}${mka?row('Comercio mensual auto.',sg(mka),mka>0?'good':'warn'):''}${row('Estaciones orbitales',sg(-st))}${row(`Flota sobre la capacidad (${n}/${cap})`,sg(-over),over>0?'bad':'')}<div class="ttr tot"><span>Neto</span><b class="${net<0?'bad':'good'}">${sg(net)}</b></div>${gCnt?row(`Reserva protegida (${gCnt} gob.)`,fmt(f.govRes??300)+' cr'):''}<h5>Mayores ingresos</h5>${top(mp,income,v=>sg(v))}<p class="ttn">Clic para abrir Imperio y sectores.</p>`}
+   const cap=navCap(0),over=n>cap?sh*(n-cap)/n:0,net=pl+tr-st-over+mka+branchIncome(0)+corpCr(0)+debCr(0)-civilUpkeep(0);
+   return `<h4>Créditos por turno</h4>${row('Impuestos y fábricas ('+mp.length+' planetas)',sg(pl))}${row('Comercio',sg(tr))}${row(tr('Sucursales comerciales'),sg(branchIncome(0)))}${corpAll().length?row(tr('Compañías'),sg(corpCr(0))):''}${debCr(0)?row(tr('Préstamos'),sg(debCr(0)),debCr(0)<0?'bad':'good'):''}${row(tr('Mantenimiento civil'),sg(-civilUpkeep(0)))}${mka?row('Comercio mensual auto.',sg(mka),mka>0?'good':'warn'):''}${row('Estaciones orbitales',sg(-st))}${row(`Flota sobre la capacidad (${n}/${cap})`,sg(-over),over>0?'bad':'')}<div class="ttr tot"><span>Neto</span><b class="${net<0?'bad':'good'}">${sg(net)}</b></div>${gCnt?row(`Reserva protegida (${gCnt} gob.)`,fmt(f.govRes??300)+' cr'):''}<h5>Mayores ingresos</h5>${top(mp,income,v=>sg(v))}<p class="ttn">Clic para abrir Imperio y sectores.</p>`}
   if(k==='sci'){const rates=scienceProduction(0),sp=empireSprawl(0);return `<h4>Investigación por turno</h4>${Object.keys(TECH).map(k=>row(TECH[k].n,sg(rates[k])+' · '+fmt(f.science.bank[k])+' '+tr('en reserva'))).join('')}${row(tr('Dispersión del Imperio'),fmt(sp.size))}${row(tr('Coste de investigación'),'+'+Math.round((sp.mult-1)*100)+' %')}<h5>Mayores laboratorios</h5>${top(mp,research,v=>sg(v))}`}
 
   if(k==='ore'){const ex=mp.reduce((a,p)=>a+oreProd(p),0);

@@ -20,6 +20,7 @@ tags: [raza]
 - 🟢 **Mineros natos**: Minería +40 %
 - 🟢 **Tripulaciones austeras**: Mantenimiento de naves −30 %
 - 🔴 **Confiados**: Defensas planetarias −25 %
+- 🔴 **Revoltosos**: Estabilidad −6
 
 **Mecánica única · Saqueadores:** Encuentran más anomalías, los pecios les rinden el doble y sus flotas saquean los planetas que asedian.
 

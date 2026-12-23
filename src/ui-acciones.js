@@ -197,6 +197,8 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'presend':if(preSend())playSfx('click');break;
   case 'prefire':if(preFire(+d.id))playSfx('alert');break;
   case 'sitaim':case 'sitmid':case 'sitreb':case 'sitloan':case 'sitcon':case 'sitgo':if(sitDo(d))playSfx('click');break;
+  case 'prgo':case 'prsize':case 'prask':case 'prlend':case 'prtake':case 'prpay':case 'prstop':if(loanDo(d))playSfx('click');break;
+  case 'cotab':case 'cosel':case 'cobuy':case 'cosell':case 'cofav':case 'cocut':case 'codoor':case 'cogo':case 'coask':case 'conatq':case 'conat':if(corpDo(d))playSfx(d.a==='cobuy'?'build':'click');break;
   case 'ptruce':if(G.f[0].cr>=120&&G.pirates){G.f[0].cr-=120;G.pirates.truce=G.turn+15;log('Pagas 120 créditos de peaje a los piratas: tregua de 15 turnos.','g')}break;
   default:return}
  if(!String(d.a).startsWith('dwar'))confirmWar=0;checkMissions();

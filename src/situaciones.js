@@ -136,7 +136,7 @@ function rbStep(){for(const p of G.planets){if(p.owner!==0){if(p.rb)p.rb=0;conti
   if(a<50&&b>=50){if(p.pop>20&&(p.revT||0)<=G.turn){p.revT=G.turn+10;G.events.push({k:'revuelta',p:p.id})}log(`${p.name} está a medio camino de la rebelión.`,'r',p.id)}
   if(b>=100){if(p===capitalOf(0)){p.riot=G.turn+8;p.rb=55;log(`La capital arde: disturbios en ${p.name} durante 8 turnos.`,'r',p.id)}else{p.rb=0;revolt(p)}}}}
 /* ---------- impago ---------- */
-const netCr=()=>G.planets.reduce((a,p)=>a+(p.owner===0?income(p):0),0)+tradeNet(0).tot-upkeep(0)+estMktAuto(0)+branchIncome(0)-civilUpkeep(0)-(G.f[0].loan?G.f[0].loan.n:0);
+const netCr=()=>G.planets.reduce((a,p)=>a+(p.owner===0?income(p):0),0)+tradeNet(0).tot-upkeep(0)+estMktAuto(0)+branchIncome(0)+(typeof corpCr==='function'?corpCr(0)+debCr(0):0)-civilUpkeep(0)-(G.f[0].loan?G.f[0].loan.n:0);
 // logic.js la llama al cobrar el mantenimiento: paid dice si había dinero; devuelve si la flota se deteriora
 function dbtPay(paid){const f=G.f[0],a=f.dbt||0;f.dbt=paid?Math.max(0,a-(netCr()>=0?15:5)):Math.min(100,a+16);return f.dbt>=40}
 function dbtStep(){const f=G.f[0];if(f.loan){f.cr=Math.max(0,f.cr-f.loan.n);if(--f.loan.t<=0){f.loan=null;log('Terminas de devolver el préstamo.','g')}}

@@ -221,7 +221,7 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 #mini{display:block;width:100%;aspect-ratio:1.4;border-radius:4px;border:1px solid rgba(36,76,94,.6);background:#04090f;cursor:pointer;touch-action:none}
 .lens{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:7px}.lens button{min-height:28px;padding:0 5px;font-size:11px;font-weight:600;white-space:nowrap}
 .lens button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:var(--pan3)}
-.tabs{display:flex;gap:4px;margin:0 0 12px}.tabs button{flex:1;min-height:32px;font-size:12.5px;padding:0 8px}
+.tabs{display:flex;gap:4px;margin:0 0 12px}h2+.tabs{margin-top:10px}.tabs button{flex:1;min-height:32px;font-size:12.5px;padding:0 8px}
 .tabs button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:var(--pan3)}
 .perk{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;background:rgba(255,255,255,.03);border:1px solid transparent;margin-top:5px}
 .perk.got{border-color:rgba(94,224,146,.45);background:rgba(94,224,146,.07)}
@@ -238,6 +238,17 @@ input[type=range]{width:100%;accent-color:var(--ac);height:28px;margin:0}
 .stl{display:flex;justify-content:space-between;gap:10px;margin:7px 0 5px;font-size:13px;color:var(--dim)}.stl b{color:var(--ink);font-variant-numeric:tabular-nums}.sitc .note{margin:8px 0}
 .stinf{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:12.5px}.stsub{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:12.5px;margin:0 0 10px}
 .sita{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.sita>button{display:grid;gap:1px;justify-items:start;text-align:left;min-height:44px;padding:5px 10px;font-size:13px;line-height:1.2}.sita small{color:var(--dim);font-size:11.5px;font-weight:400}.sitaim{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.sitaim p{width:100%;margin:2px 0!important}.sitaim button{min-height:30px;font-size:12.5px}
+.coart{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 22px;padding:24px 20px 18px;margin-bottom:14px;background:radial-gradient(ellipse at 50% 40%,rgba(79,216,239,.14),transparent 70%);border-bottom:1px solid var(--line)}.coart span{display:grid;justify-items:center;gap:6px;color:var(--c)}.coart b{font:600 13px Oxanium,sans-serif}
+.cokv{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}.colist{display:grid;gap:6px}.coemb .h{fill:color-mix(in srgb,var(--c) 14%,rgba(6,16,27,.9));stroke:var(--c);stroke-width:1.5}.coemb .g{fill:none;stroke:var(--c);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.corow{--c:var(--ac);display:grid;grid-template-columns:38px minmax(0,1fr) 84px 58px;gap:4px 12px;align-items:center;width:100%;height:auto;text-align:left;padding:9px 12px;border:1px solid var(--line);border-left:3px solid var(--c);background:rgba(8,20,32,.85);white-space:normal}.corow:hover{background:color-mix(in srgb,var(--c) 9%,rgba(8,20,32,.92))}.corow.on{border-color:var(--c);background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,rgba(8,20,32,.92)),rgba(8,20,32,.92) 70%)}
+.conm b{display:block;font:700 16px/1.2 Oxanium,sans-serif;color:var(--ink)}.conm small,.coown small{color:var(--dim);font-size:12px;font-weight:400}.copx{text-align:right;font-variant-numeric:tabular-nums}.copx b{display:block;font:700 16px/1.2 Oxanium,sans-serif;color:var(--ink)}.copx small{font-size:12px;font-weight:500}.cosp polyline{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke}.cosp.up polyline{stroke:#7be08f}.cosp.dn polyline{stroke:#ff8f7d}
+.coown{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.cobar{position:relative;display:flex;height:5px;background:rgba(130,165,200,.16)}.cobar i{display:block;height:100%}.cobar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.75}
+.cocard{border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-top:0;margin-top:-6px;padding:12px 13px;background:rgba(6,16,27,.92)}.cocard h4{margin:14px 0 6px;font:600 13px Oxanium,sans-serif;color:var(--dim)}.cocard .acts{flex-wrap:wrap}.cocard .note{margin:10px 0 0}.coleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 10px;font-size:12.5px;color:var(--dim)}.coleg b{color:var(--ink)}
+.cosi{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.1fr);gap:10px;align-items:center;font-size:12.5px;padding:4px 0;border-top:1px solid rgba(120,170,200,.1)}.cosi span:last-child{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}.cosi em{font-style:normal;color:var(--c)}
+.conat{border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:rgba(244,193,78,.05);padding:10px 12px;margin-top:10px}.conat p{margin:6px 0 8px}
+.dbow{border:1px solid var(--line);border-left:3px solid var(--line);background:rgba(8,20,32,.6);padding:10px 12px;margin-top:6px}.dbow.in{border-left-color:var(--ok)}.dbow.out{border-left-color:var(--warn)}.dbow>small{display:block;color:var(--dim);margin-top:5px;font-variant-numeric:tabular-nums}.dbow .meter{margin-top:7px}.dbow .acts{margin-top:8px}.dbow .note{margin:8px 0 0}.dbh{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}.dbh .dot,.dbow .dot{margin-right:7px}
+.dbb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.dbb button{height:auto;padding:7px 10px;text-align:left}.dbb span,.dbb small{display:block}.dbb small{color:var(--dim);margin-top:2px}.dbt{margin-top:18px}.dbt h3{margin:0 0 8px}
+.codoor{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:13px;cursor:pointer}.codoor small{display:block;color:var(--dim)}.codoor input{margin-top:3px}
 .alsit{display:grid;gap:4px;min-width:150px;text-align:left}.alsit i{font-style:normal;color:var(--dim)}.alsit .sbar{height:4px}
 .ofind{width:100%;min-height:28px;padding:0 8px;margin:2px 0 4px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim);background:rgba(5,12,18,.65);border-color:rgba(36,76,94,.6)}
 .ofind:hover{color:var(--ink)}
@@ -3737,7 +3748,241 @@ CRISIS activa: Nexo en {0}|CRISIS active: Nexus at {0}|CRISE ativa: Nexo em {0}|
 Inestabilidad en {0}|Instability on {0}|Instabilidade em {0}|Instabilité sur {0}|Instabilität auf {0}
 Inestabilidad en {0} y {1} más|Instability on {0} and {1} more|Instabilidade em {0} e mais {1}|Instabilité sur {0} et {1} autres|Instabilität auf {0} und {1} weiteren
 Subasta de cristal exótico|Exotic crystal auction|Leilão de cristal exótico|Enchère de cristal exotique|Auktion exotischer Kristalle
-Reliquia en subasta|Relic up for auction|Relíquia em leilão|Relique aux enchères|Relikt in der Auktion`;
+Reliquia en subasta|Relic up for auction|Relíquia em leilão|Relique aux enchères|Relikt in der Auktion
+antes tienes que derrotarlos|you must defeat them first|primeiro tens de os derrotar|tu dois d’abord les vaincre|erst musst du sie besiegen
+Una liga contra ti|A league against you|Uma liga contra ti|Une ligue contre toi|Eine Liga gegen dich
+Liga de los libres|League of the free|Liga dos livres|Ligue des peuples libres|Liga der Freien
+Con más de la mitad del poder de la galaxia en tus manos, los imperios libres han olvidado sus disputas y se han unido en «{0}». Si atacas a uno, lucharás contra todos.|With more than half of the galaxy’s power in your hands, the free empires have forgotten their quarrels and united in “{0}”. If you attack one, you will fight them all.|Com mais de metade do poder da galáxia nas tuas mãos, os impérios livres esqueceram as suas disputas e uniram-se em «{0}». Se atacares um, lutarás contra todos.|Avec plus de la moitié de la puissance de la galaxie entre tes mains, les empires libres ont oublié leurs querelles et se sont unis dans « {0} ». Si tu en attaques un, tu les combattras tous.|Du hältst mehr als die Hälfte der Macht der Galaxie in Händen. Die freien Imperien haben ihre Streitigkeiten vergessen und sich in „{0}“ vereint. Greifst du eines an, kämpfst du gegen alle.
+Aceptar el desafío|Accept the challenge|Aceitar o desafio|Relever le défi|Die Herausforderung annehmen
++25 de cohesión · −10 de opinión con sus miembros|+25 cohesion · −10 opinion with its members|+25 de coesão · −10 de opinião com os seus membros|+25 de cohésion · −10 d’opinion auprès de ses membres|+25 Zusammenhalt · −10 Meinung bei ihren Mitgliedern
+Que vengan. Tu pueblo cierra filas.|Let them come. Your people close ranks.|Que venham. O teu povo cerra fileiras.|Qu’ils viennent. Ton peuple serre les rangs.|Sollen sie kommen. Dein Volk schließt die Reihen.
+Ofrecer garantías|Offer guarantees|Oferecer garantias|Offrir des garanties|Garantien anbieten
+Cuesta 40 de cohesión · tregua de 20 turnos y +12 de opinión con los miembros que estén en paz contigo|Costs 40 cohesion · 20-turn truce and +12 opinion with members at peace with you|Custa 40 de coesão · trégua de 20 turnos e +12 de opinião com os membros que estejam em paz contigo|Coûte 40 de cohésion · trêve de 20 tours et +12 d’opinion avec les membres en paix avec toi|Kostet 40 Zusammenhalt · 20 Runden Waffenruhe und +12 Meinung bei Mitgliedern, die mit dir in Frieden leben
+Aceptan tu palabra. De momento.|They take your word. For now.|Aceitam a tua palavra. Por enquanto.|Ils acceptent ta parole. Pour l’instant.|Sie vertrauen deinem Wort. Vorerst.
+Rendición de {0}|Surrender: {0}|Rendição: {0}|Reddition : {0}|Kapitulation: {0}
+{0}: «Hemos perdido casi todos nuestros mundos y ya no podemos defender los que quedan. Decidid qué será de nuestro pueblo.»|{0}: “We have lost almost all our worlds and can no longer defend those that remain. Decide what will become of our people.”|{0}: «Perdemos quase todos os nossos mundos e já não podemos defender os que restam. Decidi o que será do nosso povo.»|{0} : « Nous avons perdu presque tous nos mondes et ne pouvons plus défendre ceux qui restent. Décidez du sort de notre peuple. »|{0}: „Wir haben fast alle unsere Welten verloren und können die übrigen nicht mehr verteidigen. Entscheidet, was aus unserem Volk wird.“
+Convertirlos en vasallos|Make them vassals|Torná-los vassalos|En faire des vassaux|Zu Vasallen machen
+Conservas lo que ocupas|You keep what you occupy|Ficas com o que ocupas|Tu gardes ce que tu occupes|Du behältst, was du besetzt hast
+te pagarán el {0} % de sus ingresos y lucharán en tus guerras|they will pay you {0}% of their income and fight in your wars|pagar-te-ão {0} % dos seus rendimentos e lutarão nas tuas guerras|ils te verseront {0} % de leurs revenus et combattront dans tes guerres|sie zahlen dir {0} % ihrer Einnahmen und kämpfen in deinen Kriegen
+Su líder jura lealtad ante tus almirantes.|Their leader swears loyalty before your admirals.|O seu líder jura lealdade perante os teus almirantes.|Leur dirigeant jure fidélité devant tes amiraux.|Ihr Anführer schwört vor deinen Admiralen Treue.
+Anexionar sus mundos|Annex their worlds|Anexar os seus mundos|Annexer leurs mondes|Ihre Welten annektieren
+Planetas que ganas: {0}|Planets you gain: {0}|Planetas que ganhas: {0}|Planètes gagnées : {0}|Gewonnene Planeten: {0}
+−12 de estabilidad en ellos durante 15 turnos|−12 stability on them for 15 turns|−12 de estabilidade neles durante 15 turnos|−12 de stabilité sur celles-ci pendant 15 tours|−12 Stabilität auf ihnen für 15 Runden
+−12 de opinión con los demás imperios|−12 opinion with all other empires|−12 de opinião com os outros impérios|−12 d’opinion auprès des autres empires|−12 Meinung bei allen anderen Imperien
+Sus últimos mundos pasan a ser tuyos.|Their last worlds are now yours.|Os seus últimos mundos passam a ser teus.|Leurs derniers mondes sont désormais à toi.|Ihre letzten Welten gehören nun dir.
+Rechazar la rendición|Reject the surrender|Recusar a rendição|Refuser la reddition|Die Kapitulation ablehnen
+{0} se rinde y anexionas todos sus mundos.|Surrender: {0}. You annex all their worlds.|Rendição: {0}. Anexas todos os seus mundos.|Reddition : {0}. Tu annexes tous leurs mondes.|Kapitulation: {0}. Du annektierst alle ihre Welten.
+{0} se rinden y anexionas todos sus mundos.|Surrender: {0}. You annex all their worlds.|Rendição: {0}. Anexas todos os seus mundos.|Reddition : {0}. Tu annexes tous leurs mondes.|Kapitulation: {0}. Du annektierst alle ihre Welten.
+{0} se rinde ante {1}, que se queda con todos sus mundos.|Surrender: {0} yields to {1}, who takes all their worlds.|Rendição: {0} perante {1}, com todos os seus mundos.|Reddition : {0} face à {1}, avec tous leurs mondes.|Kapitulation: {0} vor {1}, mit allen Welten.
+{0} se rinden ante {1}, que se queda con todos sus mundos.|Surrender: {0} yield to {1}, who takes all their worlds.|Rendição: {0} perante {1}, com todos os seus mundos.|Reddition : {0} face à {1}, avec tous leurs mondes.|Kapitulation: {0} vor {1}, mit allen Welten.
+{0} se rinde ante {1}, que se quedan con todos sus mundos.|Surrender: {0} yields to {1}, who take all their worlds.|Rendição: {0} perante {1}, com todos os seus mundos.|Reddition : {0} face à {1}, avec tous leurs mondes.|Kapitulation: {0} vor {1}, mit allen Welten.
+{0} se rinden ante {1}.|Surrender: {0} yield to {1}.|Rendição: {0} perante {1}.|Reddition : {0} face à {1}.|Kapitulation: {0} vor {1}.
+{0} se rinde ante {1}.|Surrender: {0} yields to {1}.|Rendição: {0} perante {1}.|Reddition : {0} face à {1}.|Kapitulation: {0} vor {1}.
+Los imperios libres forman «{0}» para frenarte.|The free empires form “{0}” to stop you.|Os impérios livres formam «{0}» para te travar.|Les empires libres forment « {0} » pour t’arrêter.|Die freien Imperien gründen „{0}“, um dich aufzuhalten.
+Los imperios libres se unen contra ti en «{0}».|The free empires unite against you in “{0}”.|Os impérios livres unem-se contra ti em «{0}».|Les empires libres s’unissent contre toi dans « {0} ».|Die freien Imperien vereinen sich in „{0}“ gegen dich.
+Temen tu dominio de la galaxia|They fear your dominance of the galaxy|Temem o teu domínio da galáxia|Ils craignent ta domination de la galaxie|Sie fürchten deine Vorherrschaft in der Galaxie
+Te burlaste de su liga|You mocked their league|Troçaste da sua liga|Tu t’es moqué de leur ligue|Du hast ihre Liga verspottet
+Diste garantías a su liga|You gave their league guarantees|Deste garantias à sua liga|Tu as donné des garanties à leur ligue|Du hast ihrer Liga Garantien gegeben
+Te anexionaste un imperio entero|You annexed an entire empire|Anexaste um império inteiro|Tu as annexé un empire entier|Du hast ein ganzes Imperium annektiert
+Pasa a ser tu estado vasallo: te paga el {0} % de sus ingresos, lucha en tus guerras y no puede atacarte. Solo acepta si eres mucho más fuerte, y cada vasallo que ya tienes lo pone más difícil.|They become your vassal state: they pay you {0}% of their income, fight in your wars and cannot attack you. They only accept if you are much stronger, and each vassal you already have makes it harder.|Passa a ser teu estado vassalo: paga-te {0} % dos seus rendimentos, luta nas tuas guerras e não te pode atacar. Só aceita se fores muito mais forte, e cada vassalo que já tens torna-o mais difícil.|Il devient ton État vassal : il te verse {0} % de ses revenus, combat dans tes guerres et ne peut pas t’attaquer. Il n’accepte que si tu es bien plus fort, et chaque vassal que tu as déjà complique les choses.|Wird dein Vasallenstaat: zahlt dir {0} % seiner Einnahmen, kämpft in deinen Kriegen und kann dich nicht angreifen. Nimmt nur an, wenn du viel stärker bist, und jeder Vasall, den du schon hast, macht es schwerer.
+Ganas por conquista si eliminas o conviertes en vasallos a todos los rivales, o por puntos si tienes la mejor puntuación en el último turno. Si reúnes más de la mitad del poder de la galaxia, los demás se unirán contra ti.|You win by conquest if you eliminate or vassalise every rival, or on points if you have the best score on the last turn. If you gather more than half of the galaxy’s power, the others will unite against you.|Ganhas por conquista se eliminares ou tornares vassalos todos os rivais, ou por pontos se tiveres a melhor pontuação no último turno. Se reunires mais de metade do poder da galáxia, os outros unir-se-ão contra ti.|Tu gagnes par conquête si tu élimines ou vassalises tous tes rivaux, ou aux points si tu as le meilleur score au dernier tour. Si tu réunis plus de la moitié de la puissance de la galaxie, les autres s’uniront contre toi.|Du gewinnst durch Eroberung, wenn du alle Rivalen auslöschst oder zu Vasallen machst, oder nach Punkten mit der besten Wertung in der letzten Runde. Vereinst du mehr als die Hälfte der Macht der Galaxie, verbünden sich die anderen gegen dich.
+Compañías|Companies|Companhias|Compagnies|Konzerne
+Reparto de las acciones|Share ownership|Distribuição das ações|Répartition des actions|Verteilung der Aktien
+Minería|Mining|Mineração|Extraction minière|Bergbau
+Banca y comercio|Banking and trade|Banca e comércio|Banque et commerce|Banken und Handel
+Astilleros|Shipyards|Estaleiros|Chantiers navals|Werften
+1 filial en tu imperio|1 branch in your empire|1 filial no teu império|1 filiale dans ton empire|1 Filiale in deinem Imperium
+{0} filiales en tu imperio|{0} branches in your empire|{0} filiais no teu império|{0} filiales dans ton empire|{0} Filialen in deinem Imperium
+La controlas|You control it|Controla-la tu|Tu la contrôles|Du kontrollierst ihn
+Manda|Controlled by|Quem manda:|Dirigée par|Kontrolle:
+Tienes {0} de {1}|You hold {0} of {1}|Tens {0} de {1}|Tu en as {0} sur {1}|Du hast {0} von {1}
+Sin acciones tuyas|You hold no shares|Sem ações tuas|Aucune action à toi|Keine Aktien
+Funciona|Operating|A funcionar|En activité|In Betrieb
+Ruta cortada|Route cut|Rota cortada|Route coupée|Route unterbrochen
+Sin suministro|Supply cut|Sem fornecimento|Sans approvisionnement|Ohne Lieferung
+mineral|minerals|minério|minerai|Erz
+gas|gas|gás|gaz|Gas
+gas exótico|exotic gas|gás exótico|gaz exotique|exotisches Gas
+créditos|credits|créditos|crédits|Credits
+naves|ships|naves|vaisseaux|Schiffe
+cr|cr|cr|cr|Cr
+cr/t|cr/t|cr/t|cr/t|Cr/Rd
+Comprar {0}|Buy {0}|Comprar {0}|Acheter {0}|{0} kaufen
+Vender {0}|Sell {0}|Vender {0}|Vendre {0}|{0} verkaufen
+Vender todas|Sell all|Vender todas|Tout vendre|Alle verkaufen
+Tomar el control|Take control|Assumir o controlo|Prendre le contrôle|Kontrolle übernehmen
+A la venta|For sale|À venda|En vente|Zum Verkauf
+sede|headquarters|sede|siège|Hauptsitz
+cr de beneficio|cr profit|cr de lucro|cr de bénéfice|Cr Gewinn
+Beneficio|Profit|Lucro|Bénéfice|Gewinn
+Cobras|You earn|Recebes|Tu touches|Du erhältst
+Dirige|Led by|Dirigida por|Direction|Leitung
+Tus órdenes|Your orders|As tuas ordens|Tes ordres|Deine Befehle
+Abrir primero en mi imperio|Open first in my empire|Abrir primeiro no meu império|Ouvrir d’abord dans mon empire|Zuerst in meinem Imperium eröffnen
+Restablecer a|Restore supply to|Restabelecer a|Rétablir pour|Wieder beliefern:
+Cortar a|Cut off|Cortar a|Couper pour|Lieferstopp:
+Vuelve a servirle|Serves them again|Volta a servi-los|Les sert à nouveau|Beliefert sie wieder
+Pierde sus filiales y hasta un {0} % de lo que produce del sector. En paz, te cuesta 20 de su opinión.|They lose its branches and up to {0}% of what they produce in this sector. In peacetime it costs you 20 of their opinion.|Perde as suas filiais e até {0} % do que produz neste setor. Em paz, custa-te 20 da sua opinião.|Il perd ses filiales et jusqu’à {0} % de ce qu’il produit dans ce secteur. En temps de paix, cela te coûte 20 de son opinion.|Es verliert die Filialen und bis zu {0} % seiner Produktion in dieser Branche. Im Frieden kostet dich das 20 Meinungspunkte.
+Con {0} acciones mandas: sus filiales te dan un 50 % más, eliges dónde abre y puedes cortar el suministro a un rival. Como mucho puedes controlar {1} compañías.|With {0} shares you are in charge: its branches give you 50% more, you choose where it opens and you can cut off a rival’s supply. You can control at most {1} companies.|Com {0} ações mandas tu: as suas filiais dão-te mais 50 %, escolhes onde abre e podes cortar o fornecimento a um rival. Podes controlar no máximo {1} companhias.|Avec {0} actions, c’est toi qui diriges : ses filiales te rapportent 50 % de plus, tu choisis où elle s’implante et tu peux couper l’approvisionnement d’un rival. Tu peux contrôler {1} compagnies au maximum.|Mit {0} Aktien hast du das Sagen: Seine Filialen bringen dir 50 % mehr, du bestimmst, wo er eröffnet, und kannst einem Rivalen die Lieferung sperren. Du kannst höchstens {1} Konzerne kontrollieren.
+Ya controlas {0} compañías|You already control {0} companies|Já controlas {0} companhias|Tu contrôles déjà {0} compagnies|Du kontrollierst schon {0} Konzerne
+Filiales|Branches|Filiais|Filiales|Filialen
+La bolsa galáctica abre en unos turnos. Cuando lo haga, aquí verás las compañías y sus acciones.|The galactic exchange opens in a few turns. When it does, you will see the companies and their shares here.|A bolsa galáctica abre dentro de alguns turnos. Quando abrir, verás aqui as companhias e as suas ações.|La bourse galactique ouvre dans quelques tours. Tu verras alors ici les compagnies et leurs actions.|Die galaktische Börse öffnet in ein paar Runden. Dann siehst du hier die Konzerne und ihre Aktien.
+Tus acciones|Your shares|As tuas ações|Tes actions|Deine Aktien
+Dividendos|Dividends|Dividendos|Dividendes|Dividenden
+Filiales en tu imperio|Branches in your empire|Filiais no teu império|Filiales dans ton empire|Filialen in deinem Imperium
+Te han cortado el suministro|Your supply has been cut by|Cortaram-te o fornecimento|On t’a coupé l’approvisionnement|Lieferstopp gegen dich
+Dejar que abran filiales en mis sistemas|Let them open branches in my systems|Deixar que abram filiais nos meus sistemas|Les laisser ouvrir des filiales dans mes systèmes|Filialen in meinen Systemen erlauben
+Te dan recursos, pero quien las controle podrá cortártelos.|They give you resources, but whoever controls them can cut you off.|Dão-te recursos, mas quem as controlar poderá cortar-tos.|Elles te donnent des ressources, mais qui les contrôle peut te les couper.|Sie bringen dir Ressourcen, aber wer sie kontrolliert, kann sie dir sperren.
+Rutas de las compañías entre sus filiales y su sede.|Company routes between their branches and headquarters.|Rotas das companhias entre as filiais e a sede.|Routes des compagnies entre leurs filiales et leur siège.|Routen der Konzerne zwischen Filialen und Hauptsitz.
+No quedan tantas a la venta|Not that many for sale|Não há tantas à venda|Il n’y en a plus autant en vente|So viele sind nicht mehr zu haben
+Faltan créditos|Not enough credits|Faltam créditos|Crédits insuffisants|Zu wenig Credits
+Necesitas {0} acciones|You need {0} shares|Precisas de {0} ações|Il te faut {0} actions|Du brauchst {0} Aktien
+No tiene filiales suyas|It has no branches there|Não tem filiais lá|Elle n’a aucune filiale chez lui|Hat dort keine Filialen
+Controlas {0}: ya puedes darle órdenes.|You control {0}: you can now give it orders.|Controlas {0}: já lhe podes dar ordens.|Tu contrôles {0} : tu peux maintenant lui donner des ordres.|Du kontrollierst {0} und kannst jetzt Befehle geben.
+Te haces con el control de {0}.|You take control of {0}.|Assumes o controlo de {0}.|Tu prends le contrôle de {0}.|Du übernimmst die Kontrolle über {0}.
+Pierdes el control de {0}.|You lose control of {0}.|Perdes o controlo de {0}.|Tu perds le contrôle de {0}.|Du verlierst die Kontrolle über {0}.
+{0} controla ahora {1}, que tiene filiales en tus sistemas.|{0} now controls {1}, which has branches in your systems.|{0} controla agora {1}, que tem filiais nos teus sistemas.|{0} contrôle désormais {1}, qui a des filiales dans tes systèmes.|{0} kontrolliert jetzt {1}, der Filialen in deinen Systemen hat.
+{0} controlan ahora {1}, que tiene filiales en tus sistemas.|{0} now control {1}, which has branches in your systems.|{0} controlam agora {1}, que tem filiais nos teus sistemas.|{0} contrôlent désormais {1}, qui a des filiales dans tes systèmes.|{0} kontrollieren jetzt {1}, der Filialen in deinen Systemen hat.
+{0} abre una filial en {1}.|{0} opens a branch in {1}.|{0} abre uma filial em {1}.|{0} ouvre une filiale à {1}.|{0} eröffnet eine Filiale in {1}.
+{0} vuelve a servir a {1}.|{0} supplies {1} again.|{0} volta a servir {1}.|{0} approvisionne à nouveau {1}.|{0} beliefert {1} wieder.
+{0} corta el suministro a {1}.|{0} cuts off supply to {1}.|{0} corta o fornecimento a {1}.|{0} coupe l’approvisionnement de {1}.|{0} stoppt die Lieferungen an {1}.
+{0} ordena a {1} que te corte el suministro de {2}.|{0} orders {1} to cut off your supply of {2}.|{0} ordena a {1} que te corte o fornecimento de {2}.|{0} ordonne à {1} de te couper l’approvisionnement en {2}.|{0} befiehlt {1}, dir die Lieferung zu sperren: {2}.
+{0} ordenan a {1} que te corte el suministro de {2}.|{0} order {1} to cut off your supply of {2}.|{0} ordenam a {1} que te corte o fornecimento de {2}.|{0} ordonnent à {1} de te couper l’approvisionnement en {2}.|{0} befehlen {1}, dir die Lieferung zu sperren: {2}.
+{0} vuelve a servir a tus sistemas.|{0} supplies your systems again.|{0} volta a servir os teus sistemas.|{0} approvisionne à nouveau tes systèmes.|{0} beliefert deine Systeme wieder.
+Heredas {0} acciones de {1}.|You inherit {0} shares of {1}.|Herdas {0} ações de {1}.|Tu hérites de {0} actions de {1}.|Du erbst {0} Aktien von {1}.
+{0} quiebra: tus {1} acciones ya no valen nada.|{0} goes bankrupt: your {1} shares are now worthless.|{0} vai à falência: as tuas {1} ações já não valem nada.|{0} fait faillite : tes {1} actions ne valent plus rien.|{0} ist bankrott: Deine {1} Aktien sind wertlos.
+Le cortaste los suministros|You cut off their supplies|Cortaste-lhes os fornecimentos|Tu as coupé leurs approvisionnements|Du hast ihre Lieferungen gestoppt
+Abre la bolsa galáctica|The galactic exchange opens|Abre a bolsa galáctica|La bourse galactique ouvre|Die galaktische Börse öffnet
+Nacen {0} compañías que no obedecen a ningún imperio. Abrirán filiales donde vean negocio, también en tus sistemas, y sus acciones están a la venta. Quien reúna {1} de las {2} acciones de una mandará en ella.|{0} companies are born that answer to no empire. They will open branches wherever they see business, your systems included, and their shares are for sale. Whoever gathers {1} of a company’s {2} shares will be in charge of it.|Nascem {0} companhias que não obedecem a nenhum império. Abrirão filiais onde virem negócio, também nos teus sistemas, e as suas ações estão à venda. Quem reunir {1} das {2} ações de uma mandará nela.|{0} compagnies naissent sans obéir à aucun empire. Elles ouvriront des filiales là où elles flairent une affaire, y compris dans tes systèmes, et leurs actions sont en vente. Qui réunit {1} des {2} actions d’une compagnie la dirige.|{0} Konzerne entstehen, die keinem Imperium gehorchen. Sie eröffnen Filialen, wo sie Geschäfte wittern, auch in deinen Systemen, und ihre Aktien stehen zum Verkauf. Wer {1} der {2} Aktien eines Konzerns besitzt, hat dort das Sagen.
+Ver las compañías|See the companies|Ver as companhias|Voir les compagnies|Konzerne ansehen
+Mercado › Compañías|Market › Companies|Mercado › Companhias|Marché › Compagnies|Markt › Konzerne
+Los primeros inversores ya están comprando.|The first investors are already buying.|Os primeiros investidores já estão a comprar.|Les premiers investisseurs achètent déjà.|Die ersten Anleger kaufen bereits.
+Ahora no|Not now|Agora não|Pas maintenant|Nicht jetzt
+Puedes verlas en Mercado cuando quieras|You can see them in Market at any time|Podes vê-las em Mercado quando quiseres|Tu peux les voir dans Marché quand tu veux|Du findest sie jederzeit unter Markt
+La bolsa seguirá abierta.|The exchange will stay open.|A bolsa continuará aberta.|La bourse restera ouverte.|Die Börse bleibt geöffnet.
+Empresas independientes abren filiales en los sistemas de todos. Compra sus acciones en Mercado para cobrar dividendos. Con 51 de las 100 mandas en ella, y puedes cortar el suministro a un rival.|Independent companies open branches in everyone’s systems. Buy their shares in Market to earn dividends. With 51 out of 100 you are in charge, and you can cut off a rival’s supply.|Empresas independentes abrem filiais nos sistemas de todos. Compra as suas ações em Mercado para receber dividendos. Com 51 das 100 mandas nela, e podes cortar o fornecimento a um rival.|Des entreprises indépendantes ouvrent des filiales dans les systèmes de tous. Achète leurs actions dans Marché pour toucher des dividendes. Avec 51 sur 100, tu la diriges et tu peux couper l’approvisionnement d’un rival.|Unabhängige Konzerne eröffnen Filialen in allen Imperien. Kaufe ihre Aktien im Markt, um Dividenden zu erhalten. Mit 51 von 100 hast du das Sagen und kannst einem Rivalen die Lieferung sperren.
+Préstamos|Loans|Empréstimos|Prêts|Kredite
+Imperios|Empires|Impérios|Empires|Imperien
+Prestas {0} créditos a {1}: te devolverá {2} por turno durante {3} turnos.|Loan of {0} credits to {1}: you get back {2} per turn for {3} turns.|Emprestas {0} créditos. Devedor: {1}. Recebes {2} por turno durante {3} turnos.|Prêt de {0} crédits. Débiteur : {1}. Tu récupères {2} par tour pendant {3} tours.|Du verleihst {0} Credits. Schuldner: {1}. Du bekommst {2} pro Runde, {3} Runden lang.
+Ya te debe dinero|They already owe you money|Já te deve dinheiro|Il te doit déjà de l’argent|Schuldet dir schon Geld
+Ya le debes dinero|You already owe them money|Já lhe deves dinheiro|Tu lui dois déjà de l’argent|Du schuldest ihnen schon Geld
+{0} termina de devolverte el préstamo.|Loan fully repaid by {0}.|Empréstimo pago na totalidade. Devedor: {0}.|Prêt entièrement remboursé par {0}.|Kredit vollständig zurückgezahlt. Schuldner: {0}.
+{0} terminan de devolverte el préstamo.|Loan fully repaid by {0}.|Empréstimo pago na totalidade. Devedor: {0}.|Prêt entièrement remboursé par {0}.|Kredit vollständig zurückgezahlt. Schuldner: {0}.
+No se fía de ti|They do not trust you|Não confia em ti|Il ne te fait pas confiance|Vertraut dir nicht
+No le sobra dinero|They have no money to spare|Não tem dinheiro de sobra|Il n’a pas d’argent à prêter|Hat kein Geld übrig
+Estáis en guerra|You are at war|Estão em guerra|Vous êtes en guerre|Ihr seid im Krieg
+Ya debes demasiado|You already owe too much|Já deves demasiado|Tu dois déjà trop|Du schuldest schon zu viel
+Ya debe demasiado|They already owe too much|Já deve demasiado|Il doit déjà trop|Schuldet schon zu viel
+No lo necesita|They do not need it|Não precisa|Il n’en a pas besoin|Braucht es nicht
+No quiere deberte nada|They refuse to owe you anything|Não quer dever-te nada|Il ne veut rien te devoir|Will dir nichts schulden
+{0} te presta {1} créditos: devolverás {2} por turno durante {3} turnos.|New loan from {0}: {1} credits. You repay {2} per turn for {3} turns.|Novo empréstimo de {1} créditos. Credor: {0}. Pagas {2} por turno durante {3} turnos.|Nouveau prêt de {1} crédits. Créancier : {0}. Tu rembourses {2} par tour pendant {3} tours.|Neuer Kredit über {1} Credits. Gläubiger: {0}. Du zahlst {2} pro Runde, {3} Runden lang.
+{0} te prestan {1} créditos: devolverás {2} por turno durante {3} turnos.|New loan from {0}: {1} credits. You repay {2} per turn for {3} turns.|Novo empréstimo de {1} créditos. Credor: {0}. Pagas {2} por turno durante {3} turnos.|Nouveau prêt de {1} crédits. Créancier : {0}. Tu rembourses {2} par tour pendant {3} tours.|Neuer Kredit über {1} Credits. Gläubiger: {0}. Du zahlst {2} pro Runde, {3} Runden lang.
+Saldas tu deuda con {0}.|You settle your debt with {0}.|Saldas a tua dívida. Credor: {0}.|Tu soldes ta dette. Créancier : {0}.|Du begleichst deine Schulden. Gläubiger: {0}.
+Terminas de devolver el préstamo de {0}.|You finish repaying the loan from {0}.|Acabas de pagar o empréstimo. Credor: {0}.|Tu finis de rembourser le prêt. Créancier : {0}.|Du hast den Kredit abbezahlt. Gläubiger: {0}.
+Nadie se fía de ti: {0} t|No one trusts you: {0} t|Ninguém confia em ti: {0} t|Personne ne te fait confiance : {0} t|Niemand vertraut dir: {0} R
+No puedes pagar la cuota de {0}. Si fallas {1} seguidas, irá a por tus acciones.|You cannot pay the instalment to {0}. Miss {1} in a row and they will come for your shares.|Não consegues pagar a prestação. Credor: {0}. Se falhares {1} seguidas, irá atrás das tuas ações.|Tu ne peux pas payer l’échéance. Créancier : {0}. Après {1} échecs de suite, il saisira tes actions.|Du kannst die Rate nicht zahlen. Gläubiger: {0}. Nach {1} verpassten Raten in Folge pfändet er deine Aktien.
+{0} se queda {1} acciones tuyas por la deuda.|Your debt costs you {1} shares. Creditor: {0}.|A dívida custa-te {1} ações. Credor: {0}.|Ta dette te coûte {1} actions. Créancier : {0}.|Deine Schulden kosten dich {1} Aktien. Gläubiger: {0}.
+{0} se quedan {1} acciones tuyas por la deuda.|Your debt costs you {1} shares. Creditor: {0}.|A dívida custa-te {1} ações. Credor: {0}.|Ta dette te coûte {1} actions. Créancier : {0}.|Deine Schulden kosten dich {1} Aktien. Gläubiger: {0}.
+{0} se lleva el {1} % de tu mineral y tu cristal durante {2} turnos por la deuda.|Your debt costs you {1}% of your minerals and crystal for {2} turns. Creditor: {0}.|A dívida custa-te {1} % do teu minério e cristal durante {2} turnos. Credor: {0}.|Ta dette te coûte {1} % de ton minerai et de ton cristal pendant {2} tours. Créancier : {0}.|Deine Schulden kosten dich {2} Runden lang {1} % deiner Mineralien und Kristalle. Gläubiger: {0}.
+{0} se llevan el {1} % de tu mineral y tu cristal durante {2} turnos por la deuda.|Your debt costs you {1}% of your minerals and crystal for {2} turns. Creditor: {0}.|A dívida custa-te {1} % do teu minério e cristal durante {2} turnos. Credor: {0}.|Ta dette te coûte {1} % de ton minerai et de ton cristal pendant {2} tours. Créancier : {0}.|Deine Schulden kosten dich {2} Runden lang {1} % deiner Mineralien und Kristalle. Gläubiger: {0}.
+La guerra anula tu deuda con {0}.|The war cancels your debt to {0}.|A guerra anula a tua dívida. Credor: {0}.|La guerre annule ta dette. Créancier : {0}.|Der Krieg tilgt deine Schulden. Gläubiger: {0}.
+{0} deja de pagarte: te debe {1} créditos.|Payments from {0} have stopped. Still owed: {1} credits.|Deixaste de receber pagamentos. Devedor: {0}. Faltam {1} créditos.|Les paiements ont cessé. Débiteur : {0}. Reste dû : {1} crédits.|Die Zahlungen bleiben aus. Schuldner: {0}. Offen: {1} Credits.
+{0} dejan de pagarte: te deben {1} créditos.|Payments from {0} have stopped. Still owed: {1} credits.|Deixaste de receber pagamentos. Devedor: {0}. Faltam {1} créditos.|Les paiements ont cessé. Débiteur : {0}. Reste dû : {1} crédits.|Die Zahlungen bleiben aus. Schuldner: {0}. Offen: {1} Credits.
+Un vecino en apuros|A neighbour in trouble|Um vizinho em apuros|Un voisin en difficulté|Ein Nachbar in Not
+{0}: «Nuestras arcas están vacías. Prestadnos {1} créditos y os devolveremos {2} por turno durante {3} turnos.»|{0}: “Our coffers are empty. Lend us {1} credits and we will repay {2} per turn for {3} turns.”|{0}: «Os nossos cofres estão vazios. Emprestai-nos {1} créditos e devolveremos {2} por turno durante {3} turnos.»|{0} : « Nos caisses sont vides. Prêtez-nous {1} crédits et nous vous rendrons {2} par tour pendant {3} tours. »|{0}: „Unsere Kassen sind leer. Leiht uns {1} Credits, und wir zahlen {3} Runden lang {2} pro Runde zurück.“
+Prestarles el dinero|Lend them the money|Emprestar-lhes o dinheiro|Leur prêter l’argent|Ihnen das Geld leihen
+Ganas {0} si paga|You gain {0} if they pay|Ganhas {0} se pagar|Tu gagnes {0} s’il paie|Du gewinnst {0}, wenn sie zahlen
+si no, podrás cobrarte la deuda de otra forma|if not, you can collect the debt another way|se não, poderás cobrar a dívida de outra forma|sinon, tu pourras recouvrer la dette autrement|sonst kannst du die Schuld anders eintreiben
+Regalarles la mitad|Give them half as a gift|Oferecer-lhes metade|Leur offrir la moitié|Ihnen die Hälfte schenken
+El dinero sale esa misma noche.|The money leaves that same night.|O dinheiro sai nessa mesma noite.|L’argent part le soir même.|Das Geld geht noch in derselben Nacht raus.
+No lo olvidarán.|They will not forget it.|Não o esquecerão.|Ils ne l’oublieront pas.|Das werden sie nicht vergessen.
+Buscarán el dinero en otra parte.|They will look for the money elsewhere.|Vão procurar o dinheiro noutro lado.|Ils chercheront l’argent ailleurs.|Sie suchen das Geld woanders.
+Una oferta por tus acciones|An offer for your shares|Uma oferta pelas tuas ações|Une offre pour tes actions|Ein Angebot für deine Aktien
+{0}: «Queremos {1} de tus acciones de {2} y pagamos {3} créditos, bastante más de lo que valen.»|{0}: “We want {1} of your shares in {2} and will pay {3} credits, well above their value.”|{0}: «Queremos {1} das tuas ações de {2} e pagamos {3} créditos, bem mais do que valem.»|{0} : « Nous voulons {1} de tes actions de {2} et payons {3} crédits, bien plus que leur valeur. »|{0}: „Wir wollen {1} deiner Aktien von {2} und zahlen {3} Credits, deutlich mehr, als sie wert sind.“
+pasarán a controlarla|they will take control of it|passarão a controlá-la|ils en prendront le contrôle|sie übernehmen damit die Kontrolle
+Conservas tus acciones|You keep your shares|Conservas as tuas ações|Tu gardes tes actions|Du behältst deine Aktien
+Trato cerrado.|Deal done.|Negócio fechado.|Marché conclu.|Abgemacht.
+Se van sin decir nada más.|They leave without another word.|Vão-se embora sem dizer mais nada.|Ils partent sans un mot de plus.|Sie gehen ohne ein weiteres Wort.
+No van a pagarte|They are not going to pay you|Não te vão pagar|Ils ne vont pas te payer|Sie werden dich nicht bezahlen
+{0}: «No tenemos con qué pagaros.» Te debe {1} créditos. Decide cómo te los cobras.|{0}: “We have nothing to pay you with.” You are owed {1} credits. Decide how to collect them.|{0}: «Não temos com que vos pagar.» Faltam {1} créditos. Decide como os cobras.|{0} : « Nous n’avons pas de quoi vous payer. » Reste dû : {1} crédits. Décide comment les récupérer.|{0}: „Wir können euch nicht bezahlen.“ Offen sind {1} Credits. Entscheide, wie du sie eintreibst.
+{0}: «No tenemos con qué pagaros.» Te deben {1} créditos. Decide cómo te los cobras.|{0}: “We have nothing to pay you with.” You are owed {1} credits. Decide how to collect them.|{0}: «Não temos com que vos pagar.» Faltam {1} créditos. Decide como os cobras.|{0} : « Nous n’avons pas de quoi vous payer. » Reste dû : {1} crédits. Décide comment les récupérer.|{0}: „Wir können euch nicht bezahlen.“ Offen sind {1} Credits. Entscheide, wie du sie eintreibst.
+La guerra ha roto el trato: {0} da por perdidos los {1} créditos que te debía.|The war has broken the deal: {0} will not pay the {1} credits still owed to you.|A guerra quebrou o acordo: {0} não pagará os {1} créditos em dívida.|La guerre a rompu l’accord : {0} ne paiera pas les {1} crédits encore dus.|Der Krieg hat die Abmachung gebrochen. Verlorene Forderung: {1} Credits. Schuldner: {0}.
+La guerra ha roto el trato: {0} dan por perdidos los {1} créditos que te debían.|The war has broken the deal: {0} will not pay the {1} credits still owed to you.|A guerra quebrou o acordo: {0} não pagarão os {1} créditos em dívida.|La guerre a rompu l’accord : {0} ne paieront pas les {1} crédits encore dus.|Der Krieg hat die Abmachung gebrochen. Verlorene Forderung: {1} Credits. Schuldner: {0}.
+Quedarte con sus acciones|Take their shares|Ficar com as suas ações|Prendre leurs actions|Ihre Aktien übernehmen
+Valen {0} créditos en total|Worth {0} credits in total|Valem {0} créditos no total|Elles valent {0} crédits au total|Insgesamt {0} Credits wert
+No tiene acciones|They own no shares|Não tem ações|Il n’a pas d’actions|Besitzt keine Aktien
+Exigir una concesión minera|Demand a mining concession|Exigir uma concessão mineira|Exiger une concession minière|Eine Bergbaukonzession fordern
+Te llevas el {0} % de su mineral y su cristal durante {1} turnos|You take {0}% of their minerals and crystal for {1} turns|Ficas com {0} % do seu minério e cristal durante {1} turnos|Tu prends {0} % de leur minerai et de leur cristal pendant {1} tours|Du nimmst {1} Runden lang {0} % ihrer Mineralien und Kristalle
+Cuesta {0} de cohesión|Costs {0} cohesion|Custa {0} de coesão|Coûte {0} de cohésion|Kostet {0} Zusammenhalt
+solo si deben mucho y son mucho más débiles que tú|only if they owe a lot and are much weaker than you|só se deverem muito e forem muito mais fracos do que tu|seulement s’ils doivent beaucoup et sont bien plus faibles que toi|nur bei hohen Schulden und wenn sie viel schwächer sind als du
+Olvidar la deuda|Forgive the debt|Perdoar a dívida|Effacer la dette|Schulden erlassen
+Recibes {0} acciones.|You receive {0} shares.|Recebes {0} ações.|Tu reçois {0} actions.|Du erhältst {0} Aktien.
+Tus ingenieros llegan a sus minas.|Your engineers arrive at their mines.|Os teus engenheiros chegam às suas minas.|Tes ingénieurs arrivent dans leurs mines.|Deine Ingenieure erreichen ihre Minen.
+{0} se convierte en tu vasallo por sus deudas.|Their debts make {0} your vassal.|As dívidas tornam {0} teu vassalo.|Ses dettes font de {0} ton vassal.|Schulden machen {0} zu deinem Vasallen.
+{0} se convierten en tu vasallo por sus deudas.|Their debts make {0} your vassal.|As dívidas tornam {0} teu vassalo.|Leurs dettes font de {0} ton vassal.|Schulden machen {0} zu deinem Vasallen.
+Firman. No les queda otra salida.|They sign. They have no other way out.|Assinam. Não lhes resta outra saída.|Ils signent. Ils n’ont pas d’autre issue.|Sie unterschreiben. Ihnen bleibt kein anderer Ausweg.
+Respiran aliviados.|They breathe a sigh of relief.|Respiram de alívio.|Ils respirent, soulagés.|Sie atmen erleichtert auf.
+Tu pueblo tiene un motivo más para luchar.|Your people have one more reason to fight.|O teu povo tem mais um motivo para lutar.|Ton peuple a une raison de plus de se battre.|Dein Volk hat einen Grund mehr zu kämpfen.
+Compras a {0} {1} acciones de {2} por {3} créditos.|You buy {1} shares in {2} for {3} credits. Seller: {0}.|Compras {1} ações de {2} por {3} créditos. Vendedor: {0}.|Tu achètes {1} actions de {2} pour {3} crédits. Vendeur : {0}.|Du kaufst {1} Aktien von {2} für {3} Credits. Verkäufer: {0}.
+No quiere perder el control|They do not want to lose control|Não quer perder o controlo|Il ne veut pas perdre le contrôle|Will die Kontrolle nicht verlieren
+Nacionalizas la filial de {0} en {1}. Otras {2} filiales se marchan.|You nationalise the {0} branch in {1}. Other branches leaving: {2}.|Nacionalizas a filial de {0} em {1}. Outras filiais que partem: {2}.|Tu nationalises la filiale de {0} à {1}. Autres filiales qui partent : {2}.|Du verstaatlichst die Filiale von {0} in {1}. Weitere abziehende Filialen: {2}.
+Nacionalizas la filial de {0} en {1}. Las demás compañías toman nota.|You nationalise the {0} branch in {1}. The other companies take note.|Nacionalizas a filial de {0} em {1}. As outras companhias tomam nota.|Tu nationalises la filiale de {0} à {1}. Les autres compagnies en prennent note.|Du verstaatlichst die Filiale von {0} in {1}. Die anderen Konzerne merken es sich.
+Nacionalizas la filial de {0} en {1}.|You nationalise the {0} branch in {1}.|Nacionalizas a filial de {0} em {1}.|Tu nationalises la filiale de {0} à {1}.|Du verstaatlichst die Filiale von {0} in {1}.
+Ya la controlas|You already control it|Já a controlas|Tu la contrôles déjà|Du kontrollierst ihn bereits
+{0} nacionaliza una filial de {1}, de la que tienes acciones.|A branch of {1}, in which you hold shares, has been nationalised by {0}.|Uma filial de {1}, da qual tens ações, foi nacionalizada. Responsável: {0}.|Une filiale de {1}, dont tu as des actions, a été nationalisée par {0}.|Eine Filiale von {1}, an dem du Aktien hältst, wurde verstaatlicht. Verantwortlich: {0}.
+{0} nacionalizan una filial de {1}, de la que tienes acciones.|A branch of {1}, in which you hold shares, has been nationalised by {0}.|Uma filial de {1}, da qual tens ações, foi nacionalizada. Responsável: {0}.|Une filiale de {1}, dont tu as des actions, a été nationalisée par {0}.|Eine Filiale von {1}, an dem du Aktien hältst, wurde verstaatlicht. Verantwortlich: {0}.
+Pierdes los {0} créditos que te debía un imperio que ya no existe.|You lose the {0} credits owed by an empire that no longer exists.|Perdes os {0} créditos que te devia um império que já não existe.|Tu perds les {0} crédits que te devait un empire qui n’existe plus.|Du verlierst die {0} Credits, die dir ein untergegangenes Imperium schuldete.
+Te debe|Owes you|Deve-te|Te doit|Schuldet dir
+Le debes|You owe|Deves-lhe|Tu lui dois|Du schuldest
+Te deben|You are owed|Devem-te|On te doit|Dir schuldet man
+Debes|You owe|Deves|Tu dois|Du schuldest
+Cada turno|Each turn|Cada turno|Chaque tour|Pro Runde
+Queda 1 turno|1 turn left|Falta 1 turno|Plus que 1 tour|Noch 1 Runde
+Quedan {0} turnos|{0} turns left|Faltam {0} turnos|Encore {0} tours|Noch {0} Runden
+{0} de {1} cuotas sin pagar|{0} of {1} instalments missed|{0} de {1} prestações por pagar|{0} échéances manquées sur {1}|{0} von {1} Raten verpasst
+Se quedará tus acciones o, si no bastan, parte de tu mineral. Perderás 30 de su opinión y nadie te prestará en {0} turnos.|They will take your shares or, if that is not enough, part of your minerals. You lose 30 of their opinion and no one will lend to you for {0} turns.|Ficará com as tuas ações ou, se não chegarem, com parte do teu minério. Perderás 30 da sua opinião e ninguém te emprestará durante {0} turnos.|Il prendra tes actions ou, si elles ne suffisent pas, une partie de ton minerai. Tu perdras 30 d’opinion et personne ne te prêtera pendant {0} tours.|Sie nehmen deine Aktien oder, falls das nicht reicht, einen Teil deiner Mineralien. Du verlierst 30 Ansehen bei ihnen, und {0} Runden lang leiht dir niemand etwas.
+Confirmar el impago|Confirm default|Confirmar o incumprimento|Confirmer le défaut|Zahlungsausfall bestätigen
+Saldar ahora|Settle now|Saldar agora|Solder maintenant|Jetzt begleichen
+Dejar de pagar|Stop paying|Deixar de pagar|Cesser de payer|Nicht mehr zahlen
+Prestarle|Lend|Emprestar|Prêter|Leihen:
+Pedirle|Borrow|Pedir|Emprunter|Borgen:
+Nadie te prestará dinero durante {0} turnos: dejaste una deuda sin pagar.|No one will lend you money for {0} turns: you left a debt unpaid.|Ninguém te emprestará dinheiro durante {0} turnos: deixaste uma dívida por pagar.|Personne ne te prêtera d’argent pendant {0} tours : tu as laissé une dette impayée.|{0} Runden lang leiht dir niemand Geld: Du hast eine Schuld nicht bezahlt.
+te entrega el {0} % de su mineral y su cristal durante {1} turnos.|gives you {0}% of their minerals and crystal for {1} turns.|entrega-te {0} % do seu minério e cristal durante {1} turnos.|te cède {0} % de son minerai et de son cristal pendant {1} tours.|gibt dir {1} Runden lang {0} % der eigenen Mineralien und Kristalle.
+se lleva el {0} % de tu mineral y tu cristal durante {1} turnos.|takes {0}% of your minerals and crystal for {1} turns.|fica com {0} % do teu minério e cristal durante {1} turnos.|prend {0} % de ton minerai et de ton cristal pendant {1} tours.|nimmt {1} Runden lang {0} % deiner Mineralien und Kristalle.
+Préstamo pequeño|Small loan|Empréstimo pequeno|Petit prêt|Kleiner Kredit
+Préstamo grande|Large loan|Empréstimo grande|Gros prêt|Großer Kredit
+Todavía no conoces a nadie a quien prestar o pedir dinero.|You have not met anyone to lend to or borrow from yet.|Ainda não conheces ninguém a quem emprestar ou pedir dinheiro.|Tu ne connais encore personne à qui prêter ou emprunter.|Du kennst noch niemanden, dem du Geld leihen oder von dem du es borgen könntest.
+Se devuelve un {0} % más de lo prestado. Si alguien no te paga, podrás quedarte con sus acciones, explotar sus minas o exigirle vasallaje. La guerra rompe el trato.|Loans are repaid with {0}% on top. If someone does not pay you, you can take their shares, exploit their mines or demand vassalage. War breaks the deal.|Devolve-se {0} % a mais do que foi emprestado. Se alguém não te pagar, poderás ficar com as suas ações, explorar as suas minas ou exigir vassalagem. A guerra quebra o acordo.|On rend {0} % de plus que la somme prêtée. Si quelqu’un ne te paie pas, tu pourras prendre ses actions, exploiter ses mines ou exiger la vassalité. La guerre rompt l’accord.|Zurückgezahlt werden {0} % mehr als geliehen. Zahlt jemand nicht, kannst du seine Aktien nehmen, seine Minen ausbeuten oder Vasallentum fordern. Krieg bricht die Abmachung.
+Comprar {0} a|Buy {0} from|Comprar {0} a|Acheter {0} à|{0} kaufen von
+Solo vende si se fía de ti, y más caro que en la bolsa.|They only sell if they trust you, and at a higher price than the exchange.|Só vende se confiar em ti, e mais caro do que na bolsa.|Il ne vend que s’il te fait confiance, et plus cher qu’en bourse.|Verkauft nur, wenn man dir vertraut, und teurer als an der Börse.
+Nacionalizar|Nationalise|Nacionalizar|Nationaliser|Verstaatlichen:
+Nacionalizada|Nationalised|Nacionalizada|Nationalisée|Verstaatlicht
+Te la quedas para siempre: rinde lo mismo y nadie podrá cortártela.|You keep it for good: it yields the same and no one can cut it off.|Ficas com ela para sempre: rende o mesmo e ninguém ta poderá cortar.|Tu la gardes pour toujours : elle rapporte autant et personne ne pourra te la couper.|Du behältst sie für immer: Sie bringt gleich viel ein, und niemand kann sie dir sperren.
+Ninguna otra filial se marchará.|No other branch will leave.|Nenhuma outra filial partirá.|Aucune autre filiale ne partira.|Keine weitere Filiale zieht ab.
+Se marchará otra filial de tu imperio.|One other branch will leave your empire.|Outra filial deixará o teu império.|Une autre filiale quittera ton empire.|Eine weitere Filiale verlässt dein Imperium.
+Se marcharán otras {0} filiales de tu imperio.|Another {0} branches will leave your empire.|Outras {0} filiais deixarão o teu império.|{0} autres filiales quitteront ton empire.|Weitere {0} Filialen verlassen dein Imperium.
+Durante {0} turnos no abrirá ninguna más y el mercado te cobrará un {1} % más.|For {0} turns no new ones will open and the market will charge you {1}% more.|Durante {0} turnos não abrirá mais nenhuma e o mercado cobrar-te-á mais {1} %.|Pendant {0} tours, aucune autre n’ouvrira et le marché te fera payer {1} % de plus.|{0} Runden lang öffnet keine neue, und der Markt verlangt {1} % mehr von dir.
+Las compañías desconfían de ti: {0} turnos sin filiales nuevas y con el mercado más caro.|The companies distrust you: {0} turns without new branches and with a pricier market.|As companhias desconfiam de ti: {0} turnos sem filiais novas e com o mercado mais caro.|Les compagnies se méfient de toi : {0} tours sans nouvelle filiale et avec un marché plus cher.|Die Konzerne misstrauen dir: {0} Runden ohne neue Filialen und mit teurerem Markt.
+Filiales nacionalizadas|Nationalised branches|Filiais nacionalizadas|Filiales nationalisées|Verstaatlichte Filialen
+Le prestaste dinero|You lent them money|Emprestaste-lhe dinheiro|Tu leur as prêté de l’argent|Du hast ihnen Geld geliehen
+Saldaste tu deuda|You settled your debt|Saldaste a tua dívida|Tu as soldé ta dette|Du hast deine Schulden beglichen
+No pagaste tu deuda|You did not pay your debt|Não pagaste a tua dívida|Tu n’as pas payé ta dette|Du hast deine Schulden nicht bezahlt
+Dejaste una deuda sin pagar|You left a debt unpaid|Deixaste uma dívida por pagar|Tu as laissé une dette impayée|Du hast eine Schuld offen gelassen
+Negocios que salieron bien|Business that went well|Negócios que correram bem|Des affaires qui ont bien tourné|Gute Geschäfte
+Devolviste tu préstamo|You repaid your loan|Pagaste o teu empréstimo|Tu as remboursé ton prêt|Du hast deinen Kredit zurückgezahlt
+Les ayudaste sin pedir nada|You helped them and asked for nothing|Ajudaste-os sem pedir nada|Tu les as aidés sans rien demander|Du hast ihnen geholfen, ohne etwas zu verlangen
+Les negaste un préstamo|You refused them a loan|Negaste-lhes um empréstimo|Tu leur as refusé un prêt|Du hast ihnen einen Kredit verweigert
+Les vendiste acciones|You sold them shares|Vendeste-lhes ações|Tu leur as vendu des actions|Du hast ihnen Aktien verkauft
+Te quedaste con sus acciones|You took their shares|Ficaste com as suas ações|Tu as pris leurs actions|Du hast ihre Aktien genommen
+Explotas sus minas por una deuda|You exploit their mines over a debt|Exploras as suas minas por uma dívida|Tu exploites leurs mines pour une dette|Du beutest ihre Minen wegen einer Schuld aus
+Les perdonaste una deuda|You forgave them a debt|Perdoaste-lhes uma dívida|Tu leur as effacé une dette|Du hast ihnen Schulden erlassen
+Nacionalizaste su negocio|You nationalised their business|Nacionalizaste o negócio deles|Tu as nationalisé leur affaire|Du hast ihr Geschäft verstaatlicht
+−{0} de opinión|−{0} opinion|−{0} de opinião|−{0} d’opinion|−{0} Ansehen
++{0} de opinión|+{0} opinion|+{0} de opinião|+{0} d’opinion|+{0} Ansehen
+{0} pasa a ser tu estado vasallo: te pagará el {1} % de sus ingresos y luchará en tus guerras.|New vassal: {0}. You receive {1}% of their income and they fight in your wars.|Novo vassalo: {0}. Recebes {1} % das suas receitas e lutará nas tuas guerras.|Nouveau vassal : {0}. Tu reçois {1} % de ses revenus et il combattra dans tes guerres.|Neuer Vasall: {0}. Du erhältst {1} % der Einnahmen und Hilfe in deinen Kriegen.
+{0} pasan a ser tu estado vasallo: te pagarán el {1} % de sus ingresos y lucharán en tus guerras.|New vassal: {0}. You receive {1}% of their income and they fight in your wars.|Novo vassalo: {0}. Recebes {1} % das suas receitas e lutará nas tuas guerras.|Nouveau vassal : {0}. Tu reçois {1} % de ses revenus et il combattra dans tes guerres.|Neuer Vasall: {0}. Du erhältst {1} % der Einnahmen und Hilfe in deinen Kriegen.
+Los rivales también se mueven por dinero. En Mercado › Préstamos prestas y pides. Si alguien no te paga, te quedas con sus acciones o sus minas. También puedes nacionalizar una filial, pero otras se marcharán.|Money moves your rivals too. In Market › Loans you lend and borrow. If someone does not pay, you take their shares or their mines. You can also nationalise a branch, but others will leave.|O dinheiro também move os rivais. Em Mercado › Empréstimos emprestas e pedes. Se alguém não te pagar, ficas com as suas ações ou minas. Também podes nacionalizar uma filial, mas outras partirão.|L’argent fait aussi bouger tes rivaux. Dans Marché › Prêts, tu prêtes et empruntes. Si quelqu’un ne paie pas, tu prends ses actions ou ses mines. Tu peux aussi nationaliser une filiale, mais d’autres partiront.|Auch deine Rivalen bewegt das Geld. Unter Markt › Kredite verleihst und borgst du. Zahlt jemand nicht, nimmst du seine Aktien oder Minen. Du kannst auch eine Filiale verstaatlichen, aber andere ziehen dann ab.
+{0} turnos|{0} turns|{0} turnos|{0} tours|{0} Runden`;
 const TRD={},TRP={};
 for(const l of Object.keys(LANGS))if(l!=='es'){TRD[l]=new Map();TRP[l]=[]}
 TRT.split('\n').forEach(line=>{const c=line.split('|');if(c.length<5)return;['en','pt','fr','de'].forEach((l,i)=>{const es=c[0],t=c[i+1];
@@ -3763,6 +4008,24 @@ function startI18n(){document.documentElement.lang=LANG;if(LANG==='es')return;tr
 
 /* ---------- notas de parche: la más reciente primero. Añade una entrada nueva cada vez que se publique una versión ---------- */
 const PATCHES=[
+ {"v":"9.8.0","d":"2026-12-24","t":{"es":"Deudas y nacionalizaciones","en":"Debts and nationalisations","pt":"Dívidas e nacionalizações","fr":"Dettes et nationalisations","de":"Schulden und Verstaatlichungen"},"i":[
+  {"es":"En Mercado › Préstamos puedes prestar dinero a otros imperios y pedírselo a quien se fíe de ti. Se devuelve por cuotas durante 20 turnos, con un 30 % de intereses.","en":"In Market › Loans you can lend money to other empires and borrow from those who trust you. It is repaid in instalments over 20 turns, with 30% interest.","pt":"Em Mercado › Empréstimos podes emprestar dinheiro a outros impérios e pedi-lo a quem confiar em ti. Paga-se em prestações durante 20 turnos, com 30 % de juros.","fr":"Dans Marché › Prêts, tu peux prêter de l’argent à d’autres empires et en emprunter à ceux qui te font confiance. Il se rembourse par échéances sur 20 tours, avec 30 % d’intérêts.","de":"Unter Markt › Kredite kannst du anderen Imperien Geld leihen und bei denen borgen, die dir vertrauen. Zurückgezahlt wird in Raten über 20 Runden mit 30 % Zinsen."},
+  {"es":"Si alguien no te paga, tú decides: quedarte con sus acciones, explotar sus minas, exigirle vasallaje o perdonarle. Si el que no paga eres tú, te harán lo mismo y nadie te prestará durante 40 turnos.","en":"If someone does not pay you, you decide: take their shares, exploit their mines, demand vassalage or forgive them. If you are the one who does not pay, they take your shares or minerals and no one lends to you for 40 turns.","pt":"Se alguém não te pagar, tu decides: ficar com as suas ações, explorar as suas minas, exigir vassalagem ou perdoar. Se fores tu a não pagar, ficam com as tuas ações ou minério e ninguém te empresta durante 40 turnos.","fr":"Si quelqu’un ne te paie pas, tu décides : prendre ses actions, exploiter ses mines, exiger la vassalité ou pardonner. Si c’est toi qui ne paies pas, on prend tes actions ou ton minerai et personne ne te prête pendant 40 tours.","de":"Zahlt jemand nicht, entscheidest du: seine Aktien nehmen, seine Minen ausbeuten, Vasallentum fordern oder ihm verzeihen. Zahlst du selbst nicht, nimmt man deine Aktien oder Mineralien, und 40 Runden lang leiht dir niemand etwas."},
+  {"es":"Puedes nacionalizar una filial de tus sistemas: es tuya para siempre y nadie podrá cortártela. A cambio se marchan la mitad de las demás y durante 25 turnos no abre ninguna nueva. Los rivales también nacionalizan si les cortas el suministro mucho tiempo.","en":"You can nationalise a branch in your systems: it is yours for good and no one can cut it off. In exchange, half of the others leave and no new ones open for 25 turns. Rivals also nationalise if you cut off their supply for long.","pt":"Podes nacionalizar uma filial dos teus sistemas: é tua para sempre e ninguém ta poderá cortar. Em troca, metade das outras parte e durante 25 turnos não abre nenhuma nova. Os rivais também nacionalizam se lhes cortares o fornecimento muito tempo.","fr":"Tu peux nationaliser une filiale de tes systèmes : elle est à toi pour toujours et personne ne pourra te la couper. En échange, la moitié des autres s’en vont et aucune nouvelle n’ouvre pendant 25 tours. Les rivaux nationalisent aussi si tu coupes longtemps leur approvisionnement.","de":"Du kannst eine Filiale in deinen Systemen verstaatlichen: Sie gehört dir für immer, und niemand kann sie dir sperren. Dafür zieht die Hälfte der anderen ab, und 25 Runden lang öffnet keine neue. Auch Rivalen verstaatlichen, wenn du sie lange nicht belieferst."},
+  {"es":"Compra acciones directamente a otro imperio, con recargo, para quitarle el control de una compañía. Los rivales también te harán ofertas por las tuyas.","en":"Buy shares directly from another empire, at a premium, to take control of a company away from them. Rivals will also make offers for yours.","pt":"Compra ações diretamente a outro império, com sobrepreço, para lhe tirar o controlo de uma companhia. Os rivais também te farão ofertas pelas tuas.","fr":"Achète des actions directement à un autre empire, avec un supplément, pour lui retirer le contrôle d’une compagnie. Les rivaux te feront aussi des offres pour les tiennes.","de":"Kaufe Aktien mit Aufpreis direkt von einem anderen Imperium, um ihm die Kontrolle über einen Konzern abzunehmen. Auch Rivalen machen dir Angebote für deine."},
+  {"es":"Los Tharn controlados por la máquina ganaban demasiadas partidas: sacan menos botín al explorar.","en":"Computer-controlled Tharn were winning too many games: they now get less loot from exploring.","pt":"Os Tharn controlados pelo computador ganhavam demasiadas partidas: agora obtêm menos saque ao explorar.","fr":"Les Tharn contrôlés par l’ordinateur gagnaient trop de parties : ils tirent moins de butin de l’exploration.","de":"Vom Computer gesteuerte Tharn gewannen zu oft: Sie machen beim Erkunden jetzt weniger Beute."}]},
+ {"v":"9.7.0","d":"2026-12-23","t":{"es":"Las Compañías","en":"The Companies","pt":"As Companhias","fr":"Les Compagnies","de":"Die Konzerne"},"i":[
+  {"es":"Hacia el turno 10 abre la bolsa galáctica: nacen entre 4 y 8 compañías independientes que abren filiales en los sistemas de cualquiera, también en los tuyos. Dan mineral, cristal, gas, ciencia, créditos o naves más baratas a quien las aloja.","en":"Around turn 10 the galactic exchange opens: between 4 and 8 independent companies appear and open branches in anyone’s systems, yours included. They give their host minerals, crystal, gas, science, credits or cheaper ships.","pt":"Por volta do turno 10 abre a bolsa galáctica: nascem entre 4 e 8 companhias independentes que abrem filiais nos sistemas de qualquer um, também nos teus. Dão minério, cristal, gás, ciência, créditos ou naves mais baratas a quem as acolhe.","fr":"Vers le tour 10, la bourse galactique ouvre : entre 4 et 8 compagnies indépendantes naissent et ouvrent des filiales dans les systèmes de tous, y compris les tiens. Elles donnent à leur hôte du minerai, du cristal, du gaz, de la science, des crédits ou des vaisseaux moins chers.","de":"Um Runde 10 öffnet die galaktische Börse: 4 bis 8 unabhängige Konzerne entstehen und eröffnen Filialen in allen Imperien, auch in deinem. Ihrem Gastgeber bringen sie Erz, Kristall, Gas, Forschung, Credits oder billigere Schiffe."},
+  {"es":"Compra acciones en Mercado › Compañías y cobra dividendos cada turno. El precio sube cuando alguien compra y cae con las guerras, los bloqueos y los piratas.","en":"Buy shares in Market › Companies and earn dividends every turn. The price rises when someone buys and falls with wars, blockades and pirates.","pt":"Compra ações em Mercado › Companhias e recebe dividendos todos os turnos. O preço sobe quando alguém compra e cai com as guerras, os bloqueios e os piratas.","fr":"Achète des actions dans Marché › Compagnies et touche des dividendes à chaque tour. Le prix monte quand quelqu’un achète et baisse avec les guerres, les blocus et les pirates.","de":"Kaufe Aktien unter Markt › Konzerne und erhalte jede Runde Dividenden. Der Preis steigt, wenn jemand kauft, und fällt durch Kriege, Blockaden und Piraten."},
+  {"es":"Con 51 de las 100 acciones, la compañía te obedece: decides si abre primero en tu imperio y puedes cortar el suministro a un rival para debilitarlo. Nadie puede controlar más de dos.","en":"With 51 of its 100 shares, the company obeys you: you decide whether it opens in your empire first, and you can cut off a rival’s supply to weaken them. No one can control more than two.","pt":"Com 51 das 100 ações, a companhia obedece-te: decides se abre primeiro no teu império e podes cortar o fornecimento a um rival para o enfraquecer. Ninguém pode controlar mais de duas.","fr":"Avec 51 des 100 actions, la compagnie t’obéit : tu décides si elle s’implante d’abord dans ton empire et tu peux couper l’approvisionnement d’un rival pour l’affaiblir. Personne ne peut en contrôler plus de deux.","de":"Mit 51 der 100 Aktien gehorcht dir der Konzern: Du entscheidest, ob er zuerst in deinem Imperium eröffnet, und kannst einem Rivalen die Lieferung sperren, um ihn zu schwächen. Niemand kann mehr als zwei kontrollieren."},
+  {"es":"Los rivales también invierten, y pueden hacerte lo mismo a ti. Si no te fías, cierra tus sistemas a las filiales nuevas.","en":"Rivals invest too, and they can do the same to you. If you do not trust them, close your systems to new branches.","pt":"Os rivais também investem e podem fazer-te o mesmo. Se não confias, fecha os teus sistemas a novas filiais.","fr":"Les rivaux investissent aussi et peuvent te faire la même chose. Si tu te méfies, ferme tes systèmes aux nouvelles filiales.","de":"Auch Rivalen investieren und können dir dasselbe antun. Wenn du ihnen nicht traust, sperre deine Systeme für neue Filialen."},
+  {"es":"Los cargueros de cada compañía recorren el mapa de la galaxia, y sus filiales se ven dentro de cada sistema.","en":"Each company’s freighters travel across the galaxy map, and its branches are visible inside each system.","pt":"Os cargueiros de cada companhia percorrem o mapa da galáxia, e as suas filiais veem-se dentro de cada sistema.","fr":"Les cargos de chaque compagnie parcourent la carte de la galaxie, et ses filiales sont visibles dans chaque système.","de":"Die Frachter der Konzerne ziehen über die Galaxiekarte, und ihre Filialen sind in den Systemen zu sehen."}]},
+ {"v":"9.6.0","d":"2026-12-23","t":{"es":"Conquistar es una guerra, no un trámite","en":"Conquest is a war, not a formality","pt":"Conquistar é uma guerra, não uma formalidade","fr":"La conquête est une guerre, pas une formalité","de":"Eroberung ist ein Krieg, keine Formsache"},"i":[
+  {"es":"Someter a un rival como vasallo ya no es gratis: en la paz solo lo acepta si vas ganando la guerra con claridad o tu flota lo aplasta, y cada vasallo que ya tienes encarece el siguiente. Antes se podía ganar la partida en el turno 45.","en":"Making a rival your vassal is no longer free: in a peace treaty they only accept if you are clearly winning the war or your fleet dwarfs theirs, and each vassal you already have makes the next one harder. It used to be possible to win the game on turn 45.","pt":"Submeter um rival como vassalo já não é grátis: na paz só aceita se estiveres claramente a ganhar a guerra ou se a tua frota o esmagar, e cada vassalo que já tens encarece o seguinte. Antes era possível ganhar a partida no turno 45.","fr":"Faire d’un rival ton vassal n’est plus gratuit : lors de la paix, il n’accepte que si tu gagnes nettement la guerre ou si ta flotte écrase la sienne, et chaque vassal que tu as déjà rend le suivant plus difficile. On pouvait auparavant gagner la partie au tour 45.","de":"Einen Rivalen zum Vasallen zu machen ist nicht mehr umsonst: Im Friedensvertrag nimmt er nur an, wenn du den Krieg klar gewinnst oder deine Flotte haushoch überlegen ist, und jeder vorhandene Vasall macht den nächsten schwerer. Früher konnte man schon in Runde 45 gewinnen."},
+  {"es":"Si tú y tus vasallos reunís más de la mitad del poder de la galaxia, los imperios libres hacen las paces entre ellos y forman una liga contra ti. Si atacas a uno, luchas contra todos.","en":"If you and your vassals gather more than half of the galaxy’s power, the free empires make peace with each other and form a league against you. Attack one and you fight them all.","pt":"Se tu e os teus vassalos reunirem mais de metade do poder da galáxia, os impérios livres fazem as pazes entre si e formam uma liga contra ti. Se atacares um, lutas contra todos.","fr":"Si toi et tes vassaux réunissez plus de la moitié de la puissance de la galaxie, les empires libres font la paix entre eux et forment une ligue contre toi. Si tu en attaques un, tu les combats tous.","de":"Wenn du und deine Vasallen mehr als die Hälfte der Macht der Galaxie vereinen, schließen die freien Imperien untereinander Frieden und bilden eine Liga gegen dich. Greifst du eines an, kämpfst du gegen alle."},
+  {"es":"Un imperio hundido se rinde: puedes hacerlo tu vasallo o quedarte todos sus mundos, sin perseguirlo planeta a planeta. Los demás imperios también se rinden entre ellos.","en":"A broken empire surrenders: you can make it your vassal or take all its worlds, without chasing it planet by planet. Other empires also surrender to each other.","pt":"Um império arruinado rende-se: podes torná-lo teu vassalo ou ficar com todos os seus mundos, sem o perseguir planeta a planeta. Os outros impérios também se rendem entre si.","fr":"Un empire effondré se rend : tu peux en faire ton vassal ou prendre tous ses mondes, sans le poursuivre planète par planète. Les autres empires se rendent aussi entre eux.","de":"Ein zerschlagenes Imperium kapituliert: Du kannst es zum Vasallen machen oder alle seine Welten übernehmen, ohne es Planet für Planet zu verfolgen. Auch andere Imperien kapitulieren untereinander."},
+  {"es":"Los rivales atacan mejor: esperan a tener tropas suficientes antes de lanzar la flota, primero ganan la órbita y no firman la paz tan pronto si van ganando.","en":"Rivals attack better: they wait until they have enough troops before launching the fleet, win the orbit first, and do not sign peace so soon when they are winning.","pt":"Os rivais atacam melhor: esperam ter tropas suficientes antes de lançar a frota, ganham primeiro a órbita e não assinam a paz tão cedo se estiverem a ganhar.","fr":"Les rivaux attaquent mieux : ils attendent d’avoir assez de troupes avant de lancer la flotte, gagnent d’abord l’orbite et ne signent pas la paix aussi vite quand ils gagnent.","de":"Rivalen greifen klüger an: Sie warten auf genügend Truppen, bevor sie die Flotte losschicken, erobern zuerst den Orbit und schließen nicht so schnell Frieden, wenn sie gewinnen."},
+  {"es":"Especies más igualadas: los Tharn, los Kessari, los Varuun y los Grakk ganaban de más, y los Myrr, de menos.","en":"More even species: the Tharn, Kessari, Varuun and Grakk were winning too often, and the Myrr too rarely.","pt":"Espécies mais equilibradas: os Tharn, os Kessari, os Varuun e os Grakk ganhavam demais, e os Myrr, de menos.","fr":"Des espèces plus équilibrées : les Tharn, les Kessari, les Varuun et les Grakk gagnaient trop souvent, et les Myrr trop rarement.","de":"Ausgeglichenere Spezies: Tharn, Kessari, Varuun und Grakk gewannen zu oft, die Myrr zu selten."}]},
  {"v":"9.5.0","d":"2026-12-23","t":{"es":"Crisis de media partida y situaciones","en":"Mid-game crisis and situations","pt":"Crise a meio da partida e situações","fr":"Crise de mi-partie et situations","de":"Krise zur Spielmitte und Situationen"},"i":[
   {"es":"A media partida despierta una amenaza distinta en cada galaxia: un caudillo que une a todos los piratas y cobra una cuota, o los Relojeros, unas máquinas antiguas que toman un sistema tras otro.","en":"Mid-game a threat awakens, different in each galaxy: a warlord who unites all the pirates and demands a fee, or the Clockmakers, ancient machines that take one system after another.","pt":"A meio da partida desperta uma ameaça diferente em cada galáxia: um caudilho que une todos os piratas e cobra uma quota, ou os Relojoeiros, máquinas antigas que tomam um sistema após outro.","fr":"À mi-partie, une menace différente s’éveille dans chaque galaxie : un seigneur qui unit tous les pirates et réclame une cotisation, ou les Horlogers, d’anciennes machines qui prennent un système après l’autre.","de":"Zur Spielmitte erwacht in jeder Galaxis eine andere Bedrohung: ein Piratenfürst, der alle Piraten vereint und eine Abgabe verlangt, oder die Uhrmacher, uralte Maschinen, die ein System nach dem anderen einnehmen."},
   {"es":"Tú decides cómo salir: pagar, combatir, reunir un frente común con otros imperios, sabotearla desde dentro o lanzarla contra un rival. Al acabar con ella eliges una recompensa.","en":"You decide the way out: pay, fight, rally a common front with other empires, sabotage it from within or set it on a rival. Once you end it, you choose a reward.","pt":"Tu decides como sair: pagar, combater, reunir uma frente comum com outros impérios, sabotá-la por dentro ou lançá-la contra um rival. Ao acabares com ela, escolhes uma recompensa.","fr":"À toi de choisir l’issue : payer, combattre, réunir un front commun avec d’autres empires, la saboter de l’intérieur ou la lancer contre un rival. Une fois vaincue, tu choisis une récompense.","de":"Du entscheidest, wie du herauskommst: zahlen, kämpfen, mit anderen Imperien eine gemeinsame Front bilden, sie von innen sabotieren oder auf einen Rivalen hetzen. Ist sie besiegt, wählst du eine Belohnung."},
@@ -3893,16 +4156,16 @@ const $=s=>document.querySelector(s);
 const KEY='imperios-vacio-v2',OPTKEY='imperios-vacio-opciones',MAXL=8;let W=1400,H=1000;
 const RACES=[
  {n:'Humanos',u:'dipl',emp:'Unión Terrana',col:'#4fd8ef',temp:50,tol:32,t:['adap','noma'],lvl:1,d:'Adaptables e inquietos: arraigan en climas muy variados y sus naves llegan antes que nadie. Sin defectos: la mejor opción para empezar.'},
- {n:'Kessari',u:'guer',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:54,t:['beli','fabr','tosc'],d:'Reptiles de mundos desérticos, con una cultura guerrera: temibles en el campo de batalla y hábiles en la forja, pero desprecian el estudio.'},
+ {n:'Kessari',u:'guer',emp:'Hegemonía Kessari',col:'#ff6b5b',temp:78,tol:54,t:['beli','fabr','tosc','este'],d:'Reptiles de mundos desérticos, con una cultura guerrera: temibles en el campo de batalla y hábiles en la forja, pero desprecian el estudio.'},
  {n:'Vey',u:'enj',emp:'Colmena Vey',col:'#a68bff',temp:25,tol:48,t:['prol','aust','derr','frag'],d:'Insectoides de mundos fríos que se multiplican sin descanso. Sus tripulaciones viven con casi nada, pero sus naves son endebles y su colmena gasta todo lo que gana.'},
  {n:'Solanos',u:'grem',emp:'Gremio Solano',col:'#f4c14e',temp:62,tol:41,t:['merc','mine','docl','conf'],d:'Mercaderes e ingenieros mineros de mundos templados y cálidos. Prefieren pagar a luchar y descuidan sus defensas.'},
  {n:'Lumini',u:'cri',emp:'Concordia Lumini',col:'#ff8fd0',temp:18,tol:64,t:['erud','fabr','muro','frag'],d:'Seres cristalinos de mundos helados, obsesionados con el saber y hábiles artesanos. Sus ciudades son fortalezas, pero sus naves se quiebran con facilidad.'},
- {n:'Tharn',u:'saq',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:38,t:['noma','mine','aust','conf'],d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y apenas fortifican sus mundos.'},
+ {n:'Tharn',u:'saq',emp:'Clanes Tharn',col:'#6fe08a',temp:86,tol:38,t:['noma','mine','aust','conf','revo'],d:'Nómadas de mundos volcánicos, exploradores incansables: viven de lo que encuentran y apenas fortifican sus mundos.'},
  {n:'Jesuitas',u:'mis',emp:'Orden Jesuita',col:'#efe6cf',temp:45,tol:57,t:['erud','unid','long','greg','frag'],d:'Una orden de eruditos y misioneros que funda colegios y observatorios en cada mundo que alcanza. Sus maestros viven siglos, pero sus naves son frágiles.'},
  {n:'Ondari',u:'flo',emp:'Confluencia Ondari',col:'#4a7dff',temp:48,tol:28,t:['greg','deli','docl'],d:'Anfibios de mundos oceánicos: muy exigentes con el clima y poco dados a la guerra, pero sus ciudades rebosan de gente.'},
- {n:'Grakk',u:'lito',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:52,t:['mine','cora','fabr','greg','tosc'],d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de colonias y desdeñan la ciencia.'},
+ {n:'Grakk',u:'lito',emp:'Dominio Grakk',col:'#c8894a',temp:95,tol:52,t:['mine','cora','greg','tosc'],d:'Gigantes de roca que se alimentan de minerales y blindan sus naves con su propia piel. Llenan sus mundos de colonias y desdeñan la ciencia.'},
  {n:'Syllar',u:'tel',emp:'Red Syllar',col:'#b6e340',temp:35,tol:55,t:['vigi','erud','fabr','unid','docl'],d:'Una mente colectiva telepática que percibe lo que ocurre a años luz. Poco dada a la guerra.'},
- {n:'Varuun',u:'flota',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:35,t:['nava','noma','derr','conf'],d:'Nacidos en flotas generacionales: construyen naves más baratas y veloces que nadie, pero el dinero se les va en ellas y descuidan sus mundos.'},
+ {n:'Varuun',u:'flota',emp:'Armada Varuun',col:'#2ec4a6',temp:70,tol:35,t:['nava','noma','derr','conf','este'],d:'Nacidos en flotas generacionales: construyen naves más baratas y veloces que nadie, pero el dinero se les va en ellas y descuidan sus mundos.'},
  {n:'Myrr',u:'mic',emp:'Micelio Myrr',col:'#c93a5a',temp:58,tol:42,t:['muro','unid','lent','efim'],d:'Una red de hongos que convierte cada colonia en una fortaleza viva. Unida como nadie, pero lenta, y ningún individuo dura mucho.'}];
 ['la','la','la','el','la','los','la','la','el','la','la','el'].forEach((a,i)=>RACES[i].art=a);
 // Rasgos de especie: c es su coste en puntos en el imperio propio (negativo: defecto que devuelve puntos) y b sus efectos.
@@ -4138,7 +4401,7 @@ function civilUpkeep(o){return (G.f[o].gov?.leaders.length||0)*2}
 function stepRaces(){for(const f of G.f){if(!f.alive)continue;stepMigration(f);stepRights(f);const u=RU(f.id);
  if(u==='cri'&&(f.cry||0)>40){const c=Math.min(4,f.cry-40);f.cry-=c;f.rp=(f.rp||0)+c*4}
  if(u==='tel'&&f.id===0&&G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(d&&!d.met&&G.f[i].alive){d.met=true;d.since=G.turn;if(RU(i)==='dipl')d.op=Math.min(100,d.op+20);log(`Vuestras mentes rozan las de ${empA(i)}: primer contacto telepático.`,'g')}}
- if(u==='mic'&&G.turn%6===f.id%6)for(const p of G.planets.filter(q=>q.owner===f.id&&q.pop>=50)){
+ if(u==='mic'&&G.turn%4===f.id%4)for(const p of G.planets.filter(q=>q.owner===f.id&&q.pop>=50)){
   if(sysOwner(p)!==f.id)continue;const q=SY(p.sys).pl.map(P).find(x=>x&&x.owner<0&&!isGas(x)&&hab(x,f.id)>=.3&&!(staAt(x)&&staAt(x).owner!==f.id)&&!G.ships.some(s=>s.at===x.id&&s.owner!==f.id&&T[s.type].atk>0));
   if(!q||Math.random()>.6)continue;q.owner=f.id;OWNV++;q.pop=8;q.mix=null;q.tax=10;q.built=false;q.spec=null;q.gov=false;q.terra=false;p.pop-=8;expelFrom(q,f.id);
   if(f.id===0)log(`El micelio se extiende de ${p.name} a ${q.name}: nueva colonia.`,'g',q.id);break}}}
@@ -4588,7 +4851,7 @@ function isPeaceMajority(o){if(o<0||!G||!G.f[o])return false;const others=G.f.fi
 const terraCost=o=>{let m=1;if(hasAsc(o,'biologica'))m*=.5;if(hasLaw('ecologia'))m*=.7;return{cr:Math.round(COST.terra.cr*m),ore:Math.round(COST.terra.ore*m)}};
 const strCost=(o,k)=>{const c=COST[k],m=(hasDoc(o,'pro3')?.8:1)*(hasRelic(o,'forja')?.85:1);return{cr:Math.max(1,Math.round(c.cr*m)),ore:Math.round(c.ore*m)}};
 const shipCost=(p,key)=>shipCostD(p,kType(key),kTpl(p.owner,key));
-const shipCostD=(p,type,ds)=>{const t=T[type],o=p.owner,dc=dsgCost(ds);let k=pm(p,'ship');
+const shipCostD=(p,type,ds)=>{const t=T[type],o=p.owner,dc=dsgCost(ds);let k=pm(p,'ship')*(G.f[o]?.cship||1);
  if(type==='col'&&hasDoc(o,'exp2'))k*=.8;
  if(type==='col'&&RU(o)==='flota')k*=.5;
  if(t.atk&&hasDoc(o,'sup2'))k*=.85;
@@ -4750,7 +5013,7 @@ const armyStr=o=>Math.round(ARMY*(1+.08*TL(o,'fis'))*B(o,'atk'));
 const garMax=p=>p.owner<0?0:Math.round((8+p.pop/6+p.def*2)*(1+.08*TL(p.owner,'ing'))*BP(p,'def')*(hasLaw('defensa')?1.25:1)*(hasEdict(p.owner,'marcial')?1.2:1)*(hasUb(p,'escudo')?UBLD.escudo.gar:1));
 const garOf=p=>p.owner<0?0:Math.round(p.gar??garMax(p));
 // transportes de tropas necesarios (con margen) para tomar un planeta poblado; 0 en colonias diminutas
-const troopsNeed=(p,o)=>p.pop<25?0:Math.max(1,Math.ceil((p.owner>=0?garOf(p):8+p.pop/6)*1.3/(o!=null&&o>=0?armyStr(o):ARMY)));
+const troopsNeed=(p,o)=>p.pop<25?0:Math.max(1,Math.ceil((p.owner>=0?garOf(p):8+p.pop/6)*1.45/(o!=null&&o>=0?armyStr(o):ARMY)));
 const troopsAt=(p,o)=>G.ships.filter(s=>s.at===p.id&&s.owner===o&&T[s.type].troop&&(s.dest==null||s.dest===p.id));
 const invOdds=(a,d)=>a>=d*1.6?'victoria segura':a>=d*1.25?'favorable':a>=d*.9?'igualada':'desfavorable';
 // por qué no se puede desembarcar todavía ('' si se puede)
@@ -4758,11 +5021,11 @@ function landWhy(p,o){if(p.owner<0||!hostile(o,p.owner))return 'paz';if(p.pop<25
  if(p.def>=1)return 'def';if(G.ships.some(s=>s.at===p.id&&s.owner===p.owner&&T[s.type].atk>0))return 'flota';if(!troopsAt(p,o).length)return 'tropas';return ''}
 function conquerPlanet(p,w,quiet){const old=p.owner,was=mixP(p),pop0=p.pop;OWNV++;
  const gOn=w===0&&!!(G.f[0]&&G.f[0].govNew);
- if(w>=0&&RU(w)==='guer'){const loot=Math.round(p.pop*4+p.ore*.5);G.f[w].cr+=loot;p.ore*=.5;if(w===0)log(`Botín de guerra en ${p.name}: +${loot} créditos.`,'g',p.id)}
+ if(w>=0&&RU(w)==='guer'){const loot=Math.round(p.pop*2.5+p.ore*.5);G.f[w].cr+=loot;p.ore*=.5;if(w===0)log(`Botín de guerra en ${p.name}: +${loot} créditos.`,'g',p.id)}
  p.mis=w>=0&&RU(w)==='mis'?G.turn+25:0;
  p.subj=w>=0&&old>=0&&G.f[w]?.gov?.authority==='sup'&&(was[spKey(w)]||0)<.5?{m:'som',t:G.turn}:null;p.riot=0;
  Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,occ:w>=0&&old>=0&&!(p.occ&&p.occ.f===w)?{f:old,t:G.turn}:null,tax:10,spec:gOn?autoSpecFor(p):null,gov:gOn,govLast:gOn?'Gobernador asignado':'',terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,mix:normMix(was,w),emb:null,tm:null});
- expelFrom(p,w);if(w>=0&&old>=0){addWx(old,5+20*pop0/Math.max(1,pop0+G.planets.reduce((a,q)=>a+(q.owner===old?q.pop:0),0)));addWx(w,-3)}
+ expelFrom(p,w);if(w>=0&&old>=0){G.f[old].hit={o:w,t:G.turn};addWx(old,5+20*pop0/Math.max(1,pop0+G.planets.reduce((a,q)=>a+(q.owner===old?q.pop:0),0)));addWx(w,-3)}
  if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r');
  if(!quiet&&(w===0||old===0||inR.has(p.id)))log(`${emp(w)} conquista ${p.name}, que era de ${emp(old)}.`,w===0?'g':old===0?'r':'',p.id);
  if(!quiet&&w===0&&p.mix)log(`${p.name} conserva a sus habitantes: ${popsOf(p).slice(0,3).map(x=>x.r.n+' '+Math.round(x.s*100)+' %').join(' · ')}.`,'',p.id);
@@ -5126,8 +5389,10 @@ const upkOf=s=>{const t=T[s.type];return t.npc||s.owner<0?0:t.cr*UPK*(t.fixed?.5
 const navCap=o=>(fedOf(o)?.lv>=2?6:4)+G.planets.filter(p=>p.owner===o).length;
 function upkeep(o){let st=0,tot=0,n=0;for(const s of G.ships){if(s.owner!==o||s.fed)continue;if(isSta(s))st+=upkOf(s);else{tot+=upkOf(s);n++}}
  const cap=navCap(o);return st+(n>cap?tot*(n-cap)/n:0)}
-function moment(m,c){if(!G.moments)G.moments=[];G.moments.push({t:G.turn,m,c:c||''});if(G.moments.length>150)G.moments.splice(1,1)}
-function log(m,c,p,b){G.log.unshift({t:G.turn,m,c:c||'',p:p==null?null:p,b:b==null?null:b});if(G.log.length>180)G.log.length=180}
+function moment(m,c){m=alDel(m);if(!G.moments)G.moments=[];G.moments.push({t:G.turn,m,c:c||''});if(G.moments.length>150)G.moments.splice(1,1)}
+// contrae «a el» y «de el» delante del nombre de un imperio (en los demás idiomas, el diccionario necesita el texto tal cual)
+const alDel=m=>typeof LANG==='undefined'||LANG==='es'?m.replace(/(^|\s)([Aa]|[Dd]e) el (?=[A-Z])/g,(q,s,a)=>s+a+'l '):m;
+function log(m,c,p,b){m=alDel(m);G.log.unshift({t:G.turn,m,c:c||'',p:p==null?null:p,b:b==null?null:b});if(G.log.length>180)G.log.length=180}
 function pushNotif(cat,ic,title,sub='',tg=null){if(!G||isTuto())return;if(!Array.isArray(G.notifs))G.notifs=[];
  const ex=G.notifs.find(n=>n.cat===cat&&n.title===title);
  if(ex){ex.t=G.turn;ex.exp=G.turn+6;ex.sub=sub;if(tg)ex.tg=tg;ex.cnt=(ex.cnt||1)+1;return}
@@ -5235,7 +5500,7 @@ const CRY_P=10,CRY_COL=5,CRY_MINE=.05,GAS_P=16,GAS_COL=4,GAS_MINE=.04,MO_P=28,MO
 const oreProd=p=>{const m=mineRate(p)*(besieged(p)?.5:1),raw=m*.6,fv=Math.min(p.dOre,raw);return fv+(raw-fv)*DEEP_MINE};
 function mktEnsure(){if(!G.market)G.market={offer:null,next:18,oreP:ORE_P,cryP:CRY_P,gasP:GAS_P,moP:MO_P};
  if(G.market.oreP==null)G.market.oreP=ORE_P;if(G.market.cryP==null)G.market.cryP=CRY_P;if(G.market.gasP==null)G.market.gasP=GAS_P;if(G.market.moP==null)G.market.moP=MO_P;return G.market}
-function mktPrice(k,sell,o=0){const m=mktEnsure(),base=k==='cry'?m.cryP:k==='gas'?m.gasP:k==='mo'?m.moP:m.oreP,gr=RU(o)==='grem'?(sell?1.15:.85):1;return Math.max(.5,Math.round(base*(sell?.75:1)*gr*10)/10)}
+function mktPrice(k,sell,o=0){const m=mktEnsure(),base=k==='cry'?m.cryP:k==='gas'?m.gasP:k==='mo'?m.moP:m.oreP,gr=(RU(o)==='grem'?(sell?1.15:.85):1)*(!sell&&(G.f[o]?.natT||0)>G.turn?NAT_MK:1);return Math.max(.5,Math.round(base*(sell?.75:1)*gr*10)/10)}
 function mktBuy(k,n,pid,o=0){if(n<=0||o<0||!G.f[o])return false;const m=mktEnsure(),pr=mktPrice(k,false,o),cost=Math.round(n*pr),f=G.f[o],imp=isBot(o)?.6:1;
  if(f.cr<cost)return false;
  if(k==='ore'){const p=pid!=null?P(pid):G.planets.filter(x=>x.owner===o).sort((a,b)=>b.pop-a.pop)[0];if(!p||p.owner!==o)return false;
@@ -5359,7 +5624,7 @@ function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
  if(p.dGas>0){const gg=Math.min(p.dGas,m*GAS_MINE);p.dGas-=gg;f.gas=(f.gas||0)+gg}
  if(p.dMo>0){const mm=Math.min(p.dMo,m*MO_MINE);p.dMo-=mm;f.mo=(f.mo||0)+mm}
  const inc=income(p)*(sg?.5:1);f.cr+=p.owner?inc*DF().inc:inc;
- if(sg){const sq=G.ships.find(s=>s.at===p.id&&s.owner>=0&&T[s.type].atk>0&&RU(s.owner)==='saq'&&hostile(s.owner,p.owner));if(sq){const ro=Math.min(p.ore,10);p.ore-=ro;G.f[sq.owner].cr+=inc+ro*2}}
+ if(sg){const sq=G.ships.find(s=>s.at===p.id&&s.owner>=0&&T[s.type].atk>0&&RU(s.owner)==='saq'&&hostile(s.owner,p.owner));if(sq){const ro=Math.min(p.ore,10);p.ore-=ro;G.f[sq.owner].cr+=inc*.5+ro}}
  stepSurface(p);
  if(p.terra){const trg=domR(p).temp,df=trg-p.temp,rate=hasAsc(p.owner,'biologica')?10:5;if(df)p.temp+=Math.sign(df)*Math.min(rate,Math.abs(df));syncType(p);
   if(p.temp===trg){const tx=(p.feats||[]).indexOf('toxica');if(tx>=0)p.feats.splice(tx,1);p.terra=false;if(p.owner===0){log(`Terraformación completada en ${p.name}: ${p.temp}° (${PTYPES[p.ptype].n.toLowerCase()}).`,'g',p.id);if(typeof addFx==='function')addFx('pulse',p.x,p.y,'#7be08f');if(typeof playSfx==='function')playSfx('col')}}}
@@ -5408,7 +5673,7 @@ function enterSys(s){if(s.dest==null)return;const d=P(s.dest);if(d.sys===s.sys)r
  s.dest=tg;s.goal=tg}
 function arriveAt(s,d){if(s.owner===0){log(s.name+' llega a '+d.name+'.','',d.id);arrive(d,s)}
  // la IA no resuelve anomalías: los Tharn sacan un botín la primera vez que llegan a un mundo libre
- if(isBot(s.owner)&&d.owner<0&&RU(s.owner)==='saq'){const f=G.f[s.owner];if(!f.saq)f.saq=[];if(!f.saq.includes(d.id)){f.saq.push(d.id);if(Math.random()<.75)f.cr+=15}}}
+ if(isBot(s.owner)&&d.owner<0&&RU(s.owner)==='saq'){const f=G.f[s.owner];if(!f.saq)f.saq=[];if(!f.saq.includes(d.id)){f.saq.push(d.id);if(Math.random()<.5)f.cr+=10}}}
 // sin ruta posible: se queda en el planeta más cercano del sistema en el que está
 function stuck(s){const ps=SY(s.sys).pl.map(P),ok=ps.filter(q=>canEnter(s.owner,q)),q=nearest(s,ok.length?ok:ps);
  if(s.owner===0&&s.dest!=null&&(!q||q.id!==s.dest))log(`${s.name} no encuentra paso hacia ${P(s.dest).name} y se detiene en ${SY(s.sys).name}.`,'r',q?q.id:null);
@@ -5558,8 +5823,8 @@ function ai(o){
  let nWar=myS.filter(s=>T[s.type].atk>0).length,nTro=myS.filter(s=>T[s.type].troop).length;
  // transportes que quiere tener: los que pida su objetivo de guerra o el planeta que ya asedia (hasta 24)
  let needTro=f.war&&P(f.war.tg).owner>=0?troopsNeed(P(f.war.tg),o):0;
- for(const q of G.planets)if(q.owner>=0&&q.owner!==o&&hostile(o,q.owner)&&q.pop>=25&&myS.some(x=>x.at===q.id&&T[x.type].atk>0))needTro=Math.max(needTro,troopsNeed(q,o));
- const wantTro=Math.min(24,Math.max(Math.min(3,1+Math.floor(nWar/5)),needTro+1));
+ for(const q of G.planets)if(q.owner>=0&&q.owner!==o&&hostile(o,q.owner)&&q.pop>=25&&myS.some(x=>x.at===q.id&&T[x.type].atk>0))needTro+=troopsNeed(q,o);
+ const wantTro=Math.min(30,Math.max(Math.min(3,1+Math.floor(nWar/5)),needTro+1));
  for(const y of mine.filter(p=>p.yard)){
   if(cols.length<Math.min(colLim,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
   else if(mine.length>=2&&cars.length<Math.max(1,Math.floor(mine.length/4))&&f.cr>260&&mine.some(p=>p.ore>300)&&y.ore<180){const ca=buildShip(y,'car');if(ca){ca.auto=true;cars.push(ca)}}
@@ -5620,7 +5885,8 @@ function ai(o){
  for(const s of idle.filter(s=>{const q=P(s.at);return q.owner>=0&&hostile(o,q.owner)}))s.post='ase';
  const tros=myS.filter(s=>T[s.type].troop&&s.dest==null&&s.at!=null);
  for(const tg of G.planets.filter(q=>q.owner>=0&&hostile(o,q.owner)&&G.ships.some(x=>x.at===q.id&&x.owner===o&&T[x.type].atk>0))){
-  const need=troopsNeed(tg)-G.ships.filter(x=>x.owner===o&&T[x.type].troop&&(x.at===tg.id||x.goal===tg.id||x.dest===tg.id)).length;
+  if(tg.def>=1||G.ships.some(x=>x.at===tg.id&&x.owner===tg.owner&&T[x.type].atk>0))continue; // primero se gana la órbita
+  const need=troopsNeed(tg,o)-G.ships.filter(x=>x.owner===o&&T[x.type].troop&&(x.at===tg.id||x.goal===tg.id||x.dest===tg.id)).length;
   for(const t of tros.filter(t=>t.at!==tg.id).sort((a,b)=>dst(a,tg)-dst(b,tg)).slice(0,Math.max(0,need)))sendToward(t,tg)}
  // 3. ataque: reunir la flota en un planeta propio y lanzarla cuando haya ventaja clara
  if(f.war&&(P(f.war.tg).owner<0||!hostile(o,P(f.war.tg).owner)||P(f.war.rally).owner!==o||G.turn-f.war.t>40))f.war=null;
@@ -5639,8 +5905,9 @@ function ai(o){
   const tg=nearest(c,cand,p=>defOf(p)*6-p.pop*.5);
   if(tg){const rally=nearest(tg,rallies.filter(q=>reachFrom(q.id,tg.id)));if(rally)f.war={tg:tg.id,rally:rally.id,t:G.turn}}}
  if(f.war){const tg=P(f.war.tg),rally=P(f.war.rally),at=pool.filter(s=>s.at===rally.id),gp=at.reduce((a,s)=>a+shSt(s).atk,0);
-  if(at.length>=2&&gp>=defOf(tg)*atkR+10){for(const s of at){s.post='eva';sendToward(s,tg)}
-   const tr=tros.filter(t=>t.at===rally.id).slice(0,troopsNeed(tg,o));for(const t of tr)sendToward(t,tg);f.war=null}
+  const nt=troopsNeed(tg,o),tr=tros.filter(t=>t.at===rally.id).slice(0,nt);
+  if(at.length>=2&&gp>=defOf(tg)*atkR+10&&(tr.length>=nt||G.turn-f.war.t>=12)){for(const s of at){s.post='eva';sendToward(s,tg)}
+   for(const t of tr)sendToward(t,tg);f.war=null}
   else{for(const s of pool)if(s.at!==rally.id){s.post='agr';sendToward(s,rally)}
    for(const t of tros)if(t.dest==null&&t.at!==rally.id&&P(t.at).owner===o)sendToward(t,rally)}}
 }
@@ -5732,7 +5999,7 @@ function endTurn(){
  for(const p of G.planets)if(p.owner===0&&p.yard&&p.queue&&p.queue.length){
   while(canBuildHere(p)&&p.queue.length){const nt=p.queue[0];if(!unl(0,nt)||!canAfford(p,shipCost(p,nt)))break;p.queue.shift();const sh=buildShip(p,nt);if(sh)log(`${sh.name} sale del astillero de ${p.name} (cola).`,'g',p.id)}}
  if(typeof fltPost==='function')fltPost();
- if(!isTuto()){inc+=stepAutoMarket(0);stepGovernors()}
+ if(!isTuto()){if(typeof corpStep==='function')inc+=corpStep();if(typeof debStep==='function')inc+=debStep();inc+=stepAutoMarket(0);stepGovernors()}
  inc+=stepGovernment();
  stepRaces();
  for(const f of G.f){if(!f.alive)continue;f.coh=(f.coh||0)+cohRate(f.id);
@@ -5904,8 +6171,10 @@ function record(){const h=G.hist;if(h.t[h.t.length-1]===G.turn)return;h.t.push(G
 const VAS_TRIB=.2,VAS_COH=40,VAS_SC=.25;
 const isVas=i=>!!(i>0&&G.dip&&G.dip[i]&&G.dip[i].vas);
 const vassals=()=>rivals().filter(i=>G.f[i].alive&&isVas(i));
-const vasAccept=i=>{const d=G.dip[i],r=ratio(i);return r<=.25||(r<=.45&&(d.op+(d.trust||0)*.5)>=-10)};
-const vasDemandOk=i=>{const d=G.dip[i];return !!(d&&d.met&&G.f[i].alive&&d.state==='paz'&&!d.vas&&!d.emb&&!sameFed(0,i)&&(G.f[0].coh||0)>=VAS_COH)};
+// cada vasallo que ya tienes hace que los demás se resistan más a someterse
+const vasHard=()=>1+.35*vassals().length,vasCoh=()=>VAS_COH+25*vassals().length;
+const vasAccept=i=>{const d=G.dip[i],r=ratio(i)*vasHard();return r<=.2||(r<=.35&&(d.op+(d.trust||0)*.5)>=-10)};
+const vasDemandOk=i=>{const d=G.dip[i];return !!(d&&d.met&&G.f[i].alive&&d.state==='paz'&&!d.vas&&!d.emb&&!sameFed(0,i)&&(G.f[0].coh||0)>=vasCoh())};
 const vasTrib=i=>Math.max(0,Math.round(G.planets.filter(p=>p.owner===i).reduce((a,p)=>a+income(p),0)*VAS_TRIB));
 // el vasallo acompaña tus guerras y firma la paz cuando tú la firmas
 function vasWars(i){for(const j of rivals()){if(j===i||!G.f[j].alive)continue;const ad=getAid(i,j);if(!ad)continue;
@@ -5917,7 +6186,7 @@ function makeVassal(i,how){const d=G.dip[i];
  addMem(i,how==='peace'?'Vasallaje impuesto en la paz':how==='offer'?'Se ofrecieron como vasallos':'Juraron vasallaje',how==='offer'?8:-10,0);
  log(`${EmpA(i)} ${vb(i,'pasa','pasan')} a ser tu estado vasallo: te ${vb(i,'pagará','pagarán')} el ${Math.round(VAS_TRIB*100)} % de sus ingresos y ${vb(i,'luchará','lucharán')} en tus guerras.`,'g');
  moment(`${EmpA(i)} ${vb(i,'jura','juran')} vasallaje a tu imperio.`,'g');G.stats.vas=(G.stats.vas||0)+1}
-function demandVassal(i){if(!vasDemandOk(i))return false;const d=G.dip[i];G.f[0].coh-=VAS_COH;d.ask=G.turn+5;
+function demandVassal(i){if(!vasDemandOk(i))return false;const d=G.dip[i];G.f[0].coh-=vasCoh();d.ask=G.turn+5;
  if(vasAccept(i)){makeVassal(i,'demand');return true}
  addMem(i,'Exigiste su vasallaje',-20,-8);log(`${EmpA(i)} ${vb(i,'rechaza','rechazan')} someterse a tu imperio.`,'r');return false}
 function releaseVassal(i){const d=G.dip[i];if(!d||!d.vas)return false;d.vas=false;d.truce=G.turn+20;
@@ -5986,7 +6255,7 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
     FH.war(pwR>=1?i:j,pwR>=1?j:i)}
    else if(d.op>=28&&G.turn-d.since>=12&&Math.random()<.08){
     d.state='ali';d.since=G.turn;if(knows){log(`${emp(i)} y ${emp(j)} firman una alianza.`,'');moment(`${EmpA(i)} y ${empA(j)} forman una alianza.`)}}
-  }else if(d.state==='war'&&G.turn-d.since>=18&&FH.canPeace(i,j)&&Math.random()<(Math.max(G.f[i].wx||0,G.f[j].wx||0)>=100?1:.05+.0015*((G.f[i].wx||0)+(G.f[j].wx||0)))){settleOcc(i,j);
+  }else if(d.state==='war'&&G.turn-d.since>=18&&FH.canPeace(i,j)&&Math.random()<(Math.max(G.f[i].wx||0,G.f[j].wx||0)>=100?1:.05+.0015*((G.f[i].wx||0)+(G.f[j].wx||0)))*(Math.max(power(i)/Math.max(1,power(j)),power(j)/Math.max(1,power(i)))>=REND_P?.35:1)){settleOcc(i,j);
    d.state='paz';d.since=G.turn;d.truce=G.turn+15;d.op=Math.max(d.op,-15);expelBorder(i,j);
    if(knows)log(`${emp(i)} y ${emp(j)} firman la paz.`,'');FH.peace(i,j)}}}}
 function stepThreats(){
@@ -6140,10 +6409,12 @@ function peaceCost(i,t){const cb=warOf(i).by===0?warOf(i).cb:'def',mine=occBy(0,
  let c=12;if(t.base==='bla'||t.vas)c+=his.length*10-(t.vas?0:mine.length*8);else for(const p of mine)c+=cl.includes(p.id)?1:cb==='sin'?6:3;
  if(t.base!=='bla'&&!t.vas)c-=his.length*4;
  if(!t.vas)for(const id of t.ask||[]){const p=P(id);if(p&&p.owner===i&&!(t.base==='bla'&&p.occ&&p.occ.f===0))c+=(18+60*plVal(p)/tot)*(cb==='rec'?.7:1)}
- if(t.vas)c+=cb==='sub'?22:36;if(t.rep==='win')c+=14;if(t.rep==='pay')c-=18;return Math.round(c)}
-const PEACE_T=4;
+ if(t.vas)c+=(cb==='sub'?22:36)+10*vassals().length;if(t.rep==='win')c+=14;if(t.rep==='pay')c-=18;return Math.round(c)}
+// solo se somete quien ha perdido la guerra (marcador) o no tiene nada que hacer contra tu flota
+const PEACE_T=4,VAS_WS=30,vasBeat=i=>warScore(i)>=VAS_WS||ratio(i)<=.15;
 function peaceWhy(i,t){const d=G.dip[i];if(d.state!=='war')return 'no hay guerra';if(G.turn-d.since<(t.vas?6:PEACE_T))return 'la guerra acaba de empezar';
  if(t.rep==='pay'&&G.f[0].cr<peaceRepCr(i))return 'te faltan créditos';if((t.ask||[]).length>=G.planets.filter(p=>p.owner===i).length&&!t.vas)return 'no entregarán todos sus sistemas';
+ if(t.vas&&!vasBeat(i))return 'antes tienes que derrotarlos';
  return peaceWill(i)>=peaceCost(i,t)?null:'piden mejores condiciones'}
 function givePlanet(p,to){const was=mixP(p);Object.assign(p,{owner:to,def:0,spec:null,terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,occ:null,subj:null,riot:0,gov:false,emb:null,mix:p.pop>0?normMix(was,to):null});
  OWNV++;p.gar=garMax(p)*.5;const sa=staAt(p);if(sa&&sa.owner>=0)sa.owner=to}
@@ -6158,9 +6429,23 @@ function makePeace(i,t={base:'quo'}){const d=G.dip[i],kept=t.base==='quo'&&!t.va
  else if(!(t.ask||[]).length&&t.rep!=='win')addMem(i,'Tratado de paz firmado',5,4);
  d.clms=(d.clms||[]).filter(id=>P(id).owner===i);
  expelBorder(0,i);G.stats.peace=(G.stats.peace||0)+1;log(`Paz firmada con ${emp(i)}.${extra}`,'g');moment(`Firmas la paz con ${empA(i)}.`,'g');FH.peace(0,i)}
+// liga de los imperios libres contra el jugador (la forma federaciones.js)
+const ligaFd=()=>(G.feds||[]).find(fd=>fd.liga),ligaM=()=>{const fd=ligaFd();return fd?fd.m.filter(i=>i):[]},ligaName=()=>{const fd=ligaFd();return fd?tr(FEDT[fd.t].n+' de {0}').replace('{0}',fd.s):tr('Liga de los libres')};
+const rendOk=i=>G.f[i].alive&&G.dip[i].state==='war'&&!isVas(i);
 function offerPeace(i,t){const d=G.dip[i];if(d.ask>G.turn)return false;if(peaceWhy(i,t)){d.ask=G.turn+3;log(`${emp(i)} rechaza tus condiciones de paz.`,'r');return false}makePeace(i,t);return true}
+/* rendición: un imperio que ha perdido casi todo a manos de otro mucho más fuerte deja de luchar.
+   f.pk es lo máximo que llegó a valer y f.pn sus planetas entonces, f.hit quién le quitó el último planeta y cuándo, y f.rendT el turno desde el que puede volver a ofrecérselo al jugador */
+const REND_F=.45,REND_P=2.5,empVal=o=>G.planets.reduce((a,p)=>a+(p.owner===o?plVal(p):0),0);
+function annexEmp(i,w){const ps=G.planets.filter(p=>p.owner===i);for(const p of ps){givePlanet(p,w);p.tm=(p.tm||[]).concat({s:-12,t:G.turn+15})}
+ G.ships=G.ships.filter(s=>s.owner!==i||s.fed||isSta(s));for(const s of G.ships)if(s.owner===i&&isSta(s))s.owner=w;G.f[i].alive=false;G.f[i].war=null;OWNV++}
+function rendTo(i){const f=G.f[i],v=empVal(i),pk=f.pk||0;n=G.planets.filter(p=>p.owner===i).length;if(!v||pk<110||(v>=pk*REND_F&&n>f.pn*REND_F))return -1;
+ const h=f.hit;return h&&G.turn-h.t<=25&&G.f[h.o]?.alive&&hostile(h.o,i)&&power(h.o)>=REND_P*power(i)?h.o:-1}
+function stepRend(){for(const f of G.f){if(!f.alive)continue;f.pk=Math.max(f.pk||0,empVal(f.id));f.pn=Math.max(f.pn||0,G.planets.filter(p=>p.owner===f.id).length);if(!isBot(f.id)||isVas(f.id))continue;
+ const w=rendTo(f.id);if(w<0)continue;
+ if(!isBot(w)){if((f.rendT||0)<=G.turn&&!G.events.some(e=>e.k==='rend'&&e.o===f.id)){f.rendT=G.turn+12;G.events.push({k:'rend',o:f.id})}continue}
+ const kn=f.id===0||w===0||G.dip[f.id]?.met||G.dip[w]?.met;annexEmp(f.id,w);if(kn){log(`${EmpA(f.id)} se ${vb(f.id,'rinde','rinden')} ante ${empA(w)}, que se ${vb(w,'queda','quedan')} con todos sus mundos.`,'r');moment(`${EmpA(f.id)} se ${vb(f.id,'rinde','rinden')} ante ${empA(w)}.`,'r')}}}
 // desgaste de cada imperio: sube en guerra y baja en paz; al llegar a 100 hay que buscar la paz
-function stepWar(){for(const p of G.planets)if(p.occ&&(p.owner<0||!G.f[p.occ.f]?.alive||!hostile(p.owner,p.occ.f)||G.turn-p.occ.t>=OCC_T))p.occ=null;
+function stepWar(){stepRend();for(const p of G.planets)if(p.occ&&(p.owner<0||!G.f[p.occ.f]?.alive||!hostile(p.owner,p.occ.f)||G.turn-p.occ.t>=OCC_T))p.occ=null;
  for(const f of G.f){if(!f.alive)continue;const w=warsOf(f.id);if(!w.length){addWx(f.id,-2);continue}
   addWx(f.id,(.5+.15*(w.length-1))*wxMult(f.id,w));
   if(f.id===0&&f.wx>=100&&!G.events.some(e=>e.k==='agot')){const i=w.filter(j=>!isVas(j)&&G.dip[j]?.met).sort((a,b)=>warScore(a)-warScore(b))[0];if(i!=null)G.events.push({k:'agot',o:i})}}}
@@ -6367,6 +6652,13 @@ const EV={
  vasoffer:{art:'dip',t:c=>`Juramento de ${emp(c.o)}`,d:c=>`${RC(c.o).lead}: «Vuestro poder no tiene rival en esta región. Os ofrecemos nuestra lealtad a cambio de vuestra protección.»`,o:[
   {l:'Aceptar el vasallaje',h:c=>`Te pagarán el ${Math.round(VAS_TRIB*100)} % de sus ingresos (unos ${vasTrib(c.o)} cr/t) y lucharán en tus guerras`,f:c=>{if(!G.f[c.o].alive||G.dip[c.o].state!=='paz')return 'La oferta ya no es válida.';makeVassal(c.o,'offer');return 'Un nuevo estado vasallo se une a tu imperio.'}},
   {l:'Rechazar',h:'Mejora un poco su opinión',f:c=>{G.dip[c.o].op+=5;return 'Les aseguras que su independencia está a salvo.'}}]},
+ liga:{art:'dip',t:'Una liga contra ti',d:c=>`Con más de la mitad del poder de la galaxia en tus manos, los imperios libres han olvidado sus disputas y se han unido en «${ligaName()}». Si atacas a uno, lucharás contra todos.`,o:[
+  {l:'Aceptar el desafío',h:'+25 de cohesión · −10 de opinión con sus miembros',f:()=>{G.f[0].coh+=25;for(const i of ligaM())addMem(i,'Te burlaste de su liga',-10,-4);return 'Que vengan. Tu pueblo cierra filas.'}},
+  {l:'Ofrecer garantías',h:'Cuesta 40 de cohesión · tregua de 20 turnos y +12 de opinión con los miembros que estén en paz contigo',ok:()=>(G.f[0].coh||0)>=40,f:()=>{G.f[0].coh-=40;for(const i of ligaM())if(G.dip[i].state==='paz'){G.dip[i].truce=Math.max(G.dip[i].truce||0,G.turn+20);addMem(i,'Diste garantías a su liga',12,6)}return 'Aceptan tu palabra. De momento.'}}]},
+ rend:{art:'dip',t:c=>`Rendición de ${emp(c.o)}`,d:c=>`${RC(c.o).lead}: «Hemos perdido casi todos nuestros mundos y ya no podemos defender los que quedan. Decidid qué será de nuestro pueblo.»`,o:[
+  {l:'Convertirlos en vasallos',h:c=>`Conservas lo que ocupas · te pagarán el ${Math.round(VAS_TRIB*100)} % de sus ingresos y lucharán en tus guerras`,ok:c=>rendOk(c.o),f:c=>{for(const p of occBy(0,c.o))p.occ=null;makeVassal(c.o,'peace');expelBorder(0,c.o);return 'Su líder jura lealtad ante tus almirantes.'}},
+  {l:'Anexionar sus mundos',h:c=>`Planetas que ganas: ${G.planets.filter(p=>p.owner===c.o).length} · −12 de estabilidad en ellos durante 15 turnos · −12 de opinión con los demás imperios`,ok:c=>rendOk(c.o),f:c=>{annexEmp(c.o,0);G.dip[c.o].state='paz';for(const i of rivals())if(i!==c.o&&G.f[i].alive&&G.dip[i].met)addMem(i,'Te anexionaste un imperio entero',-12,-4);moment(`${EmpA(c.o)} se ${vb(c.o,'rinde','rinden')} y anexionas todos sus mundos.`,'g');return 'Sus últimos mundos pasan a ser tuyos.'}},
+  {l:'Rechazar la rendición',h:'La guerra continúa',f:()=>'La guerra continúa.'}]},
  scioffer:{art:'dip',t:c=>`Propuesta de ${emp(c.o)}`,d:c=>`${RC(c.o).lead} propone intercambiar datos científicos: ambos imperios ganaríais 80 de investigación.`,o:[
   {l:'Aceptar',h:'+80 de investigación para ambos',f:c=>{G.f[0].rp+=80;G.f[c.o].rp+=80;G.dip[c.o].op+=5;return 'Intercambio completado. +80 de investigación.'}},
   {l:'Rechazar',h:'Ellos no ganan nada',f:()=>'Rechazas la oferta.'}]},
@@ -6939,7 +7231,20 @@ const fedUni=fd=>{let op=0,cl=0,n=0;for(const a of fd.m)for(const b of fd.m)if(a
  return {op:Math.max(-1.5,Math.min(1.5,op/Math.max(1,n)/35)),cl:-.8*cl/Math.max(1,n),foe:foes?.5:0,q:fd.laws.cuota==='alta'?-.3:0,n:-.15*(fd.m.length-2)}};
 const fedFleet=fd=>G.ships.filter(s=>s.fed===fd.id);
 const fedShip=fd=>{const t=['aco','des','cru','fra'].find(k=>unl(fd.lead,k))||'fra';return {t,cr:Math.round(T[t].cr*1.5)}};
-FH.step=()=>{if(!G.feds)G.feds=[];if(isTuto())return;
+/* liga: cuando el jugador y sus vasallos reúnen más de la mitad del poder de la galaxia, los imperios libres hacen las paces y forman un
+   bloque (fd.liga) que se defiende unido y puede atacarlo si juntos lo superan. G.ligaT es el turno desde el que puede formarse otra */
+const LIGA_F=.5,LIGA_T=40,ligaPow=()=>power(0)+vassals().reduce((a,i)=>a+power(i),0);
+const ligaShare=()=>ligaPow()/Math.max(1,G.f.reduce((a,f)=>a+(f.alive?power(f.id):0),0));
+function stepLiga(){const old=ligaFd();
+ if(old){const m=old.m.filter(i=>i&&G.dip[i].state==='paz');
+  if(m.length===old.m.length&&!old.m.includes(0)&&m.every(i=>(G.dip[i].truce||0)<=G.turn)&&G.turn-old.since>=8&&m.reduce((a,i)=>a+power(i),0)>ligaPow()*.9&&Math.random()<.06){declare(old.lead);FH.war(old.lead,0)}return}
+ if(G.turn<LIGA_T||(G.ligaT||0)>G.turn||ligaShare()<LIGA_F)return;
+ const m=rivals().filter(i=>G.f[i].alive&&!isVas(i)&&G.dip[i].met&&!sameFed(0,i)).sort((a,b)=>power(b)-power(a));if(m.length<2)return;
+ for(const i of m)if(fedOf(i))fedLeave(i);
+ for(const a of m)for(const b of m)if(a<b){const d=getAid(a,b);if(d.state==='war')settleOcc(a,b);d.vw=0;d.state='paz';d.op=Math.max(d.op,35);expelBorder(a,b)}
+ const fd=fedNew('mar',m,capName(m[0]));fd.liga=1;fd.uni=70;fd.laws.cuota='alta';G.ligaT=G.turn+45;for(const i of m)addMem(i,'Temen tu dominio de la galaxia',-15,-5);
+ log(`Los imperios libres se unen contra ti en «${fedName(fd)}».`,'r');moment(`Los imperios libres forman «${fedName(fd)}» para frenarte.`,'r');G.events.push({k:'liga',o:fd.lead})}
+FH.step=()=>{if(!G.feds)G.feds=[];if(isTuto())return;stepLiga();
  for(const fd of [...G.feds]){if(!G.feds.includes(fd))continue;
   for(const o of [...fd.m])if(!G.f[o].alive||isVas(o))fedLeave(o);if(!G.feds.includes(fd))continue;
   for(const a of fd.m)for(const b of fd.m)if(a<b){fedAlly(a,b,true);if(a===0)G.dip[b].op=Math.min(100,G.dip[b].op+.5);else{const d=getAid(a,b);d.op=Math.min(100,d.op+1)}}
@@ -7318,7 +7623,7 @@ function rbStep(){for(const p of G.planets){if(p.owner!==0){if(p.rb)p.rb=0;conti
   if(a<50&&b>=50){if(p.pop>20&&(p.revT||0)<=G.turn){p.revT=G.turn+10;G.events.push({k:'revuelta',p:p.id})}log(`${p.name} está a medio camino de la rebelión.`,'r',p.id)}
   if(b>=100){if(p===capitalOf(0)){p.riot=G.turn+8;p.rb=55;log(`La capital arde: disturbios en ${p.name} durante 8 turnos.`,'r',p.id)}else{p.rb=0;revolt(p)}}}}
 /* ---------- impago ---------- */
-const netCr=()=>G.planets.reduce((a,p)=>a+(p.owner===0?income(p):0),0)+tradeNet(0).tot-upkeep(0)+estMktAuto(0)+branchIncome(0)-civilUpkeep(0)-(G.f[0].loan?G.f[0].loan.n:0);
+const netCr=()=>G.planets.reduce((a,p)=>a+(p.owner===0?income(p):0),0)+tradeNet(0).tot-upkeep(0)+estMktAuto(0)+branchIncome(0)+(typeof corpCr==='function'?corpCr(0)+debCr(0):0)-civilUpkeep(0)-(G.f[0].loan?G.f[0].loan.n:0);
 // logic.js la llama al cobrar el mantenimiento: paid dice si había dinero; devuelve si la flota se deteriora
 function dbtPay(paid){const f=G.f[0],a=f.dbt||0;f.dbt=paid?Math.max(0,a-(netCr()>=0?15:5)):Math.min(100,a+16);return f.dbt>=40}
 function dbtStep(){const f=G.f[0];if(f.loan){f.cr=Math.max(0,f.cr-f.loan.n);if(--f.loan.t<=0){f.loan=null;log('Terminas de devolver el préstamo.','g')}}
@@ -7370,6 +7675,224 @@ Object.assign(EV,{
   {l:'Pedir un préstamo',h:`+${LOAN.cr} créditos · devolverás ${LOAN.n} por turno durante ${LOAN.t} turnos`,ok:()=>!G.f[0].loan,f:()=>{takeLoan();return 'El banquero sonríe demasiado. Firmas igual.'}},
   {l:'Licenciar parte de la flota',h:()=>{const l=dbtSell();return `Pierdes ${Math.ceil(l.length/3)} naves · +${dbtVal(l.slice(0,Math.ceil(l.length/3)))} créditos`},ok:()=>dbtSell().length>=3,f:()=>{const l=dbtSell(),x=l.slice(0,Math.ceil(l.length/3)),ids=new Set(x.map(s=>s.id));G.f[0].cr+=dbtVal(x);G.ships=G.ships.filter(s=>!ids.has(s.id));G.f[0].dbt=20;return 'Los tripulantes bajan con la gorra en la mano. Algunos se la dejan en el muelle.'}},
   {l:'Recortar los sueldos',h:'−12 de estabilidad en todo el imperio durante 12 turnos · la situación baja a 25',f:()=>{(G.f[0].tm=G.f[0].tm||[]).push({s:-12,t:G.turn+12});G.f[0].dbt=25;return 'El recorte cabe en una línea. Las protestas, en doce ciudades.'}}]}});
+
+/* ---------- compañías: empresas con vida propia que abren filiales en los sistemas de cualquiera ----------
+ G.corp {at:turno de fundación, l:[compañía]}. Compañía: {id, k:sector (SECT), n, ceo, col, hq:sistema de la sede, s:[filial], sh:{imperio:acciones}, cash, px:precio por acción, h:[últimos precios],
+  prof:beneficio por turno, cut:[imperios sin suministro], cT:turno en que se puede volver a cambiar, fav:abrir primero donde manda quien la controla, off:turno en que cerró}
+ Filial: {i:sistema, t:turno, o:anfitrión, st:'ok'|'cor' (ruta cortada)|'blo' (bloqueada)|'emb' (embargo), pr:beneficio}. Lo que se deduce del mapa lo rellena corpCalc().
+ f.nat [{i,k}]: filiales nacionalizadas, que rinden lo básico y no dependen de nadie. f.natT: turno hasta el que las compañías desconfían (no abren y comprar en el mercado cuesta más). c.ce {imperio:turnos de embargo seguidos}.
+ Hay CORP_N acciones por compañía; quien tiene CORP_CTL o más la controla, y nadie puede comprar el control de más de CORP_MON. f.cdoor cierra tus sistemas a filiales nuevas y f.cship es el efecto de los astilleros en el coste de las naves (lo lee shipCostD). */
+const CORP_N=100,CORP_CTL=51,CORP_K=.012,CORP_FEE=.92,CORP_DIV=.5,CORP_MON=2,CORP_AT=8,CORP_WAIT=12,CORP_MAX=8,CORP_CUT=.12,CORP_CUTM=.36,CORP_Y=.03,CORP_G=.006,NAT_COH=30,NAT_T=25,NAT_MK=1.2;
+const corpSum=(sid,f)=>SY(sid).pl.reduce((a,i)=>a+Math.max(0,f(P(i))||0),0);
+// y: lo que da cada filial al anfitrión por turno, más la parte CORP_Y de lo que ya produce él · w: lo bueno que es un sistema para ese negocio (0–1,6) · m: precio del que dependen sus beneficios
+const SECT={
+ min:{n:'Minería',col:'#f4c14e',y:{ore:5},w:i=>corpSum(i,p=>p.dOre)/2200,m:()=>mktEnsure().oreP/ORE_P,cut:'mineral'},
+ cri:{n:'Cristal',col:'#9fd8ff',y:{cry:.8},w:i=>corpSum(i,p=>p.dCry)/600,m:()=>mktEnsure().cryP/CRY_P,cut:'cristal'},
+ gas:{n:'Gas exótico',col:'#5fd6b0',y:{gas:.7},w:i=>corpSum(i,p=>p.dGas)/600,m:()=>mktEnsure().gasP/GAS_P,cut:'gas'},
+ lab:{n:'Investigación',col:'#c7a6ff',y:{sci:3},w:i=>corpSum(i,p=>p.owner>=0?p.labs:0)/18,m:()=>1,cut:'ciencia'},
+ com:{n:'Banca y comercio',col:'#7be08f',y:{cr:4},w:i=>corpSum(i,p=>p.owner>=0?p.pop:0)/420,m:()=>1,cut:'comercio'},
+ ast:{n:'Astilleros',col:'#ff9d6b',y:{shp:.02},w:i=>corpSum(i,p=>p.owner>=0?(p.yard?1:.35):0)/1.2,m:()=>1,cut:'naves'}};
+const CORPS=[['min','Talud','Bren Ostak'],['com','Umbral','Sira Malven'],['cri','Oru','Ilo Taresh'],['ast','Quilla','Dova Renn'],['lab','Vantel','Emeric Souza'],['gas','Nimbo','Paz Orlova'],['com','Sirga','Tomo Aldair'],['min','Cardán','Yara Kesh']];
+const corpH=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1274126177);return((h^h>>>16)>>>0)/4294967296};
+const corpOn=()=>!!G&&!isTuto();
+function corpOf(){if(!corpOn())return null;if(!G.corp)G.corp={at:Math.max(CORP_AT,G.turn+2),l:[]};return G.corp}
+const corpAll=()=>{const c=corpOf();return c?c.l.filter(x=>!x.off):[]},corpId=id=>corpAll().find(c=>c.id===+id)||null;
+const corpHas=(c,o)=>c.sh[o]||0,corpFree=c=>CORP_N-Object.values(c.sh).reduce((a,n)=>a+n,0);
+const corpCtl=c=>{for(const o in c.sh)if(c.sh[o]>=CORP_CTL)return +o;return null};
+// lo que un imperio produce por turno de lo que toca cada sector. Se guarda hasta el siguiente cálculo o la siguiente orden: se consulta por cada filial
+let corpM={k:'',v:{}};
+const corpBase0=(o,k)=>k==='min'?G.planets.reduce((a,p)=>a+(p.owner===o?oreProd(p):0),0):k==='cri'?cryRate(o):k==='gas'?gasRate(o):k==='lab'?rpOf(o):k==='com'?G.planets.reduce((a,p)=>a+(p.owner===o?income(p):0),0)+tradeNet(o).tot:0;
+function corpBase(o,k){const q=G.opt.seed+'|'+G.turn+'|'+OWNV;if(corpM.k!==q)corpM={k:q,v:{}};return corpM.v[o+k]??(corpM.v[o+k]=corpBase0(o,k))}
+/* ---------- bolsa: cada acción comprada sube el precio y cada una vendida lo baja ---------- */
+const corpVal=c=>(260+26*(c.prof||0)+45*c.s.length+.4*c.cash)/CORP_N;
+const corpCost=(c,n)=>Math.ceil(c.px*(Math.pow(1+CORP_K,n)-1)/CORP_K);
+const corpGain=(c,n)=>Math.floor(c.px*(1-Math.pow(1+CORP_K,-n))/CORP_K*CORP_FEE);
+const corpDiv=(c,o)=>Math.max(0,c.prof||0)*CORP_DIV*corpHas(c,o)/CORP_N;
+// cuántas acciones puede comprar como mucho: las que queden y, si ya controla CORP_MON compañías, sin pasar de la mitad de otra
+const corpCapN=(c,o)=>corpCtl(c)!==o&&corpAll().filter(x=>corpCtl(x)===o).length>=CORP_MON?Math.max(0,CORP_CTL-1-corpHas(c,o)):CORP_N;
+const corpRoom=(c,o)=>Math.min(corpFree(c),corpCapN(c,o));
+function corpMax(c,cr,o=0){let n=corpRoom(c,o);while(n>0&&corpCost(c,n)>cr)n--;return n}
+function corpBuyWhy(c,n,o=0){if(!c||n<1)return 'No disponible';if(corpFree(c)<n)return 'No quedan tantas a la venta';if(corpRoom(c,o)<n)return `Ya controlas ${CORP_MON} compañías`;if(G.f[o].cr<corpCost(c,n))return 'Faltan créditos';return ''}
+function corpBuy(id,n,o=0){const c=corpId(id);if(corpBuyWhy(c,n,o))return false;const k=corpCtl(c);G.f[o].cr-=corpCost(c,n);c.px*=Math.pow(1+CORP_K,n);c.sh[o]=corpHas(c,o)+n;corpTurned(c,k);return true}
+function corpSell(id,n,o=0){const c=corpId(id);if(!c||n<1||corpHas(c,o)<n)return false;const k=corpCtl(c);G.f[o].cr+=corpGain(c,n);c.px*=Math.pow(1+CORP_K,-n);c.sh[o]-=n;if(!c.sh[o])delete c.sh[o];corpTurned(c,k);return true}
+/* comprar las acciones de otro imperio: solo vende si se fía de ti, con prima, y le cuesta más soltar el control */
+const corpAskN=(c,i)=>{const m=corpHas(c,0),h=corpHas(c,i);return Math.min(h,corpCapN(c,0),m<CORP_CTL&&CORP_CTL-m<h?CORP_CTL-m:h)};
+const corpAskV=(c,i,n)=>Math.ceil(c.px*n*(1+CORP_K*n/2)*(corpCtl(c)===i?2:1.4));
+function corpAskWhy(c,i){const d=G.dip[i],n=c?corpAskN(c,i):0;if(!c||!d?.met||!G.f[i].alive||!corpHas(c,i))return 'No disponible';if(n<1)return `Ya controlas ${CORP_MON} compañías`;if(d.state!=='paz')return 'Estáis en guerra';if(d.op<-10)return 'No se fía de ti';if(corpCtl(c)===i&&d.op<25)return 'No quiere perder el control';if(G.f[0].cr<corpAskV(c,i,n))return 'Faltan créditos';return ''}
+// traspaso directo entre dos imperios, sin pasar por la bolsa
+function corpMove(c,from,to,n,v){const k=corpCtl(c);G.f[to].cr-=v;G.f[from].cr+=v;c.sh[from]-=n;if(!c.sh[from])delete c.sh[from];c.sh[to]=corpHas(c,to)+n;corpTurned(c,k);return true}
+function corpAsk(id,i){const c=corpId(id);if(corpAskWhy(c,i))return false;const n=corpAskN(c,i),v=corpAskV(c,i,n);corpMove(c,i,0,n,v);log(`Compras a ${empA(i)} ${n} acciones de ${c.n} por ${v} créditos.`,'g');return true}
+// oferta de una IA por acciones del jugador, si con ellas se acerca al control
+function corpOffer(i){const d=G.dip[i];if(!d.met||d.state!=='paz')return null;for(const c of corpAll()){const h=corpHas(c,i),m=corpHas(c,0);if(h<20||h>=CORP_CTL||m<8)continue;const n=Math.min(m,CORP_CTL-h,corpCapN(c,i)),v=Math.ceil(Math.min(c.px,corpVal(c)*1.3)*n*1.5);if(n>=5&&G.f[i].cr>=v)return{c:c.id,n,v}}return null}
+// al cambiar de manos se borran las órdenes de quien mandaba
+function corpTurned(c,k){const n=corpCtl(c);if(n===k)return;c.cut=[];c.fav=false;c.cT=0;corpCalc();
+ if(n===0){log(`Controlas ${c.n}: ya puedes darle órdenes.`,'g');moment(`Te haces con el control de ${c.n}.`,'g')}
+ else if(k===0)log(`Pierdes el control de ${c.n}.`,'r');
+ else if(n!=null&&corpIn(c,0)&&G.dip[n]?.met)log(`${EmpA(n)} ${vb(n,'controla','controlan')} ahora ${c.n}, que tiene filiales en tus sistemas.`,'r')}
+const corpIn=(c,o)=>c.s.filter(x=>x.o===o).length;
+/* ---------- estado de cada filial ---------- */
+const corpPath=(c,x)=>{const out=[x.i];if(x.i===c.hq)return out;if(!isLanes())return [x.i,c.hq];const pv=lanePrev(c.hq);let i=x.i,g=0;while(i!==c.hq&&g++<200){i=pv[i];if(i==null||i<0)return null;out.push(i)}return out};
+function corpCalc(){const L=corpAll();if(!L.length)return;corpM.k='';
+ const at=new Map(),bad=new Set(),inc=G.f.map(f=>f.alive?corpBase(f.id,'com'):0);for(const s of G.ships){if(s.at==null||!(T[s.type].atk>0))continue;const i=P(s.at).sys;if(s.owner===PIR||s.owner===MAQ||s.owner===CRI)bad.add(i);if(!at.has(i))at.set(i,new Set());at.get(i).add(s.owner)}
+ for(const c of L){c.prof=0;for(const x of c.s){x.o=sysOwnS(x.i);const w=x.w=Math.max(.35,Math.min(1.6,SECT[c.k].w(x.i))),A=at.get(x.i),pt=corpPath(c,x);
+   const blo=x.o>=0&&A&&!A.has(x.o)&&[...A].some(o=>hostile(o,x.o));
+   x.st=(c.cut||[]).includes(x.o)?'emb':blo?'blo':!pt||pt.some(i=>bad.has(i))?'cor':'ok';
+   x.pr=x.st==='emb'||x.st==='blo'?0:w*(5+CORP_G*(inc[x.o]||0))*Math.max(.5,Math.min(1.8,SECT[c.k].m()))*(x.st==='cor'?.5:1);c.prof+=x.pr}}
+ for(const f of G.f)f.cship=1-Math.min(.12,corpTot(f.id).shp)+corpPen(f.id,'ast')}
+// lo que un imperio deja de producir por los embargos que sufre en un sector
+const corpPen=(o,k)=>{let n=0;for(const c of corpAll())if(c.k===k&&c.cut?.includes(o))n+=corpIn(c,o);return Math.min(CORP_CUTM,n*CORP_CUT)};
+// lo que da una filial a su anfitrión: la mitad con la ruta cortada, nada bloqueada o con embargo y un 50 % más si la compañía es suya
+const corpYield=(c,x)=>{const S=SECT[c.k],r=Object.keys(S.y)[0],m=x.st==='cor'?.5:x.st==='ok'?1:0;return{r,v:(S.y[r]+(r==='shp'?0:CORP_Y*corpBase(x.o,c.k)))*m*(corpCtl(c)===x.o?1.5:1)}};
+const natYield=(o,x)=>{const r=Object.keys(SECT[x.k].y)[0];return{r,v:SECT[x.k].y[r]+(r==='shp'?0:CORP_Y*corpBase(o,x.k))}};
+// todo lo que las compañías dan y quitan a un imperio por turno
+function corpTot(o){const t={cr:0,ore:0,cry:0,gas:0,sci:0,shp:0,div:0};if(!G.f[o]?.alive)return t;
+ for(const c of corpAll()){t.div+=corpDiv(c,o);for(const x of c.s)if(x.o===o){const y=corpYield(c,x);t[y.r]+=y.v}}
+ for(const x of G.f[o].nat||[]){const y=natYield(o,x);t[y.r]+=y.v}
+ for(const k in SECT){const q=k==='ast'?0:corpPen(o,k);if(q)t[Object.keys(SECT[k].y)[0]]-=q*corpBase(o,k)}
+ return t}
+const corpCr=o=>{if(!corpOn()||!G.corp)return 0;const t=corpTot(o);return t.cr+t.div};
+/* ---------- expansión ---------- */
+const corpSite=c=>110+55*c.s.length;
+function corpWhere(c){const k=corpCtl(c),hq=SY(c.hq),D=Math.hypot(W,H);let b=null,bv=.3;
+ const used=new Map();for(const q of corpAll())for(const x of q.s)used.set(x.i,(used.get(x.i)||0)+1);
+ for(const S of G.sys){const o=sysOwnS(S.id);if(o<0||!G.f[o].alive||c.s.some(x=>x.i===S.id)||(used.get(S.id)||0)>=3)continue;if(o===0&&G.f[0].cdoor&&k!==0||(G.f[o].natT||0)>G.turn&&k!==o)continue;if(c.cut?.includes(o)||k!=null&&k!==o&&hostile(k,o))continue;
+  const w=SECT[c.k].w(S.id);if(w<.25)continue;const v=Math.min(1.6,w)+(c.fav&&k===o?2:0)-corpIn(c,o)*.2-dst(S,hq)/D*.9+corpH(G.opt.seed+'|fil|'+c.id+'|'+S.id)*.3;if(v>bv){bv=v;b=S.id}}
+ return b}
+function corpOpen(c,i){c.s.push({i,t:G.turn,o:sysOwnS(i)});if(sysOwnS(i)===0){const S=SY(i);log(`${c.n} abre una filial en ${S.name}.`,'g',S.pl[0])}}
+// si ya no tiene la sede la muda, y sin ninguna filial quiebra
+function corpSeat(c){if(!c.s.length){c.off=G.turn;if(corpHas(c,0))log(`${c.n} quiebra: tus ${corpHas(c,0)} acciones ya no valen nada.`,'r');return}
+ if(!c.s.some(x=>x.i===c.hq)){c.hq=c.s.slice().sort((a,b)=>(b.w||0)-(a.w||0))[0].i;c.px*=.8}}
+function corpFound(id){const [k,n,ceo]=CORPS[id],al=G.f.filter(f=>f.alive),used=corpAll().map(c=>c.hq);if(!al.length)return null;
+ const hs=al.map(f=>capitalOf(f.id)).filter(Boolean).sort((a,b)=>used.filter(i=>i===a.sys).length-used.filter(i=>i===b.sys).length||corpH(G.opt.seed+'|sede|'+id+'|'+a.id)-corpH(G.opt.seed+'|sede|'+id+'|'+b.id));if(!hs[0])return null;
+ const c={id,k,n,ceo,col:SECT[k].col,hq:hs[0].sys,s:[],sh:{},cash:40+Math.round(corpH(G.opt.seed+'|caja|'+id)*60),px:0,h:[],prof:0,cut:[],cT:0,fav:false,off:0};c.s.push({i:c.hq,t:G.turn,o:hs[0].owner});return c}
+/* ---------- órdenes de quien la controla ---------- */
+function corpWhy(c,a,i){if(!c||corpCtl(c)!==0)return `Necesitas ${CORP_CTL} acciones`;if(a==='fav')return '';if(c.cut.includes(i))return '';if(c.cT>G.turn)return `Espera ${c.cT-G.turn} t`;if(!G.f[i]?.alive||!G.dip[i]?.met)return 'No disponible';if(!corpIn(c,i))return 'No tiene filiales suyas';return ''}
+function corpOrder(id,a,i){const c=corpId(id);if(corpWhy(c,a,i))return false;
+ if(a==='fav'){c.fav=!c.fav;return true}
+ if(c.cut.includes(i)){c.cut=c.cut.filter(x=>x!==i);log(`${c.n} vuelve a servir a ${empA(i)}.`);corpCalc();return true}
+ c.cut.push(i);c.cT=G.turn+CORP_WAIT;c.px*=.92;if(G.dip[i].state!=='war')addMem(i,'Le cortaste los suministros',-20,-8);log(`${c.n} corta el suministro a ${empA(i)}.`,'g');corpCalc();return true}
+const corpDoor=()=>{G.f[0].cdoor=!G.f[0].cdoor;return true};
+/* ---------- nacionalizar: te quedas la filial para siempre, pero las demás compañías se asustan ---------- */
+const natCost=o=>NAT_COH+15*(G.f[o].nat||[]).length;
+// filiales que se irían: la mitad de las de otras compañías, empezando por las que menos ganan (las sedes se quedan)
+const natLeave=(c,sid,o)=>{const L=[];for(const q of corpAll())if(q!==c&&corpCtl(q)!==o)for(const x of q.s)if(x.o===o&&x.i!==q.hq)L.push([q,x]);return L.sort((a,b)=>a[1].pr-b[1].pr).slice(0,Math.floor(L.length/2))};
+function natWhy(c,sid,o=0){const x=c&&c.s.find(q=>q.i===sid);if(!x||sysOwnS(sid)!==o)return 'No disponible';if(corpCtl(c)===o)return 'Ya la controlas';if((G.f[o].coh||0)<natCost(o))return `Cuesta ${natCost(o)} de cohesión`;return ''}
+function corpNat(id,sid,o=0){const c=corpId(id);if(natWhy(c,sid,o))return false;const f=G.f[o],gone=natLeave(c,sid,o),k=corpCtl(c);
+ f.coh-=natCost(o);(f.nat=f.nat||[]).push({i:sid,k:c.k});f.natT=G.turn+NAT_T;c.s=c.s.filter(x=>x.i!==sid);c.px*=.8;for(const [q,x] of gone){q.s=q.s.filter(y=>y!==x);q.px*=.95}
+ for(const h in c.sh){const i=o===0?+h:+h===0?o:0;if(i>0&&c.sh[h]>=10&&G.dip[i]?.met)addMem(i,o===0?'Nacionalizaste su negocio':'Nacionalizaron tu negocio',+h===k?-20:-10,-4)}
+ if(o===0){log(`Nacionalizas la filial de ${c.n} en ${SY(sid).name}. ${gone.length?`Otras ${gone.length} filiales se marchan.`:'Las demás compañías toman nota.'}`,gone.length?'r':'g',SY(sid).pl[0]);moment(`Nacionalizas la filial de ${c.n} en ${SY(sid).name}.`)}
+ else if(corpHas(c,0)>=10&&G.dip[o]?.met)log(`${EmpA(o)} ${vb(o,'nacionaliza','nacionalizan')} una filial de ${c.n}, de la que tienes acciones.`,'r');
+ corpSeat(c);corpCalc();return true}
+/* ---------- IA: invierte lo que le sobra, vende si se arruina y corta el suministro a sus enemigos ---------- */
+function corpAI(o){const f=G.f[o],L=corpAll();if((G.turn+o)%4)return;
+ if(f.cr<60){const c=L.filter(c=>corpHas(c,o)).sort((a,b)=>corpHas(b,o)-corpHas(a,o))[0];if(c)corpSell(c.id,Math.min(10,corpHas(c,o)),o);return}
+ const mer=RU(o)==='grem'||f.gov?.authority==='corp',cap=mer?62:52,sp=(f.cr-170)*(mer?.5:.3);if(sp<20)return;
+ const hasC=L.some(c=>corpCtl(c)===o);let b=null,bv=0;
+ for(const c of L){const h=corpHas(c,o),lim=hasC&&corpCtl(c)!==o&&!mer?30:cap;if(h>=lim||corpRoom(c,o)<1)continue;const v=corpVal(c)/c.px*(1+.25*corpIn(c,o)+h/40)+corpH(G.opt.seed+'|inv|'+o+'|'+c.id)*.5;if(v>bv){bv=v;b=c}}
+ if(!b||corpVal(b)/b.px<.6)return;const n=Math.min(12,cap-corpHas(b,o),corpMax(b,sp,o));if(n>0)corpBuy(b.id,n,o)}
+function corpBotCut(c,k){const L=[];for(const f of G.f)if(f.id!==k&&f.alive&&hostile(k,f.id)&&corpIn(c,f.id))L.push(f.id);
+ const was=c.cut||[];if(L.includes(0)&&!was.includes(0))log(`${EmpA(k)} ${vb(k,'ordena','ordenan')} a ${c.n} que te corte el suministro de ${SECT[c.k].cut}.`,'r');else if(was.includes(0)&&!L.includes(0))log(`${c.n} vuelve a servir a tus sistemas.`,'g');c.cut=L}
+/* ---------- turno ---------- */
+function corpStep(){const C=corpOf();if(!C)return 0;
+ if(!C.l.length){if(G.turn<C.at)return 0;const n=G.opt.size==='s'?4:G.opt.size==='l'?8:6;for(let i=0;i<n;i++){const c=corpFound(i);if(c)C.l.push(c)}corpCalc();for(const c of C.l){c.px=corpVal(c);c.h=[c.px]}
+  if(C.l.length&&!isBot(0))G.events.push({k:'corp_ini'});return 0}
+ C.l.forEach((c,i)=>{if(c.off&&G.turn>=c.off+15){const q=corpFound(c.id);if(q){q.px=2.6;q.h=[2.6];C.l[i]=q}}});
+ for(const c of corpAll()){
+  // las acciones de un imperio caído pasan a quien lo venció
+  for(const o in c.sh)if(!G.f[o].alive){const n=c.sh[o],h=G.f[o].hit,k=corpCtl(c);delete c.sh[o];if(h&&G.f[h.o]?.alive&&G.turn-h.t<40){c.sh[h.o]=corpHas(c,h.o)+n;if(h.o===0)log(`Heredas ${n} acciones de ${c.n}.`,'g')}corpTurned(c,k)}
+  // sin dueño en el sistema, la filial cierra; si cae la sede, se muda a la mejor que quede
+  const lost=c.s.filter(x=>sysOwnS(x.i)<0);if(lost.length){c.s=c.s.filter(x=>!lost.includes(x));c.px*=Math.pow(.93,lost.length)}
+  corpSeat(c);if(c.off)continue;
+  const k=corpCtl(c);if(k!=null&&isBot(k))corpBotCut(c,k);else if(k==null&&c.cut.length)c.cut=[];
+  // una IA con el suministro cortado mucho tiempo acaba nacionalizando esa filial
+  const ce={};for(const o of c.cut){ce[o]=(c.ce?.[o]||0)+1;if(ce[o]>=9&&isBot(o)){ce[o]=5;const x=c.s.find(q=>sysOwnS(q.i)===o);if(x)corpNat(c.id,x.i,o)}}c.ce=ce}
+ for(const f of G.f)if(f.nat)f.nat=f.nat.filter(x=>sysOwnS(x.i)===f.id);
+ corpCalc();let inc=0;
+ for(const f of G.f){if(!f.alive)continue;const t=corpTot(f.id),m=f.id?DF():{inc:1,sci:1},g=t.cr*(f.id?m.inc:1)+t.div;f.cr=Math.max(0,f.cr+g);if(!f.id)inc=g;if(t.sci)f.rp=Math.max(0,f.rp+t.sci*(t.sci>0?m.sci:1));if(t.cry)f.cry=Math.max(0,(f.cry||0)+t.cry);if(t.gas)f.gas=Math.max(0,(f.gas||0)+t.gas);if(t.ore){const h=capitalOf(f.id);if(h)h.ore=Math.max(0,h.ore+t.ore)}}
+ for(const c of corpAll()){c.cash=Math.min(3*corpSite(c),c.cash+c.prof*(1-CORP_DIV)+3);
+  if(c.s.length<CORP_MAX&&c.cash>=corpSite(c)&&(G.turn+c.id)%3===0){const i=corpWhere(c);if(i!=null){c.cash-=corpSite(c);corpOpen(c,i)}}
+  c.px=Math.max(.8,c.px+(corpVal(c)-c.px)*.12)*(1+(corpH(G.opt.seed+'|bolsa|'+c.id+'|'+G.turn)-.5)*.05);c.h.push(+c.px.toFixed(2));if(c.h.length>40)c.h.shift()}
+ for(const f of G.f)if(f.alive&&isBot(f.id))corpAI(f.id);
+ corpCalc();return inc}
+Object.assign(EV,{corp_ini:{corp:1,t:'Abre la bolsa galáctica',d:()=>`Nacen ${corpAll().length} compañías que no obedecen a ningún imperio. Abrirán filiales donde vean negocio, también en tus sistemas, y sus acciones están a la venta. Quien reúna ${CORP_CTL} de las ${CORP_N} acciones de una mandará en ella.`,o:[
+ {l:'Ver las compañías',h:'Mercado › Compañías',f:()=>{if(typeof corpShow==='function')corpShow();return 'Los primeros inversores ya están comprando.'}},
+ {l:'Ahora no',h:'Puedes verlas en Mercado cuando quieras',f:()=>'La bolsa seguirá abierta.'}]}});
+
+/* ---------- préstamos entre imperios ---------- el jugador presta y pide; la IA pide, paga o deja de pagar. Va tras companias.js.
+ G.loans [{id, l:quien presta, b:quien debe, a:cantidad, n:cuota, left:cuotas que faltan, miss:cuotas seguidas sin pagar}]
+ G.cons [{l, b, t}]: concesión minera, l se lleva la parte CON_P del mineral y el cristal de b hasta el turno t.
+ f.credT: turno hasta el que nadie presta a quien dejó una deuda sin pagar · G.askT: turno de la siguiente petición u oferta de la IA al jugador. */
+const DEB_T=20,DEB_I=1.3,DEB_MISS=3,DEB_CAP=.32,DEB_BAN=40,CON_P=.25,CON_T=20,DEB_ASK=25;
+const debL=()=>corpOn()&&G.loans||[],conL=()=>corpOn()&&G.cons||[];
+const debOf=(l,b)=>debL().find(x=>x.l===l&&x.b===b)||null,debLeft=x=>x.n*x.left;
+const debQ=a=>Math.ceil(a*DEB_I/DEB_T);
+const debInc=o=>Math.max(20,corpBase(o,'com'));
+// dos tamaños (k 2 o 4): turnos de ingresos de quien lo recibe o, si te presta una IA, el 40 u 80 % de lo que tiene
+const debSize=(b,k)=>Math.max(50,Math.round(debInc(b)*k/25)*25),debOffer=(l,k)=>Math.max(50,Math.floor(Math.min(G.f[l].cr*k*.2,debInc(0)*k)/25)*25);
+const debLoad=b=>debL().reduce((a,x)=>a+(x.b===b?x.n:0),0)+(b===0&&G.f[0].loan?G.f[0].loan.n:0);
+// créditos por turno que entran y salen por préstamos
+const debCr=o=>debL().reduce((a,x)=>a+(x.l===o?x.n:0)-(x.b===o?x.n:0),0);
+// por qué no se puede: l presta a b (uno de los dos es el jugador)
+function debWhy(l,b,a){const i=l||b,d=G.dip[i];if(!corpOn()||!d||!d.met||!G.f[i].alive)return 'No disponible';if(d.state!=='paz')return 'Estáis en guerra';const w=debOf(l,b)||debOf(b,l);if(w)return w.l?'Ya le debes dinero':'Ya te debe dinero';
+ if(debLoad(b)+debQ(a)>debInc(b)*DEB_CAP)return l?'Ya debes demasiado':'Ya debe demasiado';
+ if(l===0){if(d.op<-20)return 'No quiere deberte nada';if(G.f[b].cr>debInc(b)*3)return 'No lo necesita';if(G.f[0].cr<a)return 'Faltan créditos';return ''}
+ if((G.f[0].credT||0)>G.turn)return `Nadie se fía de ti: ${G.f[0].credT-G.turn} t`;if(d.op<10)return 'No se fía de ti';if(G.f[l].cr<a*1.2)return 'No le sobra dinero';return ''}
+function debMake(l,b,a){if(!G.loans)G.loans=[];G.f[l].cr-=a;G.f[b].cr+=a;G.loans.push({id:G.nid++,l,b,a,n:debQ(a),left:DEB_T,miss:0})}
+function debLend(i,a){if(debWhy(0,i,a))return false;debMake(0,i,a);addMem(i,'Le prestaste dinero',8,4);log(`Prestas ${a} créditos a ${empA(i)}: te devolverá ${debQ(a)} por turno durante ${DEB_T} turnos.`,'g');return true}
+function debAsk(i,a){if(debWhy(i,0,a))return false;debMake(i,0,a);log(`${EmpA(i)} te ${vb(i,'presta','prestan')} ${a} créditos: devolverás ${debQ(a)} por turno durante ${DEB_T} turnos.`,'g');return true}
+const debDrop=x=>{G.loans=G.loans.filter(y=>y!==x)};
+// saldarlo de golpe ahorra la mitad de los intereses que faltan
+const debPayN=x=>Math.ceil(debLeft(x)*(1+1/DEB_I)/2);
+function debPay(id){const x=debL().find(y=>y.id===+id);if(!x||x.b!==0||G.f[0].cr<debPayN(x))return false;const n=debPayN(x);G.f[0].cr-=n;G.f[x.l].cr+=n;debDrop(x);addMem(x.l,'Saldaste tu deuda',6,4);log(`Saldas tu deuda con ${empA(x.l)}.`,'g');return true}
+/* ---------- impago ---------- */
+// valor de las acciones de un imperio y traspaso de las que hagan falta para cubrir una deuda (sin saltarse el máximo de compañías controladas)
+const debSh=o=>corpAll().reduce((a,c)=>a+c.px*corpHas(c,o),0);
+function debSeize(from,to,v){let left=v*1.2,n=0;for(const c of corpAll().filter(c=>corpHas(c,from)).sort((a,b)=>b.px-a.px)){if(left<=0)break;const k=corpCtl(c),q=Math.min(corpHas(c,from),corpCapN(c,to),Math.ceil(left/c.px));if(q<1)continue;c.sh[from]-=q;if(!c.sh[from])delete c.sh[from];c.sh[to]=corpHas(c,to)+q;left-=q*c.px;n+=q;corpTurned(c,k)}return{n,left:Math.max(0,left/1.2)}}
+const debCon=(l,b)=>{G.cons=conL().filter(x=>!(x.l===l&&x.b===b)).concat({l,b,t:G.turn+CON_T})};
+const debVasOk=(i,v)=>{const d=G.dip[i];return !!(d&&G.f[i].alive&&d.state==='paz'&&!d.vas&&!sameFed(0,i)&&v>=debInc(i)*2&&ratio(i)*vasHard()<=.5&&(G.f[0].coh||0)>=vasCoh())};
+function debFail(x,why){debDrop(x);const v=debLeft(x);
+ if(x.l===0){log(`${EmpA(x.b)} ${vb(x.b,'deja','dejan')} de pagarte: te ${vb(x.b,'debe','deben')} ${v} créditos.`,'r');G.events.push({k:'impago',o:x.b,v,w:why==='war'});return}
+ // si es el acreedor quien te ataca, pierde el dinero y tú no quedas mal
+ if(why==='war'&&G.dip[x.l].war?.by!==0){log(`La guerra anula tu deuda con ${empA(x.l)}.`,'g');return}
+ G.f[0].credT=G.turn+DEB_BAN;addMem(x.l,'No pagaste tu deuda',-30,-12);for(const i of rivals())if(i!==x.l&&G.f[i].alive&&G.dip[i].met)addMem(i,'Dejaste una deuda sin pagar',-5,-4);
+ const q=debSeize(0,x.l,v);if(q.n)log(`${EmpA(x.l)} se ${vb(x.l,'queda','quedan')} ${q.n} acciones tuyas por la deuda.`,'r');
+ if(q.left>v*.1&&why!=='war'){debCon(x.l,0);log(`${EmpA(x.l)} se ${vb(x.l,'lleva','llevan')} el ${Math.round(CON_P*100)} % de tu mineral y tu cristal durante ${CON_T} turnos por la deuda.`,'r')}}
+function debStop(id){const x=debL().find(y=>y.id===+id);if(!x||x.b!==0)return false;debFail(x);return true}
+/* ---------- turno ---------- */
+function debStep(){if(!corpOn())return 0;let inc=0;
+ for(const x of [...debL()]){const L=G.f[x.l],Bo=G.f[x.b];
+  if(!L.alive||!Bo.alive){debDrop(x);if(x.l===0)log(`Pierdes los ${debLeft(x)} créditos que te debía un imperio que ya no existe.`,'r');continue}
+  if(hostile(x.l,x.b)){debFail(x,'war');continue}
+  // una IA que te guarda rencor, o que ya te supera, puede decidir no pagar
+  if(x.b&&x.l===0){const op=G.dip[x.b].op;if((op<-30||op<10&&ratio(x.b)>1.3)&&Math.random()<.03){debFail(x);continue}}
+  if(Bo.cr>=x.n){Bo.cr-=x.n;L.cr+=x.n;x.miss=0;if(x.l===0)inc+=x.n;if(x.b===0)inc-=x.n;
+   if(--x.left<=0){debDrop(x);if(x.l===0){addMem(x.b,'Negocios que salieron bien',6,5);log(`${EmpA(x.b)} ${vb(x.b,'termina','terminan')} de devolverte el préstamo.`,'g')}else{addMem(x.l,'Devolviste tu préstamo',8,6);log(`Terminas de devolver el préstamo de ${empA(x.l)}.`,'g')}}}
+  else if(++x.miss>=DEB_MISS)debFail(x);
+  else if(x.b===0)log(`No puedes pagar la cuota de ${empA(x.l)}. Si fallas ${DEB_MISS} seguidas, irá a por tus acciones.`,'r')}
+ // concesiones mineras
+ for(const x of conL()){if(!G.f[x.l].alive||!G.f[x.b].alive||hostile(x.l,x.b)||G.turn>=x.t){x.t=0;continue}
+  const a=capitalOf(x.b),b=capitalOf(x.l);if(a&&b){const q=Math.min(a.ore,corpBase(x.b,'min')*CON_P);a.ore-=q;b.ore+=q}const y=Math.min(G.f[x.b].cry||0,corpBase(x.b,'cri')*CON_P);G.f[x.b].cry-=y;G.f[x.l].cry=(G.f[x.l].cry||0)+y}
+ if(G.cons)G.cons=G.cons.filter(x=>x.t);
+ if(!isBot(0))debIA();return inc}
+// de vez en cuando, un imperio necesita dinero o quiere tus acciones
+function debIA(){if(G.askT==null)G.askT=G.turn+10;if(G.turn<G.askT)return;
+ const go=e=>{G.askT=G.turn+DEB_ASK;G.events.push(e)};
+ for(const i of rivals()){if(!G.f[i].alive||Math.random()>.2)continue;const a=debSize(i,2);
+  if(G.dip[i].op>=-10&&G.f[i].cr<debInc(i)*1.5&&G.f[0].cr>=a*2&&!debWhy(0,i,a))return go({k:'pide',o:i,v:a});
+  const q=corpOffer(i);if(q)return go({k:'opa',o:i,c:q.c,n:q.n,v:q.v})}}
+Object.assign(EV,{
+ pide:{art:'dip',t:'Un vecino en apuros',d:c=>`${RC(c.o).lead}: «Nuestras arcas están vacías. Prestadnos ${c.e.v} créditos y os devolveremos ${debQ(c.e.v)} por turno durante ${DEB_T} turnos.»`,o:[
+  {l:'Prestarles el dinero',h:c=>`Ganas ${debQ(c.e.v)*DEB_T-c.e.v} si paga · si no, podrás cobrarte la deuda de otra forma`,ok:c=>!debWhy(0,c.o,c.e.v),f:c=>{debLend(c.o,c.e.v);return 'El dinero sale esa misma noche.'}},
+  {l:'Regalarles la mitad',h:c=>`Cuesta ${Math.round(c.e.v/2)} créditos · +15 de opinión`,ok:c=>G.f[0].cr>=c.e.v/2,f:c=>{const n=Math.round(c.e.v/2);G.f[0].cr-=n;G.f[c.o].cr+=n;addMem(c.o,'Les ayudaste sin pedir nada',15,6);return 'No lo olvidarán.'}},
+  {l:'Negarse',h:'−3 de opinión',f:c=>{addMem(c.o,'Les negaste un préstamo',-3,0);return 'Buscarán el dinero en otra parte.'}}]},
+ opa:{art:'dip',t:'Una oferta por tus acciones',d:c=>`${RC(c.o).lead}: «Queremos ${c.e.n} de tus acciones de ${corpId(c.e.c)?.n||'—'} y pagamos ${c.e.v} créditos, bastante más de lo que valen.»`,o:[
+  {l:'Vender',h:c=>`+${c.e.v} créditos${corpId(c.e.c)&&corpHas(corpId(c.e.c),c.o)+c.e.n>=CORP_CTL?' · pasarán a controlarla':''}`,ok:c=>{const q=corpId(c.e.c);return !!q&&corpHas(q,0)>=c.e.n&&G.f[c.o].cr>=c.e.v},f:c=>{corpMove(corpId(c.e.c),0,c.o,c.e.n,c.e.v);addMem(c.o,'Les vendiste acciones',5,2);return 'Trato cerrado.'}},
+  {l:'Rechazar la oferta',h:'Conservas tus acciones',f:()=>'Se van sin decir nada más.'}]},
+ impago:{art:'dip',t:'No van a pagarte',d:c=>c.e.w?`La guerra ha roto el trato: ${empA(c.o)} ${vb(c.o,'da','dan')} por perdidos los ${c.e.v} créditos que te ${vb(c.o,'debía','debían')}.`:`${RC(c.o).lead}: «No tenemos con qué pagaros.» Te ${vb(c.o,'debe','deben')} ${c.e.v} créditos. Decide cómo te los cobras.`,o:[
+  {l:'Quedarte con sus acciones',h:c=>debSh(c.o)>=1?`Valen ${Math.round(debSh(c.o))} créditos en total`:'No tiene acciones',ok:c=>debSh(c.o)>=1,f:c=>{const q=debSeize(c.o,0,c.e.v);addMem(c.o,'Te quedaste con sus acciones',-8,-2);return `Recibes ${q.n} acciones.`}},
+  {l:'Exigir una concesión minera',h:()=>`Te llevas el ${Math.round(CON_P*100)} % de su mineral y su cristal durante ${CON_T} turnos`,ok:c=>!c.e.w&&G.dip[c.o].state==='paz',f:c=>{debCon(0,c.o);addMem(c.o,'Explotas sus minas por una deuda',-10,-3);return 'Tus ingenieros llegan a sus minas.'}},
+  {l:'Exigir vasallaje',h:c=>`Cuesta ${vasCoh()} de cohesión · solo si deben mucho y son mucho más débiles que tú`,ok:c=>!c.e.w&&debVasOk(c.o,c.e.v),f:c=>{G.f[0].coh-=vasCoh();makeVassal(c.o,'peace');moment(`${EmpA(c.o)} se ${vb(c.o,'convierte','convierten')} en tu vasallo por sus deudas.`,'g');return 'Firman. No les queda otra salida.'}},
+  {l:'Olvidar la deuda',h:c=>c.e.w?'+15 de cohesión':'+20 de opinión',f:c=>{if(c.e.w)G.f[0].coh=(G.f[0].coh||0)+15;else addMem(c.o,'Les perdonaste una deuda',20,10);return c.e.w?'Tu pueblo tiene un motivo más para luchar.':'Respiran aliviados.'}}]}});
 
 /* ---------- UI helpers ---------- */
 const ICON={flt:'<path d="M8 1.8l2.3 5.4H5.7z"/><path d="M3.6 8.6l1.9 4.6H1.7zM12.4 8.6l1.9 4.6h-3.8z"/>',lpol:'<path d="M8 1.8l5.4 3.1v6.2L8 14.2l-5.4-3.1V4.9z"/><path d="M8 8l5.4-3.1M8 8v6.2M8 8L2.6 4.9"/>',lhab:'<path d="M6.5 9.2V3.5a1.5 1.5 0 0 1 3 0v5.7a3 3 0 1 1-3 0z"/><path d="M8 6v5"/>',lres:'<path d="M4.5 3h7L14 6.5 8 13.5 2 6.5z"/><path d="M2 6.5h12M6 6.5l2 6.5 2-6.5"/>',ldip:'<path d="M4 14V2.5M4 3h8.5l-2 2.8 2 2.8H4"/>',lfeat:'<path d="M1.5 8S4 3.8 8 3.8 14.5 8 14.5 8 12 12.2 8 12.2 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>',ltrade:'<circle cx="3.5" cy="12" r="1.7"/><circle cx="12.5" cy="4" r="1.7"/><path d="M4.8 10.8C6 7 10 9 11.3 5.3"/>',mkt:'<path d="M2.5 6h11l-1.2 7.5H3.7z"/><path d="M5.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/>',fis:'<ellipse cx="8" cy="8" rx="6.5" ry="2.5"/><ellipse cx="8" cy="8" rx="6.5" ry="2.5" transform="rotate(60 8 8)"/><circle cx="8" cy="8" r="1.6"/>',ing:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6L5 5M11 11l1.4 1.4M12.4 3.6L11 5M5 11l-1.4 1.4"/>',bio:'<path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10z"/><path d="M3 13l6-6"/>',cry:'<path d="M8 1.6l4 4.4-4 8.4L4 6z"/><path d="M4 6h8"/>',gas:'<circle cx="6.2" cy="9" r="3.4"/><circle cx="10.4" cy="6.6" r="2.8"/><circle cx="8.6" cy="10.6" r="2.4"/>',mo:'<circle cx="8" cy="8" r="2.5" fill="currentColor"/><circle cx="8" cy="8" r="5.5" stroke-dasharray="2.5 2"/>',play:'<path d="M5 3.2v9.6L12.6 8z"/>',pause:'<path d="M5.5 3.5v9M10.5 3.5v9"/>',tune:'<path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.8" fill="#0c1222"/><circle cx="10.5" cy="11" r="1.8" fill="#0c1222"/>',volOn:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 5.4a3.8 3.8 0 0 1 0 5.2M12.8 3.6a6.4 6.4 0 0 1 0 8.8"/>',volOff:'<path d="M2.5 6.2H5l3.3-3v9.6L5 9.8H2.5z"/><path d="M11 6l3.2 4M14.2 6L11 10"/>',mus:'<path d="M6 12.2V4.5l7-1.5v7.7"/><circle cx="4.5" cy="12.2" r="1.7"/><circle cx="11.5" cy="10.7" r="1.7"/>',doc:'<path d="M3 4.5h10M3 8h10M3 11.5h6M11 10l1.5 1.5L15 9"/>',cr:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/>',sci:'<ellipse cx="8" cy="8" rx="7" ry="2.6"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="2.6" transform="rotate(-60 8 8)"/>',pop:'<circle cx="8" cy="5" r="2.6"/><path d="M3 14c0-3 2.2-5 5-5s5 2 5 5"/>',ore:'<path d="M8 1.5l5.5 3.2v6.6L8 14.5l-5.5-3.2V4.7z"/>',fuel:'<path d="M8 1.8C5.5 5.5 4 7.7 4 10a4 4 0 0 0 8 0c0-2.3-1.5-4.5-4-8.2z"/>',pl:'<circle cx="8" cy="8" r="4.3"/><ellipse cx="8" cy="8" rx="7.3" ry="2.3" transform="rotate(-20 8 8)"/>',ship:'<path d="M14 8L3 13l2.5-5L3 3z"/>',warn:'<path d="M8 2l6.5 11.5h-13zM8 6.5v3.2M8 11.6v.3"/>',flag:'<path d="M4 14V2M4 3h8l-2 3 2 3H4"/>',star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',gate:'<circle cx="8" cy="8" r="5.8"/><circle cx="8" cy="8" r="2.6"/>',turn:'<path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/>',find:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>'};
@@ -7571,7 +8094,7 @@ function renderNotifs(){const box=$('#notifs');if(!box)return;
 function renderTop(){const f=G.f[0],mp=myP(),rp=rpOf(0),sum=k=>mp.reduce((a,p)=>a+p[k],0);
  const tc=$('#tcrest');if(tc){tc.innerHTML=emblem(f.race,20);tc.style.borderColor=col(0);tc.title=RC(0).emp+' · Imperio (tecla '+kn('emp')+')'}
  const ot=$('#oturn');if(ot)ot.textContent=(isIron()?'⛨ HIERRO · ':'')+'T'+G.turn;
- const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,upk=upkeep(0),mka=estMktAuto(0),net=inc-upk+mka+branchIncome(0)-civilUpkeep(0),oreR=mp.reduce((a,p)=>a+oreProd(p),0);
+ const inc=mp.reduce((a,p)=>a+income(p),0)+tradeNet(0).tot,upk=upkeep(0),mka=estMktAuto(0),net=inc-upk+mka+branchIncome(0)+corpCr(0)+debCr(0)-civilUpkeep(0),oreR=mp.reduce((a,p)=>a+oreProd(p),0);
  const sciRates=scienceProduction(0),rs=Object.keys(TECH).map(k=>`<span style="color:${TC[k]}">${sico(k)}${fmt(sciRates[k])}</span>`).join(' · ');
  $('#res').innerHTML=
  `<button class="chip${view==='emp'?' on':''}" data-v="emp" data-tt="cr">${ico('cr')}<b>${fmt(f.cr)}</b><em${net<0?' class="bad"':''}>${net<0?'−':'+'}${fmt(Math.abs(net))}</em></button>`+
@@ -7609,7 +8132,7 @@ function renderOutl(){$('#outl').hidden=!outl;if(!outl)return;
  const plBody=fold.pl?'':ps.map(pr_).join('');
  const flBody=fold.fl?'':(fltRows(ids)+civ.map(sr).join('')+warRows.join('')||'<p class="note" style="padding:0 8px">Sin naves.</p>');
  $('#ol').innerHTML=`<button class="ofind" data-a="find"><span>Buscar planeta o flota…</span><kbd>Ctrl+F</kbd></button>`+oh('pl','Planetas',ps.length)+plBody+oh('fl','Flotas y naves',ss.length)+flBody}
-const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id)+(sel.k==='p'?plTab:''):view==='dip'?dipTab:view==='doc'?docTab:view==='log'?logTab:'');
+const viewKey=()=>view+(view==='sel'&&sel?sel.k+(sel.k==='g'?sel.ids.join():sel.id)+(sel.k==='p'?plTab:''):view==='dip'?dipTab:view==='doc'?docTab:view==='log'?logTab:view==='mkt'?mktTab:'');
 // ancho de cada sección: compacto por defecto, salvo las que comparan muchas cosas; se recuerda en las opciones
 const cmdWide=v=>UOPT.wide?.[v]??(v==='sci'||v==='dsg');
 // apartados plegables de Gobierno: en el panel compacto solo empieza abierta la identidad
@@ -7647,6 +8170,7 @@ function renderLens(){const au=!lensU&&lens!=='pol',cur=LENS.find(x=>x[0]===lens
  lg.innerHTML=(lens==='pol'?'':`<b class="lgt">${sico('l'+lens)}<span>${cur[1]}</span>${au?`<em>${tr('automático')}</em>`:''}</b>`)+(lens==='res'?`<span style="color:${RESC.ore}">${ico('ore')}Mineral</span><small>Veta de mineral de cada planeta</small>`
   :lens==='hab'?`<span>${swc('#7be08f')}Buena</span><span>${swc('#f4c14e')}Media</span><span>${swc('#ff7b6b')}Mala</span><small>Habitabilidad para tu especie</small>`
   :lens==='dip'?`<span>${swc(col(0))}Tuyo</span><span>${swc('#7be08f')}Paz</span>${fedOf(0)?`<span>${swc('#7fa8ff')}Federación</span>`:''}<span>${swc('#ff6b5b')}Guerra</span><span>${swc('#ff9340')}Piratas</span><span>${swc('#d95bff')}Bestias</span><small>Relaciones diplomáticas y amenazas</small>`
+  :lens==='trade'&&view==='mkt'&&mktTab==='co'?`<small>${tr('Rutas de las compañías entre sus filiales y su sede.')}</small>`
   :lens==='trade'?(()=>{const tn=tradeNet(0),lu=G.f[0].logUsed||0,lc=logCap(0);return `<span>${swc(col(0))}Ruta</span><span>${swc('#ff6b5b')}Cortada</span><span>${swc('#f4c14e')}Centro</span><small>+${fmt(tn.tot)} cr/turno${tn.mult>1?` (×${tn.mult.toFixed(1)})`:''}${tn.cut?` · ${tn.cut} cortada${tn.cut>1?'s':''}`:''}. Red logística: ${Math.round(lu)}/${lc} min/t. Alcance ${TRADE_R}.</small>`})()
   :lens==='feat'?`<span>${swc('#7be08f')}Benéfico</span><span>${swc('#ff7b6b')}Hostil</span><span>${swc('#f4c14e')}Oculto</span><span>${swc('#b68cff')}Gusano</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be08f;margin-right:4px"></i>Biosfera</span><span><i style="display:inline-block;width:7px;height:7px;background:#ff7b6b;margin-right:4px"></i>Obstáculo</span><small>Rasgos planetarios, nebulosas y agujeros de gusano</small>`:'')}
 
@@ -8225,7 +8749,8 @@ function mktAutoHTML(){const f=G.f[0],ma=ensureMktAuto(f),net=estMktAuto(0),gRes
      <label>${a.dir==='buy'?'Hasta tener':'Conservar'} <select data-mka="${k}:stk">${optSel('stk',[0,...info.ss],'')}</select></label>
     </div>`:''}
    </div>`}).join('')}</div>`}
-function marketHTML(){const m=mktEnsure(),o=m.offer,f=G.f[0],mp=myP(),tn=tradeNet(0),H=m.h||{o:[],c:[],g:[],m:[]};
+function marketHTML(){if(mktTab==='pr')return `<h2>Mercado galáctico</h2>${mktTabs()}${loanHTML()}`;if(mktTab==='co')return `<h2>Mercado galáctico</h2>${mktTabs()}${corpHTML()}`;
+ const m=mktEnsure(),o=m.offer,f=G.f[0],mp=myP(),tn=tradeNet(0),H=m.h||{o:[],c:[],g:[],m:[]};
  if(mktPid==null||!mp.some(x=>x.id===mktPid))mktPid=mp[0]?mp[0].id:null;
  const tp=mktPid!=null?P(mktPid):null;
  const cb=mktPrice('cry',false),cs=mktPrice('cry',true),gb=mktPrice('gas',false),gs=mktPrice('gas',true),mb=mktPrice('mo',false),ms=mktPrice('mo',true),ob=mktPrice('ore',false),os=mktPrice('ore',true);
@@ -8264,7 +8789,7 @@ function marketHTML(){const m=mktEnsure(),o=m.offer,f=G.f[0],mp=myP(),tn=tradeNe
   :`<div class="tech on"><div class="th"><b>${o.n}</b><span class="warn">${o.left} t</span></div><p class="note" style="margin:4px 0 10px">${o.d}</p><div class="acts"><button class="pri" data-a="buymkt" ${f.cr>=o.cr?'':'disabled'}>Adquirir <small>${o.cr} cr</small></button></div></div>`;
  const logBox=`<h3>Red comercial y logística</h3><p class="note" style="margin:0 0 8px">Ancho de banda usado: <b>${Math.round(f.logUsed||0)}/${logCap(0)}</b> min/t · Comercio ×${tn.mult.toFixed(1)}.${tn.cut?` <span class="bad">${tn.cut} ruta(s) cortada(s).</span>`:''}${far?` ${far} fuera de red.`:''} <button class="lnk" data-lens="trade">Ver lente Comercio</button></p>`+
   (rs.length?`<div class="tech">${rs.slice(0,8).map(r=>`<div class="ml"><span>${r.src.name} → ${r.hub.p.name}</span><span class="${r.cut?'bad':'good'}">${r.cut?'cortada':'+'+r.v.toFixed(1)+' cr'}</span></div>`).join('')}</div>`:'<p class="note">Aún no tienes rutas comerciales.</p>');
- return `<h2>Mercado galáctico</h2><p class="sub" style="margin-bottom:10px">Oferta y demanda galáctica en tiempo real: tus operaciones y las de los imperios rivales mueven los precios; cada turno tienden un 8 % hacia su valor base.</p>
+ return `<h2>Mercado galáctico</h2>${mktTabs()}<p class="sub" style="margin-bottom:10px">Oferta y demanda galáctica en tiempo real: tus operaciones y las de los imperios rivales mueven los precios; cada turno tienden un 8 % hacia su valor base.</p>
   <div class="kv" style="grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:14px"><div><small>Créditos</small><b>${fmt(f.cr)}</b></div><div><small>Cristal</small><b>${fmt(f.cry||0)} <span class="good" style="font-size:.8em">+${fmt(cryRate(0))}</span></b></div><div><small>Gas exótico</small><b>${fmt(f.gas||0)} <span class="good" style="font-size:.8em">+${fmt(gasRate(0))}</span></b></div><div><small>Materia oscura</small><b>${fmt(f.mo||0)} <span class="good" style="font-size:.8em">+${fmt(moRate(0))}</span></b></div><div><small>Mineral</small><b>${fmt(totOre)} <span class="good" style="font-size:.8em">+${fmt(oreR)}</span></b></div><div><small>Comercio</small><b>+${fmt(tn.tot)} cr</b></div></div>
   <div class="cmd2w"><div><h3 style="margin-top:0">Operaciones al contado</h3>${spot}<h3>Subastas y mercenarios</h3>${auc}</div><div>${mktAutoHTML()}${logBox}</div></div>`}
 // botón para reclamar el sistema enemigo más cercano
@@ -8349,10 +8874,11 @@ function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]
   ${d.state==='war'?warHTML(i,wait):''}${d.truce>G.turn&&d.state==='paz'?`<p class="note">Tregua: ${d.truce-G.turn} turnos (romperla daña tu confianza global).</p>`:''}<div class="acts">`;
   if(d.vas){
    h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
-   h+=`<button data-a="dfree" data-id="${i}" title="Dejan de pagarte tributo y de luchar en tus guerras (+25 opinión).">Conceder la independencia</button>`;
+   h+=`<button data-a="dfree" data-id="${i}" title="Dejan de pagarte tributo y de luchar en tus guerras (+25 opinión).">Conceder la independencia</button>`;if(corpOn())h+=`<button data-a="prgo">Préstamos</button>`;
   }else if(d.state==='paz'){
    h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
-   h+=`<button data-a="dvas" data-id="${i}" class="${vasDemandOk(i)&&vasAccept(i)&&!wait?'pri':''}" ${vasDemandOk(i)&&!wait?'':'disabled'} title="Pasa a ser tu estado vasallo: te paga el ${Math.round(VAS_TRIB*100)} % de sus ingresos, lucha en tus guerras y no puede atacarte. Solo acepta si eres mucho más fuerte.">Exigir vasallaje <small>${vasAccept(i)?'· aceptarían':'· se negarían'} · ${VAS_COH} coh</small></button>`;
+   h+=`<button data-a="dvas" data-id="${i}" class="${vasDemandOk(i)&&vasAccept(i)&&!wait?'pri':''}" ${vasDemandOk(i)&&!wait?'':'disabled'} title="Pasa a ser tu estado vasallo: te paga el ${Math.round(VAS_TRIB*100)} % de sus ingresos, lucha en tus guerras y no puede atacarte. Solo acepta si eres mucho más fuerte, y cada vasallo que ya tienes lo pone más difícil.">Exigir vasallaje <small>${vasAccept(i)?'· aceptarían':'· se negarían'} · ${vasCoh()} coh</small></button>`;
+   if(corpOn()&&!d.emb)h+=`<button data-a="prgo">Préstamos</button>`;
    if(!d.emb)h+=d.trade?`<button data-a="dcancel" data-id="${i}">Cancelar comercio</button>`:`<button data-a="dtrade" data-id="${i}">Proponer comercio <small>${tradeOk(i)?'· aceptarían':'· rechazarían'}</small></button>`;
    if(!d.emb&&d.op>=10){const cd=(d.trdCd||0)>G.turn,hp0=myP().some(x=>x.ore>=150);
     h+=`<button data-a="doreb" data-id="${i}" ${!cd&&G.f[0].cr>=360?'':'disabled'} title="Compra 150 de mineral a este imperio (+4 opinión)">Comprar 150 min <small>360 cr</small></button>`;
@@ -8598,6 +9124,115 @@ function drawSitShip(){if(!midOn()||SYSM==null)return;const s=midShip();if(!s||s
  if(sitI.complete&&sitI.naturalWidth){ctx.imageSmoothingQuality='high';ctx.drawImage(sitI,x-z/2,y-z/2,z,z)}
  ctx.font='600 11px "IBM Plex Sans",sans-serif';ctx.textAlign='center';label(G.mid.k==='cau'?G.mid.n:'Gran Reloj',x,G.mid.k==='cau'?y-z*.33:y+z/2+12,C.col)}
 
+/* ---------- compañías: pestaña del Mercado, cargueros en la galaxia y filiales en los sistemas (reglas en companias.js) ---------- */
+let mktTab='mk',COS=null,NATC=null;
+const COIC={min:'M2 12.500l4-7 3 4 2-3 3 6z',cri:'M8 2l4 4-4 8-4-8zM4 6h8',gas:'M8 2c3 4 4 5.500 4 8a4 4 0 0 1-8 0c0-2.500 1-4 4-8z',lab:'M6 2.500h4M7 2.500v4l-4 7h10l-4-7v-4',com:'M2 6l6-4 6 4zM4 6v6M8 6v6M12 6v6M2 13h12',ast:'M8 2l3 5v4l2 3H3l2-3V7z'};
+const coEmb=(c,s=38)=>`<svg class="coemb" style="--c:${c.col}" width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><path class="h" d="M16 1.500l12.500 7.250v14.500L16 30.500 3.500 23.250V8.750z"/><path class="g" transform="translate(8 8)" d="${COIC[c.k]}"/></svg>`;
+// cabecera del suceso de apertura: los emblemas de todas
+const coArt=()=>`<div class="coart">${corpAll().map(c=>`<span style="--c:${c.col}">${coEmb(c,54)}<b data-notr>${c.n}</b></span>`).join('')}</div>`;
+const coDec=(v,d=1)=>{const t=v.toFixed(d);return LANG==='en'?t:t.replace('.',',')};
+const coWho=o=>o===0?tr('Tú'):G.dip[o]?.met?tr(RC(o).n):tr('Desconocido');
+const coCol=o=>o===0||G.dip[o]?.met?col(o):'#6b7894';
+function corpShow(id){view='mkt';mktTab='co';if(id!=null)COS=id;render()}
+// línea de precios sin ejes: verde si sube, roja si baja
+function coSpark(h,w=84,H=26){if(h.length<2)return `<svg width="${w}" height="${H}" aria-hidden="true"></svg>`;const mn=Math.min(...h),mx=Math.max(...h,mn+.4),up=h[h.length-1]>=h[Math.max(0,h.length-8)];
+ return `<svg class="cosp ${up?'up':'dn'}" width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${h.map((v,i)=>(i/(h.length-1)*w).toFixed(1)+','+(H-3-(v-mn)/(mx-mn)*(H-6)).toFixed(1)).join(' ')}"/></svg>`}
+const coChg=c=>{const a=c.h[Math.max(0,c.h.length-6)]||c.px;return Math.round((c.px/a-1)*100)};
+// reparto de las acciones, con la marca del control
+const coBar=c=>`<div class="cobar" role="img" aria-label="${escH(tr('Reparto de las acciones'))}">${Object.keys(c.sh).sort((a,b)=>(b==='0')-(a==='0')||c.sh[b]-c.sh[a]).map(o=>`<i style="width:${c.sh[o]}%;background:${coCol(+o)}"></i>`).join('')}<s style="left:${CORP_CTL}%"></s></div>`;
+function coRow(c){const mine=corpHas(c,0),g=coChg(c),k=corpCtl(c),on=COS===c.id,loc=corpIn(c,0);
+ return `<button class="corow${on?' on':''}" data-a="cosel" data-id="${c.id}" aria-expanded="${on}" style="--c:${c.col}">${coEmb(c)}<span class="conm"><b data-notr>${c.n}</b><small>${tr(SECT[c.k].n)}${loc?` · ${tr(loc===1?'1 filial en tu imperio':`${loc} filiales en tu imperio`)}`:''}</small></span>${coSpark(c.h)}<span class="copx"><b>${coDec(c.px)}</b><small class="${g>0?'good':g<0?'bad':''}">${g>0?'+':g<0?'−':''}${Math.abs(g)} %</small></span><span class="coown">${coBar(c)}<small>${k===0?`<b class="good">${tr('La controlas')}</b>`:k!=null?`<span>${dot2(k)}${tr('Manda')} ${coWho(k)}</span>`:mine?tr(`Tienes ${mine} de ${CORP_N}`):tr('Sin acciones tuyas')}</small></span></button>`}
+const dot2=o=>`<span class="dot" style="background:${coCol(o)}"></span>`;
+const COSTA={ok:['Funciona','good'],cor:['Ruta cortada','warn'],blo:['Bloqueada','bad'],emb:['Sin suministro','bad']};
+const COY={ore:'mineral',cry:'cristal',gas:'gas exótico',sci:'ciencia',cr:'créditos',shp:'coste de naves'};
+const coY=y=>y.r==='shp'?`−${coDec(y.v*100,0)} % ${tr(COY.shp)}`:`+${coDec(y.v)} ${tr(COY[y.r])}`;
+function coCard(c){const mine=corpHas(c,0),ctl=corpCtl(c)===0,cr=G.f[0].cr,free=corpFree(c),need=CORP_CTL-mine,mx=corpMax(c,cr);
+ const bb=(n,l)=>{const w=corpBuyWhy(c,n);return `<button data-a="cobuy" data-id="${c.id}" data-n="${n}" ${w?`disabled title="${escH(tr(w))}"`:''}>${tr(l||`Comprar ${n}`)} <small>${n>0&&free>=n?`${fmt(corpCost(c,n))} ${tr('cr')}`:tr(w)}</small></button>`};
+ const sb=(n,l)=>`<button data-a="cosell" data-id="${c.id}" data-n="${n}">${tr(l||`Vender ${n}`)} <small>+${fmt(corpGain(c,n))} ${tr('cr')}</small></button>`;
+ const own=Object.keys(c.sh).map(Number).sort((a,b)=>c.sh[b]-c.sh[a]).map(o=>`<span>${dot2(o)}${coWho(o)} <b>${c.sh[o]}</b></span>`).join('')+`<span>${tr('A la venta')} <b>${free}</b></span>`;
+ const st=c.s.slice().sort((a,b)=>(b.i===c.hq)-(a.i===c.hq)||(b.o===0)-(a.o===0)||b.pr-a.pr).map(x=>{const kn=sysKnown(x.i),q=COSTA[x.st]||COSTA.ok;return `<div class="cosi"><span>${dot2(x.o)}${kn?`<button class="lnk" data-a="cogo" data-id="${x.i}" data-notr>${SY(x.i).name}</button>`:tr('Sistema sin explorar')}${x.i===c.hq?` <em>${tr('sede')}</em>`:''}</span><span class="${q[1]}">${tr(q[0])}</span><span>${x.o===0?coY(corpYield(c,x)):`${coDec(x.pr)} ${tr('cr de beneficio')}`}</span></div>`}).join('');
+ const riv=rivals().filter(i=>G.f[i].alive&&G.dip[i].met&&corpIn(c,i));
+ return `<div class="cocard" style="--c:${c.col}"><div class="kv cokv"><div><small>${tr('Beneficio')}</small><b>${coDec(c.prof)} ${tr('cr/t')}</b></div><div><small>${tr('Cobras')}</small><b class="${mine?'good':''}">+${coDec(corpDiv(c,0))} ${tr('cr/t')}</b></div><div><small>${tr('Dirige')}</small><b data-notr>${c.ceo}</b></div></div>
+ <div class="coleg">${own}</div>
+ <div class="acts">${bb(5)}${mine<CORP_CTL&&need>5?bb(need,'Tomar el control'):bb(Math.max(10,Math.min(25,mx)))}${mine?sb(Math.min(5,mine))+(mine>5?sb(mine,'Vender todas'):''):''}${rivals().filter(i=>corpHas(c,i)&&G.dip[i].met&&G.f[i].alive).map(i=>{const w=corpAskWhy(c,i),n=corpAskN(c,i);return n<1?'':`<button data-a="coask" data-id="${c.id}" data-n="${i}" ${w?'disabled':''} title="${escH(tr('Solo vende si se fía de ti, y más caro que en la bolsa.'))}">${dot2(i)}${tr(`Comprar ${n} a`)} ${coWho(i)} <small>${w?tr(w):`${fmt(corpAskV(c,i,n))} ${tr('cr')}`}</small></button>`}).join('')}</div>
+ ${ctl?`<h4>${tr('Tus órdenes')}</h4><div class="acts"><button data-a="cofav" data-id="${c.id}" aria-pressed="${c.fav}">${tr('Abrir primero en mi imperio')}</button>${riv.map(i=>{const w=corpWhy(c,'cut',i),q=c.cut.includes(i);return `<button data-a="cocut" data-id="${c.id}" data-n="${i}" aria-pressed="${q}" class="${q?'warb':''}" ${w?'disabled':''} title="${escH(tr(w||(q?'Vuelve a servirle':`Pierde sus filiales y hasta un ${Math.round(CORP_CUTM*100)} % de lo que produce del sector. En paz, te cuesta 20 de su opinión.`)))}">${dot2(i)}${tr(q?'Restablecer a':'Cortar a')} ${coWho(i)}${w?` <small>${tr(w)}</small>`:''}</button>`}).join('')}</div>`:corpCtl(c)!=null?'':`<p class="note">${tr(`Con ${CORP_CTL} acciones mandas: sus filiales te dan un 50 % más, eliges dónde abre y puedes cortar el suministro a un rival. Como mucho puedes controlar ${CORP_MON} compañías.`)}</p>`}
+ <h4>${tr('Filiales')}</h4>${st}${coNat(c)}</div>`}
+// nacionalizar: primero explica lo que cuesta y luego pide confirmación
+function coNat(c){if(corpCtl(c)===0)return '';const L=c.s.filter(x=>x.o===0);if(!L.length)return '';const q=L.find(x=>NATC===c.id+'|'+x.i);
+ if(!q)return `<div class="acts">${L.map(x=>`<button data-a="conatq" data-id="${c.id}" data-n="${x.i}">${tr('Nacionalizar')} <span data-notr>${SY(x.i).name}</span></button>`).join('')}</div>`;
+ const w=natWhy(c,q.i),g=natLeave(c,q.i,0).length;return `<div class="conat"><b>${tr('Nacionalizar')} <span data-notr>${SY(q.i).name}</span></b><p class="note">${tr('Te la quedas para siempre: rinde lo mismo y nadie podrá cortártela.')} ${tr(g===0?'Ninguna otra filial se marchará.':g===1?'Se marchará otra filial de tu imperio.':`Se marcharán otras ${g} filiales de tu imperio.`)} ${tr(`Durante ${NAT_T} turnos no abrirá ninguna más y el mercado te cobrará un ${Math.round((NAT_MK-1)*100)} % más.`)}</p><div class="acts"><button class="danger" data-a="conat" data-id="${c.id}" data-n="${q.i}" ${w?'disabled':''}>${tr('Nacionalizar')} <small>${w?tr(w):`${natCost(0)} ${tr('cohesión')}`}</small></button><button data-a="conatq" data-id="">${tr('Cancelar')}</button></div></div>`}
+function natHTML(){const f=G.f[0],L=f.nat||[],t=(f.natT||0)-G.turn;return (t>0?`<p class="note warn" style="margin:10px 0 0">${tr(`Las compañías desconfían de ti: ${t} turnos sin filiales nuevas y con el mercado más caro.`)}</p>`:'')+(L.length?`<h3 style="margin:14px 0 4px">${tr('Filiales nacionalizadas')}</h3>${L.map(x=>`<div class="cosi"><span><button class="lnk" data-a="cogo" data-id="${x.i}" data-notr>${SY(x.i).name}</button></span><span>${tr(SECT[x.k].n)}</span><span>${coY(natYield(0,x))}</span></div>`).join('')}`:'')}
+function corpHTML(){const L=corpAll();if(!corpOn()||!L.length)return `<p class="note">${tr(corpOn()?'La bolsa galáctica abre en unos turnos. Cuando lo haga, aquí verás las compañías y sus acciones.':'No disponible en esta partida.')}</p>`;
+ if(COS!=null&&!corpId(COS))COS=null;const val=L.reduce((a,c)=>a+(corpHas(c,0)?corpGain(c,corpHas(c,0)):0),0),t=corpTot(0),fil=L.reduce((a,c)=>a+corpIn(c,0),0),cut=L.filter(c=>c.cut.includes(0)&&corpIn(c,0));
+ return `<div class="kv cokv"><div><small>${tr('Tus acciones')}</small><b>${fmt(val)} ${tr('cr')}</b></div><div><small>${tr('Dividendos')}</small><b class="${t.div?'good':''}">+${coDec(t.div)} ${tr('cr/t')}</b></div><div><small>${tr('Filiales en tu imperio')}</small><b>${fil}</b></div></div>
+ ${cut.length?`<p class="note bad" style="margin:0 0 8px">${tr('Te han cortado el suministro')}: ${cut.map(c=>`<span data-notr>${c.n}</span> (${tr(SECT[c.k].cut)})`).join(', ')}.</p>`:''}
+ <div class="colist">${L.map(c=>coRow(c)+(COS===c.id?coCard(c):'')).join('')}</div>${natHTML()}
+ <label class="codoor"><input type="checkbox" data-a="codoor" ${G.f[0].cdoor?'':'checked'}><span>${tr('Dejar que abran filiales en mis sistemas')}<small>${tr('Te dan recursos, pero quien las controle podrá cortártelos.')}</small></span></label>`}
+const mktTabs=()=>`<div class="tabs"><button data-a="cotab" data-k="mk" aria-pressed="${mktTab==='mk'}">Mercado</button><button data-a="cotab" data-k="co" aria-pressed="${mktTab==='co'}">Compañías</button>${corpOn()?`<button data-a="cotab" data-k="pr" aria-pressed="${mktTab==='pr'}">Préstamos</button>`:''}</div>`;
+function corpDo(d){const id=d.id!=null?+d.id:null,n=+d.n;
+ if(d.a==='cotab'){mktTab=d.k;return true}
+ if(d.a==='cosel'){COS=COS===id?null:id;return true}
+ if(d.a==='cobuy')return corpBuy(id,n);if(d.a==='cosell')return corpSell(id,n);
+ if(d.a==='cofav')return corpOrder(id,'fav');if(d.a==='cocut')return corpOrder(id,'cut',n);
+ if(d.a==='codoor')return corpDoor();
+ if(d.a==='coask')return corpAsk(id,n);
+ if(d.a==='conatq'){NATC=d.id===''?null:id+'|'+n;return true}if(d.a==='conat'){NATC=null;return corpNat(id,n)}
+ if(d.a==='cogo'){openSys(id);return true}
+ return false}
+/* ---------- mapa ---------- */
+const COP={};const coP2=k=>COP[k]||(COP[k]=new Path2D(COIC[k]));
+function coMark(x,y,c,r,on){ctx.save();ctx.translate(x,y);ctx.fillStyle='rgba(5,14,24,.94)';ctx.strokeStyle=c.col;ctx.lineWidth=on?2:1.3;ctx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;ctx[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.stroke();ctx.scale(r/13,r/13);ctx.translate(-8,-8);ctx.lineWidth=1.5;ctx.lineJoin='round';ctx.stroke(coP2(c.k));ctx.restore()}
+// galaxia: cargueros que van y vienen de la sede. Las rutas y las sedes solo se marcan con la pestaña abierta
+function drawCorps(){const L=corpAll();if(!L.length)return;const op=view==='mkt'&&mktTab==='co',hi=UOPT.fx==='alta',tm=hi?performance.now()/1000:0;if(!op&&(!hi||cam.z<.3))return;
+ ctx.save();ctx.lineCap='round';
+ for(const c of L){const on=COS===c.id,dim=op&&COS!=null&&!on;if(dim)continue;
+  c.s.forEach((x,i)=>{if(x.i===c.hq||x.st==='blo'||x.st==='emb')return;const pt=corpPath(c,x);if(!pt)return;
+   const q=pt.map(j=>sysKnown(j)?w2s(SY(j).x,SY(j).y):null);
+   if(op){ctx.strokeStyle=c.col;ctx.globalAlpha=on?.95:.3;ctx.lineWidth=on?2.2:1.2;ctx.setLineDash(x.st==='cor'?[3,6]:[]);ctx.beginPath();q.forEach((a,j)=>{if(a&&j&&q[j-1]){ctx.moveTo(...q[j-1]);ctx.lineTo(...a)}});ctx.stroke();ctx.setLineDash([])}
+   if(!hi)return;const n=q.length-1,u=(tm/(7*n)+corpH(c.id+'|'+x.i))%2,v=(u<1?u:2-u)*n,j=Math.min(n-1,Math.floor(v)),a=q[j],b=q[j+1];if(!a||!b)return;
+   const f=v-j,px=a[0]+(b[0]-a[0])*f,py=a[1]+(b[1]-a[1])*f,an=Math.atan2(b[1]-a[1],b[0]-a[0])+(u<1?0:Math.PI);
+   ctx.globalAlpha=op?1:.75;ctx.fillStyle=c.col;ctx.save();ctx.translate(px,py);ctx.rotate(an);ctx.beginPath();ctx.moveTo(4.5,0);ctx.lineTo(-3,2.4);ctx.lineTo(-3,-2.4);ctx.closePath();ctx.fill();ctx.restore()})}
+ ctx.restore();
+ if(op){const n={};for(const c of L){if(COS!=null&&COS!==c.id)continue;for(const x of c.s){if(!sysKnown(x.i)||COS==null&&x.i!==c.hq)continue;const S=SY(x.i),[X,Y]=w2s(S.x,S.y),k=n[x.i]=(n[x.i]||0)+1;coMark(X-starPx(S)-14-(k-1)*22,Y-starPx(S)-10,c,x.i===c.hq?11:8,COS===c.id)}}}}
+// sistema: cada filial es una plataforma cerca del límite, con el emblema de su compañía
+// las nacionalizadas se dibujan igual, con el color de su dueño
+const coIn=sid=>[...corpAll().filter(c=>c.s.some(x=>x.i===sid)),...G.f.flatMap(f=>(f.nat||[]).filter(x=>x.i===sid).map((x,j)=>({id:`n${f.id}-${j}`,k:x.k,col:coCol(f.id),n:tr('Nacionalizada'),nat:x,s:[{i:sid,o:f.id,st:'ok'}],hq:null})))];
+// ángulo de cada una: el hueco más libre de salidas, planetas y de las que ya están colocadas
+let coAK='',coA=[];
+function coPos(S,c){const L=coIn(S.id),k=(G.opt.seed||'')+'|'+S.id+'|'+L.map(q=>q.id)+'|'+sysKnown(S.id);
+ if(k!==coAK){coAK=k;const R=.8*RJ,pt=(a)=>({x:S.x+Math.cos(a)*R,y:S.y+Math.sin(a)*R}),ob=[...jumpList(S.id).map(j=>j.pt),...S.pl.map(i=>P(i))],a0=corpH(k)*6.283;coA=[];
+  for(const q of L){let b=0,bv=-1;for(let i=0;i<36;i++){const a=a0+i*Math.PI/18,z=pt(a),v=Math.min(1e9,...ob.map(o=>dst(o,z)),...coA.map(o=>dst(o,z)*.8));if(v>bv){bv=v;b=a}}coA.push(pt(b))}}
+ return coA[L.findIndex(q=>q.id===c.id)]||S}
+function drawCorpSys(S){if(!corpOn()||!sysKnown(S.id))return;for(const c of coIn(S.id)){const x=c.s.find(q=>q.i===S.id),q=coPos(S,c),[X,Y]=w2s(q.x,q.y),h=hov&&hov.k==='corp'&&hov.id===c.id,off=x.st==='blo'||x.st==='emb';
+  ctx.save();ctx.globalAlpha=off?.5:1;coMark(X,Y,c,h?17:15,h);if(x.i===c.hq){ctx.strokeStyle=rgba(c.col,.5);ctx.lineWidth=1;ctx.beginPath();ctx.arc(X,Y,21,0,7);ctx.stroke()}ctx.restore();ctx.font='600 11px "IBM Plex Sans",sans-serif';ctx.textAlign='center';label(c.n,X,Y+34,off?'#ff8f7d':h?'#fff':c.col)}}
+function corpHit(sx,sy){if(!corpOn()||SYSM==null)return null;const S=SY(SYSM);if(!sysKnown(S.id))return null;for(const c of coIn(S.id)){const q=coPos(S,c),[X,Y]=w2s(q.x,q.y);if(Math.hypot(X-sx,Y-sy)<20)return{k:'corp',id:c.id}}return null}
+function corpTip(h){const N=coIn(SYSM).find(q=>q.nat&&q.id===h.id);if(N)return `<b>${tr(SECT[N.k].n)}</b><br><span style="color:var(--dim)">${N.n} · ${coWho(N.s[0].o)}${N.s[0].o===0?' · '+coY(natYield(0,N.nat)):''}</span>`;
+ const c=corpId(h.id),x=c&&c.s.find(q=>q.i===SYSM);if(!x)return '';const q=COSTA[x.st]||COSTA.ok;return `<b data-notr>${c.n}</b><br><span style="color:var(--dim)">${tr(SECT[c.k].n)}${x.i===c.hq?' · '+tr('sede'):''} · <span class="${q[1]}">${tr(q[0])}</span> · ${x.o===0?coY(corpYield(c,x)):`${coDec(x.pr)} ${tr('cr de beneficio')}`}</span>`}
+
+/* ---------- préstamos: pestaña del Mercado (reglas en deudas.js) ---------- */
+let PRK=2,PRX=null;
+const prMeter=x=>`<div class="meter"><i style="width:${Math.round((1-x.left/DEB_T)*100)}%;background:${x.l===0?'var(--ok)':'var(--warn)'}"></i></div>`;
+function prLoan(x){const me=x.l===0,i=me?x.b:x.l,ask=PRX===x.id,n=me?0:debPayN(x);
+ return `<div class="dbow ${me?'in':'out'}"><div class="dbh"><b>${dot2(i)}${coWho(i)}</b><span class="${me?'good':'warn'}">${tr(me?'Te debe':'Le debes')} ${fmt(debLeft(x))} ${tr('cr')}</span></div>${prMeter(x)}<small>${me?'+':'−'}${x.n} ${tr('cr/t')} · ${tr(x.left===1?'Queda 1 turno':`Quedan ${x.left} turnos`)}${x.miss?` · <span class="bad">${tr(`${x.miss} de ${DEB_MISS} cuotas sin pagar`)}</span>`:''}</small>
+ ${me?'':ask?`<p class="note">${tr(`Se quedará tus acciones o, si no bastan, parte de tu mineral. Perderás 30 de su opinión y nadie te prestará en ${DEB_BAN} turnos.`)}</p><div class="acts"><button class="danger" data-a="prstop" data-id="${x.id}">${tr('Confirmar el impago')}</button><button data-a="prask" data-id="">${tr('Cancelar')}</button></div>`:`<div class="acts"><button data-a="prpay" data-id="${x.id}" ${G.f[0].cr>=n?'':'disabled'}>${tr('Saldar ahora')} <small>${fmt(n)} ${tr('cr')}</small></button><button data-a="prask" data-id="${x.id}">${tr('Dejar de pagar')}</button></div>`}</div>`}
+function loanHTML(){if(!corpOn())return `<p class="note">${tr('No disponible en esta partida.')}</p>`;
+ const L=debL(),sum=me=>L.reduce((a,x)=>a+((me?x.l:x.b)===0?debLeft(x):0),0),net=debCr(0),ban=(G.f[0].credT||0)-G.turn,R=rivals().filter(i=>G.f[i].alive&&G.dip[i].met),C=conL().filter(x=>x.l===0||x.b===0);
+ const bt=(i,me)=>{const a=me?debSize(i,PRK):debOffer(i,PRK),w=me?debWhy(0,i,a):debWhy(i,0,a);return `<button data-a="${me?'prlend':'prtake'}" data-id="${i}" data-n="${a}" ${w?'disabled':''}><span>${tr(me?'Prestarle':'Pedirle')} ${fmt(a)} ${tr('cr')}</span><small>${w?tr(w):`${me?'+':'−'}${debQ(a)} ${tr('cr/t')} · ${tr(`${DEB_T} turnos`)}`}</small></button>`};
+ return `<div class="kv cokv"><div><small>${tr('Te deben')}</small><b>${fmt(sum(true))} ${tr('cr')}</b></div><div><small>${tr('Debes')}</small><b>${fmt(sum(false))} ${tr('cr')}</b></div><div><small>${tr('Cada turno')}</small><b class="${net<0?'bad':net?'good':''}">${net>0?'+':net<0?'−':''}${Math.abs(net)} ${tr('cr')}</b></div></div>
+ ${ban>0?`<p class="note bad" style="margin:0 0 8px">${tr(`Nadie te prestará dinero durante ${ban} turnos: dejaste una deuda sin pagar.`)}</p>`:''}
+ ${L.length?`<div class="colist">${L.map(prLoan).join('')}</div>`:''}
+ ${C.map(x=>{const me=x.l===0,i=me?x.b:x.l;return `<p class="note ${me?'good':'bad'}" style="margin:8px 0 0">${dot2(i)}<b>${coWho(i)}</b>: ${tr(me?`te entrega el ${Math.round(CON_P*100)} % de su mineral y su cristal durante ${x.t-G.turn} turnos.`:`se lleva el ${Math.round(CON_P*100)} % de tu mineral y tu cristal durante ${x.t-G.turn} turnos.`)}</p>`}).join('')}
+ <div class="dbt"><h3>${tr('Imperios')}</h3><div class="tabs"><button data-a="prsize" data-n="2" aria-pressed="${PRK===2}">${tr('Préstamo pequeño')}</button><button data-a="prsize" data-n="4" aria-pressed="${PRK===4}">${tr('Préstamo grande')}</button></div></div>
+ ${R.length?R.map(i=>{const op=Math.round(G.dip[i].op);return `<div class="dbow"><div class="dbh"><b>${dot2(i)}${coWho(i)}</b><span class="${op>=10?'good':op<-20?'bad':''}">${tr(opTxt(op))} ${op>0?'+':op<0?'−':''}${Math.abs(op)}</span></div><div class="dbb">${bt(i,true)}${bt(i,false)}</div></div>`}).join(''):`<p class="note">${tr('Todavía no conoces a nadie a quien prestar o pedir dinero.')}</p>`}
+ <p class="note">${tr(`Se devuelve un ${Math.round((DEB_I-1)*100)} % más de lo prestado. Si alguien no te paga, podrás quedarte con sus acciones, explotar sus minas o exigirle vasallaje. La guerra rompe el trato.`)}</p>`}
+function loanDo(d){const id=+d.id,n=+d.n;
+ if(d.a==='prgo'){view='mkt';mktTab='pr';return true}
+ if(d.a==='prsize'){PRK=n;return true}
+ if(d.a==='prask'){PRX=d.id===''?null:id;return true}
+ if(d.a==='prlend')return debLend(id,n);if(d.a==='prtake')return debAsk(id,n);
+ if(d.a==='prpay')return debPay(id);if(d.a==='prstop'){PRX=null;return debStop(id)}
+ return false}
+
 /* ---------- alerts, toasts, context menu ---------- */
 function getAlerts(){const f=G.f[0],a=[];
  const ub=(G.battles||[]).filter(b=>b.unseen);
@@ -8797,6 +9432,8 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'presend':if(preSend())playSfx('click');break;
   case 'prefire':if(preFire(+d.id))playSfx('alert');break;
   case 'sitaim':case 'sitmid':case 'sitreb':case 'sitloan':case 'sitcon':case 'sitgo':if(sitDo(d))playSfx('click');break;
+  case 'prgo':case 'prsize':case 'prask':case 'prlend':case 'prtake':case 'prpay':case 'prstop':if(loanDo(d))playSfx('click');break;
+  case 'cotab':case 'cosel':case 'cobuy':case 'cosell':case 'cofav':case 'cocut':case 'codoor':case 'cogo':case 'coask':case 'conatq':case 'conat':if(corpDo(d))playSfx(d.a==='cobuy'?'build':'click');break;
   case 'ptruce':if(G.f[0].cr>=120&&G.pirates){G.f[0].cr-=120;G.pirates.truce=G.turn+15;log('Pagas 120 créditos de peaje a los piratas: tregua de 15 turnos.','g')}break;
   default:return}
  if(!String(d.a).startsWith('dwar'))confirmWar=0;checkMissions();
@@ -9119,7 +9756,7 @@ function drawSysIn(){
  for(const id of S.pl){const p=P(id),d=Math.hypot(p.x-S.x,p.y-S.y)*cam.z,k=G.known[id],o=p.owner===0?0:k?k.o:-1;
   ctx.strokeStyle=o>=0?rgba(col(o),.3):'rgba(170,190,230,.13)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,d,d*T,0,0,7);ctx.stroke()}
  drawSysVar(S,x,y,r,T,'pre');
- drawObs(S);
+ drawObs(S);drawCorpSys(S);
  // salidas de las rutas: una línea que se pierde hacia el sistema vecino
  for(const j of jl){const [jx,jy]=w2s(j.pt.x,j.pt.y),isH=hov&&hov.k==='jp'&&hov.from===S.id&&hov.id===j.id,dx=jx-x,dy=jy-y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,jc=j.w?'#b68cff':'#8cb9ff',L=Math.max(cw,ch)*.4;
   if(NE){const K=8;for(let i=0;i<K;i++){const a0=7+L*i/K,a1=7+L*(i+1)/K;NEON.line(jx+ux*a0,jy+uy*a0,jx+ux*a1,jy+uy*a1,isH?'#ffffff':jc,(isH?.9:.6)*(1-i/K),1,3,j.w?1:2,j.w?7:80,j.w?5:40,a0)}}
@@ -9209,12 +9846,12 @@ function draw(){if(!G||!cw)return;if(SYSM!=null){cam.z=sysFit()*sysZ;clampSys()}
    for(const s of mv){const r=routeOf(s,hp.id,cap);if(r.ok){const [a,b]=w2s(s.x,s.y);poly(r.pts.slice(1),a,b)}}
    ctx.setLineDash([]);label((hov.k==='sys'?hp.name+' · ':'')+tripTxt(tr),c,e-(SV?pr(hp):starPx(SY(hp.sys)))-14,tr.ok?'#fff':'#ff7b6b')}}
  // planets
- if(!SV&&lens==='trade'){const tn=tradeNet(0);ctx.save();ctx.lineCap='round';
+ if(!SV&&lens==='trade'&&!(view==='mkt'&&mktTab==='co')){const tn=tradeNet(0);ctx.save();ctx.lineCap='round';
   for(const r of tn.routes){if(!r.hub||r.ids.length<2)continue;ctx.strokeStyle=r.cut?'rgba(255,107,91,.85)':col(0);ctx.globalAlpha=r.cut?1:.75;ctx.lineWidth=r.cut?2:1.5+Math.min(4,r.v/4);ctx.setLineDash(r.cut?[6,5]:[]);
    ctx.beginPath();r.ids.forEach((id,i)=>{const q=P(id),[x,y]=w2s(q.x,q.y);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
   ctx.setLineDash([]);ctx.globalAlpha=1;for(const h of tn.hubs){const [x,y]=w2s(h.p.x,h.p.y);ctx.strokeStyle='#f4c14e';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.beginPath();ctx.ellipse(x,y,TRADE_R*cam.z,TRADE_R*cam.z*tlt(),0,0,7);ctx.stroke()}
   ctx.restore()}
- if(SV)drawSysIn();else drawGal();
+ if(SV)drawSysIn();else{drawGal();drawCorps()}
  if(SV)for(const id of SS.pl){const p=P(id),[x,y]=w2s(p.x,p.y);if(x<-60||y<-60||x>cw+60||y>ch+60)continue;
   const k=G.known[p.id],disc=p.owner===0||!!k;
   const isSel=sel&&sel.k==='p'&&sel.id===p.id,isHov=hov&&hov.k==='p'&&hov.id===p.id;
@@ -9327,6 +9964,7 @@ function hit(sx,sy){let b=null,bd=15;for(const t of stacks){const d=Math.hypot(t
  bd=13;for(const S of [SY(SYSM)]){const [cx,cy]=w2s(S.x,S.y);
   if(Math.hypot(cx-sx,cy-sy)<Math.max(9,sunR(S)))return{k:'sys',id:S.id};
   for(const j of jumpList(S.id)){const [x,y]=w2s(j.pt.x,j.pt.y),d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;b={k:'jp',from:S.id,id:j.id}}}}
+ if(!b){const q=corpHit(sx,sy);if(q)return q}
  if(!b&&ruinHit(sx,sy))return{k:'ruin',id:SYSM};
  return b}
 const hKey=h=>!h?'':h.k==='st'?'st'+h.t.ids.join():h.k+(h.from??'')+'|'+h.id;
@@ -9340,6 +9978,7 @@ function tap(x,y,btn){closeCtx();const h=hit(x,y),mv=movers();
   if(mv.length&&!mv.every(s=>s.at===pb)){if(btn===2){orderMove(mv,pb);render()}else openCtxSys(x,y,h.id);return}
   if(btn===2)return;if(sk&&!sysV())openSys(S.id);sel={k:'p',id:pb};view='sel';render();return}
  if(h&&h.k==='jp'){if(btn===2&&mv.length){orderMove(mv,primaryBody(h.id));render();return}openSys(h.id,true);return}
+ if(h&&h.k==='corp'){if(btn===2)return;corpShow(h.id);return}
  if(h&&h.k==='ruin'){if(btn===2)return;view='log';logTab='pre';render();return}
  if(h&&h.k==='ob'){if(btn===2)return;selectHit(h);render();return}
  if(h&&h.k==='p'&&mv.length&&!mv.every(s=>s.at===h.id)){if(btn===2){orderMove(mv,h.id);render()}else openCtx(x,y,h.id);return}
@@ -9347,6 +9986,7 @@ function tap(x,y,btn){closeCtx();const h=hit(x,y),mv=movers();
  if(!h){sel=null;if(view==='sel')view=null;render();return}
  selectHit(h);if(mobile())outl=false;render()}
 function tipFor(h){if(!h)return '';
+ if(h.k==='corp')return corpTip(h);
  if(h.k==='ruin')return `<b>La ruina precursora</b><br><span style="color:${precC().col}">${precC().n}</span><br><span style="color:var(--dim)">Clic: abrir su historia</span>`;
  if(h.k==='ob'){const S=SY(Math.floor(h.id/10)),ob=S.ob[h.id%10];return `<b>${SOBJ[ob.k].n}</b><br><span style="color:var(--dim)">${ob.o>=0?(ob.o===0?'Tu estación de extracción':'Estación de '+emp(ob.o)):'Sin explotar'} · ${yTxt(obYield(ob.o>=0?ob.o:0,ob.k))}/t</span>`}
  if(h.k==='sys'){const S=SY(h.id),v=sysSum(S),mv=movers();
@@ -9600,6 +10240,8 @@ const HELP=[
  ['find','Explorar','Los sistemas lejanos empiezan sin explorar. Envía exploradores, o ponlos en automático, para descubrir planetas, rasgos y anomalías. Pulsa una estrella para abrir su mapa y Esc para volver a la galaxia.'],
  ['pl','Colonizar','Un colonizador con colonos funda una colonia donde el clima lo permita. Cada mundo tiene su tipo, sus rasgos y su especialización. Más adelante puedes terraformarlo o convertirlo en un mundo especial.'],
  ['cr','Economía','Los impuestos, las fábricas y el comercio dan créditos; las minas, mineral y cristal. Las naves que superan tu capacidad naval cuestan mantenimiento cada turno. Si no puedes pagarlo, la flota se deteriora.'],
+ ['mkt','Compañías','Empresas independientes abren filiales en los sistemas de todos. Compra sus acciones en Mercado para cobrar dividendos. Con 51 de las 100 mandas en ella, y puedes cortar el suministro a un rival.'],
+ ['mkt','Préstamos','Los rivales también se mueven por dinero. En Mercado › Préstamos prestas y pides. Si alguien no te paga, te quedas con sus acciones o sus minas. También puedes nacionalizar una filial, pero otras se marcharán.'],
  ['sci','Ciencia','Las tres ramas investigan a la vez. Al terminar una tecnología eliges la siguiente entre varias cartas. Algunas son peligrosas y restan estabilidad.'],
  ['doc','Gobierno','La cohesión sirve para adoptar doctrinas, activar edictos y elegir una senda de ascensión. Tu identidad política decide qué te piden las facciones, y cada especie de tus mundos tiene sus propios derechos.'],
  ['turn','Situaciones','Lo que puede salir mal tiene una barra en el Diario: una rebelión, la falta de dinero o una gran amenaza. Allí ves cuánto avanza cada turno, por qué, y qué puedes hacer para frenarla.'],
@@ -9607,7 +10249,7 @@ const HELP=[
  ['ship','Guerra','Para conquistar un mundo poblado, destruye sus defensas, echa a sus naves y desembarca transportes de tropas contra su guarnición. La postura de cada flota decide si ataca, defiende, se retira o asedia.'],
  ['flt','Flotas','Crea tus modelos en el Diseñador y agrupa las naves en el gestor de flotas, que repone las bajas. Cada arma es buena contra una defensa y mala contra otra. Las batallas se pueden ver en 3D.'],
  ['warn','Amenazas','Hay piratas y leviatanes desde el principio. A media partida despierta una amenaza distinta en cada galaxia, y más tarde puede llegar la Crisis Galáctica. No tienes por qué vencerlas en solitario.'],
- ['star','Victoria','Ganas por conquista si eliminas o conviertes en vasallos a todos los rivales, o por puntos si tienes la mejor puntuación en el último turno. La barra superior muestra tu puesto.'],
+ ['star','Victoria','Ganas por conquista si eliminas o conviertes en vasallos a todos los rivales, o por puntos si tienes la mejor puntuación en el último turno. Si reúnes más de la mitad del poder de la galaxia, los demás se unirán contra ti.'],
  ['play','Avisos y turnos','Abajo a la derecha aparece lo que necesita tu atención. El botón Auto pasa los turnos solo y se detiene cuando ocurre algo importante.']];
 function openHelp(){helpKeys();$('#helpg').innerHTML=HELP.map(([i,t,d])=>`<section><h3>${ico(i)}<span>${t}</span></h3><p>${d}</p></section>`).join('');$('#helpi').textContent=G?G.f.length>2?`${G.f.length-1} imperios rivales compiten contigo por ${G.planets.length} planetas.`:`Un imperio rival compite contigo por ${G.planets.length} planetas.`:'Varios imperios rivales compiten contigo por los planetas de la galaxia.';$('#help').hidden=false}
 $('#tcont').onclick=()=>{$('#titlec').hidden=true;render();if(G.over)showEnd();else showEvent()};
@@ -9863,7 +10505,7 @@ function showEvent(){const box=$('#evc');let e=G.events[0];
  const wasOpen=evActive;evActive=true;evFold=false;$('#evdock').hidden=true;
  if(!e.k){$('#evart').innerHTML=ANOMART;$('#evt').textContent=e.t;$('#evd').textContent=e.d;$('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="old">Continuar</button>`;$('#evo .res').textContent=e.r;syncEvBar(e.t,e.p!=null?P(e.p):null,false);box.hidden=false;return}
  const E=EV[e.k],c=evCtx(e),eak=(typeof SUC!=='undefined'&&SUC[e.k]?.img)||EVART[e.k],title=typeof E.t==='function'?E.t(c):E.t;
- $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:E.prec?preArt():E.mid?sitArt(E.mid):eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
+ $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:E.corp?coArt():E.prec?preArt():E.mid?sitArt(E.mid):eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
  $('#evt').textContent=title;$('#evd').textContent=typeof E.d==='function'?E.d(c):E.d;
  syncEvBar(title,c.p,E.art==='dip');
  $('#evo').innerHTML=E.o.map((o,i)=>{const ok=!o.ok||o.ok(c),l=typeof o.l==='function'?o.l(c):o.l,h=typeof o.h==='function'?o.h(c):o.h;return `<button class="opt" data-ev="${i}" ${ok?'':'disabled'}><b>${l}</b>${h?`<small>${h}</small>`:''}</button>`}).join('');
@@ -9936,7 +10578,7 @@ wrapEl.addEventListener('change',e=>{const ds=e.target.dataset.dslot;if(ds&&DSG)
  if(e.target.dataset.leaderassign!=null){if(assignCivil(0,+e.target.dataset.leaderassign,e.target.value)){save();render()}return}
  if(e.target.dataset.gspec!=null){const pl=P(+e.target.dataset.gspec);if(pl&&pl.owner===0){pl.spec=e.target.value||null;playSfx('click');save();render()}return}
  if(e.target.dataset.mka){const [mk,mf]=e.target.dataset.mka.split(':'),ma=ensureMktAuto(G.f[0]);if(ma[mk]){ma[mk][mf]=+e.target.value;ma[mk].st='';playSfx('click');save();render()}return}
- if(e.target.dataset.a==='tax'){save();render()}else if(e.target.dataset.a==='mktp'){mktPid=+e.target.value;render()}});
+ if(e.target.dataset.a==='tax'){save();render()}else if(e.target.dataset.a==='mktp'){mktPid=+e.target.value;render()}else if(e.target.dataset.a==='codoor')act({a:'codoor'})});
 // tecla normalizada: la reasignación usa e.key en minúsculas
 const normK=e=>e.key===' '||e.key==='Spacebar'?' ':e.key.toLowerCase();
 document.addEventListener('keydown',e=>{
@@ -10042,8 +10684,8 @@ try{if(sessionStorage.getItem('imperios-vacio-reabrir')!=null){sessionStorage.re
  const top=(arr,fn,f2,n=6)=>arr.map(p=>({p,v:fn(p)})).sort((a,b)=>b.v-a.v).slice(0,n).filter(x=>x.v>0).map(x=>row(x.p.name,f2(x.v))).join('');
  function ttTop(k){const f=G.f[0],mp=myP();
   if(k==='cr'){const pl=mp.reduce((a,p)=>a+income(p),0),tr=tradeNet(0).tot,mka=estMktAuto(0),gCnt=mp.filter(p=>p.gov).length;let st=0,sh=0,n=0;for(const x of G.ships){if(x.owner!==0)continue;if(isSta(x))st+=upkOf(x);else{sh+=upkOf(x);n++}}
-   const cap=navCap(0),over=n>cap?sh*(n-cap)/n:0,net=pl+tr-st-over+mka+branchIncome(0)-civilUpkeep(0);
-   return `<h4>Créditos por turno</h4>${row('Impuestos y fábricas ('+mp.length+' planetas)',sg(pl))}${row('Comercio',sg(tr))}${row(tr('Sucursales comerciales'),sg(branchIncome(0)))}${row(tr('Mantenimiento civil'),sg(-civilUpkeep(0)))}${mka?row('Comercio mensual auto.',sg(mka),mka>0?'good':'warn'):''}${row('Estaciones orbitales',sg(-st))}${row(`Flota sobre la capacidad (${n}/${cap})`,sg(-over),over>0?'bad':'')}<div class="ttr tot"><span>Neto</span><b class="${net<0?'bad':'good'}">${sg(net)}</b></div>${gCnt?row(`Reserva protegida (${gCnt} gob.)`,fmt(f.govRes??300)+' cr'):''}<h5>Mayores ingresos</h5>${top(mp,income,v=>sg(v))}<p class="ttn">Clic para abrir Imperio y sectores.</p>`}
+   const cap=navCap(0),over=n>cap?sh*(n-cap)/n:0,net=pl+tr-st-over+mka+branchIncome(0)+corpCr(0)+debCr(0)-civilUpkeep(0);
+   return `<h4>Créditos por turno</h4>${row('Impuestos y fábricas ('+mp.length+' planetas)',sg(pl))}${row('Comercio',sg(tr))}${row(tr('Sucursales comerciales'),sg(branchIncome(0)))}${corpAll().length?row(tr('Compañías'),sg(corpCr(0))):''}${debCr(0)?row(tr('Préstamos'),sg(debCr(0)),debCr(0)<0?'bad':'good'):''}${row(tr('Mantenimiento civil'),sg(-civilUpkeep(0)))}${mka?row('Comercio mensual auto.',sg(mka),mka>0?'good':'warn'):''}${row('Estaciones orbitales',sg(-st))}${row(`Flota sobre la capacidad (${n}/${cap})`,sg(-over),over>0?'bad':'')}<div class="ttr tot"><span>Neto</span><b class="${net<0?'bad':'good'}">${sg(net)}</b></div>${gCnt?row(`Reserva protegida (${gCnt} gob.)`,fmt(f.govRes??300)+' cr'):''}<h5>Mayores ingresos</h5>${top(mp,income,v=>sg(v))}<p class="ttn">Clic para abrir Imperio y sectores.</p>`}
   if(k==='sci'){const rates=scienceProduction(0),sp=empireSprawl(0);return `<h4>Investigación por turno</h4>${Object.keys(TECH).map(k=>row(TECH[k].n,sg(rates[k])+' · '+fmt(f.science.bank[k])+' '+tr('en reserva'))).join('')}${row(tr('Dispersión del Imperio'),fmt(sp.size))}${row(tr('Coste de investigación'),'+'+Math.round((sp.mult-1)*100)+' %')}<h5>Mayores laboratorios</h5>${top(mp,research,v=>sg(v))}`}
 
   if(k==='ore'){const ex=mp.reduce((a,p)=>a+oreProd(p),0);

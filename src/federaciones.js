@@ -98,7 +98,20 @@ const fedUni=fd=>{let op=0,cl=0,n=0;for(const a of fd.m)for(const b of fd.m)if(a
  return {op:Math.max(-1.5,Math.min(1.5,op/Math.max(1,n)/35)),cl:-.8*cl/Math.max(1,n),foe:foes?.5:0,q:fd.laws.cuota==='alta'?-.3:0,n:-.15*(fd.m.length-2)}};
 const fedFleet=fd=>G.ships.filter(s=>s.fed===fd.id);
 const fedShip=fd=>{const t=['aco','des','cru','fra'].find(k=>unl(fd.lead,k))||'fra';return {t,cr:Math.round(T[t].cr*1.5)}};
-FH.step=()=>{if(!G.feds)G.feds=[];if(isTuto())return;
+/* liga: cuando el jugador y sus vasallos reúnen más de la mitad del poder de la galaxia, los imperios libres hacen las paces y forman un
+   bloque (fd.liga) que se defiende unido y puede atacarlo si juntos lo superan. G.ligaT es el turno desde el que puede formarse otra */
+const LIGA_F=.5,LIGA_T=40,ligaPow=()=>power(0)+vassals().reduce((a,i)=>a+power(i),0);
+const ligaShare=()=>ligaPow()/Math.max(1,G.f.reduce((a,f)=>a+(f.alive?power(f.id):0),0));
+function stepLiga(){const old=ligaFd();
+ if(old){const m=old.m.filter(i=>i&&G.dip[i].state==='paz');
+  if(m.length===old.m.length&&!old.m.includes(0)&&m.every(i=>(G.dip[i].truce||0)<=G.turn)&&G.turn-old.since>=8&&m.reduce((a,i)=>a+power(i),0)>ligaPow()*.9&&Math.random()<.06){declare(old.lead);FH.war(old.lead,0)}return}
+ if(G.turn<LIGA_T||(G.ligaT||0)>G.turn||ligaShare()<LIGA_F)return;
+ const m=rivals().filter(i=>G.f[i].alive&&!isVas(i)&&G.dip[i].met&&!sameFed(0,i)).sort((a,b)=>power(b)-power(a));if(m.length<2)return;
+ for(const i of m)if(fedOf(i))fedLeave(i);
+ for(const a of m)for(const b of m)if(a<b){const d=getAid(a,b);if(d.state==='war')settleOcc(a,b);d.vw=0;d.state='paz';d.op=Math.max(d.op,35);expelBorder(a,b)}
+ const fd=fedNew('mar',m,capName(m[0]));fd.liga=1;fd.uni=70;fd.laws.cuota='alta';G.ligaT=G.turn+45;for(const i of m)addMem(i,'Temen tu dominio de la galaxia',-15,-5);
+ log(`Los imperios libres se unen contra ti en «${fedName(fd)}».`,'r');moment(`Los imperios libres forman «${fedName(fd)}» para frenarte.`,'r');G.events.push({k:'liga',o:fd.lead})}
+FH.step=()=>{if(!G.feds)G.feds=[];if(isTuto())return;stepLiga();
  for(const fd of [...G.feds]){if(!G.feds.includes(fd))continue;
   for(const o of [...fd.m])if(!G.f[o].alive||isVas(o))fedLeave(o);if(!G.feds.includes(fd))continue;
   for(const a of fd.m)for(const b of fd.m)if(a<b){fedAlly(a,b,true);if(a===0)G.dip[b].op=Math.min(100,G.dip[b].op+.5);else{const d=getAid(a,b);d.op=Math.min(100,d.op+1)}}

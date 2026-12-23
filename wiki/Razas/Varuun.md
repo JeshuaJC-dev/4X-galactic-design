@@ -20,6 +20,7 @@ tags: [raza]
 - 🟢 **Nómadas**: Velocidad +25 % · Sensores +25 %
 - 🔴 **Derrochadores**: Impuestos −15 %
 - 🔴 **Confiados**: Defensas planetarias −25 %
+- 🔴 **Poco fértiles**: Crecimiento −15 %
 
 **Mecánica única · Flota hogar:** Sus naves se reparan un 10 % por turno en cualquier lugar y sus colonizadores cuestan la mitad.
 

@@ -1,7 +1,7 @@
 // Precursores: las cuatro historias de principio a fin, los tres finales, el arma, el socio, partidas antiguas y traducciones.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js'].map(src).join('\n')+`
+const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js'].map(src).join('\n')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=[];save=()=>{};log=m=>TX_.push(m);moment=m=>TX_.push(m);showEnd=()=>{};
 return function(assert){
