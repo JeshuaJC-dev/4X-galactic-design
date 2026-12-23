@@ -215,10 +215,10 @@ function weeklyEnd(){if(!G.opt.weekly||G.weeklyRec)return;G.weeklyRec=true;const
  const sc=score(0).tot,rec=Object.assign({key:wk.key,best:0,won:false,played:1},wk.rec);rec.best=Math.max(rec.best,sc);rec.won=rec.won||G.over==='win';
  try{localStorage.setItem(WEEKKEY,JSON.stringify(rec))}catch(e){}save()}
 function openAch(){const got=achGot(),wk=weekly(),r=RACES[wk.race],n=ACH.filter(a=>got[a.k]).length;
- const fmtD=ts=>new Date(ts).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
- $('#achb').innerHTML=`<div class="wkly"><div><small>Desafío de la semana ${wk.w} · cambia cada lunes</small><b>${wk.r.n}</b><p>${wk.r.d} Juegas con <span style="color:${r.col}">${r.emp}</span>; la galaxia es la misma para todos esta semana.</p>
+ const fmtD=ts=>new Date(ts).toLocaleDateString(LANG==='es'?'es-ES':LANG,{day:'numeric',month:'short',year:'numeric'});
+ $('#achb').innerHTML=`<div class="wkly"><div><small>Desafío de la semana ${wk.w} · cambia cada lunes</small><b>${wk.r.n}</b><p><span>${wk.r.d}</span> <span>Juegas con</span> <span style="color:${r.col}">${r.emp}</span>; <span>la galaxia es la misma para todos esta semana.</span></p>
   <p class="note">${wk.rec?`Partidas: ${wk.rec.played||0} · mejor puntuación: ${wk.rec.best||'—'}${wk.rec.won?' · ¡ganado!':''}`:'Aún no lo has jugado.'}</p></div><button class="pri" id="achw">Jugar el desafío</button></div>
-  <h3>Logros · ${n} de ${ACH.length}</h3><div class="achl">${ACH.map(a=>`<div class="ach${got[a.k]?' on':''}"><b>${got[a.k]?'★':'☆'} ${a.n}</b><span>${a.d}</span>${got[a.k]?`<small>${fmtD(got[a.k])}</small>`:''}</div>`).join('')}</div>`;
+  <h3>Logros · ${n} de ${ACH.length} conseguidos</h3><div class="achl">${ACH.map(a=>`<div class="ach${got[a.k]?' on':''}"><b><i>${got[a.k]?'★':'☆'}</i> <span>${a.n}</span></b><span>${a.d}</span>${got[a.k]?`<small>${fmtD(got[a.k])}</small>`:''}</div>`).join('')}</div>`;
  $('#achw').onclick=startWeekly;document.querySelectorAll('.ov').forEach(o=>{if(o.id!=='titlec')o.hidden=true});$('#achc').hidden=false}
 
 /* ---------- tutorial guiado ---------- */
