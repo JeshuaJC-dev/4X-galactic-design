@@ -5,13 +5,13 @@ clave: ch_halo_1
 tiene_imagen: true
 tags: [evento, cadenas]
 ---
-# El Anillo Sagrado (I)
+# El Anillo Durmiente (I)
 
 **Categoría:** Cadenas
 **Cadena:** [[El Anillo]] — parte 1 de 3 · siguiente: [[Contención del Anillo (II)]]
 
 
-![[evento-halo.webp|520]]
+![[evento-anillo.webp|520]]
 
 ## Qué ocurre
 

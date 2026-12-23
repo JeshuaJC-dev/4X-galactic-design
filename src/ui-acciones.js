@@ -192,6 +192,8 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'mktsell':{const n=+d.n,g=mktSell(d.k,n,d.k==='ore'?mktPid:null);if(g){playSfx('click');log(`Mercado galáctico: vendes ${n} de ${d.k==='cry'?'cristal':'mineral'} por +${g} cr.`,'g')}break}
   case 'renp':{const pl=P(+d.id);if(pl&&pl.owner===0){const n=prompt('Nuevo nombre del planeta:',pl.name);if(n&&n.trim())pl.name=n.trim().slice(0,24)}break}
   case 'rens':{const sh=G.ships.find(x=>x.id===+d.id);if(sh&&sh.owner===0){const n=prompt('Nuevo nombre de la nave:',sh.name);if(n&&n.trim())sh.name=n.trim().slice(0,24)}break}
+  case 'presend':if(preSend())playSfx('click');break;
+  case 'prefire':if(preFire(+d.id))playSfx('alert');break;
   case 'ptruce':if(G.f[0].cr>=120&&G.pirates){G.f[0].cr-=120;G.pirates.truce=G.turn+15;log('Pagas 120 créditos de peaje a los piratas: tregua de 15 turnos.','g')}break;
   default:return}
  if(!String(d.a).startsWith('dwar'))confirmWar=0;checkMissions();

@@ -839,13 +839,15 @@ function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]
   h+=`<div class="tech warb" style="border-color:${col(CRI)}"><div class="th"><b style="color:${col(CRI)}">${ct.n}</b><span class="bad">CRISIS</span></div><p class="note" style="margin:4px 0 8px">Nexo activo en <b>${cp.name}</b>. ${ct.tip}</p><div class="acts"><button class="pri" data-p="${cp.id}">Ver ${cp.name}</button></div></div>`}
  return h+'</div>'}
 function logHTML(){const bs=(G.battles||[]).slice(0,6);
- let h=`<h2>Diario y registro</h2><div class="tabs"><button data-ltab="sit" aria-pressed="${logTab==='sit'}">Situaciones</button><button data-ltab="all" aria-pressed="${logTab==='all'}">Historial</button></div>`;
+ let h=`<h2>Diario y registro</h2><div class="tabs"><button data-ltab="sit" aria-pressed="${logTab==='sit'}">Situaciones</button><button data-ltab="pre" aria-pressed="${logTab==='pre'}">Precursores</button><button data-ltab="all" aria-pressed="${logTab==='all'}">Historial</button></div>`;
+ if(logTab==='pre')return h+preHTML();
  if(logTab==='sit'){
   const sits=[];
+  {const x=preSit();if(x)sits.push(x)}
   if(G.crisis&&G.crisis.active&&G.crisis.p!=null){const ct=CRISIS_TYPES[G.crisis.k]||CRISIS_TYPES.enjambre;
    sits.push(`<div class="sit" style="border-color:${col(CRI)}"><div><b style="color:${col(CRI)}">CRISIS: ${ct.n}</b><small>Nexo en ${P(G.crisis.p).name} · ${ct.tip}</small></div><button class="pri" data-p="${G.crisis.p}">Ver</button></div>`)}
   const ch=G.chains&&G.chains.active;
-  if(ch){const cn={prec:'Señal precursora',merc:'Flotilla errante',eco:'Ecos de la colmena',viltrum:'Legado de Viltrum',cyber:'Night City',aot:'Paradis y Marley',kyber:'Estrella Kyber',halo:'El Anillo Sagrado'}[ch.k]||ch.k;
+  if(ch){const cn={prec:'Señal precursora',merc:'Flotilla errante',eco:'Ecos de la colmena',viltrum:'Legado de Caelis',cyber:'Puerto Neón',aot:'Ostren y Karvia',kyber:'Luna Prisma',halo:'El Anillo Durmiente'}[ch.k]||ch.k;
    sits.push(`<div class="sit"><div><b>Cadena: ${cn} (${ch.step}/3)</b><small>${ch.queued?'Suceso pendiente':'Siguiente fase en '+Math.max(1,ch.nextTurn-G.turn)+' t'}</small></div>${ch.p!=null?`<button data-p="${ch.p}">Ver</button>`:''}</div>`)}
   if(G.council&&G.council.vote){const v=G.council.vote;sits.push(`<div class="sit"><div><b>Consejo: ${v.repeal?'Derogar':'Aprobar'} ${LAWS[v.law].n}</b><small>Quedan ${v.left} t · tu voto: ${v.votes[0]?({yes:'a favor',no:'en contra',abs:'abstención'}[v.votes[0]]):'pendiente'}</small></div><button data-a="gocon">Votar</button></div>`)}
   for(const p of myP().filter(x=>x.exc))sits.push(`<div class="sit"><div><b style="color:#f4c14e">Excavación en ${p.name}</b><small>Faltan ${p.exc.left} t para descubrir una Reliquia</small></div><button data-sp="${p.id}">Ver</button></div>`);

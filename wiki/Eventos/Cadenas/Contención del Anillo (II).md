@@ -8,14 +8,14 @@ tags: [evento, cadenas]
 # Contención del Anillo (II)
 
 **Categoría:** Cadenas
-**Cadena:** [[El Anillo]] — parte 2 de 3 · anterior: [[El Anillo Sagrado (I)]] · siguiente: [[Herencia del Anillo (III)]]
+**Cadena:** [[El Anillo]] — parte 2 de 3 · anterior: [[El Anillo Durmiente (I)]] · siguiente: [[Herencia del Anillo (III)]]
 
 
-![[evento-halo.webp|520]]
+![[evento-anillo.webp|520]]
 
 ## Qué ocurre
 
-El monitor del Anillo en un planeta advierte de una brecha en una cámara biológica sellada hace milenios.
+El custodio del Anillo en un planeta advierte de una brecha en una cámara biológica sellada hace milenios.
 
 ## Opciones
 

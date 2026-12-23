@@ -150,6 +150,7 @@ function drawGal(){const tn=lens==='trade'?tradeNet(0):null;
   let tag=null,tc=null;
   if(G.crisis&&G.crisis.active&&G.crisis.p!=null&&P(G.crisis.p).sys===S.id){tag='Nexo de la Crisis';tc=col(CRI)}
   else if(G.pirates&&G.pirates.base!=null&&P(G.pirates.base).sys===S.id&&G.known[G.pirates.base]&&G.ships.some(s=>s.type==='pbase'&&s.at===G.pirates.base)){tag='Base pirata';tc=col(PIR)}
+  else if(typeof preTag==='function'){const q=preTag(S.id);if(q){tag=q[0];tc=q[1];preMark(x,y-r-47,tc);ctx.font='700 11px "IBM Plex Sans",sans-serif';label(tag,x,y-r-31,tc);tag=null}}
   if(tag){ctx.font='700 11px "IBM Plex Sans",sans-serif';label(tag,x,y-r-16,tc)}
   if(selHere||isHov)selMarks(x,y,r+16,selHere);
   if((cam.z>.5&&(UOPT.labels==='todas'||v.o>=0))||v.mine||selHere||isHov){ctx.font=(selHere?'600 ':'')+'12px "IBM Plex Sans",sans-serif';label(lt,x,y+r+24,lc)}}}
@@ -306,6 +307,7 @@ function drawSysIn(){
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*1.1,0,7);ctx.fill();ctx.restore();
  // límite del sistema: un trazo fino y discreto (del color del dueño en la vista política)
  ctx.strokeStyle=oc&&lens==='pol'?rgba(oc,.38):'rgba(140,165,215,.22)';ctx.lineWidth=1;ctx.setLineDash([2,5]);ctx.beginPath();ctx.ellipse(x,y,R,R*T,0,0,7);ctx.stroke();ctx.setLineDash([]);
+ drawRuin(S);
  // órbitas: líneas de un píxel; la de un planeta con dueño, apenas teñida de su color
  for(const id of S.pl){const p=P(id),d=Math.hypot(p.x-S.x,p.y-S.y)*cam.z,k=G.known[id],o=p.owner===0?0:k?k.o:-1;
   ctx.strokeStyle=o>=0?rgba(col(o),.3):'rgba(170,190,230,.13)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,d,d*T,0,0,7);ctx.stroke()}
@@ -518,6 +520,7 @@ function hit(sx,sy){let b=null,bd=15;for(const t of stacks){const d=Math.hypot(t
  bd=13;for(const S of [SY(SYSM)]){const [cx,cy]=w2s(S.x,S.y);
   if(Math.hypot(cx-sx,cy-sy)<Math.max(9,sunR(S)))return{k:'sys',id:S.id};
   for(const j of jumpList(S.id)){const [x,y]=w2s(j.pt.x,j.pt.y),d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;b={k:'jp',from:S.id,id:j.id}}}}
+ if(!b&&ruinHit(sx,sy))return{k:'ruin',id:SYSM};
  return b}
 const hKey=h=>!h?'':h.k==='st'?'st'+h.t.ids.join():h.k+(h.from??'')+'|'+h.id;
 function selectHit(h){view='sel';if(h.k==='p'){sel={k:'p',id:h.id};return}if(h.k==='ob'){sel={k:'o',id:h.id};return}
@@ -530,12 +533,14 @@ function tap(x,y,btn){closeCtx();const h=hit(x,y),mv=movers();
   if(mv.length&&!mv.every(s=>s.at===pb)){if(btn===2){orderMove(mv,pb);render()}else openCtxSys(x,y,h.id);return}
   if(btn===2)return;if(sk&&!sysV())openSys(S.id);sel={k:'p',id:pb};view='sel';render();return}
  if(h&&h.k==='jp'){if(btn===2&&mv.length){orderMove(mv,primaryBody(h.id));render();return}openSys(h.id,true);return}
+ if(h&&h.k==='ruin'){if(btn===2)return;view='log';logTab='pre';render();return}
  if(h&&h.k==='ob'){if(btn===2)return;selectHit(h);render();return}
  if(h&&h.k==='p'&&mv.length&&!mv.every(s=>s.at===h.id)){if(btn===2){orderMove(mv,h.id);render()}else openCtx(x,y,h.id);return}
  if(btn===2)return;
  if(!h){sel=null;if(view==='sel')view=null;render();return}
  selectHit(h);if(mobile())outl=false;render()}
 function tipFor(h){if(!h)return '';
+ if(h.k==='ruin')return `<b>La ruina precursora</b><br><span style="color:${precC().col}">${precC().n}</span><br><span style="color:var(--dim)">Clic: abrir su historia</span>`;
  if(h.k==='ob'){const S=SY(Math.floor(h.id/10)),ob=S.ob[h.id%10];return `<b>${SOBJ[ob.k].n}</b><br><span style="color:var(--dim)">${ob.o>=0?(ob.o===0?'Tu estación de extracción':'Estación de '+emp(ob.o)):'Sin explotar'} · ${yTxt(obYield(ob.o>=0?ob.o:0,ob.k))}/t</span>`}
  if(h.k==='sys'){const S=SY(h.id),v=sysSum(S),mv=movers();
   if(!v.known)return `<b>Sistema sin explorar (?)</b><br><span style="color:var(--dim)">Fuera del alcance de tus sensores.<br>${mv.length?'Clic: elegir destino · clic derecho: mover':'Envía un explorador para cartografiarlo.'}</span>`;

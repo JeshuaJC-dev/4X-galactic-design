@@ -5,17 +5,17 @@ clave: ch_viltrum_2
 tiene_imagen: true
 tags: [evento, cadenas]
 ---
-# El emisario viltrumita (II)
+# El emisario caelita (II)
 
 **Categoría:** Cadenas
-**Cadena:** [[Viltrum]] — parte 2 de 3 · anterior: [[Ecos de Viltrum (I)]] · siguiente: [[Legado de Viltrum (III)]]
+**Cadena:** [[Caelis]] — parte 2 de 3 · anterior: [[Ecos de Caelis (I)]] · siguiente: [[Legado de Caelis (III)]]
 
 
-![[evento-viltrum.webp|520]]
+![[evento-caelis.webp|520]]
 
 ## Qué ocurre
 
-Un único guerrero viltrumita desciende sobre un planeta sin escolta. Exige demostrar si tu imperio merece su alianza… o su conquista.
+Un único guerrero caelita desciende sobre un planeta sin escolta. Exige demostrar si tu imperio merece su alianza… o su conquista.
 
 ## Opciones
 

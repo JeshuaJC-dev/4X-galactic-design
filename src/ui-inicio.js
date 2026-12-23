@@ -4,7 +4,7 @@ let opt=(()=>{try{return Object.assign({},DEFOPT,JSON.parse(localStorage.getItem
 const OPTS=[['size','Tamaño de la galaxia',Object.entries(SIZES).map(([k,v])=>[k,v.n,v.pl+' planetas'])],
  ['shape','Forma',Object.entries(SHAPES).map(([k,v])=>[k,v])],
  ['crisis','Crisis final',Object.entries(CRISIS_OPT).map(([k,v])=>[k,v])],
- ['legend','Guiños sci-fi (homenajes)',Object.entries(LEGEND_OPT).map(([k,v])=>[k,v])],
+ ['legend','Mundos y naves legendarios',Object.entries(LEGEND_OPT).map(([k,v])=>[k,v])],
  ['iron','Guardado',Object.entries(IRON_OPT).map(([k,v])=>[k,v,k==='on'?'un solo guardado, sin deshacer':''])],
  ['rivals','Imperios rivales',[1,2,3,4,5,6,7].map(n=>[n,String(n)])],
  ['diff','Dificultad',Object.entries(DIFF).map(([k,v])=>[k,v.n])]];
@@ -372,7 +372,7 @@ function showEvent(){const box=$('#evc');let e=G.events[0];
  const wasOpen=evActive;evActive=true;evFold=false;$('#evdock').hidden=true;
  if(!e.k){$('#evart').innerHTML=ANOMART;$('#evt').textContent=e.t;$('#evd').textContent=e.d;$('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="old">Continuar</button>`;$('#evo .res').textContent=e.r;syncEvBar(e.t,e.p!=null?P(e.p):null,false);box.hidden=false;return}
  const E=EV[e.k],c=evCtx(e),eak=(typeof SUC!=='undefined'&&SUC[e.k]?.img)||EVART[e.k],title=typeof E.t==='function'?E.t(c):E.t;
- $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
+ $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:E.prec?preArt():eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
  $('#evt').textContent=title;$('#evd').textContent=typeof E.d==='function'?E.d(c):E.d;
  syncEvBar(title,c.p,E.art==='dip');
  $('#evo').innerHTML=E.o.map((o,i)=>{const ok=!o.ok||o.ok(c),l=typeof o.l==='function'?o.l(c):o.l,h=typeof o.h==='function'?o.h(c):o.h;return `<button class="opt" data-ev="${i}" ${ok?'':'disabled'}><b>${l}</b>${h?`<small>${h}</small>`:''}</button>`}).join('');

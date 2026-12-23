@@ -110,19 +110,19 @@ Historias de tres partes: cada decisión abre la siguiente.
 - [[Ecos de la colmena (I)]]
 - [[Mutación adaptativa (II)]]
 - [[Salto bioingeniero (III)]]
-- [[Ecos de Viltrum (I)]]
-- [[El emisario viltrumita (II)]]
-- [[Legado de Viltrum (III)]]
-- [[Luces de Night City (I)]]
+- [[Ecos de Caelis (I)]]
+- [[El emisario caelita (II)]]
+- [[Legado de Caelis (III)]]
+- [[Luces de Puerto Neón (I)]]
 - [[Guerra en la Red (II)]]
-- [[Leyendas de Night City (III)]]
-- [[Las Murallas de Paradis (I)]]
-- [[El dilema de Marley (II)]]
-- [[El Retumbar (III)]]
-- [[Proyecto Estrella Kyber (I)]]
+- [[Leyendas de Puerto Neón (III)]]
+- [[Las Murallas de Ostren (I)]]
+- [[El dilema de Karvia (II)]]
+- [[La Marcha de los Colosos (III)]]
+- [[Proyecto Luna Prisma (I)]]
 - [[Núcleo de Cristal (II)]]
-- [[La Estrella Kyber está operativa (III)]]
-- [[El Anillo Sagrado (I)]]
+- [[La Luna Prisma está operativa (III)]]
+- [[El Anillo Durmiente (I)]]
 - [[Contención del Anillo (II)]]
 - [[Herencia del Anillo (III)]]
 
@@ -137,21 +137,21 @@ La gran amenaza galáctica de final de partida y sus secuelas.
 
 Planetas únicos con su propio suceso.
 
-- [[Arrakis- el mundo de la Especia]]
-- [[Planeta Vegeta- gravedad ×10]]
-- [[Bastión de Cadia]]
-- [[Pandora- la red de Eywa]]
-- [[La Ciudadela]]
+- [[Sahrim- el mundo del ámbar]]
+- [[Gravón- gravedad ×10]]
+- [[Bastión de Korvath]]
+- [[Lumbria- la Red Viva]]
+- [[El Ágora]]
 
 ## Cadenas
 
 - [[Los precursores]]
 - [[Mercenarios y contrabando]]
 - [[Ecos de la colmena]]
-- [[Viltrum]]
-- [[Night City]]
+- [[Caelis]]
+- [[Puerto Neón]]
 - [[Las Murallas]]
-- [[Estrella Kyber]]
+- [[Luna Prisma]]
 - [[El Anillo]]
 
 ## Eventos sin imagen
@@ -190,6 +190,11 @@ Planetas únicos con su propio suceso.
 - Salto bioingeniero (III) (ch_eco_3)
 - Crisis Galáctica (crisis)
 - Secuelas de la Crisis Galáctica (crisis_after)
+- Sahrim- el mundo del ámbar (arrakis)
+- Gravón- gravedad ×10 (vegeta)
+- Bastión de Korvath (cadia)
+- Lumbria- la Red Viva (pandora)
+- El Ágora (ciudadela)
 - Fuga de siervos (s_fuga)
 - La red de los faros apagados (s_red)
 - Marcha por la ciudadanía (s_marcha)

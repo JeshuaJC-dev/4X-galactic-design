@@ -16,6 +16,7 @@ const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 export async function models(keys=[],v){const l=await Promise.all([pack('',async()=>BIN),...keys.filter(k=>SPM[k]).map(k=>pack(k,async()=>{await script(k,v);return b64(window.BAT3D_N[k])}).catch(()=>({})))]);return Object.assign({},...l)}
 // materiales de cada especie: color, metal, rugosidad y 1 si lleva planchas
 export const SPM={
+ leg:{traje:['#e9edf2',.05,.34],gris:['#343a44',.35,.42],piel:['#b98062',0,.55],pelo:['#15110f',0,.6],cristal:['#a8dcff',.3,.06],cas:['#7d8276',.5,.45,1],hull:['#7f8579',.45,.45,1],hull2:['#434a45',.6,.5,1]},
  vey:{piel:['#43325f',.45,.27],piel2:['#1d172b',.5,.36],ala:['#a98bd8',.25,.22],cas:['#4a3d66',.4,.4],cas2:['#241d36',.5,.4]},
  sol:{cas:['#c8983c',.75,.4,1],cas2:['#5e4a2c',.6,.5,1],ala:['#e8c468',.75,.3],solar:['#8a5f1e',.7,.35]},
  lum:{piel:['#b9a3e0',.35,.05],piel2:['#6d5bb0',.45,.08],cas2:['#4d4560',.9,.25]},
@@ -26,9 +27,11 @@ export const SPM={
  syl:{piel:['#e4e8d8',.08,.2],piel2:['#5c6b4c',.2,.3],cas2:['#2b3324',.5,.4]},
  var:{cas:['#a4bcb8',.45,.4,1],cas2:['#3c4d50',.55,.5,1]},
  myr:{piel:['#6d2036',0,.38],piel2:['#a8937c',0,.75],cas:['#4a1c36',0,.45],cas2:['#33202a',.1,.6]}};
+// las unidades legendarias comparten paquete (naves3d/leg.js)
 // piel de las especies vivas o de piedra: n2 = ruido, fr = borde visto de canto, ec = color del imperio
 const PIEL={
  vey:{piel:'float st=texture(nz,vO*vec3(.5,2.2,2.2)).r;diffuseColor.rgb*=.55+.8*st;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.05,.35,.42),fr*.55);',piel2:'diffuseColor.rgb*=.6+.7*n2;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.08,.36),fr*.5);',ala:'diffuseColor.rgb*=.5+.9*n2;totalEmissiveRadiance+=ec*.10;'},
+ leg:{brasa:'float gr=abs(texture(nz,vO*.42).r-.5),g2=abs(texture(nz,vO*1.3).r-.5);totalEmissiveRadiance*=.10+smoothstep(.07,.0,gr)*2.6+smoothstep(.05,.0,g2)*.9;',cristal:'float gr=abs(texture(nz,vO*vec3(.3,.9,.9)).r-.5);totalEmissiveRadiance+=ec*(fr*.9+smoothstep(.06,.0,gr)*1.1+.35);'},
  lum:{piel:'float gr=abs(texture(nz,vO*vec3(.12,.7,.7)).r-.5);diffuseColor.rgb*=.45+2.2*gr;totalEmissiveRadiance+=ec*(fr*.55+smoothstep(.05,.0,gr)*.5+.05);',piel2:'float gr=abs(texture(nz,vO*vec3(.16,.8,.8)).r-.5);diffuseColor.rgb*=.5+2.*gr;totalEmissiveRadiance+=ec*(fr*.4+smoothstep(.04,.0,gr)*.35);'},
  gra:{piel:'float rk=texture(nz,vO*.9).r;diffuseColor.rgb*=.45+.55*rk+.6*n2;float ve=abs(texture(nz,vO*.17+.3).r-.5+(rk-.5)*.12);totalEmissiveRadiance+=ec*smoothstep(.016,.002,ve)*2.6;diffuseColor.rgb*=.5+.5*smoothstep(.0,.05,ve);',piel2:'float rk=texture(nz,vO*.9).r;diffuseColor.rgb*=.45+.55*rk+.6*n2;'},
  ond:{piel:'float ma=texture(nz,vO*vec3(.32,.32,.1)).r;diffuseColor.rgb*=.55+.9*smoothstep(.35,.7,ma);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.85,.95),fr*.45);totalEmissiveRadiance+=ec*smoothstep(.03,.0,abs(ma-.52))*.55;',piel2:'diffuseColor.rgb*=.75+.4*n2;'},
@@ -37,7 +40,8 @@ const PIEL={
 export function makeMats(S,maps,nz){
  const HUL={hull:['#a4acb4',.35],hull2:['#4d5661',.55],hullb:['#6a5f5e',.5],hullb2:['#352f34',.65]},MT={dark:{color:'#4a4f57',metalness:.7,roughness:.45},skin:{color:'#6a4a80',metalness:.05,roughness:.38},skin2:{color:'#3b2549',metalness:.05,roughness:.5},void:{color:'#4b4663',metalness:.85,roughness:.28},void2:{color:'#82799c',metalness:.7,roughness:.4}},mats={};
  return function mat(n,o,sp){const k=n+o+sp,E=SPM[sp]?.[n];if(mats[k])return mats[k];const s=S[o],m=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,shadowSide:THREE.BackSide,emissive:'#000'});
-  if(n==='luz'){m.color.set('#111');m.emissive.copy(s.c);m.emissiveIntensity=2.6}
+  if(n==='brasa'){m.color.set('#111');m.emissive.copy(s.c);m.emissiveIntensity=.75}
+  else if(n==='luz'){m.color.set('#111');m.emissive.copy(s.c);m.emissiveIntensity=2.6}
   else if(E&&E[3]!==1){m.color.set(E[0]).lerp(s.c,.12);m.metalness=E[1];m.roughness=E[2]}
   else if(E){m.map=maps.map;m.normalMap=maps.nor;m.normalScale.set(.8,.8);m.roughnessMap=maps.rou;m.metalness=E[1];m.color.set(E[0]).lerp(s.c,.12)}
   else if(HUL[n]){m.map=maps.map;m.normalMap=maps.nor;m.normalScale.set(.8,.8);m.roughnessMap=maps.rou;m.metalness=HUL[n][1];m.color.set(HUL[n][0]).lerp(s.c,.10)}

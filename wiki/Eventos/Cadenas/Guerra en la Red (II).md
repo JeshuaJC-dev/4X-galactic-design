@@ -8,21 +8,21 @@ tags: [evento, cadenas]
 # Guerra en la Red (II)
 
 **Categoría:** Cadenas
-**Cadena:** [[Night City]] — parte 2 de 3 · anterior: [[Luces de Night City (I)]] · siguiente: [[Leyendas de Night City (III)]]
+**Cadena:** [[Puerto Neón]] — parte 2 de 3 · anterior: [[Luces de Puerto Neón (I)]] · siguiente: [[Leyendas de Puerto Neón (III)]]
 
 
-![[evento-cyberpunk.webp|520]]
+![[evento-neon.webp|520]]
 
 ## Qué ocurre
 
-Las megacorporaciones de un planeta chocan con bandas de netrunners y mercenarios aumentados. Te ofrecen acceso a su proyecto militar más letal.
+Las megacorporaciones de un planeta chocan con bandas de piratas de datos y mercenarios aumentados. Te ofrecen acceso a su proyecto militar más letal.
 
 ## Opciones
 
 1. **Financiar el programa de mercenarios de élite**
-   - Cuesta 140 créditos · desbloquea a Adam Smasher o Weak Kingsley
+   - Cuesta 140 créditos · desbloquea a Kade Ruptor o Nyx Calder
    - *Requiere cumplir una condición (por ejemplo, tener créditos suficientes o una nave armada).*
-2. **Comprar los datos de los netrunners**
+2. **Comprar los datos de los piratas de datos**
    - +150 ciencia · cierra la cadena
 
 ---

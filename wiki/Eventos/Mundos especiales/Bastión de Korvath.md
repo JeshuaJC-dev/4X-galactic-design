@@ -2,14 +2,12 @@
 tipo: evento
 categoria: Mundos especiales
 clave: cadia
-tiene_imagen: true
+tiene_imagen: false
 tags: [evento, mundos-especiales]
 ---
-# Bastión de Cadia
+# Bastión de Korvath
 
 **Categoría:** Mundos especiales
-
-![[evento-cadia.webp|520]]
 
 ## Qué ocurre
 
@@ -17,10 +15,10 @@ Una fortaleza planetaria milenaria resiste en un planeta frente a las tormentas 
 
 ## Opciones
 
-1. **Mantener la línea en Cadia**
-   - Rasgo «Bastión de Cadia» (+60 % defensas); si está libre, se une con 30k pob. y +8 defensas
-2. **Evacuar a la Guardia**
-   - +2 fragatas veteranas con Lord Castellan Creed en tu mundo natal
+1. **Defender el bastión**
+   - Rasgo «Bastión de Korvath» (+60 % defensas); si está libre, se une con 30k pob. y +8 defensas
+2. **Evacuar a la guarnición**
+   - +2 fragatas veteranas con el mariscal Odran Vesk en tu mundo natal
 
 ---
 Volver a [[Eventos]] · [[00 Inicio]]

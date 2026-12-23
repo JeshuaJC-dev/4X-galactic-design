@@ -52,6 +52,43 @@ async function rules() {
   }
   ok(`${L.length} batallas reales: las bajas del visor coinciden con el informe (${big} con naves agrupadas, ${by} imperios de paso)`); return L;
 }
+// unidades legendarias (guerreros, Luna Prisma y Centinela): sus remates no cambian quién cae, en ningún bando ni sin sus modelos
+async function legends() {
+  const { chromium } = require('playwright-core'), b = await chromium.launch({ channel: process.env.CANAL || 'msedge', args: ['--ignore-gpu-blocklist'] });
+  const L = { vil: 1, kyb: 1, halo: 1, fra: 2 }, N = { aco: 2, des: 2, cru: 3, fra: 3 }, side = (o, team, ships) => ({ o, team, ships, color: team ? '#ff9340' : '#4fd8ef', wm: { laser: .6, misil: .4 }, dm: { escudo: .5, blindaje: .5 } });
+  const mk = (x, y, kt, own, def) => ({ seed: 8, planet: { type: 'continental', owner: own, pop: 1 }, sides: [side(0, 0, x), { ...side(1, 1, y), def }], rounds: kt.map((k, i) => ({ kt: k, def: { 1: def ? 4 : 0 }, hf: { 0: 1 - i * .15, 1: 1 - i * .2 } })) });
+  const kill = [{ 1: { fra: 1, cru: 1 } }, { 1: { aco: 1, des: 1 }, 0: { fra: 1 } }, { 1: { aco: 1, cru: 2, fra: 2, des: 1 } }], lose = [{ 0: { vil: 1 } }, { 0: { kyb: 1 }, 1: { cru: 1 } }, { 0: { halo: 1, fra: 2 } }];
+  const flip = k => k.map(r => ({ 0: r[1] || {}, 1: r[0] || {} })), C = { gana: mk(L, N, kill, 1), pierde: mk(L, N, lose, 1), rival: mk(N, L, flip(kill), 1), planeta: mk({ vil: 1, kyb: 1 }, {}, [{}, {}], 1, 12), espejo: mk(L, L, [{ 0: { vil: 1 }, 1: { kyb: 1 } }, { 1: { vil: 1, halo: 1, fra: 2 } }], -1) };
+  try {
+    await Promise.all([false, true].map(async low => {
+      const p = await b.newPage({ viewport: { width: 960, height: 540 } }), er = []; p.on('pageerror', e => er.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) er.push(m.text()) });
+      await p.setContent('<canvas id=c style="position:fixed;inset:0;width:100%;height:100%"></canvas>'); if (!low) for (const f of ['batalla3d.js', 'naves3d/leg.js']) await p.addScriptTag({ path: path.join(root, f) }); else await p.addScriptTag({ path: path.join(root, 'batalla3d.js') });
+      for (const n in C) {
+        const r = await p.evaluate(async ([d, low]) => { const c = document.querySelector('#c').cloneNode(); document.querySelector('#c').replaceWith(c); const V = await BAT3D.open(c, { ...d, low }, {}); V.speed(0); const f = () => { const i = V.info(); V.run(Math.ceil((i.end - i.clock) * 30) + 30, 1 / 30); const j = V.info(); return { k: j.units.map(u => u.k.split('_')[0]), mal: j.ships.filter(s => (s.st === 'gone') !== (s.u.die != null)).map(s => s.type + ':' + s.st + ':' + s.u.die), nan: j.ships.some(s => !isFinite(s.p.x + s.q.x)) } }; const a = f(); V.replay(); const b = f(); V.close(); return [a, b] }, [C[n], low]);
+        for (const x of r) { assert.deepEqual(x.mal, [], `${n}: naves que no acaban como dice el informe`); assert(!x.nan, `${n}: posición no válida`); assert.equal(x.k.includes('leg'), !low, 'modelos legendarios') }
+      }
+      assert.deepEqual(er, []); await p.close();
+    }));
+  } finally { await b.close() }
+  ok('unidades legendarias: ganan, pierden, atacan un planeta y se enfrentan entre sí; sin sus modelos usan los comunes');
+}
+// espectador: elegir por lista, clic, flechas y tecla C; la cámara no se despega y pasa a otra nave cuando cae la suya
+async function spectator(p, foto) {
+  const f = () => p.evaluate(() => { const i = BAT3D.v.info(), f = i.fol; return f && { o: f.s.o, type: f.s.type, i: f.i, st: f.s.st, lejos: f.p.distanceTo(f.w ? f.w.p : f.s.p), d: f.p.distanceTo(i.cam.position), r: f.s.r } }), run = n => p.evaluate(n => BAT3D.v.run(n, 1 / 30), n);
+  await p.evaluate('BAT3D.v.replay()'); await p.click('[data-b3=cams]'); const n = await p.locator('.b3pick button').count(); assert.equal(n, await p.evaluate(() => BAT3D.v.groups().length), 'un botón por tipo de nave'); await foto('elegir');
+  for (let i = 0; i < n; i++) { const b = p.locator('.b3pick button').nth(i), [, o, t] = (await b.getAttribute('data-b3')).split(':'); if (await b.isDisabled()) continue; await b.click(); await run(45); const x = await f(); assert(x && x.o == o && x.type === t, 'sigue el tipo elegido: ' + t); assert(['gone', 'wait', 'jump'].includes(x.st) || x.lejos < .01 && x.d < x.r * 9 + 12, `la cámara va con ${t}: ${JSON.stringify(x)}`); assert(await p.locator('.b3fol').isVisible()) }
+  await p.keyboard.press('Escape'); assert(await p.locator('.b3pick').isHidden() && await p.locator('#b3d').isVisible(), 'Esc cierra solo la lista');
+  await p.keyboard.press('c'); assert.equal(await f(), null, 'la tecla C vuelve a la cámara automática'); assert(await p.locator('.b3fol').isHidden());
+  await p.evaluate('BAT3D.v.replay()'); const m = await p.evaluate(() => { const l = BAT3D.v.info().ships, g = BAT3D.v.groups().filter(g => g.n > 1)[0]; if (!g) return null; BAT3D.v.byType(g.o, g.type); return g.n });
+  if (m) { const a = await f(); await p.keyboard.press('ArrowRight'); const b = await f(); assert(a.i !== b.i && a.type === b.type, 'la flecha pasa a otra igual'); await p.keyboard.press('ArrowLeft'); assert.equal((await f()).i, a.i) }
+  // clic en una nave que se ve; arrastrar no elige
+  await p.keyboard.press('c'); await run(120); const q = await p.evaluate(() => { const { ships, cam } = BAT3D.v.info(); return ships.filter(s => s.st === 'ok').map(s => { const v = s.p.clone().project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight] }).find(([x, y]) => x > 60 && x < innerWidth - 60 && y > 170 && y < innerHeight - 170 && document.elementFromPoint(x, y).tagName === 'CANVAS') });
+  if (q) { await p.mouse.move(...q); await p.mouse.down(); await p.mouse.move(q[0] + 60, q[1] + 10, { steps: 4 }); await p.mouse.up(); assert.equal(await f(), null, 'arrastrar no elige nave'); await p.evaluate('BAT3D.v.replay()'); await run(120);
+    const z = await p.evaluate(() => { const { ships, cam } = BAT3D.v.info(); return ships.filter(s => s.st === 'ok').map(s => { const v = s.p.clone().project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight] }).find(([x, y]) => x > 60 && x < innerWidth - 60 && y > 170 && y < innerHeight - 170) }); if (z) { await p.mouse.click(...z); assert(await f(), 'un clic elige la nave') } }
+  // cuando cae, muestra la explosión y sigue con otra igual o suelta la cámara
+  const k = await p.evaluate(() => { const V = BAT3D.v; V.replay(); const s = V.info().ships, i = s.findIndex(x => x.u.die != null); V.follow(i); return { i, t: s[i].u.die } }); await run(Math.ceil((k.t + 1) * 30)); let x = await f(); assert(x.i === k.i && x.st === 'gone', 'se queda a ver la explosión'); await foto('cae'); await run(75); x = await f(); assert(!x || x.i !== k.i, 'y luego la suelta');
+  await p.evaluate(() => { const V = BAT3D.v; V.byType(V.groups()[0].o, V.groups()[0].type); V.replay() }); assert(await f(), 'repetir mantiene la nave elegida'); await p.keyboard.press('c');
+}
 async function screen(L) {
   const { chromium } = require('playwright-core'), few = r => Math.min(...[0, 1].map(t => r.sides.reduce((x, s) => x + (r.view.team[s.o] === t ? s.start.tot : 0), 0))), pick = L.filter(r => r.view.team[0] >= 0).sort((a, b) => few(b) - few(a))[0];
   const old = JSON.parse(JSON.stringify(pick)); old.id = 900002; delete old.view; for (const r of old.rounds) { delete r.kt; delete r.hf } pick.id = 900001;
@@ -68,7 +105,7 @@ async function screen(L) {
       await p.evaluate(id => openBattle(id), r.id); if (!n) { await p.waitForTimeout(500); await foto('informe') } await p.click('[data-bat3d]'); await wait("document.querySelector('#b3d').classList.contains('on')");
       const sty = await p.evaluate(() => [...new Set(BAT3D.v.info().units.map(u => u.o + ':' + u.k.split('_')[0]))]), want = await p.evaluate(l => l.map(o => o + ':' + shipSty(o)), r.sides.filter(s => s.o >= 0 && Object.keys(s.start.ships).some(k => ['fra', 'cru', 'des', 'aco'].includes(k))).map(s => s.o));
       for (const w of want) assert(sty.includes(w), `cada imperio con sus naves: ${w} en ${sty}`);
-      await p.click('[data-b3=pause]'); const c0 = await p.evaluate('BAT3D.v.info().clock'); await p.waitForTimeout(400); assert.equal(await p.evaluate('BAT3D.v.info().clock'), c0, 'la pausa detiene la batalla');
+      await p.click('[data-b3=pause]'); if (!n && w > 760) { await spectator(p, foto); await p.evaluate('BAT3D.v.replay()') } const c0 = await p.evaluate('BAT3D.v.info().clock'); await p.waitForTimeout(400); assert.equal(await p.evaluate('BAT3D.v.info().clock'), c0, 'la pausa detiene la batalla');
       await p.evaluate('BAT3D.v.run(200)'); await p.waitForTimeout(300); await foto('batalla' + (n || ''));
       const lim = await p.evaluate(() => { const r = q => { const z = document.querySelector(q).getBoundingClientRect(); return [z.left, z.top, z.right, z.bottom] }; return { bar: r('.b3bar'), top: r('.b3top'), W: innerWidth, H: innerHeight } });
       assert(lim.bar[0] >= 0 && lim.bar[2] <= lim.W && lim.bar[3] <= lim.H && lim.top[3] < lim.H / 2, 'los controles caben en pantalla');
@@ -85,4 +122,4 @@ async function screen(L) {
   };
   try { for (const a of [[['es', 1440, 900], ['en', 390, 844]], [['de', 1280, 720]]]) await Promise.all(a.map(x => one(...x))) } finally { await b.close() }
 }
-(async () => { fleets(); const L = await rules(); if (process.env.SOLO !== 'reglas') await screen(L); console.log('Batallas en 3D correctas.') })().catch(e => { console.error(e); process.exit(1) });
+(async () => { fleets(); const L = await rules(); if (process.env.SOLO !== 'reglas') { await legends(); if (process.env.SOLO !== 'legendarias') await screen(L) } console.log('Batallas en 3D correctas.') })().catch(e => { console.error(e); process.exit(1) });

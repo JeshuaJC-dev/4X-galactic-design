@@ -35,4 +35,4 @@ Juego de estrategia espacial **4X por turnos**, para un jugador, en el navegador
 El grafo automático del código (funciones, archivos y relaciones) está fuera de esta guía: ábrelo en `graphify-out/graph.html` o lee `graphify-out/GRAPH_REPORT.md`.
 
 ---
-*Generado el 2026-12-22 con `wiki/_generador/build-wiki.js`.*
+*Generado el 2026-12-23 con `wiki/_generador/build-wiki.js`.*

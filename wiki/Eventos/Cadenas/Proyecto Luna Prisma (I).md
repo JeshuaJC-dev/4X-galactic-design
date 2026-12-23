@@ -5,13 +5,13 @@ clave: ch_kyber_1
 tiene_imagen: true
 tags: [evento, cadenas]
 ---
-# Proyecto Estrella Kyber (I)
+# Proyecto Luna Prisma (I)
 
 **Categoría:** Cadenas
-**Cadena:** [[Estrella Kyber]] — parte 1 de 3 · siguiente: [[Núcleo de Cristal (II)]]
+**Cadena:** [[Luna Prisma]] — parte 1 de 3 · siguiente: [[Núcleo de Cristal (II)]]
 
 
-![[evento-kyber.webp|520]]
+![[evento-luna-prisma.webp|520]]
 
 ## Qué ocurre
 
@@ -20,7 +20,7 @@ Tus ingenieros en un planeta hallan planos antiguos de una superarma esférica a
 ## Opciones
 
 1. **Autorizar el proyecto secreto**
-   - Inicia el desarrollo del reactor Kyber (continúa la cadena)
+   - Inicia el desarrollo del reactor de cristal (continúa la cadena)
 2. **Destruir los planos**
    - +120 cohesión · cierra la cadena
 

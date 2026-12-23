@@ -5,13 +5,13 @@ clave: ch_cyber_1
 tiene_imagen: true
 tags: [evento, cadenas]
 ---
-# Luces de Night City (I)
+# Luces de Puerto Neón (I)
 
 **Categoría:** Cadenas
-**Cadena:** [[Night City]] — parte 1 de 3 · siguiente: [[Guerra en la Red (II)]]
+**Cadena:** [[Puerto Neón]] — parte 1 de 3 · siguiente: [[Guerra en la Red (II)]]
 
 
-![[evento-cyberpunk.webp|520]]
+![[evento-neon.webp|520]]
 
 ## Qué ocurre
 
@@ -20,7 +20,7 @@ Megacorporaciones tecnológicas han levantado torres de neón y clínicas de cib
 ## Opciones
 
 1. **Permitir la zona franca corporativa**
-   - Rasgo «Metrópoli Cyberpunk» en el planeta (continúa la cadena)
+   - Rasgo «Metrópoli de Neón» en el planeta (continúa la cadena)
 2. **Imponer control estatal inmediato**
    - +120 créditos · cierra la cadena
 

@@ -2,14 +2,14 @@
 tipo: cadena
 tags: [evento, cadena]
 ---
-# Viltrum
+# Puerto Neón
 
 Cadena de sucesos en 3 partes. Se encadenan: cada decisión abre la siguiente.
 
-![[evento-viltrum.webp|420]]
+![[evento-neon.webp|420]]
 
-1. [[Ecos de Viltrum (I)]]
-2. [[El emisario viltrumita (II)]]
-3. [[Legado de Viltrum (III)]]
+1. [[Luces de Puerto Neón (I)]]
+2. [[Guerra en la Red (II)]]
+3. [[Leyendas de Puerto Neón (III)]]
 
 Volver a [[Eventos]]

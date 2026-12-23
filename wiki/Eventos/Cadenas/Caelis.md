@@ -2,14 +2,14 @@
 tipo: cadena
 tags: [evento, cadena]
 ---
-# Night City
+# Caelis
 
 Cadena de sucesos en 3 partes. Se encadenan: cada decisión abre la siguiente.
 
-![[evento-cyberpunk.webp|420]]
+![[evento-caelis.webp|420]]
 
-1. [[Luces de Night City (I)]]
-2. [[Guerra en la Red (II)]]
-3. [[Leyendas de Night City (III)]]
+1. [[Ecos de Caelis (I)]]
+2. [[El emisario caelita (II)]]
+3. [[Legado de Caelis (III)]]
 
 Volver a [[Eventos]]
