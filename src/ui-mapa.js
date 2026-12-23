@@ -147,9 +147,11 @@ function drawGal(){const tn=lens==='trade'?tradeNet(0):null;
   if(v.ps.some(p=>p.owner===0&&p.yard)){ctx.fillStyle=col(0);ctx.fillRect(x+r+5,y-r-9,5,5)}
   if(v.ps.some(p=>p.gb&&(p.owner===0||p.gb.o===0||inR.has(p.id)))){ctx.strokeStyle='#ffb347';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r+15,0,7);ctx.stroke()}
   if(v.ps.some(p=>p.owner>=0&&(p.owner===0||inR.has(p.id))&&besieged(p))){ctx.strokeStyle='#ff5a4a';ctx.lineWidth=2;ctx.setLineDash([2,4]);ctx.beginPath();ctx.arc(x,y,r+12,0,7);ctx.stroke();ctx.setLineDash([])}
+  if(maqHeld(S.id)&&(v.known||S.id===P(G.mid.p).sys))maqRing(x,y,r+13);
   let tag=null,tc=null;
   if(G.crisis&&G.crisis.active&&G.crisis.p!=null&&P(G.crisis.p).sys===S.id){tag='Nexo de la Crisis';tc=col(CRI)}
-  else if(G.pirates&&G.pirates.base!=null&&P(G.pirates.base).sys===S.id&&G.known[G.pirates.base]&&G.ships.some(s=>s.type==='pbase'&&s.at===G.pirates.base)){tag='Base pirata';tc=col(PIR)}
+  else if(G.pirates&&G.pirates.base!=null&&P(G.pirates.base).sys===S.id&&!midIs('cau')&&G.known[G.pirates.base]&&G.ships.some(s=>s.type==='pbase'&&s.at===G.pirates.base)){tag='Base pirata';tc=col(PIR)}
+  else if(sitTag(S.id)){const q=sitTag(S.id);tag=q[0];tc=q[1]}
   else if(typeof preTag==='function'){const q=preTag(S.id);if(q){tag=q[0];tc=q[1];preMark(x,y-r-47,tc);ctx.font='700 11px "IBM Plex Sans",sans-serif';label(tag,x,y-r-31,tc);tag=null}}
   if(tag){ctx.font='700 11px "IBM Plex Sans",sans-serif';label(tag,x,y-r-16,tc)}
   if(selHere||isHov)selMarks(x,y,r+16,selHere);
@@ -307,7 +309,7 @@ function drawSysIn(){
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*1.1,0,7);ctx.fill();ctx.restore();
  // límite del sistema: un trazo fino y discreto (del color del dueño en la vista política)
  ctx.strokeStyle=oc&&lens==='pol'?rgba(oc,.38):'rgba(140,165,215,.22)';ctx.lineWidth=1;ctx.setLineDash([2,5]);ctx.beginPath();ctx.ellipse(x,y,R,R*T,0,0,7);ctx.stroke();ctx.setLineDash([]);
- drawRuin(S);
+ drawRuin(S);drawSitShip();
  // órbitas: líneas de un píxel; la de un planeta con dueño, apenas teñida de su color
  for(const id of S.pl){const p=P(id),d=Math.hypot(p.x-S.x,p.y-S.y)*cam.z,k=G.known[id],o=p.owner===0?0:k?k.o:-1;
   ctx.strokeStyle=o>=0?rgba(col(o),.3):'rgba(170,190,230,.13)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,d,d*T,0,0,7);ctx.stroke()}

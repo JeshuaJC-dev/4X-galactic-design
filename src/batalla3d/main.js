@@ -16,8 +16,8 @@ const V3=THREE.Vector3,Q=THREE.Quaternion,M4=THREE.Matrix4,C3=THREE.Color,rnd=(a
 const X=vec(1,0,0),Y=vec(0,1,0),PC=vec(20,-56,-78),SUN=vec(-.70,.52,.42).normalize(),SUNP=vec(-.80,.36,-.50).normalize(),HOT=new C3(1,.62,.3),WHT=new C3(1,.93,.82),EMB=new C3(1,.36,.08),GUN=new C3(1,.78,.42),SHK=1.32;
 const img=async u=>{const i=new Image();i.src=u;await i.decode();return i};
 // modelo y escala de cada tipo de nave del juego; «*» se cambia por el estilo del bando
-const MD={exp:['*_fr',.55],col:['n_tr',.95],car:['n_tr',1.15],tro:['n_tr',1.05],est:['n_st',1.15],fra:['*_fr',.95],cru:['*_cr',.85],des:['*_de',.88],aco:['*_bb',.86],pir:['b_fr',1.1],pbase:['n_st',1.35],mon:['m_le',1.25],cri_s:['c_va',1.15],cri_q:['c_nx',1.5],vil:['a_de',.75],cyb:['b_cr',1],tit:['a_bb',.9],sai:['n_or',.7],kyb:['n_or',2],halo:['n_st',.8]};
-const BIG=new Set(['aco','tit','kyb','cri_q','mon','est','pbase','des','cri_s']);
+const MD={exp:['*_fr',.55],col:['n_tr',.95],car:['n_tr',1.15],tro:['n_tr',1.05],est:['n_st',1.15],fra:['*_fr',.95],cru:['*_cr',.85],des:['*_de',.88],aco:['*_bb',.86],pir:['b_fr',1.1],pbase:['n_st',1.35],mon:['m_le',1.25],cau:['b_bb',1.25],rel:['c_va',.8],rel_n:['c_nx',1.3],cri_s:['c_va',1.15],cri_q:['c_nx',1.5],vil:['a_de',.75],cyb:['b_cr',1],tit:['a_bb',.9],sai:['n_or',.7],kyb:['n_or',2],halo:['n_st',.8]};
+const BIG=new Set(['cau','rel_n','aco','tit','kyb','cri_q','mon','est','pbase','des','cri_s']);
 const isInt=()=>{const g=document.createElement('canvas').getContext('webgl2',{powerPreference:'high-performance'});if(!g)return null;const e=g.getExtension('WEBGL_debug_renderer_info'),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';g.getExtension('WEBGL_lose_context')?.loseContext();return /Intel(?!.*Arc)|UHD|Iris|SwiftShader|Basic Render|Mali|Adreno|Apple GPU/i.test(n)};
 async function open(cv,data,on={}){
  const igpu=isInt();if(igpu===null)throw Error('webgl2');

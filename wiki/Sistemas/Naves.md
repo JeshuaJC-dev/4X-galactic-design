@@ -161,4 +161,23 @@ tags: [sistema]
 - **Coste (créditos):** 340
 - **Sensores:** 160
 
+## Nave del caudillo
+
+- **Casco:** 520
+- **Ataque:** 46
+- **Sensores:** 120
+
+## Autómata relojero
+
+- **Velocidad:** 58
+- **Casco:** 130
+- **Ataque:** 26
+- **Sensores:** 90
+
+## Gran Reloj
+
+- **Casco:** 680
+- **Ataque:** 50
+- **Sensores:** 140
+
 Volver a [[00 Inicio]]

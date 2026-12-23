@@ -21,7 +21,7 @@ const PERS={
 const FH={go:()=>true,war(){},join(){},peace(){},canPeace:()=>true,ask:()=>false,step(){}};
 const aidKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 const getAid=(a,b)=>G.aidip&&G.aidip[aidKey(a,b)];
-const hostile=(a,b)=>a!==b&&a!==-1&&b!==-1&&(a<-1||b<-1?((a===PIR&&b===0)||(b===PIR&&a===0)?!(G.pirates&&G.pirates.truce>G.turn):true):a===0||b===0?G.dip[a||b].state==='war':(getAid(a,b)?getAid(a,b).state==='war':true));
+const hostile=(a,b)=>a!==b&&a!==-1&&b!==-1&&(a<-1||b<-1?((a===PIR&&b===0)||(b===PIR&&a===0)?!(G.pirates&&G.pirates.truce>G.turn):(a===MAQ&&b===0)||(b===MAQ&&a===0)?!(G.mid&&G.mid.truce>G.turn):true):a===0||b===0?G.dip[a||b].state==='war':(getAid(a,b)?getAid(a,b).state==='war':true));
 const power=o=>G.ships.filter(s=>s.owner===o).reduce((a,s)=>a+shSt(s).atk+s.hp*.15,0)+G.planets.filter(p=>p.owner===o).reduce((a,p)=>a+8+p.def*2,0);
 const ratio=o=>power(o)/Math.max(1,power(0));
 const opTxt=v=>v>=50?'Amistosa':v>=15?'Cordial':v>-15?'Neutral':v>-50?'Fría':'Hostil';
@@ -175,16 +175,17 @@ function stepThreats(){
   const bp=P(baseShip.at),pirs=G.ships.filter(s=>s.type==='pir');
   if(G.turn>=G.pirates.nextRaid){G.pirates.nextRaid=G.turn+7;
    const lv={fis:Math.min(5,G.turn/22|0),ing:Math.min(5,G.turn/22|0)};
-   for(let k=0;k<2&&pirs.length+k<4;k++)addNeut(PIR,'pir',bp,lv)}
+   const mx=typeof pirMax==='function'?pirMax():4;for(let k=0;k<2&&pirs.length+k<mx;k++)addNeut(PIR,'pir',bp,lv)}
  }
  for(const s of G.ships){
   if(s.type==='pir'&&s.dest==null&&s.at!=null){
    const cur=P(s.at);
    if(cur.owner>=0&&hostile(PIR,cur.owner)){
-    const steal=Math.min(25,Math.floor(G.f[cur.owner].cr));
-    if(steal>0){G.f[cur.owner].cr-=steal;if(cur.owner===0)log(`Corsarios piratas saquean ${steal} créditos en ${cur.name}.`,'r',cur.id)}
+    const steal=Math.min(typeof pirLoot==='function'?pirLoot():25,Math.floor(G.f[cur.owner].cr));
+    if(steal>0){G.f[cur.owner].cr-=steal;if(typeof midRob==='function')midRob();if(cur.owner===0)log(`Corsarios piratas saquean ${steal} créditos en ${cur.name}.`,'r',cur.id)}
     if(baseShip&&baseShip.at!=null&&sendShipPath(s,baseShip.at))continue}
-   const tgs=G.planets.filter(p=>p.id!==s.at&&p.owner>=0&&hostile(PIR,p.owner)&&(!isLanes()||findPath(s.at,p.id,PIR)));
+   const aim=typeof midAim==='function'?midAim():null;
+   const tgs=G.planets.filter(p=>p.id!==s.at&&p.owner>=0&&(aim==null||p.owner===aim)&&hostile(PIR,p.owner)&&(!isLanes()||findPath(s.at,p.id,PIR)));
    if(tgs.length){const tg=nearest(s,tgs,p=>p.def*10-(p.owner===0&&G.dip.some(d=>d&&d.trade)?60:0));if(tg)sendShipPath(s,tg.id)}
    else if(baseShip&&baseShip.at!=null&&s.at!==baseShip.at)sendShipPath(s,baseShip.at);
   }
@@ -202,7 +203,7 @@ function stepCrisis(){
  const trig=G.opt.scen==='bastion'?12:Math.max(85,Math.min(130,Math.round((G.opt.limit||200)*.62)));
  if(!G.crisis.active){
   if(G.turn>=trig&&(G.opt.scen==='bastion'||Math.random()<.22)){
-   const k=Math.random()<.5?'enjambre':'maquinas',hp=homeP()||G.ships.find(s=>s.owner===0)||G.planets[0];
+   const k=G.mid&&G.mid.t0&&G.mid.k==='maq'?'enjambre':Math.random()<.5?'enjambre':'maquinas',hp=homeP()||G.ships.find(s=>s.owner===0)||G.planets[0];
    const cands=G.planets.filter(p=>!isGas(p)&&p.owner!==0).sort((a,b)=>(a.owner<0?-200:0)-(b.owner<0?-200:0)+dst(b,hp)-dst(a,hp));
    const bp=cands[0];if(!bp)return;
    if(bp.owner>=0){bp.owner=-1;bp.pop=0;bp.mix=null;bp.emb=null;bp.def=0;bp.spec=null;bp.terra=false;bp.exc=null;bp.mega=null;bp.queue=[]}
@@ -695,7 +696,7 @@ function stepChains(){const ch=G.chains&&G.chains.active;if(!ch||ch.queued||G.tu
  ch.queued=true;G.events.push({k:`ch_${ch.k}_${ch.step}`,p:pid})}
 function empireEvent(){if(typeof stepSucesos==='function')stepSucesos();if(G.turn<6)return;const mp=G.planets.filter(p=>p.owner===0);if(!mp.length)return;
  const rev=mp.find(p=>stab(p)<25&&p.pop>20&&(p.revT||0)<=G.turn);
- if(rev&&Math.random()<.35){rev.revT=G.turn+10;G.events.push({k:'revuelta',p:rev.id});return}
+ if(rev&&!(typeof sitOn==='function'&&sitOn())&&Math.random()<.35){rev.revT=G.turn+10;G.events.push({k:'revuelta',p:rev.id});return}
  const warFoes=metAI().filter(i=>G.dip[i].state==='war');
  if(warFoes.length&&(G.stats.desTurn||0)<=G.turn&&Math.random()<.1){G.stats.desTurn=G.turn+14;G.events.push({k:'desertores',o:warFoes[Math.random()*warFoes.length|0]});return}
  if(G.chains&&!G.chains.active&&Math.random()<.16){

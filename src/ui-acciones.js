@@ -13,7 +13,8 @@ function getAlerts(){const f=G.f[0],a=[];
  const col_=myS().filter(s=>s.at!=null&&s.cargo.pop>0&&P(s.at).owner<0&&!isGas(P(s.at)));if(col_.length)a.push({k:'col',t:`Puedes colonizar ${P(col_[0].at).name}`,c:'r',i:'pl',list:col_});
  const id=idleList();if(id.length)a.push({k:'idle',t:`${id.length} nave${id.length>1?'s':''} sin órdenes`,i:'ship',list:id});
  if(G.crisis&&G.crisis.active&&G.crisis.p!=null)a.unshift({k:'cri',t:`CRISIS activa: Nexo en ${P(G.crisis.p).name}`,c:'b',i:'warn',list:[P(G.crisis.p)]});
- const uns=myP().filter(p=>stab(p)<30);if(uns.length)a.push({k:'stab',t:`Inestabilidad en ${uns[0].name}${uns.length>1?' y '+(uns.length-1)+' más':''}`,c:'b',i:'warn',list:uns});
+ {const x=sitAlert();if(x)a.unshift(x)}
+ const uns=myP().filter(p=>stab(p)<30&&(p.rb||0)<10);if(uns.length)a.push({k:'stab',t:`Inestabilidad en ${uns[0].name}${uns.length>1?' y '+(uns.length-1)+' más':''}`,c:'b',i:'warn',list:uns});
  const y=myP().filter(p=>canBuildHere(p)&&!(p.queue&&p.queue.length)&&(!p.gov||p.spec==='astillero')&&canAfford(p,shipCost(p,'exp')));if(y.length)a.push({k:'yard',t:`${y.length} astillero${y.length>1?'s':''} libre${y.length>1?'s':''}`,i:'flag',list:y});
  return a}
 function renderAlerts(){const al=getAlerts();$('#al').innerHTML=G.over?'':al.map(x=>`<button class="al ${x.c||''}${autoHot===x.k?' hot':''}" data-al="${x.k}">${ico(x.i||'warn')}${x.t}</button>`).join('');
@@ -23,6 +24,7 @@ function alertAct(k){if(autoHot===k)autoHot=null;const a=getAlerts().find(x=>x.k
  if(k==='bat'){openBattle(a.list[0].id);return}
  if(k==='res'){view='sci';render();return}
  if(k==='trade'){lensU='trade';render();return}
+ if(k==='sit'){view='log';logTab='sit';render();return}
  if(k==='doc'){view='doc';render();return}
  if(k==='con'){view='dip';dipTab='con';render();return}
  if(k==='mkt'){view='mkt';render();return}
@@ -194,6 +196,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'rens':{const sh=G.ships.find(x=>x.id===+d.id);if(sh&&sh.owner===0){const n=prompt('Nuevo nombre de la nave:',sh.name);if(n&&n.trim())sh.name=n.trim().slice(0,24)}break}
   case 'presend':if(preSend())playSfx('click');break;
   case 'prefire':if(preFire(+d.id))playSfx('alert');break;
+  case 'sitaim':case 'sitmid':case 'sitreb':case 'sitloan':case 'sitcon':case 'sitgo':if(sitDo(d))playSfx('click');break;
   case 'ptruce':if(G.f[0].cr>=120&&G.pirates){G.f[0].cr-=120;G.pirates.truce=G.turn+15;log('Pagas 120 créditos de peaje a los piratas: tregua de 15 turnos.','g')}break;
   default:return}
  if(!String(d.a).startsWith('dwar'))confirmWar=0;checkMissions();

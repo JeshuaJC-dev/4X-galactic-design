@@ -7,7 +7,7 @@ const {chromium}=require('playwright-core');
   page.on('pageerror',e=>errors.push(e.message));await page.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
   await page.goto('file:///'+path.resolve(__dirname,'..','index.html').replace(/\\/g,'/'));
   await page.evaluate(lang=>localStorage.setItem('imperios-vacio-opciones',JSON.stringify({lang})),lang);await page.reload();
-  await page.click('#tnew');assert.equal(await page.locator('#bnext').isVisible(),true);await page.click('#bnext');await page.fill('#seedi','GOBUI');await page.click('#bnext');assert(await page.locator('#bnext').isHidden());
+  await page.click('#tnew');await page.locator('#bnext').waitFor();await page.click('#bnext');await page.fill('#seedi','GOBUI');await page.click('#bnext');assert(await page.locator('#bnext').isHidden());
   assert.equal(await page.locator('#identity-setup [data-eth]').count(),8);
   if(lang==='es'){
     assert((await page.locator('#identity-setup .pol-summary').innerText()).includes('+10 % ingresos de comercio'));

@@ -45,8 +45,8 @@ const TRAITS={erud:{n:'Eruditos',c:2,b:{sci:1.45}},
 const ADDB=['stab','tol'],LOWB=['ship','upk'],goodB=(k,v)=>ADDB.includes(k)?v>0:LOWB.includes(k)?v<1:v>1;
 const mixTraits=ids=>{const b={};for(const id of ids)for(const [k,v] of Object.entries(TRAITS[id].b))b[k]=ADDB.includes(k)?(b[k]||0)+v:+((b[k]||1)*v).toFixed(3);return b};
 for(const r of RACES)r.b=mixTraits(r.t);
-const PIR=-2,MON=-3,CRI=-4,isNeut=o=>o<-1;
-const NEUT={[-2]:{n:'Piratas',emp:'Piratas del Vacío',col:'#ff9340',art:'los'},[-3]:{n:'Bestias',emp:'Bestias del Vacío',col:'#d95bff',art:'las'},[-4]:{n:'Crisis',emp:'Crisis Galáctica',col:'#ff2e63',art:'la'}};
+const PIR=-2,MON=-3,CRI=-4,MAQ=-5,isNeut=o=>o<-1;
+const NEUT={[-2]:{n:'Piratas',emp:'Piratas del Vacío',col:'#ff9340',art:'los'},[-3]:{n:'Bestias',emp:'Bestias del Vacío',col:'#d95bff',art:'las'},[-4]:{n:'Crisis',emp:'Crisis Galáctica',col:'#ff2e63',art:'la'},[-5]:{n:'Relojeros',emp:'Relojeros',col:'#e9edf5',art:'los'}};
 const vb=(o,s,p,rev)=>o===CRI?s:o<-1?p:(RC(o).art==='los'&&(rev||o===0||(G.dip&&G.dip[o]&&G.dip[o].met))?p:s),ag=o=>o===CRI?'a':o<-1?(o===MON?'as':'os'):({la:'a',el:'o',los:'os'})[RC(o).art];
 const empA=o=>o<-1?NEUT[o].art+' '+NEUT[o].emp:RC(o).art+' '+RC(o).emp,EmpA=o=>{const s=empA(o);return s[0].toUpperCase()+s.slice(1)};
 const BL={tax:'ingresos',atk:'ataque',sci:'ciencia',grow:'crecimiento',mine:'minería',spd:'velocidad',scan:'sensores',hp:'casco de naves',def:'defensas planetarias',pop:'población máxima',fac:'fábricas',ship:'coste de naves',stab:'estabilidad',trade:'comercio',lead:'experiencia de líderes',upk:'mantenimiento de naves',tol:'tolerancia al clima'};
@@ -311,7 +311,7 @@ function stepRegime(f){const o=f.id,g=f.gov,A=AUTHORITIES[g.authority];if(!A||g.
  for(const p of ps){if(p.subj&&g.authority!=='sup')p.subj=null;
   if(p.subj&&p.subj.m==='asi'&&G.turn-p.subj.t>=25){p.subj=null;if(o===0)log(`${p.name} se ha asimilado: ya forma parte de tu pueblo.`,'g',p.id);continue}
   const som=p.subj&&p.subj.m==='som';if(!som&&opp<40)continue;const s=stab(p);
-  if(p!==cap&&((opp>70&&s<20)||(som&&s<15))&&Math.random()<.03){revolt(p);continue}
+  if(p!==cap&&!(o===0&&typeof sitOn==='function'&&sitOn())&&((opp>70&&s<20)||(som&&s<15))&&Math.random()<.03){revolt(p);continue}
   if(!(p.riot>G.turn)&&s<35&&Math.random()<(opp>=40?.04+(opp-40)/500:0)+(som?.06:0)){p.riot=G.turn+5;if(o===0)log(`Disturbios en ${p.name}: su producción cae a la mitad durante 5 turnos.`,'r',p.id)}}}
 function governmentAI(o){const f=G.f[o],g=f.gov;rightsAI(o);if(G.turn%20===0&&f.cr>500){const missing=Object.keys(TECH).find(k=>!civilLeader(f.id,'sci',k));if(missing)recruitCivil(f.id,'sci',missing);else {const p=G.planets.find(p=>p.owner===f.id&&!civilLeader(f.id,'gov',p.id));if(p)recruitCivil(f.id,'gov',p.id)}}
  if(g.authority==='corp'&&f.cr>500)for(const t of G.f)if(canOpenBranch(f.id,t.id)){openBranch(f.id,t.id);break}
@@ -340,6 +340,9 @@ const T={
  pir:{n:'Corsario pirata',npc:true,spd:72,hp:65,atk:14,cr:0,ore:0,cargo:0,scan:90},
  pbase:{n:'Base pirata',npc:true,spd:0,hp:280,atk:24,cr:0,ore:0,cargo:0,scan:120},
  mon:{n:'Leviatán del vacío',npc:true,spd:52,hp:220,atk:28,cr:0,ore:0,cargo:0,scan:90},
+ cau:{n:'Nave del caudillo',npc:true,spd:0,hp:520,atk:46,cr:0,ore:0,cargo:0,scan:120},
+ rel:{n:'Autómata relojero',npc:true,spd:58,hp:130,atk:26,cr:0,ore:0,cargo:0,scan:90},
+ rel_n:{n:'Gran Reloj',npc:true,spd:0,hp:680,atk:50,cr:0,ore:0,cargo:0,scan:140},
  cri_s:{n:'Vanguardia abisal',npc:true,spd:66,hp:260,atk:48,cr:0,ore:0,cargo:0,scan:130},
  cri_q:{n:'Nexo de la Crisis',npc:true,spd:0,hp:950,atk:75,cr:0,ore:0,cargo:0,scan:160}};
 const BUILDABLE=Object.keys(T).filter(k=>!T[k].npc&&!T[k].fixed&&!T[k].special);
@@ -576,6 +579,7 @@ const buildLim=p=>p.megaDone==='megaast'?2:1;
 const canBuildHere=p=>p.yard&&(p.built|0)<buildLim(p);
 function loadoutOf(o){
  if(o===CRI){const k=G&&G.crisis&&G.crisis.k;return k==='maquinas'?{w:'laser',d:'escudo'}:{w:'misil',d:'blindaje'}}
+ if(o===MAQ)return{w:'laser',d:'blindaje'};
  if(o<0)return{w:'cinetica',d:'blindaje'};
  return(G&&G.f[o]&&G.f[o].loadout)||{w:'laser',d:'escudo'}}
 function matchupMult(ao,do_){
@@ -675,7 +679,7 @@ function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  if(hasEdict(o,'marcial'))s+=18;
  if(hasEdict(o,'sobrecarga'))s-=10;
  return Math.max(0,Math.min(100,Math.round(s)))}
-const stabMult=p=>{const s=stab(p);return (s>=75?1.1:s<40?.8:1)*(p.riot>G.turn?.5:1)*(p.subj?p.subj.m==='som'?1.25:.75:1)*(p.occ?.85:1)*(p.tm?p.tm.reduce((a,m)=>a*(1+(m.m||0)),1):1)};
+const stabMult=p=>{const s=stab(p);return (s>=75?1.1:s<40?.8:1)*(p.riot>G.turn?.5:1)*(p.subj?p.subj.m==='som'?1.25:.75:1)*(p.occ?.85:1)*(p.clk>0?.6:1)*(p.tm?p.tm.reduce((a,m)=>a*(1+(m.m||0)),1):1)};
 const docCost=n=>Math.round(60*(n+1)**1.45);
 function cohRate(o){if(o<0||!G||!G.f[o]||!G.f[o].alive)return 0;const ps=G.planets.filter(p=>p.owner===o);
  const pop=ps.reduce((a,p)=>a+p.pop,0),pz=o===0?rivals().filter(i=>G.f[i].alive&&G.dip&&G.dip[i]&&G.dip[i].met&&G.dip[i].state==='paz').length:0;
@@ -1448,7 +1452,9 @@ function updVis(){const src=sensors(0),allVis=hasMega(0,'matriz');inR=new Set();
  for(const p of G.planets)if(p.owner===0||intel(p.owner)||see(p.x,p.y)){inR.add(p.id);seen(p)}
  const tel=RU(0)==='tel',see2=(x,y)=>tel&&src.some(([a,b,r])=>(a-x)**2+(b-y)**2<=4*r*r);
  for(const s of G.ships)if(s.owner===0||intel(s.owner)||see(s.x,s.y)||see2(s.x,s.y))visS.add(s.id);
- if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))){d.met=true;d.since=G.turn;if(RU(0)==='dipl'||RU(i)==='dipl')d.op=Math.min(100,d.op+20);G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g');moment(`Primer contacto con ${empA(i)}.`)}}}
+ if(G.dip)for(let i=1;i<G.f.length;i++){const d=G.dip[i];if(!d.met&&G.f[i].alive&&(G.ships.some(s=>s.owner===i&&visS.has(s.id))||G.planets.some(p=>p.owner===i&&inR.has(p.id)))&&!(typeof ctSee==='function'&&ctSee(i)))meetEmp(i)}}
+// primer contacto cerrado: ya se puede hablar con el imperio i
+function meetEmp(i){const d=G.dip[i];d.met=true;d.since=G.turn;if(RU(0)==='dipl'||RU(i)==='dipl')d.op=Math.min(100,d.op+20);G.events.push({k:'contact',o:i});log(`Primer contacto con ${emp(i)}.`,'g');moment(`Primer contacto con ${empA(i)}.`)}
 
 function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
  if(sg&&!p.sgOn&&p.owner===0)log(`¡${p.name} está bajo asedio! Su producción cae a la mitad y sus defensas se desgastan hasta que lo liberes.`,'r',p.id);p.sgOn=sg;
@@ -1570,7 +1576,7 @@ function battle(p){
  const deadCri=here.filter(s=>s.type==='cri_q'&&s.hp<=0);
  const deadCars=here.filter(s=>s.type==='car'&&s.hp<=0&&s.cargo&&s.cargo.ore>0);
  // amenazas abatidas (naves de la Crisis y leviatanes): puntúan para quien luchaba contra ellas
- {const nk=here.filter(s=>s.hp<=0&&(s.owner===CRI||s.owner===MON)).length;if(nk)for(const o of os)if(o>=0&&G.f[o])G.f[o].thr=(G.f[o].thr||0)+nk}
+ {const nk=here.filter(s=>s.hp<=0&&(s.owner===CRI||s.owner===MON||s.owner===MAQ||s.type==='cau')).length;if(nk)for(const o of os)if(o>=0&&G.f[o])G.f[o].thr=(G.f[o].thr||0)+nk}
  {const lostBy={};for(const s of here)if(s.hp<=0)lostBy[s.owner]=(lostBy[s.owner]||0)+1;const defHit=initDef>p.def;
   for(const s of here){if(s.hp<=0){if(s.adm&&s.owner===0){log(`El almirante ${s.adm.n} cae con ${s.name} en ${p.name}.`,'r',p.id);moment(`Muere el almirante ${s.adm.n} en ${p.name}.`,'r')}continue}
    if(!(T[s.type].atk>0)||s.owner<0)continue;
@@ -1598,6 +1604,7 @@ function battle(p){
   if(G.pirates){G.pirates.base=null;G.pirates.slain=(G.pirates.slain||0)+1}
   if(winO===0){G.f[0].cr+=400;G.f[0].rp+=100;moment(`Destruyes la base pirata de ${p.name}.`,'g');log(`¡Base pirata destruida en ${p.name}! Botín: +400 cr y +100 de investigación.`,'g',p.id)}
   else if(winO>0){G.f[winO].cr+=300;if(inR.has(p.id))log(`${emp(winO)} destruye la base pirata en ${p.name}.`,'',p.id)}}
+ {const dm=here.filter(s=>s.hp<=0&&(s.owner===PIR||s.owner===MAQ));if(dm.length&&typeof midKill==='function')midKill(dm,p,pin?0:(rem.find(s=>s.owner>=0)||{}).owner,os.filter(o=>o>=0))}
  if(deadMon.length){const winO=pin?0:(rem.find(s=>s.owner>=0)||{}).owner;
   if(winO===0){G.f[0].cr+=300;G.f[0].rp+=140;moment(`Abates un Leviatán del vacío en ${p.name}.`,'g');log(`¡Leviatán abatido en ${p.name}! Botín: +300 cr y +140 de investigación.`,'g',p.id)}
   else if(winO>0){G.f[winO].cr+=250;G.f[winO].rp+=80;if(inR.has(p.id))log(`${emp(winO)} abate un Leviatán en ${p.name}.`,'',p.id)}}
@@ -1704,6 +1711,8 @@ function ai(o){
  if(f.cr>550&&war.length>=5&&admCount(o)<maxAdm(o)){const c=war.filter(s=>!s.adm).sort((a,b)=>T[b.type].hp-T[a.type].hp)[0];if(c)recruitAdm(c,RC(o).pers==='agresivo'?'ofe':'ten')}
  const criShip=G.crisis&&G.crisis.active?G.ships.find(s=>s.type==='cri_q'&&s.at!=null):null;
  if(criShip&&idle.length>=3){const tg=P(criShip.at);for(const s of idle)if(s.at!==tg.id){s.post='agr';sendToward(s,tg)}return}
+ // frente común contra la amenaza de media partida: van juntas las naves libres
+ {const m=typeof midFoe==='function'?midFoe(o):null;if(m&&idle.length>=2){const tg=P(m.at);for(const s of idle)if(s.at!==tg.id&&s.hp>s.mhp*.6){s.post='agr';sendToward(s,tg)}}}
  const foeAt=(p,r)=>G.ships.filter(x=>T[x.type].atk>0&&hostile(o,x.owner)&&(r?dst(x,p)<=r:x.at===p.id)).reduce((a,x)=>a+shSt(x).atk,0);
  const p_def=p=>p.def*2*(1+.12*TL(p.owner,'ing'))*pm(p,'def');
  const defOf=p=>p.def*2*(1+.12*TL(p.owner,'ing'))*pm(p,'def')+G.ships.filter(x=>x.at===p.id&&x.owner===p.owner&&T[x.type].atk>0).reduce((a,x)=>a+shSt(x).atk,0);
@@ -1825,8 +1834,9 @@ function endTurn(){
  for(const f of G.f){if(!f.alive)continue;const tn=tradeNet(f.id);f.trd=tn.tot;f.cr+=f.id?tn.tot*DF().inc:tn.tot;if(!f.id)inc+=tn.tot;
   if(f.id===0)for(const r of tn.routes){if(r.cut&&!r.src.tcut)log(`Ruta comercial de ${r.src.name} cortada: hay naves hostiles en el camino.`,'r',r.src.id);r.src.tcut=r.cut}}
  // mantenimiento de naves y estaciones: si no llega el dinero, las tripulaciones sin paga dañan las naves
- for(const f of G.f){if(!f.alive)continue;const u=upkeep(f.id);if(!f.id)inc-=Math.min(u,f.cr);if(f.cr>=u){f.cr-=u;continue}
-  f.cr=0;for(const s of G.ships)if(s.owner===f.id&&!isSta(s))s.hp=Math.max(s.mhp*.25,s.hp-s.mhp*.05);
+ for(const f of G.f){if(!f.alive)continue;const u=upkeep(f.id);if(!f.id)inc-=Math.min(u,f.cr);if(f.cr>=u){f.cr-=u;if(f.id===0&&typeof dbtPay==='function'&&sitOn())dbtPay(true);continue}
+  f.cr=0;if(f.id===0&&typeof dbtPay==='function'&&sitOn()&&!dbtPay(false)){log(`No tienes créditos para pagar el mantenimiento de la flota (${Math.round(u)} cr).`,'r');continue}
+  for(const s of G.ships)if(s.owner===f.id&&!isSta(s))s.hp=Math.max(s.mhp*.25,s.hp-s.mhp*.05);
   if(f.id===0)log(`No tienes créditos para pagar el mantenimiento de la flota (${Math.round(u)} cr): tus naves se deterioran.`,'r')}
  for(const p of G.planets)if(p.owner===0&&p.yard&&p.queue&&p.queue.length){
   while(canBuildHere(p)&&p.queue.length){const nt=p.queue[0];if(!unl(0,nt)||!canAfford(p,shipCost(p,nt)))break;p.queue.shift();const sh=buildShip(p,nt);if(sh)log(`${sh.name} sale del astillero de ${p.name} (cola).`,'g',p.id)}}
@@ -1856,7 +1866,7 @@ function endTurn(){
  {const np=G.planets.filter(p=>p.owner===0).length,mx=G.stats.maxPl||1;if(np>mx){for(const m of [2,5,10,20,30,50,75])if(mx<m&&np>=m)moment(m===2?'Fundas tu primera colonia.':`Tu imperio alcanza ${m} planetas.`,'g');G.stats.maxPl=np}}
  G.turn++;
  if(Array.isArray(G.notifs))G.notifs=G.notifs.filter(n=>G.turn<n.exp);
- if(!isTuto()){stepCouncil();stepChains();if(typeof precStep==='function')precStep();stepCrisis();stepMarket();empireEvent()}checkMissions();
+ if(!isTuto()){stepCouncil();stepChains();if(typeof precStep==='function')precStep();if(typeof sitStep==='function')sitStep();stepCrisis();stepMarket();empireEvent()}checkMissions();
  log(`Turno ${G.turn}: ${inc<0?'−':'+'}${fmt(Math.abs(inc))} créditos (tras el mantenimiento) y +${fmt(rpOf(0))} de investigación.`);
  checkVictory();record();
  updVis();save();pruneSel();render();toasts(mark?G.log.slice(0,G.log.indexOf(mark)):G.log.slice());
@@ -1875,7 +1885,7 @@ function validSave(d){
   if(!d.planets.every(p=>Number.isInteger(p.sys)&&!!d.sys[p.sys]))return false;
   for(const edges of [d.lanes,d.worms])if(edges!=null&&(!Array.isArray(edges)||!edges.every(e=>Array.isArray(e)&&e.length===2&&e.every(id=>Number.isInteger(id)&&!!d.sys[id]))))return false;
  }
- return d.ships.every(v=>v&&Number.isInteger(v.owner)&&v.owner>=-4&&v.owner<d.f.length&&Object.hasOwn(T,v.type)&&Number.isFinite(v.x)&&Number.isFinite(v.y)&&(v.at==null||Number.isInteger(v.at)&&!!d.planets[v.at]));
+ return d.ships.every(v=>v&&Number.isInteger(v.owner)&&v.owner>=-5&&v.owner<d.f.length&&Object.hasOwn(T,v.type)&&Number.isFinite(v.x)&&Number.isFinite(v.y)&&(v.at==null||Number.isInteger(v.at)&&!!d.planets[v.at]));
 }
 const isTuto=()=>!!(G&&G.opt&&G.opt.tuto);
 let saveFailed=false;

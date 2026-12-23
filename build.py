@@ -25,12 +25,12 @@ def read_text(path):
     with open(path, encoding='utf-8') as fp:
         return fp.read()
 
-ui_files = ['ui-base.js', 'ui-paneles.js', 'ui-flotas.js', 'ui-precursores.js', 'ui-acciones.js', 'ui-mapa.js', 'ui-portada.js', 'ui-inicio.js', 'ui-batalla.js']
+ui_files = ['ui-base.js', 'ui-paneles.js', 'ui-flotas.js', 'ui-precursores.js', 'ui-situaciones.js', 'ui-acciones.js', 'ui-mapa.js', 'ui-portada.js', 'ui-inicio.js', 'ui-batalla.js']
 s = read_text('src/shell.html')
 art_js = 'const ART=' + json.dumps(load_art(), separators=(',', ':')) + ';'
 s = s.replace('/*ART*/', art_js)
 s = s.replace('/*LOGIC*/', read_text('src/i18n.js') + '\n' + read_text('src/parches.js') + '\n' + read_text('src/logic.js'))
-s = s.replace('/*META*/', read_text('src/meta.js') + '\n' + read_text('src/sucesos.js') + '\n' + read_text('src/federaciones.js') + '\n' + read_text('src/flotas.js') + '\n' + read_text('src/precursores.js'))
+s = s.replace('/*META*/', read_text('src/meta.js') + '\n' + read_text('src/sucesos.js') + '\n' + read_text('src/federaciones.js') + '\n' + read_text('src/flotas.js') + '\n' + read_text('src/precursores.js') + '\n' + read_text('src/situaciones.js'))
 s = s.replace('/*UI*/', '\n'.join(read_text('src/' + f) for f in ui_files))
 with open('index.html', 'w', encoding='utf-8') as fp:
     fp.write(s)
