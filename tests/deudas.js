@@ -47,7 +47,7 @@ for(const w of [false,true])for(let i=0;i<4;i++){const c=start('G')[0];c.sh={1:4
 rec=false;{const c=start('O');assert.equal(alDel('Prestas 5 a el Gremio Solano de el Micelio'),'Prestas 5 al Gremio Solano del Micelio');assert.equal(debWhy(1,0,debOffer(1,4)),'')}
 // partida entera prestando y pidiendo siempre que se puede
 rec=false;for(const s of ['P1','P2']){newGame(+s[1],{seed:s,rivals:4,size:'m'});let n=0,f=0;while(!G.over&&G.turn<150){for(const i of rivals()){if(debLend(i,debSize(i,2)))n++;if(debAsk(i,debOffer(i,2)))n++}for(const e of G.events)if(EV[e.k]&&['pide','opa','impago'].includes(e.k)){f++;const E=EV[e.k],c={e,o:e.o},q=E.o.find(q=>!q.ok||q.ok(c));txt(val(E.d,c));q.f(c)}G.events=[];G.f[0].bot=true;ai(0);delete G.f[0].bot;endTurn();for(const f of G.f)assert(Number.isFinite(f.cr)&&f.cr>=0)}assert(n>0);console.log('  ✓ partida '+s+' (turno '+G.turn+', '+n+' préstamos, '+f+' sucesos)')}
-return [...TX_]`)({querySelector:()=>null},{getItem:()=>null,setItem(){}},null,assert);
+return [...TX_]`)({querySelector:()=>null},{getItem:k=>k==='imperios-vacio-opciones'?'{"lang":"es"}':null,setItem(){}},null,assert);
 const tr=lang=>new Function('document','localStorage',src('i18n.js')+'\nreturn tr')({querySelector:()=>null},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){}});
 // y los textos de las pantallas
 const D=src('ui-deudas.js')+src('ui-companias.js').split('\n').filter(l=>/nat|coask/i.test(l)).join('\n'),U=[...D.matchAll(/'([^'\\`]{3,})'/g)].map(m=>m[1]).filter(x=>/^[A-ZÁÉÍÓÚ][^<>=;(]*$/.test(x));T.push(...U);
