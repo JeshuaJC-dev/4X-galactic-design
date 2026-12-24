@@ -1,5 +1,5 @@
 /* ---------- situaciones: problemas que avanzan con una barra, y la crisis de media partida ----------
- Solo para el jugador. logic.js y meta.js la llaman si existe: las pruebas que solo cargan esos dos archivos funcionan sin ella.
+ Solo para el jugador. logic/ y meta/ la llaman si existe: las pruebas que solo cargan esos dos archivos funcionan sin ella.
  G.mid {k:'cau'|'maq', at:turno en que empieza, on:en marcha, t0, n:nombre del caudillo, p:planeta de su nave principal, v:barra 0–100, u:trabajo en la sombra 0–100, uT:turno en que se puede repetir,
   truce:tregua de las máquinas, pay:cuota siguiente, aim:{o,t}, coal:{m:[],t}, cT:turno en que se puede volver a llamar, next:turno de la siguiente nave, pul:turno del siguiente pulso, out:'win'|'sub'|'ia'|'fin'}
  Rebelión: p.rb (0–100) y p.rbT. Impago: f.dbt (0–100) y f.loan {t:turnos,n:cuota}. Primer contacto: d.ct (0–100) y d.cm ('obs' si se observa en silencio). */
@@ -57,7 +57,7 @@ function midEnd(out,o){const m=G.mid;if(!m||!m.on)return;const C=MIDC[m.k],p=P(m
  else if(out==='sub'){log(`${nm}: tu trabajo en la sombra acaba con la amenaza sin una batalla.`,'g',p.id);moment(`${nm} cae sin una sola batalla.`,'g')}
  else if(out==='ia'){log(o!=null&&o>0&&G.dip[o].met?`${EmpA(o)} ${vb(o,'acaba','acaban')} con ${nm} en ${p.name}.`:`${nm} cae en ${p.name}, y no has sido tú.`,'',p.id);moment(`${nm} cae a manos de otro imperio.`)}
  else log(m.k==='cau'?`${nm} pierde el control de sus capitanes. Los piratas vuelven a pelear entre ellos.`:'Los Relojeros se detienen todos a la vez. Nadie sabe por qué.','g',p.id)}
-// logic.js avisa de las naves destruidas en una batalla: dead (naves), w (quien queda en pie) y os (quienes estaban)
+// logic/ avisa de las naves destruidas en una batalla: dead (naves), w (quien queda en pie) y os (quienes estaban)
 function midKill(dead,p,w,os){if(!midOn())return;const m=G.mid,mine=os.includes(0);
  if(m.k==='cau')m.v=Math.max(0,m.v-2*dead.filter(s=>s.type==='pir').length);
  if(dead.some(s=>s.type===midC().ship))midEnd(mine||(m.coal&&!m.coal.ia&&m.coal.m.some(i=>os.includes(i)))?'win':'ia',w)}
@@ -137,7 +137,7 @@ function rbStep(){for(const p of G.planets){if(p.owner!==0){if(p.rb)p.rb=0;conti
   if(b>=100){if(p===capitalOf(0)){p.riot=G.turn+8;p.rb=55;log(`La capital arde: disturbios en ${p.name} durante 8 turnos.`,'r',p.id)}else{p.rb=0;revolt(p)}}}}
 /* ---------- impago ---------- */
 const netCr=()=>G.planets.reduce((a,p)=>a+(p.owner===0?income(p):0),0)+tradeNet(0).tot-upkeep(0)+estMktAuto(0)+branchIncome(0)+(typeof corpCr==='function'?corpCr(0)+debCr(0):0)-civilUpkeep(0)-(G.f[0].loan?G.f[0].loan.n:0);
-// logic.js la llama al cobrar el mantenimiento: paid dice si había dinero; devuelve si la flota se deteriora
+// logic/ la llama al cobrar el mantenimiento: paid dice si había dinero; devuelve si la flota se deteriora
 function dbtPay(paid){const f=G.f[0],a=f.dbt||0;f.dbt=paid?Math.max(0,a-(netCr()>=0?15:5)):Math.min(100,a+16);return f.dbt>=40}
 function dbtStep(){const f=G.f[0];if(f.loan){f.cr=Math.max(0,f.cr-f.loan.n);if(--f.loan.t<=0){f.loan=null;log('Terminas de devolver el préstamo.','g')}}
  if((f.dbt||0)>=100&&!G.events.some(e=>e.k==='sit_deu')){f.dbt=60;G.events.push({k:'sit_deu',p:capitalOf(0)?.id})}}

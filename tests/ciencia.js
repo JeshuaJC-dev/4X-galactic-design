@@ -1,9 +1,7 @@
 // Árbol de ciencia: caminos, cruces que se excluyen, metas, desbloqueos, accidentes, migración de partidas antiguas y progresión de jugador e IA.
+const { src } = require('./comun');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const src = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
-const run = new Function('document', 'localStorage', src('logic.js') + '\n' + src('meta.js') + `
+const run = new Function('document', 'localStorage', src('logic') + '\n' + src('meta') + `
 save=()=>{};log=()=>{};moment=()=>{};
 return function(assert){
  const K=Object.keys(TECH),nuevo=()=>{newGame(0,{seed:'CIENCIA',size:'m',rivals:5});return G.f[0]},rico=f=>{for(const k of K)f.science.bank[k]=1e6};

@@ -1,7 +1,7 @@
 // Mundos especiales: requisitos, costes, fases, transformación, cancelación, consumo, IA y guardados.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-new Function('assert',src('logic.js')+'\n'+src('meta.js')+`
+const { src } = require('./comun');
+const assert=require('node:assert/strict');
+new Function('assert',src('logic')+'\n'+src('meta')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 save=()=>{};log=()=>{};moment=()=>{};showEnd=()=>{};
 const setup=(seed='M1',rivals=3)=>{newGame(0,{seed,rivals});const f=G.f[0],p=capitalOf(0);Object.assign(f,{cr:9000,cry:500,gas:500,mo:100});f.tech={fis:0,ing:0,bio:0};p.ore=5000;return{f,p}};

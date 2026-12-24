@@ -1,6 +1,7 @@
 // Capa fija de la galaxia: al arrastrar no se repinta el mapa, y lo que se ve es idéntico a dibujarlo entero. También que se renueve cuando cambia algo.
 // Uso: node tests/mapa.js   (los fps se miden con rendimiento.js)
-const { chromium } = require('playwright-core'), fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert');
+const { abre } = require('./comun');
+const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert');
 const hook = `
 {const st=galStatic;let n=0;galStatic=()=>{n++;st()};const px=()=>ctx0.getImageData(0,0,cv.width,cv.height).data;
  const dif=(a,b)=>{let d=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>24)d++;return d};
@@ -19,7 +20,7 @@ const hook = `
 `;
 (async () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), i = src.lastIndexOf('}', src.lastIndexOf('</script>')), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iv-mapa-')), file = path.join(dir, 'index.html'); fs.writeFileSync(file, src.slice(0, i) + hook + src.slice(i));
-  const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge' }), errors = [];
+  const browser = await abre(), errors = [];
   try {
     for (const [dsf, incl] of [[1, false], [1.5, true]]) {
       const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: dsf, locale: 'es-ES' })).newPage(); page.on('pageerror', e => errors.push(e.message)); await page.route(/fonts\.(googleapis|gstatic)/, r => r.abort());

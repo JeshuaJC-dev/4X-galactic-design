@@ -1,8 +1,8 @@
+const { abre } = require('./comun');
 const recargar=require('./recargar.js');
 const assert=require('node:assert/strict'),path=require('node:path');
-const {chromium}=require('playwright-core');
 (async()=>{
- const browser=await chromium.launch({channel:process.env.CANAL||'msedge'});
+ const browser=await abre();
  try{for(const [lang,mobile] of [['es',false],['es',true],['en',false],['pt',false],['fr',false],['de',false]]){
   const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await page.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());

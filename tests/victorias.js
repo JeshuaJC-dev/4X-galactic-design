@@ -2,7 +2,7 @@
 // Uso: node tests/victorias.js [escenario] [prefijo de capturas]
 // Sin escenario, ejecuta todos. Escenarios: score, scorelose, conq, vasconq, fall, legado.
 // Solo hay dos formas de ganar: conquista (eliminar o vasallizar a todos) y puntos al llegar al límite de turnos.
-const { chromium } = require('playwright-core');
+const { abre } = require('./comun');
 const path = require('path');
 const SC = {
   score: G => { G.opt.limit = G.turn; let k = 0; for (const p of G.planets) if (p.owner < 0 && k < 12) { p.owner = 0; p.pop = 80; k++; } },
@@ -19,7 +19,7 @@ const SC = {
   const EXPECT = { score: ['win', 'score'], scorelose: ['lose', 'score'], conq: ['win', 'conq'], vasconq: ['win', 'conq'], fall: ['lose', 'fall'], legado: [null, null] };
   let fails = 0;
   for (const scen of only ? [only] : Object.keys(EXPECT)) {
-  const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
+  const browser = await abre();
   const page = await (await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } })).newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

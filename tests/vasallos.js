@@ -1,9 +1,9 @@
 // Comprueba el vasallaje: exigirlo en paz, imponerlo en un tratado de paz, cobrar tributo y que el vasallo entre en tus guerras.
 // Uso: node tests/vasallos.js
-const { chromium } = require('playwright-core');
+const { abre } = require('./comun');
 const path = require('path');
 (async () => {
-  const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
+  const browser = await abre();
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

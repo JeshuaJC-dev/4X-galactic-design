@@ -1,8 +1,9 @@
 // Sucesos en pantalla: se muestran, se resuelven, llega la consecuencia y se ven los efectos en el planeta.
-const { chromium } = require('playwright-core'), assert = require('node:assert/strict'), path = require('path');
+const { abre } = require('./comun');
+const assert = require('node:assert/strict'), path = require('path');
 const K = 'imperios-vacio-v2', D = process.env.FOTOS;
 (async () => {
-  const b = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
+  const b = await abre();
   for (const [lang, w, h] of [['es', 1440, 900], ['es', 390, 844], ['en', 1440, 900], ['fr', 1440, 900]]) {
     const cx = await b.newContext({ viewport: { width: w, height: h } }), p = await cx.newPage(), errors = [];
     p.on('pageerror', e => errors.push(e.message)); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());

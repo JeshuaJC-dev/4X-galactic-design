@@ -2,13 +2,13 @@
 // Uso: node tests/jugar.js [turnos] [opciones JSON] [prefijo de capturas] [movil]
 // Ejemplo: node tests/jugar.js 200 '{"size":"l","rivals":5,"limit":200}'
 // Usa Edge instalado; con CANAL=chrome usa Chrome.
-const { chromium } = require('playwright-core');
+const { abre } = require('./comun');
 const path = require('path');
 (async () => {
   const file = path.join(__dirname, '..', 'index.html');
   const [turns = '100', optsJson = '{}', shot = '', mobile = ''] = process.argv.slice(2);
   const opts = JSON.parse(optsJson);
-  const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
+  const browser = await abre();
   const ctx = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const errors = [];

@@ -1,10 +1,10 @@
 // Sucesos de meta.js y federaciones.js: recorre todas las opciones con buena y mala suerte y comprueba que no falta ninguna traducción.
 // Uso: node tests/textos-sucesos.js   (LISTA=1 enseña los textos en español sin traducir al inglés)
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
+const { src } = require('./comun');
+const assert=require('node:assert/strict');
 // los logros están en la interfaz: se leen sus textos fijos
 const ach=[...src('ui-inicio.js').matchAll(/\{(?:k:'\w+',)?n:'([^']+)',d:'([^']+)'(?:,c:|,o:|\},)/g)].flatMap(m=>[m[1],m[2]]);assert(ach.length>=52);
-const load=lang=>new Function('document','localStorage','LG','LISTA','ACHT','assert',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
+const load=lang=>new Function('document','localStorage','LG','LISTA','ACHT','assert',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Map(),RND=Math.random;let K_='';save=()=>{};log=()=>{};showEnd=()=>{};
 const add=x=>{assert(typeof x==='string'&&!/[{}]|undefined|NaN/.test(x),K_+': '+x);if(x)TX_.set(x,K_)},val=(x,c)=>typeof x==='function'?x(c):x;moment=m=>add(m);

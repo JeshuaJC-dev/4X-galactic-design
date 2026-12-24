@@ -1,4 +1,4 @@
-/* ---------- árbol de ciencia: mapa que se arrastra y acerca, con las tres ramas, los cruces y la ficha de cada tecnología (reglas en logic.js) ---------- */
+/* ---------- árbol de ciencia: mapa que se arrastra y acerca, con las tres ramas, los cruces y la ficha de cada tecnología (reglas en logic/) ---------- */
 // un símbolo por tecnología, en el orden de SCI_NAMES (caja de 16×16, solo trazo)
 const SCG={
 fis:['M8 3a5 5 0 1 0 0 10A5 5 0 0 0 8 3zM8 6.500v3M6.500 8h3M8 1v2M8 13v2','M2 8h8M10 5.500 13.500 8 10 10.500M2 5v6','M8 2.500c3 2.500 3 4 1.500 6M8 13.500c-3-2.500-3-4-1.500-6M2.500 8c2.500-3 4-3 6-1.500M13.500 8c-2.500 3-4 3-6 1.500','M8 1.500 12 13 8 10.500 4 13zM8 5v3','M3 13a7 7 0 0 1 10 0M5 10.500a4 4 0 0 1 6 0M8 8V2.500M6 4.500 8 2.500l2 2',

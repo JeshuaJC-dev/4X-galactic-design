@@ -1,8 +1,8 @@
 // Federaciones: fundación, ventajas, votaciones, leyes, guerra y paz en bloque, presidencia, flota común, IA y guardados antiguos.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
+const { src } = require('./comun');
+const assert=require('node:assert/strict');
 let sd=+process.env.SD||7;Math.random=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}; // azar repetible
-const run=new Function('document','localStorage','CRISIS_TIPS',src('logic.js')+'\n'+src('meta.js')+'\n'+src('sucesos.js')+'\n'+src('federaciones.js')+`
+const run=new Function('document','localStorage','CRISIS_TIPS',src('logic')+'\n'+src('meta')+'\n'+src('sucesos.js')+'\n'+src('federaciones.js')+`
 if(typeof tr==='undefined')globalThis.tr=t=>t;
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}showEnd=()=>{};
 save=()=>{};const LOGS=[];log=t=>LOGS.push(t);

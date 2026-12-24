@@ -1,11 +1,12 @@
 // Interfaz de las federaciones: fundar, votar una ley, admitir, aviso de guerra, votación como suceso y abandonar; escritorio, móvil y otros idiomas.
-const { chromium } = require('playwright-core'), assert = require('node:assert/strict'), path = require('path');
+const { abre } = require('./comun');
+const assert = require('node:assert/strict'), path = require('path');
 const K = 'imperios-vacio-v2', D = process.env.FOTOS;
 (async () => {
   // se sirve por http: con file://, Edge pierde a veces el almacenamiento al recargar
   const html = require('fs').readFileSync(path.join(__dirname, '..', 'index.html')), srv = require('http').createServer((q, r) => { r.writeHead(q.url === '/' ? 200 : 404, { 'content-type': 'text/html; charset=utf-8' }); r.end(q.url === '/' ? html : ''); });
   await new Promise(r => srv.listen(0, 'localhost', r)); const URL0 = `http://localhost:${srv.address().port}/`;
-  const b = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
+  const b = await abre();
   const one = async ([lang, w, h]) => {
     const cx = await b.newContext({ viewport: { width: w, height: h } }), p = await cx.newPage(), errors = []; p.setDefaultTimeout(20000); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
     p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) errors.push(m.text()); });

@@ -1,5 +1,6 @@
 // Panel del gestor de flotas: crear, pedir naves, reforzar, dividir, unir, mover desde la lista y recargar.
-const {chromium}=require('playwright-core'),path=require('path'),assert=require('node:assert/strict'),D=process.env.FOTOS;
+const { abre } = require('./comun');
+const path=require('path'),assert=require('node:assert/strict'),D=process.env.FOTOS;
 async function one(b,lang,W,H){const cx=await b.newContext({viewport:{width:W,height:H}}),p=await cx.newPage(),er=[];p.setDefaultTimeout(8000);p.setDefaultNavigationTimeout(40000);p.on('pageerror',e=>er.push(e.message));p.on('dialog',d=>d.accept('Guardia'));await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  await p.addInitScript(l=>{localStorage.setItem('imperios-vacio-tutorial','1');localStorage.setItem('imperios-vacio-opciones',JSON.stringify({lang:l}))},lang);await p.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/'));
  // en máquinas lentas el navegador puede recargar antes de escribir el guardado: se repone y se avisa
@@ -23,4 +24,4 @@ async function one(b,lang,W,H){const cx=await b.newContext({viewport:{width:W,he
  await p.keyboard.press('f');if(await p.locator('#cmd [data-a="fltopen"][aria-expanded="false"]').count())await act('fltopen');await act('fltdrop');g=await G();assert.equal(g.fl.length,0);assert(g.mine.every(s=>s.fl==null));
  assert.deepEqual(er,[]);console.log(`  ✓ ${lang} ${W}×${H}`);await cx.close()}
 const one0=one;async function run1(...a){try{await one0(...a)}catch(e){e.message=a.slice(1).join(' ')+': '+e.message.slice(0,500);throw e}}
-(async()=>{const b=await chromium.launch({channel:process.env.CANAL||'msedge'});try{for(const a of[['es',1440,900],['es',390,844],['de',1280,720],['en',1280,720],['fr',1280,720],['pt',1280,720]])await run1(b,...a);console.log('Gestor de flotas correcto.')}finally{await b.close()}})().catch(e=>{console.error(e.message);process.exit(1)});
+(async()=>{const b=await abre();try{for(const a of[['es',1440,900],['es',390,844],['de',1280,720],['en',1280,720],['fr',1280,720],['pt',1280,720]])await run1(b,...a);console.log('Gestor de flotas correcto.')}finally{await b.close()}})().catch(e=>{console.error(e.message);process.exit(1)});

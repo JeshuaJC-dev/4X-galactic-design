@@ -1,7 +1,7 @@
 // Líderes: ánimo, memoria que se borra con el tiempo, peso en la opinión, frases y traducciones.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js','lideres.js'].map(src).join('\n')+`
+const { src } = require('./comun');
+const assert=require('node:assert/strict');
+const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js','lideres.js'].map(src).join('\n')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}save=()=>{};showEnd=()=>{};
 return function(assert){const near=(a,b,m)=>assert(Math.abs(a-b)<.02,m+': '+a+' ≠ '+b),RND=Math.random;
  const start=()=>{newGame(0,{seed:'LIDER',rivals:3,size:'m',crisis:'off'});G.events=[];G.turn=30;for(const i of [1,2,3]){delete G.dip[i].ct;Object.assign(G.dip[i],{met:true,state:'paz',op:0,trust:0,mem:[],since:0})}return G.dip[1]};

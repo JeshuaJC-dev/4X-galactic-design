@@ -1,5 +1,5 @@
 /* ---------- megaproyectos por fases: decisiones entre fase y fase, obras únicas en la galaxia, sabotaje y cooperación ----------
- logic.js la llama si existe (megaStep, megaAI, megaLoot): las pruebas que solo cargan logic y meta funcionan sin ella.
+ logic/ la llama si existe (megaStep, megaAI, megaLoot): las pruebas que solo cargan logic y meta funcionan sin ella.
  p.mega {k, f:fase 0–3, left:turnos que faltan, t:turnos de la fase, wait:fase terminada, falta decidir, v:'a'|'b' para qué servirá, to:sistema del puente, dob:turnos dobles, half:el socio paga la mitad,
   ms:[socios], ya:encendido sin pruebas, gala:inauguración, hold:turno hasta el que está parada, sv:guardia reforzada, sp:{cr,ore} gastado, t0:turno en que empezó, ask:propuesta de socio ya hecha}
  Terminado: p.megaDone=k, p.mv (uso elegido), p.mT (turno), p.ms (socios) y p.brg {a,b} (puente). f.mg es la suma de bonos de imperio, que lee relB; la rellena megaCalc. */

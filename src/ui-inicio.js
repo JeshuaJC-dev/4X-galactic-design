@@ -239,7 +239,6 @@ function openAch(){const got=achGot(),wk=weekly(),r=RACES[wk.race],n=ACH.filter(
 
 /* ---------- tutorial guiado ---------- */
 const TUTOKEY='imperios-vacio-tutorial';
-const tutoDone=()=>{try{return localStorage.getItem(TUTOKEY)==='1'}catch(e){return true}};
 let tuto=null;
 
 const myType=k=>myS().find(s=>s.type===k);

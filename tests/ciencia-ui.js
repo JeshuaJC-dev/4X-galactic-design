@@ -1,12 +1,12 @@
 // Árbol de ciencia en pantalla: elegir, cruces, meta, arrastrar, acercar, teclado, guardado e idiomas.
 // Uso: node tests/ciencia-ui.js   (FOTOS=carpeta guarda capturas; SOLO=es para un idioma, SOLO=0 para un solo caso)
+const { abre } = require('./comun');
 const recargar=require('./recargar.js');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright-core');
 const path = require('node:path');
 const F=process.env.FOTOS;
 (async () => {
- const browser = await chromium.launch({channel:process.env.CANAL||'msedge'});
+ const browser = await abre();
  const caso=async(lang,mobile,w=1440,h=900)=>{
    const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:w,height:h},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
    const page=await context.newPage();page.setDefaultTimeout(12000);const errors=[],foto=n=>F&&page.screenshot({path:path.join(F,`${n}-${lang}${mobile?'-movil':''}-${w}.png`)});

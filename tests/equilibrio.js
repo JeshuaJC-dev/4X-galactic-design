@@ -3,12 +3,11 @@
 // Ejemplo: node tests/equilibrio.js 300 '{"size":"m","rivals":5,"limit":200}'
 // Todos los imperios los controla la IA, con las mismas reglas: dificultad normal, mismos créditos iniciales,
 // sin objetivos ni anomalías del jugador y todos en guerra contra todos (como las IAs entre sí).
-const fs = require('fs'), path = require('path');
-const src = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
+const { src } = require('./comun');
 
 // AZAR=1 sortea el lado de cada cruce: así se compara cada lado sin que influya qué especie lo prefiere
-const reglas = process.env.AZAR ? src('logic.js').replace('const c=scienceOpen(o,k).filter(c=>', "const c=scienceOpen(o,k).filter(c=>!c.x||(seeded(G.opt.seed+'|lado|'+o+'|'+[c.id,c.x].sort()[0])()<.5)===(c.id<c.x)).filter(c=>") : src('logic.js');
-const code = reglas + '\n' + src('meta.js').replace(/const hostile=[^;]*;/, 'const hostile=(a,b)=>a!==b&&a>=0&&b>=0;') + (process.env.SINCO ? '' : '\n' + src('companias.js') + '\n' + src('deudas.js')) + (process.env.SINMEGA ? '' : '\n' + src('megaproyectos.js')) + `
+const reglas = process.env.AZAR ? src('logic').replace('const c=scienceOpen(o,k).filter(c=>', "const c=scienceOpen(o,k).filter(c=>!c.x||(seeded(G.opt.seed+'|lado|'+o+'|'+[c.id,c.x].sort()[0])()<.5)===(c.id<c.x)).filter(c=>") : src('logic');
+const code = reglas + '\n' + src('meta').replace(/const hostile=[^;]*;/, 'const hostile=(a,b)=>a!==b&&a>=0&&b>=0;') + (process.env.SINCO ? '' : '\n' + src('companias.js') + '\n' + src('deudas.js')) + (process.env.SINMEGA ? '' : '\n' + src('megaproyectos.js')) + `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 save=()=>{};showEnd=()=>{};updVis=()=>{};diplo=()=>{};stepCouncil=()=>{};stepThreats=()=>{};stepChains=()=>{};stepCrisis=()=>{};empireEvent=()=>{};checkMissions=()=>false;arrive=()=>{};log=()=>{};moment=()=>{};
 const simEnd=(k,o)=>{G.over='sim';G.end={k,o,t:G.turn}};

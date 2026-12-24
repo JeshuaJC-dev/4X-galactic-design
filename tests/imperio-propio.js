@@ -1,6 +1,7 @@
 // Creador de imperio propio: elegir, cambiar y quitar la mecánica única y fundar la partida con ella.
-const {chromium}=require('playwright-core'),path=require('path'),assert=require('node:assert/strict');
-(async()=>{const b=await chromium.launch({channel:process.env.CANAL||'msedge',headless:true}),errs=[];
+const { abre } = require('./comun');
+const path=require('path'),assert=require('node:assert/strict');
+(async()=>{const b=await abre(),errs=[];
  try{const p=await b.newPage({viewport:{width:1440,height:900}});p.on('pageerror',e=>errs.push(e.message));
  await p.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/'));await p.evaluate(()=>openSetup());
  await p.click('[data-r="custom"]');const pts=()=>p.locator('#customb .th span b').innerText();

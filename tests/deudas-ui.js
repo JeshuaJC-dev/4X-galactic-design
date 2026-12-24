@@ -1,6 +1,7 @@
 // Préstamos y nacionalizaciones en el navegador: prestar, pedir, saldar, dejar de pagar, nacionalizar, comprar a un rival, sucesos e idiomas. FOTOS=carpeta guarda capturas.
+const { abre } = require('./comun');
 const recargar=require('./recargar.js');
-const {chromium}=require('playwright-core'),path=require('path'),assert=require('node:assert/strict'),D=process.env.FOTOS,K='imperios-vacio-v2';
+const path=require('path'),assert=require('node:assert/strict'),D=process.env.FOTOS,K='imperios-vacio-v2';
 async function one(b,lang,W,H){const cx=await b.newContext({viewport:{width:W,height:H}}),p=await cx.newPage(),er=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>er.push(e.message));await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  await p.addInitScript(l=>{localStorage.setItem('imperios-vacio-tutorial','1');localStorage.setItem('imperios-vacio-opciones',JSON.stringify({lang:l}))},lang);await p.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/')+'?menu=fija');
  const foto=async n=>{if(D){await p.waitForTimeout(500);await p.screenshot({path:path.join(D,`de-${lang}-${n}.png`)})}},G=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),K);
@@ -24,5 +25,5 @@ async function one(b,lang,W,H){const cx=await b.newContext({viewport:{width:W,he
  // la tarjeta de diplomacia lleva a los préstamos, y el turno pasa sin errores
  await p.keyboard.press('Escape');for(let i=0;i<3;i++){await p.evaluate(()=>document.querySelector('#endb').click());await p.waitForTimeout(350);for(let j=0;j<9&&await p.locator('#evc').isVisible();j++)await p.locator('#evo button:not(:disabled)').last().click()}
  assert.deepEqual(er,[]);console.log(`  ✓ ${lang} ${W}×${H}`);await cx.close()}
-(async()=>{const b=await chromium.launch({channel:process.env.CANAL||'msedge'});try{const L=[['es',1440,900],['de',1280,720],['en',1280,720],['fr',1366,768]];
+(async()=>{const b=await abre();try{const L=[['es',1440,900],['de',1280,720],['en',1280,720],['fr',1366,768]];
  for(let i=0;i<4;i+=2)await Promise.all(L.slice(i,i+2).map(a=>one(b,...a).catch(e=>{e.message=a.join(' ')+': '+e.message.slice(0,900);throw e})));console.log('Pantallas de préstamos correctas.')}finally{await b.close()}})().catch(e=>{console.error(e.message);process.exit(1)});

@@ -1,12 +1,15 @@
 name: Verificar juego
 on:
   pull_request:
-  push:
-    branches: [main]
-  workflow_call:
+  workflow_call: # en cada subida a main la llama pages.yml antes de publicar
+  workflow_dispatch:
 jobs:
   pruebas:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        grupo: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,29 +25,6 @@ jobs:
       - name: Instalar pruebas
         working-directory: tests
         run: npm install
-      - name: Probar mecánicas y navegador
+      - name: Probar mecánicas, pantallas e idiomas
         working-directory: tests
-        run: |
-          # si una prueba falla, su salida se publica como aviso de la ejecución
-          function Probar($nombre, [string[]]$orden) {
-            $t = [Diagnostics.Stopwatch]::StartNew()
-            & node @orden 2>&1 | ForEach-Object { "$_" } | Tee-Object -Variable salida
-            $codigo = $LASTEXITCODE
-            Write-Output "== $nombre · $([int]$t.Elapsed.TotalSeconds) s"
-            if ($codigo -ne 0) {
-              $fin = ($salida | Select-Object -Last 25) -join '%0A'
-              Write-Output "::error title=Falló ${nombre}::$fin"
-              exit 1
-            }
-          }
-          $tests = @('victorias.js','vasallos.js','invasion.js','plantillas.js','guardados.js','cache.js','ciencia.js','ciencia-ui.js','gobierno.js','gobierno-ui.js','flotas.js','flotas-ui.js','legendarios.js','textos-sucesos.js','precursores.js','precursores-ui.js','situaciones.js','situaciones-ui.js','companias.js','companias-ui.js','deudas.js','deudas-ui.js','desembarco.js','desembarco-ui.js','megaproyectos.js','megaproyectos-ui.js','lideres.js','lideres-ui.js','mapa.js','portada.js')
-          foreach ($test in $tests) { Probar $test @($test) }
-          $env:SOLO = 'reglas'; Probar 'batalla3d' @('batalla3d.js'); $env:SOLO = $null
-          Probar 'escritorio' @('jugar.js', '50')
-          Probar 'móvil' @('-e', "process.argv=['node','jugar.js','15','{}','','movil'];require('./jugar.js')")
-
-      - name: Comprobar idiomas
-        working-directory: tests
-        run: |
-          node idiomas.js en pt fr de
-          if ($LASTEXITCODE -ne 0) { throw 'Falló idiomas' }
+        run: node todo.js ${{ matrix.grupo }}/4 # si una prueba falla, su salida se publica como aviso

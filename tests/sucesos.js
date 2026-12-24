@@ -1,7 +1,7 @@
 // Sucesos con condiciones: datos correctos, todas las opciones, consecuencias, frecuencia y traducciones.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-const load=lang=>new Function('document','localStorage','LG',src('i18n.js')+'\n'+src('logic.js')+'\n'+src('meta.js')+'\n'+src('sucesos.js')+`
+const { src } = require('./comun');
+const assert=require('node:assert/strict');
+const load=lang=>new Function('document','localStorage','LG',src('i18n.js')+'\n'+src('logic')+'\n'+src('meta')+'\n'+src('sucesos.js')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 save=()=>{};log=()=>{};moment=()=>{};showEnd=()=>{};
 return function(assert){

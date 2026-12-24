@@ -1,5 +1,6 @@
 // Megaproyectos en el navegador: empezar una obra, decidir en el suceso y en el planeta, tarjetas del Diario, sabotaje, mapa e idiomas. FOTOS=carpeta guarda capturas; SOLO=es un idioma.
-const {chromium}=require('playwright-core'),path=require('path'),fs=require('fs'),assert=require('node:assert/strict'),D=process.env.FOTOS;
+const { abre } = require('./comun');
+const path=require('path'),fs=require('fs'),assert=require('node:assert/strict'),D=process.env.FOTOS;
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').replace('function tutoTick(){','window.__x=s=>eval(s);function tutoTick(){');
 async function one(b,lang,W,H,k){const cx=await b.newContext({viewport:{width:W,height:H}}),p=await cx.newPage(),er=[];p.setDefaultTimeout(12000);p.on('pageerror',e=>er.push(e.message));
  await p.route('**/*',r=>/^http:\/\/juego\.test\/(\?.*)?$/.test(r.request().url())?r.fulfill({contentType:'text/html',body:html}):r.abort());
@@ -30,5 +31,5 @@ async function one(b,lang,W,H,k){const cx=await b.newContext({viewport:{width:W,
  await X("save()");assert(await X("JSON.parse(localStorage.getItem('imperios-vacio-v2')).planets.some(p=>p.megaDone==='"+k+"')"));
  for(let i=0;i<5;i++){await X("G.events=[];showEvent();document.querySelector('#endb').click()");await p.waitForTimeout(400)}
  assert.deepEqual(er.filter(x=>!/menu3d|Failed to fetch/i.test(x)),[]);console.log(`  ✓ ${lang} ${W}×${H} ${k}`);await cx.close()}
-(async()=>{const b=await chromium.launch({channel:process.env.CANAL||'msedge'});try{const L=[['es',1440,860,'corona'],['de',1280,720,'puente'],['en',1280,720,'corona'],['fr',1920,1080,'puente']].filter(x=>!process.env.SOLO||x[0]===process.env.SOLO);
+(async()=>{const b=await abre();try{const L=[['es',1440,860,'corona'],['de',1280,720,'puente'],['en',1280,720,'corona'],['fr',1920,1080,'puente']].filter(x=>!process.env.SOLO||x[0]===process.env.SOLO);
  for(let i=0;i<L.length;i+=2)await Promise.all(L.slice(i,i+2).map(a=>one(b,...a).catch(e=>{e.message=a.join(' ')+': '+e.message.slice(0,900);throw e})));console.log('Megaproyectos correctos.')}finally{await b.close()}})().catch(e=>{console.error(e.message,(e.stack.match(/megaproyectos-ui.js:\d+:\d+/)||[])[0]);process.exit(1)});

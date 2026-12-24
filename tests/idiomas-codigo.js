@@ -1,7 +1,7 @@
 // Busca en el código textos fijos (cadenas y plantillas, sin HTML) que siguen en español al jugar en inglés, también los que casi nunca salen en pantalla.
 // Uso: node tests/idiomas-codigo.js   (solo lista: trae falsos positivos, como trozos de frase, nombres de archivo y concordancias que no se dan)
-const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..','src')+path.sep;
-const i18=fs.readFileSync(R+'i18n.js','utf8');
+const {src,orden}=require('./comun');
+const i18=src('i18n.js');
 const T=new Function('document','localStorage','UOPT',i18.split('function startI18n')[0]+';return {tr,TRD,TRP}')({documentElement:{},getElementById:()=>null,querySelector:()=>null},{getItem:k=>k==='imperios-vacio-opciones'?'{"lang":"en"}':null,setItem(){}},{lang:'en'});
 function lits(s){const out=[];let i=0;const N=s.length;
  function tpl(){let t='',n=0;i++;while(i<N){const c=s[i];if(c==='\\'){t+=s[i+1]==='n'?' ':s[i+1];i+=2;continue}if(c==='`'){i++;break}if(c==='$'&&s[i+1]==='{'){i+=2;const i0=i;code('}');const e=s.slice(i0,i-1);let m,o=[];
@@ -15,7 +15,7 @@ function lits(s){const out=[];let i=0;const N=s.length;
  code();return out}
 const ES=/[áéíóúñ¿¡]|(^|[^\wáéíóúñ])(de|del|los|las|una|un|con|para|sin|por|tus?|sus?|naves?|planetas?|el|la|en|al|turnos?|nivel|más|coste|imperio|flota|guerra|paz|que|no|se|ya|tu)(?=$|[^\wáéíóúñ])/i;
 const exp=l=>{let L=[l];for(let g=0;g<6;g++)L=L.flatMap(x=>{const m=x.match(/\u0004([^\u0004\u0006]*)\u0006/);return m?m[1].split('\u0005').map(o=>x.replace(m[0],o)):[x]}).slice(0,24);return L};
-const seen=new Map();for(const f of fs.readdirSync(R).filter(f=>/\.js$/.test(f)&&!/i18n|parches/.test(f)))for(const l of lits(fs.readFileSync(R+f,'utf8'))){
+const seen=new Map();for(const f of orden.filter(f=>!/i18n|parches/.test(f)))for(const l of lits(src(f))){
  for(const l2 of exp(l))for(let t of l2.replace(/<[a-z\/][^>]*>/gi,'\u0003').split('\u0003')){t=t.replace(/\s+/g,' ').trim();if(t.length<3||!ES.test(t.replace(/\u0001\d+\u0002/g,' '))||/[{};=]|\w\(|^[.#\[]/.test(t.replace(/\{\d\}/g,'')))continue;
   const a=t.replace(/\u0001\d+\u0002/g,'7'),b=t.replace(/\u0001\d+\u0002/g,'Qq');let ok=false;for(const x of [a,b]){const y=T.tr(x);if(y!==x&&!/[áéíóúñ¿¡]|(^| )(del?|los|las|una|con|para|sin|por|que|se|tus?|el|la|en|turnos)(?= |$)/i.test(y.replace(/Qq/g,'')))ok=true}
   if(!ok&&!seen.has(t))seen.set(t,f)}}

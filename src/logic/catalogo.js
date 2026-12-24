@@ -1,0 +1,61 @@
+const T={
+ exp:{n:'Explorador',spd:95,hp:12,atk:0,cr:40,ore:15,cargo:0,scan:160},
+ col:{n:'Colonizador',spd:55,hp:20,atk:0,cr:60,ore:30,cargo:120,scan:80},
+ car:{n:'Carguero',spd:60,hp:40,atk:0,cr:90,ore:45,cargo:400,scan:80},
+ est:{n:'Estación orbital',fixed:true,spd:0,hp:180,atk:10,cr:180,ore:100,cargo:0,scan:110},
+ tro:{n:'Transporte de tropas',spd:62,hp:35,atk:0,cr:70,ore:35,cargo:0,scan:80,troop:true},
+ fra:{n:'Fragata',spd:75,hp:45,atk:9,cr:110,ore:60,cargo:0,scan:100},
+ cru:{n:'Crucero',spd:62,hp:120,atk:22,cr:240,ore:140,cry:14,cargo:0,scan:110,req:{fis:1}},
+ des:{n:'Destructor',spd:70,hp:160,atk:36,cr:340,ore:200,cry:32,gas:12,cargo:0,scan:120,req:{fis:3}},
+ aco:{n:'Acorazado',spd:50,hp:380,atk:70,cr:600,ore:280,cry:85,gas:28,mo:15,cargo:0,scan:130,req:{fis:5,ing:4}},
+ vil:{n:'Escuadra Viltrumita',special:true,spd:95,hp:320,atk:68,cr:420,ore:0,cargo:0,scan:130},
+ cyb:{n:'Escuadrón Ciberpunk',special:true,spd:72,hp:210,atk:42,cr:260,ore:0,cargo:0,scan:115,troop:true},
+ tit:{n:'Flota de Titanes',special:true,spd:58,hp:420,atk:62,cr:400,ore:0,cargo:0,scan:100,troop:true},
+ sai:{n:'Cápsula Saiyajin',special:true,spd:105,hp:240,atk:58,cr:300,ore:0,cargo:0,scan:120},
+ kyb:{n:'Estrella Kyber',special:true,spd:42,hp:850,atk:125,cr:900,ore:0,cargo:0,scan:150},
+ halo:{n:'Centinela del Anillo',special:true,spd:78,hp:290,atk:52,cr:340,ore:0,cargo:0,scan:160},
+ pir:{n:'Corsario pirata',npc:true,spd:72,hp:65,atk:14,cr:0,ore:0,cargo:0,scan:90},
+ pbase:{n:'Base pirata',npc:true,spd:0,hp:280,atk:24,cr:0,ore:0,cargo:0,scan:120},
+ mon:{n:'Leviatán del vacío',npc:true,spd:52,hp:220,atk:28,cr:0,ore:0,cargo:0,scan:90},
+ cau:{n:'Nave del caudillo',npc:true,spd:0,hp:520,atk:46,cr:0,ore:0,cargo:0,scan:120},
+ rel:{n:'Autómata relojero',npc:true,spd:58,hp:130,atk:26,cr:0,ore:0,cargo:0,scan:90},
+ rel_n:{n:'Gran Reloj',npc:true,spd:0,hp:680,atk:50,cr:0,ore:0,cargo:0,scan:140},
+ cri_s:{n:'Vanguardia abisal',npc:true,spd:66,hp:260,atk:48,cr:0,ore:0,cargo:0,scan:130},
+ cri_q:{n:'Nexo de la Crisis',npc:true,spd:0,hp:950,atk:75,cr:0,ore:0,cargo:0,scan:160}};
+const BUILDABLE=Object.keys(T).filter(k=>!T[k].npc&&!T[k].fixed&&!T[k].special);
+const COST={mines:{cr:4,ore:0},fac:{cr:6,ore:1},labs:{cr:8,ore:2},def:{cr:22,ore:8},yard:{cr:250,ore:150},terra:{cr:320,ore:180}};
+const TERRA_REQ=3;
+const PTYPES={
+ helado:{n:'Helado',art:'planeta-helado-1',b:{sci:1.1},d:'+10 % ciencia'},
+ tundra:{n:'Tundra',art:'planeta-tundra-1',b:{mine:1.15,grow:1.1},d:'+15 % minería · +10 % crecimiento'},
+ oceanico:{n:'Oceánico',art:'planeta-oceanico-1',b:{grow:1.15,pop:1.1,mine:.9},d:'+15 % crecimiento · +10 % pob. máx. · −10 % minería'},
+ continental:{n:'Continental',art:'planeta-continental-1',b:{grow:1.1,tax:1.1},d:'+10 % crecimiento · +10 % ingresos'},
+ arido:{n:'Árido',art:'planeta-arido-1',b:{tax:1.15,mine:1.1},d:'+15 % ingresos · +10 % minería'},
+ volcanico:{n:'Volcánico',art:'planeta-volcanico-1',b:{mine:1.2,def:1.1},d:'+20 % minería · +10 % defensas'},
+ yermo:{n:'Yermo',art:'planeta-yermo',b:{mine:1.25,pop:.85},d:'+25 % minería · −15 % pob. máx.'},
+ gaseoso:{n:'Gigante gaseoso',art:'planeta-gaseoso-1',gas:true,b:{},d:'No habitable · rico en cristal'}};
+const PFEATS={
+ anillos:{n:'Anillos planetarios',b:{mine:1.15},d:'+15 % minería'},
+ lunas:{n:'Lunas ricas',b:{tax:1.15,pop:1.15},d:'+15 % ingresos · +15 % pob. máx.'},
+ magneto:{n:'Campo magnético',b:{def:1.25,scan:1.15},d:'+25 % defensas · +15 % sensores'},
+ ruinas:{n:'Ruinas antiguas',hid:true,b:{sci:1.25},d:'+25 % ciencia'},
+ geotermia:{n:'Geotermia activa',hid:true,b:{mine:1.2,fac:1.15},d:'+20 % minería · +15 % fábricas'},
+ hogar:{n:'Mundo hogar abandonado',hid:true,rare:true,b:{tax:1.2,sci:1.2,pop:1.15},d:'+20 % ingresos · +20 % ciencia · +15 % pob. máx.'},
+ toxica:{n:'Atmósfera tóxica',hid:true,bad:true,b:{pop:.8,grow:.85},d:'−20 % pob. máx. · −15 % crecimiento (se purifica al terraformar)'},
+ fauna:{n:'Fauna peligrosa',hid:true,bad:true,b:{grow:.85,def:1.2},d:'−15 % crecimiento · +20 % defensas'},
+ urbe:{n:'Urbe en ruinas',hid:true,rare:true,b:{fac:1.1},d:'+10 % fábricas · convertirlo en Mundo Ciudad cuesta la mitad'},
+ eden:{n:'Edén dormido',hid:true,rare:true,b:{grow:1.15},d:'+15 % crecimiento · convertirlo en Mundo Vergel cuesta la mitad'},
+ viltrum:{n:'Legado Viltrumita',rare:true,b:{def:1.35,ship:.85,grow:.85},d:'+35 % defensas · −15 % coste de naves · −15 % crecimiento'},
+ nightcity:{n:'Metrópoli Cyberpunk',rare:true,b:{fac:1.3,tax:1.25,pop:1.15},d:'+30 % fábricas · +25 % ingresos · +15 % pob. máx.'},
+ paradis:{n:'Murallas de Paradis',rare:true,b:{def:1.5,defCap:1.35},d:'+50 % defensas · +35 % límite de defensas'},
+ arrakis:{n:'Dunas de Especia',rare:true,b:{tax:1.35,mine:1.2,grow:.9},d:'+35 % ingresos · +20 % minería · −10 % crecimiento'},
+ vegeta:{n:'Gravedad ×10',rare:true,b:{ship:.82,fac:1.2,grow:.9},d:'−18 % coste de naves · +20 % fábricas · −10 % crecimiento'},
+ cadia:{n:'Bastión de Cadia',rare:true,b:{def:1.6,defCap:1.4,ship:.9},d:'+60 % defensas · +40 % límite de defensas · −10 % coste de naves'},
+ pandora:{n:'Red de Eywa',rare:true,b:{sci:1.25,grow:1.2,pop:1.15},d:'+25 % ciencia · +20 % crecimiento · +15 % pob. máx.'},
+ ciudadela:{n:'Enclave de la Ciudadela',rare:true,b:{tax:1.3,sci:1.2,scan:1.3},d:'+30 % ingresos · +20 % ciencia · +30 % sensores'}};
+const SPECS={
+ minero:{n:'Minero',col:'#e8c37a',b:{mine:1.3,tax:.9},d:'+30 % minería · −10 % ingresos'},
+ industrial:{n:'Industrial',col:'#f4a24e',b:{fac:1.3,mine:.9},d:'+30 % fábricas · −10 % minería'},
+ cientifico:{n:'Científico',col:'#a68bff',b:{sci:1.25,tax:.9},d:'+25 % ciencia · −10 % ingresos'},
+ fortaleza:{n:'Fortaleza',col:'#7be08f',b:{def:1.4,defCap:1.3,tax:.9},d:'+40 % fuerza y +30 % límite de defensas · −10 % ingresos'},
+ astillero:{n:'Astillero',col:'#4fd8ef',b:{ship:.85,rep:1.15,mine:.9},d:'−15 % coste de naves · +15 % reparación · −10 % minería'}};

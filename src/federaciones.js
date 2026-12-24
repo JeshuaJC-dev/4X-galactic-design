@@ -1,6 +1,6 @@
 /* ---------- federaciones: bloques de varios imperios con leyes, votaciones, niveles y flota común ---------- */
 // G.feds[] {id,t:tipo,s:sistema que le da nombre,m:[imperios],lead,since,xp,uni:unidad 0-100,laws,bank,next:turno del relevo,end:apoyo del jugador,vote,last}
-// Las reglas que otros archivos necesitan (FEDT, fedOf, sameFed, fedB) están en logic.js y los enganches de meta.js pasan por FH.
+// Las reglas que otros archivos necesitan (FEDT, fedOf, sameFed, fedB) están en logic/ y los enganches de meta/ pasan por FH.
 const FED_XP=[0,80,220,420,700],FED_COH=60,FED_PROP=15,FED_OP=35,FED_TERM=20,FED_LAWT=8,FED_FLEET=lv=>lv<2?0:lv+1;
 const FEDL={
  guerra:{n:'Declarar la guerra',o:{lib:['Libre','Cada miembro declara sus guerras y las libra solo'],may:['Mayoría','Se vota y, si gana el sí, entran todos'],una:['Unanimidad','Un solo voto en contra la impide']}},

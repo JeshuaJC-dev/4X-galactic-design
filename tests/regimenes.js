@@ -1,7 +1,7 @@
 // Regímenes: elecciones, Dictadura (opresión, disturbios, rebelión), Supremacía (sometidos) y golpe de Estado.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-const run=new Function('document','localStorage',src('logic.js')+'\n'+src('meta.js')+`
+const { src } = require('./comun');
+const assert=require('node:assert/strict');
+const run=new Function('document','localStorage',src('logic')+'\n'+src('meta')+`
 save=()=>{};log=()=>{};moment=()=>{};
 return function(assert){
  newGame(0,{seed:'REGIMENES',rivals:3});

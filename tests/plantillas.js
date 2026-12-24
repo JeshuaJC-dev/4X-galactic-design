@@ -1,10 +1,10 @@
 // Comprueba el diseñador de naves: crear una plantilla, construirla, editarla y modernizar la nave.
 // Uso: node tests/plantillas.js
+const { abre } = require('./comun');
 const recargar=require('./recargar.js');
-const { chromium } = require('playwright-core');
 const path = require('path');
 (async () => {
-  const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
+  const browser = await abre();
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

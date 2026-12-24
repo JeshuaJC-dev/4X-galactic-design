@@ -1,5 +1,6 @@
 // Comprueba que los paneles son compactos, no tapan la columna derecha ni los avisos y se pueden ampliar
-const {chromium}=require('playwright-core'),path=require('path');
+const { abre } = require('./comun');
+const path=require('path');
 const ok=(c,m)=>{if(!c)throw Error(m);console.log('  ✓',m)};
 async function size(b,W,H){const p=await b.newPage({viewport:{width:W,height:H}}),er=[];p.on('pageerror',e=>er.push(e.message));await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  await p.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/'));await p.evaluate(()=>{newGame(0,{seed:'UI1',rivals:4});save()});await p.reload();await p.click('#tcont');
@@ -21,4 +22,4 @@ async function size(b,W,H){const p=await b.newPage({viewport:{width:W,height:H}}
   await p.click('#ol [data-sp]');ok(await p.evaluate(()=>document.querySelector('#side').getBoundingClientRect().right<innerWidth/2),'el planeta seleccionado se abre a la izquierda')}
  else ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'el móvil no se desborda');
  if(er.length)throw Error(er.join('\n'));await p.close()}
-(async()=>{const b=await chromium.launch({channel:process.env.CANAL||'msedge'});try{await Promise.all([[1440,900],[1280,720],[390,844]].map(([w,h])=>size(b,w,h)));console.log('Paneles correctos.')}finally{await b.close()}})().catch(e=>{console.error(e.message);process.exit(1)});
+(async()=>{const b=await abre();try{await Promise.all([[1440,900],[1280,720],[390,844]].map(([w,h])=>size(b,w,h)));console.log('Paneles correctos.')}finally{await b.close()}})().catch(e=>{console.error(e.message);process.exit(1)});

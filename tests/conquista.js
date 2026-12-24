@@ -1,9 +1,8 @@
 // Ritmo de la conquista: un jugador mediocre (lo lleva la IA) declara guerras de una en una y somete a quien puede, con todas las reglas.
 // Mide cuándo gana, cuántas veces cae y cuándo aparecen la liga y las rendiciones. No es una prueba de aprobado o suspenso.
 // Uso: node tests/conquista.js [partidas] [opciones JSON] [conq|paz]   (HILOS=6 las reparte; VER=1 las detalla)
-const fs = require('fs'), path = require('path');
-const src = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
-const code = ['i18n.js', 'logic.js', 'meta.js', 'sucesos.js', 'federaciones.js', 'flotas.js', 'precursores.js', 'situaciones.js','companias.js','deudas.js','megaproyectos.js','lideres.js'].map(src).join('\n').replace('const sitOn=()=>!!G&&!isTuto()&&!isBot(0);', 'const sitOn=()=>!!G&&!isTuto();') + `
+const { src } = require('./comun');
+const code = ['i18n.js', 'logic', 'meta', 'sucesos.js', 'federaciones.js', 'flotas.js', 'precursores.js', 'situaciones.js','companias.js','deudas.js','megaproyectos.js','lideres.js'].map(src).join('\n').replace('const sitOn=()=>!!G&&!isTuto()&&!isBot(0);', 'const sitOn=()=>!!G&&!isTuto();') + `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}save=()=>{};showEnd=()=>{};
 return (race,opt,pol)=>{newGame(race,opt);G.f[0].bot=true;const X={wars:0,vas:[],elim:[],rend:[],liga:[]},VAS={base:'quo',ask:[],rep:'',vas:true},QUO={base:'quo',ask:[],rep:''};
  while(!G.over){ai(0);

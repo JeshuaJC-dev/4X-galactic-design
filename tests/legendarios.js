@@ -1,8 +1,8 @@
 // Mundos y cadenas legendarias: todas las opciones funcionan, los nombres antiguos se convierten y no falta ninguna traducción.
 // Uso: node tests/legendarios.js   (LISTA=1 enseña los textos en español que recorre)
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
+const { src } = require('./comun');
+const assert=require('node:assert/strict');
+const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Set();save=()=>{};log=m=>TX_.add(m);moment=m=>TX_.add(m);showEnd=()=>{};
 return function(assert){

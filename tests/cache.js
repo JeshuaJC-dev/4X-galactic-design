@@ -1,4 +1,4 @@
-const { chromium } = require('playwright-core');
+const { abre } = require('./comun');
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
 const allowed = new Set(['index.html','batalla3d.js','naves3d/vey.js','sw.js','manifest.webmanifest','iconos/icono-192.png','iconos/icono-512.png','iconos/icono-maskable-512.png','iconos/apple-touch-icon.png']);
@@ -13,7 +13,7 @@ const server = http.createServer((req,res) => {
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   let browser;
   try {
-    browser = await chromium.launch({channel: process.env.CANAL || 'msedge'});
+    browser = await abre();
     const ctx = await browser.newContext(), page = await ctx.newPage();
     await page.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
     await page.goto('http://127.0.0.1:'+server.address().port+'/');

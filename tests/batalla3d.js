@@ -1,10 +1,11 @@
 // Batallas en 3D: el guion del visor cuadra con el informe (batallas reales y antiguas) y la pantalla funciona de principio a fin.
 // FOTOS=carpeta guarda capturas; SOLO=reglas omite el navegador. En un equipo sin tarjeta gráfica la parte del navegador es más lenta.
+const { src, abre } = require('./comun');
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('node:assert/strict'), { pathToFileURL } = require('url');
-const root = path.join(__dirname, '..'), src = f => fs.readFileSync(path.join(root, 'src', f), 'utf8'), D = process.env.FOTOS, ok = m => console.log('  ✓', m);
+const root = path.join(__dirname, '..'), D = process.env.FOTOS, ok = m => console.log('  ✓', m);
 const sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
 function reports() {
-  const code = src('logic.js') + '\n' + src('meta.js') + `
+  const code = src('logic') + '\n' + src('meta') + `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 save=()=>{};showEnd=()=>{};const out=[];
 for(const seed of ['B1','B2','B3']){newGame(0,{seed,rivals:4,size:'m'});initMeta();G.f[0].bot=true;for(let k=0;k<140&&!G.over;k++){G.events=[];const n=(G.battles||[])[0];if(G.f[0].alive)ai(0);endTurn();for(const b of G.battles||[]){if(n&&b.id<=n.id)break;out.push(JSON.parse(JSON.stringify(b)))}}}
@@ -17,7 +18,7 @@ out`;
 const data = r => ({ seed: r.id * 31 + r.t, planet: { type: r.view.pt, owner: r.view.po }, sides: r.sides.filter(s => r.view.team[s.o] >= 0).map(s => ({ o: s.o, team: r.view.team[s.o], ships: s.start.ships, def: s.start.def })), rounds: r.rounds });
 // cada especie tiene su flota: modelos, dibujos del mapa y clave de estilo
 function fleets() {
-  const m = src('logic.js').match(/const SHIPK=(\[[^\]]+\])/), K = eval(m[1]), n = (src('logic.js').match(/^ \{n:'[^']+',u:'/gm) || []).length;
+  const m = src('logic').match(/const SHIPK=(\[[^\]]+\])/), K = eval(m[1]), n = (src('logic').match(/^ \{n:'[^']+',u:'/gm) || []).length;
   assert.equal(K.length, n, 'un estilo por especie'); const z = require('zlib');
   for (const k of K) {
     for (const t of ['fragata', 'crucero', 'destructor', 'acorazado']) assert(fs.statSync(path.join(root, `assets/flota-${k}-${t}.webp`)).size > 400, `falta el dibujo de ${k} ${t}`);
@@ -54,7 +55,7 @@ async function rules() {
 }
 // unidades legendarias (guerreros, Estrella Kyber y Centinela): sus remates no cambian quién cae, en ningún bando ni sin sus modelos
 async function legends() {
-  const { chromium } = require('playwright-core'), b = await chromium.launch({ channel: process.env.CANAL || 'msedge', args: ['--ignore-gpu-blocklist'] });
+  const b = await abre({ args: ['--ignore-gpu-blocklist'] });
   const L = { vil: 1, kyb: 1, halo: 1, fra: 2 }, N = { aco: 2, des: 2, cru: 3, fra: 3 }, side = (o, team, ships) => ({ o, team, ships, color: team ? '#ff9340' : '#4fd8ef', wm: { laser: .6, misil: .4 }, dm: { escudo: .5, blindaje: .5 } });
   const mk = (x, y, kt, own, def) => ({ seed: 8, planet: { type: 'continental', owner: own, pop: 1 }, sides: [side(0, 0, x), { ...side(1, 1, y), def }], rounds: kt.map((k, i) => ({ kt: k, def: { 1: def ? 4 : 0 }, hf: { 0: 1 - i * .15, 1: 1 - i * .2 } })) });
   const kill = [{ 1: { fra: 1, cru: 1 } }, { 1: { aco: 1, des: 1 }, 0: { fra: 1 } }, { 1: { aco: 1, cru: 2, fra: 2, des: 1 } }], lose = [{ 0: { vil: 1 } }, { 0: { kyb: 1 }, 1: { cru: 1 } }, { 0: { halo: 1, fra: 2 } }];
@@ -90,9 +91,9 @@ async function spectator(p, foto) {
   await p.evaluate(() => { const V = BAT3D.v; V.byType(V.groups()[0].o, V.groups()[0].type); V.replay() }); assert(await f(), 'repetir mantiene la nave elegida'); await p.keyboard.press('c');
 }
 async function screen(L) {
-  const { chromium } = require('playwright-core'), few = r => Math.min(...[0, 1].map(t => r.sides.reduce((x, s) => x + (r.view.team[s.o] === t ? s.start.tot : 0), 0))), pick = L.filter(r => r.view.team[0] >= 0).sort((a, b) => few(b) - few(a))[0];
+  const few = r => Math.min(...[0, 1].map(t => r.sides.reduce((x, s) => x + (r.view.team[s.o] === t ? s.start.tot : 0), 0))), pick = L.filter(r => r.view.team[0] >= 0).sort((a, b) => few(b) - few(a))[0];
   const old = JSON.parse(JSON.stringify(pick)); old.id = 900002; delete old.view; for (const r of old.rounds) { delete r.kt; delete r.hf } pick.id = 900001;
-  const b = await chromium.launch({ channel: process.env.CANAL || 'msedge', args: ['--ignore-gpu-blocklist'] });
+  const b = await abre({ args: ['--ignore-gpu-blocklist'] });
   const one = async (lang, w, h) => {
     const cx = await b.newContext({ viewport: { width: w, height: h } }), p = await cx.newPage(), er = [], tag = `${lang}-${w}`;
     p.on('pageerror', e => er.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) er.push(m.text()) }); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());

@@ -1,7 +1,7 @@
-const { chromium } = require('playwright-core');
+const { abre } = require('./comun');
 const path = require('path');
 (async () => {
-  const browser = await chromium.launch({channel: process.env.CANAL || 'msedge'});
+  const browser = await abre();
   try {
     const context = await browser.newContext();
     const page = await context.newPage();

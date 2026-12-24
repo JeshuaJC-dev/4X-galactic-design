@@ -1,6 +1,7 @@
 // Rendimiento: juega una partida grande con la IA llevando también al jugador y mide el turno, el mapa y los paneles.
 // Uso: node tests/rendimiento.js [turnos] [opciones JSON]   (PERFIL=1 lista las funciones más costosas)
-const { chromium } = require('playwright-core'), fs = require('fs'), os = require('os'), path = require('path');
+const { abre } = require('./comun');
+const fs = require('fs'), os = require('os'), path = require('path');
 const N = +(process.argv[2] || 200), opts = JSON.parse(process.argv[3] || '{"size":"l","rivals":5}');
 // se mide una copia temporal de index.html con acceso a las variables internas del juego
 const hook = `
@@ -29,7 +30,7 @@ const hook = `
   const src = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), i = src.lastIndexOf('}', src.lastIndexOf('</script>'));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iv-perf-')), file = path.join(dir, 'index.html');
   fs.writeFileSync(file, src.slice(0, i) + hook + src.slice(i));
-  const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] });
+  const browser = await abre({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] });
   try {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } }), errors = [];
     page.on('pageerror', e => errors.push(e.message));

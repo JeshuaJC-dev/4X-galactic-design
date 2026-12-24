@@ -3,6 +3,7 @@
   "private": true,
   "description": "Pruebas automáticas con Playwright (usa Edge o Chrome ya instalados)",
   "scripts": {
+    "test": "node todo.js",
     "jugar": "node jugar.js 200",
     "victorias": "node victorias.js",
     "equilibrio": "node equilibrio.js 1200"

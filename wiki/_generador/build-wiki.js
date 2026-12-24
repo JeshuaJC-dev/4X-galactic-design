@@ -9,8 +9,11 @@ const WIKI = path.join(ROOT, 'wiki');
 const warn = [];
 
 /* ---------- extracción de constantes del código ---------- */
+const ORDEN = Object.values(JSON.parse(fs.readFileSync(path.join(SRC, 'orden.json'), 'utf8'))).flat();
+// un archivo de src/ o, sin «.js», todos los de una carpeta en su orden
+const lee = (f) => f.endsWith('.js') ? fs.readFileSync(path.join(SRC, f), 'utf8') : ORDEN.filter(x => x.startsWith(f + '/')).map(lee).join('\n');
 function grab(file, name) {
-  const s = fs.readFileSync(path.join(SRC, file), 'utf8');
+  const s = lee(file);
   const m = new RegExp('(?:(?:^|\\n)\\s*const |\\nconst [^\\n]*,)' + name + '\\s*=\\s*').exec(s);
   if (!m) throw new Error('No encuentro const ' + name + ' en ' + file);
   const i = m.index + m[0].length;
@@ -65,32 +68,32 @@ for (const f of fs.readdirSync(ASSETS)) {
 const img = (name, w = 420) => haveImg.has(name) ? `![[${name}.webp|${w}]]\n\n` : '';
 
 /* ---------- datos ---------- */
-const RACES = evalConst('logic.js', 'RACES');
-const EV = evalConst('meta.js', 'EV');
-const ANOMK = evalConst('meta.js', 'ANOMK');
-const EMPK = evalConst('meta.js', 'EMPK');
-const DOCTRINES = evalConst('logic.js', 'DOCTRINES');
-const ASCENSIONS = evalConst('logic.js', 'ASCENSIONS');
-const LAWS = evalConst('meta.js', 'LAWS');
-const VIC = evalConst('meta.js', 'VIC');
-const PTYPES = evalConst('logic.js', 'PTYPES');
-const SPECS = evalConst('logic.js', 'SPECS');
-const TECH = evalConst('logic.js', 'TECH');
-const ETHICS = evalConst('logic.js', 'ETHICS');
-const AUTHORITIES = evalConst('logic.js', 'AUTHORITIES');
-const CIVICS = evalConst('logic.js', 'CIVICS');
-const SCI_NAMES = overrides.SCI_NAMES = evalConst('logic.js', 'SCI_NAMES');
-const SCI_TREE = overrides.SCI_TREE = evalConst('logic.js', 'SCI_TREE');
-const SCI_RISK = overrides.SCI_RISK = evalConst('logic.js', 'SCI_RISK');
+const RACES = evalConst('logic', 'RACES');
+const EV = evalConst('meta', 'EV');
+const ANOMK = evalConst('meta', 'ANOMK');
+const EMPK = evalConst('meta', 'EMPK');
+const DOCTRINES = evalConst('logic', 'DOCTRINES');
+const ASCENSIONS = evalConst('logic', 'ASCENSIONS');
+const LAWS = evalConst('meta', 'LAWS');
+const VIC = evalConst('meta', 'VIC');
+const PTYPES = evalConst('logic', 'PTYPES');
+const SPECS = evalConst('logic', 'SPECS');
+const TECH = evalConst('logic', 'TECH');
+const ETHICS = evalConst('logic', 'ETHICS');
+const AUTHORITIES = evalConst('logic', 'AUTHORITIES');
+const CIVICS = evalConst('logic', 'CIVICS');
+const SCI_NAMES = overrides.SCI_NAMES = evalConst('logic', 'SCI_NAMES');
+const SCI_TREE = overrides.SCI_TREE = evalConst('logic', 'SCI_TREE');
+const SCI_RISK = overrides.SCI_RISK = evalConst('logic', 'SCI_RISK');
 const SCI_U = { ub: ['Edificio', 'UBLD'], cp: ['Pieza de nave', 'COMP'], mod: ['Módulo de estación', 'STAMOD'], ed: ['Edicto', 'EDICTS'] };
-for (const k in SCI_U) SCI_U[k][2] = evalConst('logic.js', SCI_U[k][1]);
-const SCI_CARDS = evalConst('logic.js', 'SCI_CARDS');
-const SCI_LEVELS = evalConst('logic.js', 'SCI_LEVELS');
-const T = evalConst('logic.js', 'T');
-const CRISIS = evalConst('meta.js', 'CRISIS_TYPES');
+for (const k in SCI_U) SCI_U[k][2] = evalConst('logic', SCI_U[k][1]);
+const SCI_CARDS = evalConst('logic', 'SCI_CARDS');
+const SCI_LEVELS = evalConst('logic', 'SCI_LEVELS');
+const T = evalConst('logic', 'T');
+const CRISIS = evalConst('meta', 'CRISIS_TYPES');
 
-const TRAITS = evalConst('logic.js', 'TRAITS');
-const UNIQ = evalConst('logic.js', 'UNIQ');
+const TRAITS = evalConst('logic', 'TRAITS');
+const UNIQ = evalConst('logic', 'UNIQ');
 const tolOf = (r) => r.t.reduce((a, id) => a + (TRAITS[id].b.tol || 0), r.tol);
 const BL = { lead: 'Experiencia de líderes', upk: 'Mantenimiento de naves', tol: 'Tolerancia al clima', tax: 'Impuestos', atk: 'Ataque', sci: 'Ciencia', grow: 'Crecimiento', mine: 'Minería', spd: 'Velocidad', scan: 'Sensores',
   hp: 'Casco', def: 'Defensas planetarias', pop: 'Población máxima', fac: 'Fábricas', ship: 'Coste de naves', trade: 'Comercio', stab: 'Estabilidad' };
@@ -184,9 +187,9 @@ const sciU = (u) => u.ru || Object.entries(SCI_U).filter(([k]) => u[k]).map(([k,
 const sciN = (l, j) => l.map((id) => SCI_CARDS[id].n).join(j);
 write('Sistemas/Tecnología.md', fm({ tipo: 'sistema', tags: ['sistema'] }) + '# Árbol de ciencia\n\n75 tecnologías en tres ramas, Física, Ingeniería y Sociedad, y cinco eras. Cada rama acumula sus propios puntos e investiga una tecnología a la vez. Puedes elegir cualquiera que tenga sus requisitos cumplidos, o marcar una lejana como meta para que se investigue sola todo el camino. Los puntos sin gastar se conservan.\n\n## Eras y niveles\n\nPara pasar de era en una rama hacen falta tres tecnologías de la anterior. Los ocho niveles de cada rama se alcanzan con ' + SCI_LEVELS.slice(1).join(', ') + ' descubrimientos.\n\n## Cruces\n\nSeis parejas de tecnologías se excluyen: al descubrir una, la otra se cierra para toda la partida.\n\n' + Object.values(SCI_CARDS).filter((c) => c.x && c.id < c.x || c.x && +c.id.split('_')[1] < +c.x.split('_')[1]).filter((c, i, a) => a.findIndex((d) => d.id === c.x) < 0 || +c.id.split('_')[1] < +c.x.split('_')[1]).map((c) => '- ' + c.n + ' o ' + SCI_CARDS[c.x].n).join('\n') + '\n\n## Tecnologías peligrosas\n\nSon seis, dan más y restan dos puntos de estabilidad cada una. Además pueden sufrir un accidente, que se anuncia antes de empezar. Nunca se investigan sin que lo aceptes.\n\n## Dispersión imperial\n\nEl tamaño suma 8 por colonia, 4 por sistema y 0,06 por unidad de población. La capacidad inicial es 45 y aumenta con administración y con la doctrina de expansión. Cada punto que excede la capacidad aumenta el coste un 1,2 %.\n\n' + Object.entries(TECH).map(([k, t]) => '## ' + t.n + '\n\n' + t.d + '\n\n' + Object.values(SCI_CARDS).filter((c) => c.branch === k).map((c) => '### ' + c.n + '\n\n- Era ' + c.era + ' · ' + ({ std: 'Estándar', key: 'Clave', fork: 'Cruce', danger: 'Peligrosa' })[c.rarity] + ' · ' + c.cost + ' puntos antes de dispersión\n- ' + Object.entries(c.b).map(([b, v]) => sciB(b, v)).join(' · ') + '\n' + (c.u ? '- ' + sciU(c.u) + '\n' : '') + (SCI_RISK[c.id] ? '- Riesgo: ' + SCI_RISK[c.id].d + '\n' : '') + (c.req.length || c.any.length ? '- Requiere ' + [c.req.length ? sciN(c.req, ' y ') : '', c.any.length ? sciN(c.any, ' o ') : ''].filter(Boolean).join(', y ') + '\n' : '') + (c.x ? '- Cierra ' + SCI_CARDS[c.x].n + '\n' : '')).join('\n')).join('\n') + '\nVolver a [[00 Inicio]]\n');
 const planetImgs = (art) => { const b = art || '', st = b.replace(/-\d+$/, ''); return [b, st + '-2', st + '-3'].filter((k, i, a) => k && a.indexOf(k) === i && haveImg.has(k)).map((k) => `![[${k}.webp|200]]`).join(' '); };
-// megaproyectos: los clásicos están en logic.js y el archivo de reglas añade los únicos y los dos usos de cada uno
+// megaproyectos: los clásicos están en logic/ y el archivo de reglas añade los únicos y los dos usos de cada uno
 const megSrc = fs.readFileSync(path.join(SRC, 'megaproyectos.js'), 'utf8');
-const { MEGAS, MEGV } = new Function('MEGAS', megSrc.slice(0, megSrc.indexOf('const megReq')) + '\nreturn { MEGAS, MEGV }')(evalConst('logic.js', 'MEGAS'));
+const { MEGAS, MEGV } = new Function('MEGAS', megSrc.slice(0, megSrc.indexOf('const megReq')) + '\nreturn { MEGAS, MEGV }')(evalConst('logic', 'MEGAS'));
 write('Sistemas/Megaproyectos.md', fm({ tipo: 'sistema', tags: ['sistema'] }) + '# Megaproyectos\n\nSe levantan en cuatro fases (cimientos, armazón, ensamblaje y puesta en marcha) y se pagan fase a fase. Se ven crecer en la galaxia y en su sistema.\n\n## Decisiones\n\n- **Tras los cimientos:** seguir por tu cuenta, doblar turnos (más rápido, −10 de estabilidad en el planeta) o buscar un socio que pague la mitad del resto a cambio de un tercio de la ventaja.\n- **Tras el armazón:** cuál de sus dos usos tendrá.\n- **Tras el ensamblaje:** hacer todas las pruebas, encenderlo ya con un 25 % de riesgo o inaugurarlo ante la galaxia.\n\nLas obras únicas solo existen una vez: son de quien las termine primero. Desde el Diario puedes entrar como socio en la obra de un rival o sabotearla, y los rivales pueden hacer lo mismo. Quien conquista el planeta se queda la obra.\n\n' +
   Object.entries(MEGAS).map(([k, m]) => `## ${m.n}${m.uni ? ' (única)' : ''}\n\n${haveImg.has(`mega-${k}-4`) ? `![[mega-${k}-4.webp|260]]` : ''}\n\n${m.uni ? m.d + '\n\n' : ''}- **${MEGV[k].a.n}:** ${MEGV[k].a.d}\n- **${MEGV[k].b.n}:** ${MEGV[k].b.d}\n- Coste total: ${m.cr} créditos, ${m.ore} de mineral${m.gas ? `, ${m.gas} de gas` : ''}${m.mo ? ` y ${m.mo} de materia oscura` : ''}. ${m.t} turnos.\n`).join('\n') + '\nVolver a [[00 Inicio]]\n');
 write('Sistemas/Planetas.md', fm({ tipo: 'sistema', tags: ['sistema'] }) + '# Planetas\n\n## Tipos\n\n' + Object.values(PTYPES).map((p) => { const imgs = planetImgs(p.art); return `### ${p.n}\n\n${imgs ? imgs + '\n\n' : ''}${p.d}\n`; }).join('\n') +

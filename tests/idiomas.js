@@ -1,11 +1,11 @@
 // Comprueba los idiomas: cambia el idioma desde Opciones, juega unos turnos sin errores y lista los textos de la interfaz que siguen en español.
 // Uso: node tests/idiomas.js [en|pt|fr|de ...]   (capturas en tests/idioma-*.png)
-const { chromium } = require('playwright-core');
+const { abre } = require('./comun');
 const path = require('path');
 const LANGS = process.argv.slice(2);
 if (!LANGS.length) LANGS.push('en');
 (async () => {
-  const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
+  const browser = await abre();
   let failed = false;
   try {
     for (const L of LANGS) {

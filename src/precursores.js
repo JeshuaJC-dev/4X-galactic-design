@@ -2,7 +2,7 @@
  En cada partida hay una sola civilización antigua (PREC). Se descubre con cuatro pistas y termina en su ruina.
  G.prec {k:civilización, n:pistas halladas (en los planetas pl), m:mundos vistos sin suerte, wait:turno en que se descifra la siguiente, at:planeta de la pista,
   site:planeta de la ruina, seen:has llegado, left:turnos de expedición, open:hallazgos publicados, sh:imperio socio, riv:ya se ha propuesto, out:'est'|'arm'|'sel', cd:turno en que el arma vuelve a estar lista}
- Solo para el jugador. logic.js y meta.js la llaman si existe: las pruebas que solo cargan esos dos archivos funcionan sin ella. */
+ Solo para el jugador. logic/ y meta/ la llaman si existe: las pruebas que solo cargan esos dos archivos funcionan sin ella. */
 const PRE_WAIT=[0,6,8,10],PRE_FIRST=26,PRE_CR=120,PRE_T=5,PRE_CD=15,PRE_COH=60;
 const PRE_CH=['Una huella imposible','Los símbolos hablan','Lo que salió mal','El último mapa'];
 const PREC={

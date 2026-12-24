@@ -1,6 +1,7 @@
 // Portada en 3D: carga, radio en cada idioma, pausa, vuelo de entrada, cierre al jugar y la foto como reserva.
 // node portada.js   (FOTOS=carpeta guarda capturas; sin gráfica 3D solo se comprueba la reserva)
-const { chromium } = require('playwright-core'), http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
+const { abre } = require('./comun');
+const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
 const root = path.resolve(__dirname, '..'), FO = process.env.FOTOS, mime = { '.js': 'text/javascript', '.html': 'text/html' };
 let pedidos = [], sin = false;
 const server = http.createServer((q, r) => { const n = new URL(q.url, 'http://x').pathname.slice(1) || 'index.html', f = path.join(root, n); pedidos.push(n);
@@ -8,7 +9,7 @@ const server = http.createServer((q, r) => { const n = new URL(q.url, 'http://x'
   r.setHeader('Content-Type', mime[path.extname(n)]); fs.createReadStream(f).pipe(r) });
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r)); const url = 'http://127.0.0.1:' + server.address().port + '/', err = [];
-  const abrir = async (args, opt = {}, q = '') => { const b = await chromium.launch({ channel: process.env.CANAL || 'msedge', args }), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  const abrir = async (args, opt = {}, q = '') => { const b = await abre({ args }), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
     p.on('pageerror', e => err.push(e.message)); p.on('console', m => m.type() === 'error' && !/404|ERR_FAILED/.test(m.text()) && err.push(m.text())); await p.route(/fonts\./, r => r.abort());
     await p.addInitScript(o => { if (!localStorage.getItem('imperios-vacio-opciones')) localStorage.setItem('imperios-vacio-opciones', JSON.stringify(o)) }, { lang: 'es', ...opt }); pedidos = []; await p.goto(url + q); return { b, p } };
   const foto = (p, n) => FO && p.screenshot({ path: path.join(FO, n + '.png') });

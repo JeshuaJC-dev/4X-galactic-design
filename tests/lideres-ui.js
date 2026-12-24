@@ -1,8 +1,9 @@
 // Audiencia con los líderes: retrato vivo que cambia de gesto, habla y reacciona; sin animación, sin WebGL y en otros idiomas (FOTOS=carpeta).
-const { chromium } = require('playwright-core'), assert = require('node:assert/strict'), path = require('path');
+const { abre } = require('./comun');
+const assert = require('node:assert/strict'), path = require('path');
 const K = 'imperios-vacio-v2', D = process.env.FOTOS, recargar = require('./recargar');
 (async () => {
-  const b = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
+  const b = await abre();
   for (const [lang, w, h, fx, gl] of [['es', 1440, 900, 'alta', 1], ['de', 1280, 720, 'alta', 1], ['fr', 1366, 768, 'baja', 1], ['es', 1440, 900, 'alta', 0]]) {
     const cx = await b.newContext({ viewport: { width: w, height: h } }), p = await cx.newPage(), errors = []; p.setDefaultTimeout(20000);
     p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) errors.push(m.text()); });

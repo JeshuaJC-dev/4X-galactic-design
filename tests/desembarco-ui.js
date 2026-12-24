@@ -1,11 +1,12 @@
 // Juega un desembarco entero en el navegador, con clics de ratón, y comprueba que el resultado llega a la partida.
 // Uso: node tests/desembarco-ui.js   (FOTOS=carpeta guarda capturas, TIPO=helado cambia el planeta, TRO=8 los transportes, TARDE=1 sale a medias, IDIOMA=de,
 //      LEG=tit,vil baja con unidades legendarias y DLEG=tit se las pone al defensor)
-const recargar = require('./recargar.js'), { chromium } = require('playwright-core'), path = require('path'), fs = require('fs'), assert = require('assert');
+const { abre } = require('./comun');
+const recargar = require('./recargar.js'), path = require('path'), fs = require('fs'), assert = require('assert');
 const src = fs.readFileSync(path.join(__dirname, '../src/desembarco.js'), 'utf8').split('/* ---------- unión con la partida')[0];
 const R = new Function(src + 'return{dAI,dZone,dBombWhy,ddist,dLive,dSum}')();
 (async () => {
-  const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--enable-unsafe-swiftshader'] });
+  const browser = await abre({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--enable-unsafe-swiftshader'] });
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 810 }, locale: 'es-ES' })).newPage(), errors = [], T0 = Date.now();
   page.setDefaultTimeout(120000); // en servidores sin tarjeta gráfica el arranque puede pasar de 30 s
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && !/ERR_FAILED|WebGLProgram/.test(m.text()) && errors.push(m.text()));

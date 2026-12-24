@@ -1,7 +1,8 @@
 // Reglas del desembarco jugable: mapa, órdenes, daños, objetivos, dificultad y unión con la partida, y sus traducciones. Sin navegador.
-const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), src = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
+const { src } = require('./comun');
+const assert = require('node:assert/strict');
 const ls = lang => ({ getItem: k => k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null, setItem() {} });
-new Function('document', 'localStorage', 'assert', ['i18n.js', 'logic.js', 'meta.js', 'sucesos.js', 'companias.js', 'desembarco.js'].map(src).join('\n') + `
+new Function('document', 'localStorage', 'assert', ['i18n.js', 'logic', 'meta', 'sucesos.js', 'companias.js', 'desembarco.js'].map(src).join('\n') + `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}save=()=>{};showEnd=()=>{};
 const near=(a,b)=>assert(Math.abs(a-b)<1e-6*Math.max(1,Math.abs(b)),a+' ≠ '+b),mk=(s,str,gar,n=4,w=4)=>dNew({seed:s,type:'x',str,gar,n,w});
 // mapas: siempre jugables, repetibles y con los dos bandos completos

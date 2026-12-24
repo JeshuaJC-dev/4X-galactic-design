@@ -1,7 +1,7 @@
 // Megaproyectos por fases: decisiones, usos, carrera por las obras únicas, sabotaje, socios, conquista, partidas antiguas y traducciones (FALTAN=1 las lista).
+const { src } = require('./comun');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-const load=lang=>new Function('document','localStorage','LG','FALTAN',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
+const load=lang=>new Function('document','localStorage','LG','FALTAN',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Set(),RND=Math.random;let rec=true;save=()=>{};showEnd=()=>{};
 return function(assert){

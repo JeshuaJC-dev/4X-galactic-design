@@ -1,6 +1,7 @@
 // Precursores en el navegador: marca en la galaxia, ruina en el sistema, suceso, Diario, expedición, final y arma. FOTOS=carpeta guarda capturas.
+const { abre } = require('./comun');
 const recargar=require('./recargar.js');
-const {chromium}=require('playwright-core'),path=require('path'),assert=require('node:assert/strict'),D=process.env.FOTOS,K='imperios-vacio-v2';
+const path=require('path'),assert=require('node:assert/strict'),D=process.env.FOTOS,K='imperios-vacio-v2';
 async function one(b,lang,W,H,civ){const cx=await b.newContext({viewport:{width:W,height:H}}),p=await cx.newPage(),er=[];p.setDefaultTimeout(30000);p.on('pageerror',e=>er.push(e.message));await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  await p.addInitScript(l=>{localStorage.setItem('imperios-vacio-tutorial','1');localStorage.setItem('imperios-vacio-opciones',JSON.stringify({lang:l}))},lang);await p.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/')+'?menu=fija');
  const foto=async n=>{if(D){await p.waitForTimeout(500);await p.screenshot({path:path.join(D,`${civ}-${lang}-${n}.png`)})}},G=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),K);
@@ -26,5 +27,5 @@ async function one(b,lang,W,H,civ){const cx=await b.newContext({viewport:{width:
  await p.locator('#cmd [data-a="prefire"]').first().click();assert(await p.locator('#cmd [data-a="prefire"]').first().isDisabled());
  assert(await p.evaluate(()=>[...document.querySelectorAll('#cmdb *')].every(e=>{const r=e.getBoundingClientRect();return !r.width||e.closest('svg')||r.right<=document.querySelector('#cmd').getBoundingClientRect().right+1})),'nada se sale del panel');
  assert.deepEqual(er,[]);console.log(`  ✓ ${civ} ${lang} ${W}×${H}`);await cx.close()}
-(async()=>{const b=await chromium.launch({channel:process.env.CANAL||'msedge'});try{const L=[['es',1440,900,'arq'],['de',1280,720,'cor'],['en',1280,720,'jar'],['fr',1366,768,'vig']];
+(async()=>{const b=await abre();try{const L=[['es',1440,900,'arq'],['de',1280,720,'cor'],['en',1280,720,'jar'],['fr',1366,768,'vig']];
  for(let i=0;i<4;i+=2)await Promise.all(L.slice(i,i+2).map(a=>one(b,...a).catch(e=>{e.message=a.join(' ')+': '+e.message.slice(0,700);throw e})));console.log('Precursores correctos.')}finally{await b.close()}})().catch(e=>{console.error(e.message);process.exit(1)});

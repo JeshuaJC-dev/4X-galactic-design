@@ -1,6 +1,7 @@
 // Situaciones en el navegador: suceso, aviso, tarjetas con barra y sus botones, marcas en el mapa, ayuda e idiomas. FOTOS=carpeta guarda capturas.
+const { abre } = require('./comun');
 const recargar=require('./recargar.js');
-const {chromium}=require('playwright-core'),path=require('path'),assert=require('node:assert/strict'),D=process.env.FOTOS,K='imperios-vacio-v2';
+const path=require('path'),assert=require('node:assert/strict'),D=process.env.FOTOS,K='imperios-vacio-v2';
 async function one(b,lang,W,H,mk){const cx=await b.newContext({viewport:{width:W,height:H}}),p=await cx.newPage(),er=[];p.setDefaultTimeout(12000);p.on('pageerror',e=>er.push(e.message));await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  await p.addInitScript(l=>{localStorage.setItem('imperios-vacio-tutorial','1');localStorage.setItem('imperios-vacio-logros',localStorage.getItem('imperios-vacio-logros')||'{}');localStorage.setItem('imperios-vacio-opciones',JSON.stringify({lang:l}))},lang);await p.goto('file:///'+path.resolve(__dirname,'../index.html').replace(/\\/g,'/')+'?menu=fija');
  const foto=async n=>{if(D){await p.waitForTimeout(500);await p.screenshot({path:path.join(D,`${mk}-${lang}-${n}.png`)})}},G=async()=>{await p.evaluate(()=>save());return p.evaluate(k=>JSON.parse(localStorage.getItem(k)),K)};
@@ -34,5 +35,5 @@ async function one(b,lang,W,H,mk){const cx=await b.newContext({viewport:{width:W
 await pon(g=>{g.mid.on=false;g.mid.out='win';g.f[0].dbt=0;g.f[0].wx=0;g.f[0].cr=4000;delete g.dip[3].ct;for(const q of g.planets)q.rb=0;g.events=[{k:'mid_'+g.mid.k+'_fin',p:g.mid.p}]});await hasta();await limpio('#evc');await foto('final');await p.locator('#evo .opt').first().click();
  for(let j=0;j<9&&await p.locator('#evc').isVisible();j++)await p.locator('#evo button:not(:disabled)').last().click();assert.equal(await p.locator('#al .alsit').count(),0);
  assert.deepEqual(er,[]);console.log(`  ✓ ${mk} ${lang} ${W}×${H}`);await cx.close()}
-(async()=>{const b=await chromium.launch({channel:process.env.CANAL||'msedge'});try{const L=[['es',1440,900,'cau'],['de',1280,720,'maq'],['en',1280,720,'cau'],['fr',1366,768,'maq']];
+(async()=>{const b=await abre();try{const L=[['es',1440,900,'cau'],['de',1280,720,'maq'],['en',1280,720,'cau'],['fr',1366,768,'maq']];
  for(let i=0;i<4;i+=2)await Promise.all(L.slice(i,i+2).map(a=>one(b,...a).catch(e=>{e.message=a.join(' ')+': '+e.message.slice(0,900);throw e})));console.log('Situaciones correctas.')}finally{await b.close()}})().catch(e=>{console.error(e.message);process.exit(1)});
