@@ -160,6 +160,7 @@ function situations(){if(!sitOn())return[];const l=[];
  {const f=G.f[0],n=netCr(),left=n<0?Math.floor(f.cr/-n):99;if((f.dbt||0)>0||left<6)l.push({id:'deu',n:'Falta de dinero',c:'#f4c14e',v:f.dbt||0,r:f.cr+n<0?16:-(n>=0?15:5),d:n<0?`Pierdes ${Math.round(-n)} créditos por turno. ${left>0?`Te quedan para ${left} turnos.`:'No te queda nada.'}`:'Vuelves a ganar créditos: la situación mejora.',e:'A partir de 40 la flota se deteriora. Al llegar a 100 tendrás que elegir qué sacrificas.',bad:n<0,s:(f.dbt||0)+(n<0?25:0)})}
  for(const i of rivals()){const d=G.dip[i];if(d.ct!=null&&!d.met&&G.f[i].alive)l.push({id:'con:'+i,n:'Primer contacto',c:'#4fd8ef',v:d.ct,r:ctRate(i),d:d.cm==='obs'?'Escucháis sin responder. Tardaréis más, pero sabréis mucho de ellos.':'Vuestros lingüistas intercambian números, sonidos y dibujos.',e:'Al llegar a 100 podréis hablar.',s:5})}
  if((G.f[0].wx||0)>=40)l.push({id:'wx',n:'Cansancio de la guerra',c:'#ff8a5c',v:G.f[0].wx,r:null,d:'Las bajas y los planetas perdidos agotan a tu pueblo y restan estabilidad.',e:'Al llegar a 100 exigirán la paz.',bad:1,s:G.f[0].wx-10});
+ if(typeof megaSits==='function')l.push(...megaSits());
  return l.sort((a,b)=>b.s-a.s)}
 /* ---------- sucesos ---------- */
 const midNm=s=>s.replace('{n}',()=>tr(G.mid?.n||CAUN[0])),midP=c=>c.p?c.p.name:'…';

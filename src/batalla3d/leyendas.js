@@ -1,4 +1,4 @@
-// Unidades legendarias: guerreros de traje blanco (vil), Luna Prisma (kyb) y Centinela del Anillo (halo).
+// Unidades legendarias: guerreros de traje blanco (vil), Estrella Kyber (kyb) y Centinela del Anillo (halo).
 // Solo escenifican las bajas que ya decide el informe: cada arma única se reserva una nave que va a caer y la remata a su hora.
 import * as THREE from 'three';
 const V3=THREE.Vector3,vec=(x=0,y=0,z=0)=>new V3(x,y,z),rnd=(a=1,b=0)=>b+Math.random()*(a-b),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=t=>{t=cl(t);return t*t*(3-2*t)},rv=(k=1)=>new V3().randomDirection().multiplyScalar(k),X=vec(1,0,0),Y=vec(0,1,0),HOT=new THREE.Color(1,.62,.3),WHT=new THREE.Color(1,.95,.88);

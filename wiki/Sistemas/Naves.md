@@ -101,9 +101,7 @@ tags: [sistema]
 - **Cristal:** 85
 - **Sensores:** 130
 
-## Escuadra Caelita
-
-![[nave-caelita.webp|300]]
+## Escuadra Viltrumita
 
 - **Velocidad:** 95
 - **Casco:** 320
@@ -111,9 +109,7 @@ tags: [sistema]
 - **Coste (créditos):** 420
 - **Sensores:** 130
 
-## Escuadrón Cromo
-
-![[nave-cromo.webp|300]]
+## Escuadrón Ciberpunk
 
 - **Velocidad:** 72
 - **Casco:** 210
@@ -121,9 +117,7 @@ tags: [sistema]
 - **Coste (créditos):** 260
 - **Sensores:** 115
 
-## Flota de Colosos
-
-![[nave-coloso.webp|300]]
+## Flota de Titanes
 
 - **Velocidad:** 58
 - **Casco:** 420
@@ -131,9 +125,7 @@ tags: [sistema]
 - **Coste (créditos):** 400
 - **Sensores:** 100
 
-## Cápsula Kharun
-
-![[nave-kharun.webp|300]]
+## Cápsula Saiyajin
 
 - **Velocidad:** 105
 - **Casco:** 240
@@ -141,9 +133,7 @@ tags: [sistema]
 - **Coste (créditos):** 300
 - **Sensores:** 120
 
-## Luna Prisma
-
-![[nave-luna-prisma.webp|300]]
+## Estrella Kyber
 
 - **Velocidad:** 42
 - **Casco:** 850

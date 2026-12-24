@@ -9,7 +9,7 @@ async function one(b,lang,W,H,mk){const cx=await b.newContext({viewport:{width:W
  // otros sucesos pueden llegar antes: se resuelven hasta ver el de la amenaza
  const hasta=async()=>{await p.locator('#evart').waitFor();for(let i=0;i<9&&!await p.locator('#evart .pre img').isVisible();i++)await p.locator('#evo button:not(:disabled)').last().click();await p.locator('#evart .pre img').waitFor()};
  // la ayuda no menciona nada retirado y está entera en el idioma
- await p.locator('#thelp,#tayuda,[data-a="help"]').or(p.locator('.ov:visible button',{hasText:/^(Cómo jugar|How to play|Comment jouer|Spielanleitung)$/})).first().click();assert.equal(await p.locator('#helpg section').count(),14);assert(await p.locator('#helpk kbd').count()>15);await limpio('#help .card');await foto('ayuda');await p.keyboard.press('Escape');if(await p.locator('#help').isVisible())await p.locator('#help button').last().click();
+ await p.locator('#thelp,#tayuda,[data-a="help"]').or(p.locator('.ov:visible button',{hasText:/^(Cómo jugar|How to play|Comment jouer|Spielanleitung)$/})).first().click();assert.equal(await p.locator('#helpg section').count(),15);assert(await p.locator('#helpk kbd').count()>15);await limpio('#help .card');await foto('ayuda');await p.keyboard.press('Escape');if(await p.locator('#help').isVisible())await p.locator('#help button').last().click();
  await p.evaluate(()=>{newGame(0,{seed:'VER',rivals:3,size:'m'});midOf();precOf();save()});
  // la partida llega a su turno y la amenaza empieza de verdad
  await pon((g,mk)=>{g.turn=52;g.prec.out='sel';Object.assign(g.f[0],{cr:2500,coh:200});g.mid.k=mk;g.mid.at=53;for(const i of [1,2])Object.assign(g.dip[i],{met:true,state:'paz',op:30,since:52});g.events=[];const h=g.planets.find(q=>q.owner===0);h.ore=900},mk);

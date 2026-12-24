@@ -79,97 +79,148 @@ const TECH={
  bio:{n:'Sociedad',d:'+6° de tolerancia térmica, +8 % crecimiento y +8 % comercio y cohesión por nivel. Nivel 3: desbloquea la terraformación.'}};
 const TECH_MAX=()=>Object.keys(TECH).length*MAXL;
 
-/* ---------- investigación paralela y catálogo tecnológico ---------- */
-const SCI_LEVELS=[0,3,6,9,12,15,18,21,25];
-const SCI_RARITY={std:{n:'Estándar',w:8,col:'#7797b0'},key:{n:'Clave',w:5,col:'#f4c14e'},rare:{n:'Rara',w:2,col:'#b388ff'},danger:{n:'Peligrosa',w:1,col:'#ff6577'}};
+/* ---------- árbol de ciencia ----------
+   75 tecnologías en tres ramas de cinco líneas (fila = i%5) y cinco eras (columna). Los identificadores dependen de la posición en SCI_NAMES: no reordenar.
+   SCI_TREE[rama][i] = {q:[todas estas],a:[al menos una],x:pareja que se cierra al elegirla,b:{bonos},u:{ub|cp|mod|ed|ru: lo que desbloquea}}
+   f.science {v:3,done[],active,bank,plus,goal,auto}: plus son descubrimientos regalados sin carta y goal, la tecnología hacia la que se investiga sola. */
+const SCI_LEVELS=[0,3,6,9,12,15,18,20,22],SCI_GATE=3;
+const SCI_RARITY={std:{n:'Estándar',col:'#4fb4d8'},key:{n:'Clave',col:'#f4c14e'},fork:{n:'Cruce',col:'#b388ff'},danger:{n:'Peligrosa',col:'#ff6577'}};
 const SCI_NAMES={"fis": ["Óptica orbital", "Láser coherente", "Fusión confinada", "Navegación relativista", "Interferometría espacial", "Red de observatorios", "Lentes de plasma", "Reactores de helio", "Cartografía de saltos", "Matrices de escucha", "Cómputo fotónico", "Haces de partículas", "Confinamiento de antimateria", "Motores de curvatura", "Tomografía estelar", "Laboratorios de vacío", "Lanzas de fotones", "Núcleos de punto cero", "Geometría hiperespacial", "Sensores de neutrinos", "Red de cálculo cuántico", "Artillería de singularidad", "Horizontes cautivos", "Tránsito métrico", "Observación del continuo"], "ing": ["Prospección profunda", "Robótica industrial", "Aleaciones orbitales", "Astilleros modulares", "Bastiones magnéticos", "Taladros térmicos", "Cadenas automatizadas", "Cerámicas de impacto", "Diques de ensamblaje", "Escudos estratificados", "Extracción resonante", "Fabricación molecular", "Estructuras celulares", "Construcción en enjambre", "Fortificaciones adaptativas", "Minería del manto", "Forjas autónomas", "Blindaje regenerativo", "Diques gravitatorios", "Bastiones de fase", "Fractura planetaria", "Forjas de materia", "Cascos metamórficos", "Astilleros de continuo", "Defensa de horizonte"], "bio": ["Cultivos orbitales", "Hábitats sellados", "Protocolos comerciales", "Educación científica", "Administración colonial", "Medicina adaptativa", "Ciudades biosféricas", "Mercados interestelares", "Academias planetarias", "Censos interplanetarios", "Terapias genómicas", "Ecosistemas diseñados", "Contratos de tránsito", "Memoria colectiva", "Institutos de coordinación", "Simbiosis dirigida", "Ecologías sintéticas", "Redes de intercambio", "Inteligencia distribuida", "Gobierno policéntrico", "Evolución acelerada", "Biosferas perpetuas", "Economía de abundancia", "Conciencia expandida", "Administración del continuo"]};
-const SCI_KEYS={fis:['sci','atk','sci','spd','scan'],ing:['mine','fac','hp','ship','def'],bio:['grow','pop','trade','sci','admin']};
+const SCI_TREE={
+ fis:[{b:{sci:.03}},{b:{atk:.03}},{b:{fac:.02}},{b:{spd:.03}},{b:{scan:.06}},
+  {q:[0],x:7,b:{sci:.05},u:{ub:'observa'}},{q:[1],b:{atk:.04}},{q:[2],x:5,b:{upk:.1,fac:.03},u:{cp:'reactor'}},{q:[3],b:{spd:.04,scan:.04}},{q:[4],b:{scan:.1}},
+  {a:[5,7],b:{sci:.05}},{q:[6],x:13,b:{atk:.06},u:{ed:'asalto'}},{a:[7,5],b:{hp:.03,spd:.03}},{q:[8],x:11,b:{spd:.1,ship:.03},u:{cp:'curva'}},{q:[9],b:{scan:.1,sci:.03}},
+  {q:[10],b:{sci:.1}},{q:[11],b:{atk:.07},u:{cp:'foton'}},{q:[12],b:{hp:.04},u:{cp:'fase'}},{q:[13],b:{spd:.08,trade:.04},u:{ed:'salto'}},{q:[14],b:{sci:.05},u:{mod:'neu'}},
+  {a:[15,17],b:{sci:.14}},{a:[16,18],b:{atk:.06},u:{cp:'singular'}},{q:[17],b:{sci:.06,fac:.04}},{a:[18,16],b:{spd:.08,upk:.08}},{q:[19],b:{scan:.15,sci:.04}}],
+ ing:[{b:{mine:.04}},{b:{fac:.02}},{b:{hp:.03}},{b:{ship:.02}},{b:{def:.04}},
+  {q:[0],x:6,b:{mine:.08},u:{ub:'refineria'}},{q:[1],x:5,b:{fac:.05},u:{ub:'complejo'}},{q:[2],b:{hp:.04}},{q:[3],b:{ship:.03}},{q:[4],b:{def:.04},u:{ub:'bastion'}},
+  {a:[5,6],b:{mine:.07}},{a:[6,5],b:{fac:.04}},{q:[7],x:13,b:{hp:.06},u:{cp:'celdas'}},{q:[8],x:12,b:{ship:.06}},{q:[9],b:{def:.05},u:{mod:'pro'}},
+  {q:[10],b:{mine:.15}},{q:[11],b:{fac:.04},u:{ed:'forjas'}},{q:[12],b:{hp:.06},u:{cp:'regen'}},{q:[13],b:{ship:.05},u:{ru:'Cada astillero puede botar una nave más por turno.'}},{q:[14],b:{def:.06}},
+  {a:[15,16],b:{mine:.15,fac:.05}},{q:[16],b:{fac:.05},u:{ru:'Cada 30 fábricas producen 1 de cristal por turno.'}},{a:[17,18],b:{hp:.06},u:{ru:'Modernizar naves cuesta la mitad.'}},{a:[18,17],b:{ship:.04},u:{ru:'Las naves de guerra nuevas salen con rango de veterana.'}},{q:[19],b:{def:.08},u:{ru:'+25 % de guarnición en todos tus planetas.'}}],
+ bio:[{b:{grow:.04}},{b:{pop:.02}},{b:{trade:.04}},{b:{sci:.02}},{b:{admin:4}},
+  {q:[0],b:{grow:.05}},{q:[1],b:{pop:.02}},{q:[2],x:8,b:{trade:.07,tax:.02},u:{ub:'mercado'}},{q:[3],x:7,b:{sci:.04},u:{ub:'academia'}},{q:[4],b:{admin:8}},
+  {q:[5],b:{grow:.06},u:{ub:'clinica'}},{q:[6],b:{pop:.02,tol:6}},{q:[7],b:{trade:.06},u:{ed:'transito'}},{q:[8],b:{sci:.04,coh:.1},u:{ed:'memoria'}},{q:[9],b:{admin:10},u:{ed:'coordina'}},
+  {q:[10],b:{grow:.15,pop:.03}},{q:[11],b:{pop:.03},u:{ru:'Terraformar cuesta un 30 % menos.'}},{a:[12,13],b:{trade:.05,tax:.01}},{a:[13,12],x:19,b:{sci:.06}},{q:[14],x:18,b:{stab:5,admin:12}},
+  {a:[15,16],b:{pop:.06,grow:.12}},{q:[16],b:{pop:.03,tol:6}},{q:[17],b:{tax:.03,trade:.05}},{a:[18,19],b:{coh:.15,sci:.03}},{a:[19,18],b:{admin:20,stab:3}}]};
+// tecnologías peligrosas: −2 de estabilidad y, cada turno, SCI_RISK_P de sufrir un accidente
+const SCI_RISK_P=.015,SCI_RISK={
+ fis_15:{d:'Una burbuja de vacío engulle parte de los laboratorios de un planeta.',w:p=>p.labs,f:p=>{p.labs=Math.floor(p.labs*.8)}},
+ fis_20:{d:'La red se bloquea y pierdes la investigación en reserva.',f:(p,f)=>{for(const k in f.science.bank)f.science.bank[k]=0}},
+ ing_15:{d:'Un seísmo sepulta parte de las minas de un planeta.',w:p=>p.mines,f:p=>{p.mines=Math.floor(p.mines*.8)}},
+ ing_20:{d:'La corteza se abre: un planeta pierde habitantes y calma.',w:p=>p.mines,f:p=>{p.pop=Math.max(5,p.pop*.88);(p.tm=p.tm||[]).push({s:-15,t:G.turn+6})}},
+ bio_15:{d:'Los simbiontes se rebelan: una plaga diezma un planeta.',w:p=>p.pop,f:p=>{p.pop=Math.max(5,p.pop*.88)}},
+ bio_20:{d:'Mutaciones y protestas: −10 de estabilidad en todo el imperio durante 6 turnos.',f:(p,f)=>{(f.tm=f.tm||[]).push({s:-10,t:G.turn+6})}}};
 const SCI_CARDS=Object.fromEntries(Object.entries(SCI_NAMES).flatMap(([branch,names])=>names.map((n,i)=>{
- const era=Math.floor(i/5)+1,track=i%5,id=branch+'_'+i,rarity=era>=4&&track===0?'danger':track===4&&era>=3?'rare':track===3?'key':'std';
- return[id,{id,n,branch,era,track,rarity,req:era>1?[branch+'_'+(i-5)]:[],effect:SCI_KEYS[branch][track],bonus:(rarity==='danger'?3:1)*era*.01,cost:[70,150,280,470,720][era-1]}]})));
-function scienceCount(o,k){return(G.f[o].science?.done||[]).filter(id=>SCI_CARDS[id]?.branch===k).length}
-const SCI_BONUS_CACHE=new WeakMap();
-function scienceBonus(o,key){if(o<0||!G?.f[o])return 0;const f=G.f[o],done=f.science?.done;if(!done)return 0;
- let cache=SCI_BONUS_CACHE.get(f);if(!cache||cache.done!==done||cache.count!==done.length){const values={};for(const id of done){const c=SCI_CARDS[id];if(c)values[c.effect]=(values[c.effect]||0)+c.bonus}cache={done,count:done.length,values};SCI_BONUS_CACHE.set(f,cache)}return cache.values[key]||0}
-function scienceIdle(o){const f=G.f[o];return Object.keys(TECH).some(k=>f.tech[k]<MAXL&&!f.science?.active[k])}
+ const t=SCI_TREE[branch][i],era=Math.floor(i/5)+1,id=branch+'_'+i,ids=l=>(l||[]).map(j=>branch+'_'+j);
+ return[id,{id,n,branch,era,track:i%5,row:branch==='fis'?[0,2,1,3,4][i%5]:i%5,rarity:SCI_RISK[id]?'danger':t.x!=null?'fork':t.u?'key':'std',req:ids(t.q),any:ids(t.a),x:t.x!=null?branch+'_'+t.x:null,b:t.b,u:t.u||null,cost:[70,150,280,470,720][era-1]}]})));
+const SCI_LIST=Object.fromEntries(Object.keys(SCI_NAMES).map(k=>[k,Object.values(SCI_CARDS).filter(c=>c.branch===k)]));
+const SCI_CACHE=new WeakMap();
+// resumen de lo descubierto por un imperio: conjunto, suma de bonos, peligrosas y número por rama
+function sciOf(o){if(o<0||!G||!G.f||!G.f[o])return null;const f=G.f[o],done=f.science&&f.science.done;if(!done)return null;let c=SCI_CACHE.get(f);
+ if(!c||c.done!==done||c.n!==done.length){c={done,n:done.length,set:new Set(done),b:{},dg:0,ct:{fis:0,ing:0,bio:0}};for(const id of done){const t=SCI_CARDS[id];if(!t)continue;c.ct[t.branch]++;if(t.rarity==='danger')c.dg++;for(const k in t.b)c.b[k]=(c.b[k]||0)+t.b[k]}SCI_CACHE.set(f,c)}return c}
+const hasSci=(o,id)=>{const c=sciOf(o);return !!c&&c.set.has(id)};
+const scienceBonus=(o,key)=>sciOf(o)?.b[key]||0;
+const scienceCount=(o,k)=>(sciOf(o)?.ct[k]||0)+(G.f[o].science?.plus?.[k]||0);
+// una tecnología está cerrada si se eligió la otra del cruce o si ya no queda camino hasta ella
+function scienceClosed(o,id){const c=SCI_CARDS[id];if(!c||hasSci(o,id))return false;if(c.x&&hasSci(o,c.x))return true;return c.req.some(q=>scienceClosed(o,q))||(c.any.length>0&&c.any.every(q=>scienceClosed(o,q)))}
+function scienceEligible(o,c){return !hasSci(o,c.id)&&!(c.x&&hasSci(o,c.x))&&c.req.every(q=>hasSci(o,q))&&(!c.any.length||c.any.some(q=>hasSci(o,q)))&&scienceCount(o,c.branch)>=(c.era-1)*SCI_GATE}
+const scienceOpen=(o,k)=>SCI_LIST[k].filter(c=>scienceEligible(o,c));
+function scienceIdle(o){const s=G.f[o].science;return !!s&&Object.keys(TECH).some(k=>!s.active[k]&&scienceOpen(o,k).length>0)}
 function syncScience(f){f.res=Object.keys(TECH).find(k=>f.science.active[k])||null}
-// Los niveles anteriores se conservan y se reconocen como cartas ya descubiertas.
+// completa los descubrimientos que exige el nivel de una rama; los cruces y las peligrosas nunca se deciden solos
+function fillScience(f,k){const s=f.science,o=f.id,need=SCI_LEVELS[f.tech[k]];
+ while(scienceCount(o,k)<need){const c=scienceOpen(o,k).filter(c=>!c.x&&c.rarity!=='danger'&&s.active[k]!==c.id).sort((a,b)=>a.cost-b.cost)[0];if(c)s.done.push(c.id);else s.plus[k]=(s.plus[k]||0)+need-scienceCount(o,k)}}
 function initScience(f){
- const legacy=!f.science||f.science.v!==2,oldRes=f.res;
- if(legacy)f.science={v:2,done:[],active:{},bank:{fis:0,ing:0,bio:0},offers:{},draw:{fis:0,ing:0,bio:0},auto:false};
- const s=f.science;s.done=[...new Set((Array.isArray(s.done)?s.done:[]).filter(id=>SCI_CARDS[id]))];
- for(const field of ['active','bank','offers','draw'])if(!s[field]||typeof s[field]!=='object'||Array.isArray(s[field]))s[field]={};
- s.auto=s.auto===true;
+ const legacy=!f.science||!(f.science.v>=2),oldRes=f.res;
+ if(legacy)f.science={v:3,done:[],active:{},bank:{fis:0,ing:0,bio:0},plus:{},goal:null,auto:false};
+ const s=f.science;s.v=3;delete s.offers;delete s.draw;s.done=[...new Set((Array.isArray(s.done)?s.done:[]).filter(id=>SCI_CARDS[id]))];
+ for(const field of ['active','bank','plus'])if(!s[field]||typeof s[field]!=='object'||Array.isArray(s[field]))s[field]={};
+ s.auto=s.auto===true;if(!SCI_CARDS[s.goal]||scienceClosed(f.id,s.goal)||s.done.includes(s.goal))s.goal=null;
  for(const k of Object.keys(TECH)){
   f.tech[k]=Math.max(0,Math.min(MAXL,Math.trunc(f.tech[k]||0)));
-  const need=SCI_LEVELS[f.tech[k]];
-  for(const c of Object.values(SCI_CARDS).filter(c=>c.branch===k)){if(scienceCount(f.id,k)>=need)break;if(!s.done.includes(c.id))s.done.push(c.id)}
-  f.tech[k]=Math.max(f.tech[k],SCI_LEVELS.filter(n=>n<=scienceCount(f.id,k)).length-1);
   if(!Number.isFinite(s.bank[k])||s.bank[k]<0)s.bank[k]=0;
-  if(!Number.isSafeInteger(s.draw[k])||s.draw[k]<0)s.draw[k]=0;
-  if(!Array.isArray(s.offers[k]))s.offers[k]=null;
-  if(!SCI_CARDS[s.active[k]]||SCI_CARDS[s.active[k]].branch!==k||s.done.includes(s.active[k]))s.active[k]=null;
-  scienceOffers(f.id,k);
+  if(!Number.isSafeInteger(s.plus[k])||s.plus[k]<0)s.plus[k]=0;
+  fillScience(f,k);
+  f.tech[k]=Math.max(f.tech[k],SCI_LEVELS.filter(n=>n<=scienceCount(f.id,k)).length-1);
+  const c=SCI_CARDS[s.active[k]];if(!c||c.branch!==k||!scienceEligible(f.id,c))s.active[k]=null;
  }
- if(legacy)for(const k of [oldRes,...(Array.isArray(f.rq)?f.rq:[])])if(TECH[k]&&f.tech[k]<MAXL)s.active[k]=s.offers[k].find(id=>SCI_CARDS[id].rarity!=='danger')||null;
+ if(legacy)for(const k of [oldRes,...(Array.isArray(f.rq)?f.rq:[])])if(TECH[k]&&!s.active[k])s.active[k]=scienceOpen(f.id,k).find(c=>!c.x&&c.rarity!=='danger')?.id||null;
  f.rq=[];
  syncScience(f);
 }
 function grantScienceLevel(o,k){const f=G.f[o];if(!TECH[k]||f.tech[k]>=MAXL)return false;f.tech[k]++;initScience(f);return true}
-function scienceEligible(o,c){const s=G.f[o].science;return !s.done.includes(c.id)&&c.req.every(id=>s.done.includes(id))&&scienceCount(o,c.branch)>=(c.era-1)*4}
-function scienceOffers(o,k){
- const f=G.f[o],s=f.science;
- if(s.offers[k]?.length&&s.offers[k].every(id=>SCI_CARDS[id]?.branch===k&&scienceEligible(o,SCI_CARDS[id])))return s.offers[k];
- const rng=seeded((G.opt.seed||'SCI')+'|science|'+o+'|'+k+'|'+s.draw[k]);
- const pool=Object.values(SCI_CARDS).filter(c=>c.branch===k&&scienceEligible(o,c));
- const scored=pool.map(c=>({id:c.id,v:-Math.log(Math.max(Number.EPSILON,rng()))/SCI_RARITY[c.rarity].w})).sort((a,b)=>a.v-b.v);
- s.offers[k]=scored.slice(0,hasDoc(o,'dis1')?4:3).map(c=>c.id);return s.offers[k];
-}
 function chooseScience(o,id){const c=SCI_CARDS[id],f=G.f[o];if(!c||!f?.alive)return false;
- const s=f.science;if(s.active[c.branch]||!scienceOffers(o,c.branch).includes(id)||!scienceEligible(o,c))return false;
+ const s=f.science;if(s.active[c.branch]||!scienceEligible(o,c))return false;
  s.active[c.branch]=id;syncScience(f);return true;
 }
+// lo que falta por descubrir para llegar a una tecnología, ella incluida; en los cruces prefiere el camino más barato
+function sciencePath(o,id,seen=new Set()){const c=SCI_CARDS[id];if(!c||hasSci(o,id)||seen.has(id))return seen;if(scienceClosed(o,id))return seen;seen.add(id);
+ for(const q of c.req)sciencePath(o,q,seen);
+ if(c.any.length&&!c.any.some(q=>hasSci(o,q)||seen.has(q))){const best=c.any.filter(q=>!scienceClosed(o,q)).map(q=>({q,n:sciencePath(o,q,new Set()).size})).sort((a,b)=>a.n-b.n)[0];if(best)sciencePath(o,best.q,seen)}
+ return seen}
+function setScienceGoal(o,id){const s=G.f[o].science;if(id!==null&&(!SCI_CARDS[id]||hasSci(o,id)||scienceClosed(o,id)))return false;s.goal=id;stepGoal(o);return true}
+// la ciencia avanza sola hacia la meta: elige la siguiente del camino y, si falta abrir una era, la más barata que no decida nada importante
+// siguiente paso hacia la meta en una rama
+function goalNext(o,k,path){const mine=path.filter(c=>c.branch===k);if(!mine.length)return null;
+ return mine.filter(c=>scienceEligible(o,c)).sort((a,b)=>a.cost-b.cost)[0]||scienceOpen(o,k).filter(c=>!c.x&&c.rarity!=='danger').sort((a,b)=>a.cost-b.cost)[0]||null}
+// recorrido completo hasta una tecnología, con las que hacen falta para abrir cada era
+function scienceRoute(o,id){const s=G.f[o].science,was=s.done,k=SCI_CARDS[id].branch,out=[];s.done=was.slice();try{while(!hasSci(o,id)&&out.length<25){const c=goalNext(o,k,[...sciencePath(o,id)].map(x=>SCI_CARDS[x]));if(!c)break;out.push(c);s.done.push(c.id)}}finally{s.done=was}return out}
+function stepGoal(o){const f=G.f[o],s=f.science;if(!s.goal)return;if(hasSci(o,s.goal)||scienceClosed(o,s.goal)){s.goal=null;return}
+ const path=[...sciencePath(o,s.goal)].map(id=>SCI_CARDS[id]);for(const k of Object.keys(TECH)){if(s.active[k])continue;const c=goalNext(o,k,path);if(c)chooseScience(o,c.id)}}
 // imperios que decide la IA: todos menos el jugador, salvo que una simulación le ponga f.bot
 const isBot=o=>o>0||!!(o===0&&G.f[0].bot);
-function autoScience(o,allowDanger=isBot(o)){const f=G.f[o];for(const k of Object.keys(TECH))if(!f.science.active[k]&&f.tech[k]<MAXL){
- const pers=RC(o).pers,prefer=pers==='agresivo'?'atk':pers==='mercader'?'trade':pers==='expansionista'?'grow':'sci';
- const cards=scienceOffers(o,k).map(id=>SCI_CARDS[id]).sort((a,b)=>(b.effect===prefer)-(a.effect===prefer)||a.cost-b.cost);
- const c=cards.find(c=>c.rarity!=='danger')||(allowDanger?cards[0]:null);if(c)chooseScience(o,c.id);
-}}
+// qué valora cada imperio: su forma de ser y los rasgos de su especie
+const SCI_W={agresivo:{atk:3,hp:2.2,ship:1.6,spd:1,def:.6},cientifico:{sci:3,scan:.6,admin:1.4},mercader:{trade:3,tax:2.6,fac:1.6,upk:1},diplomatico:{stab:2,coh:2,trade:1.6,pop:1.4,def:1.2},expansionista:{grow:2.6,pop:2.2,mine:1.6,spd:1.2,admin:1.6}};
+const SCI_K={sci:1.6,tax:1.8,mine:1.1,fac:1.1,pop:1.5,grow:.8,atk:1.4,hp:1.4,ship:1.6,trade:.7,def:.7,spd:.5,scan:.15,upk:.8,coh:.4};
+function scienceValue(o,c){const r=RC(o),w=SCI_W[r.pers]||{};let v=6;
+ for(const k in c.b){const n=k==='admin'?c.b[k]*.25:k==='stab'?c.b[k]*.8:k==='tol'?c.b[k]*.4:c.b[k]*100*(SCI_K[k]??1);v+=n*(w[k]||1)*((r.b[k]||1)>1&&!ADDB.includes(k)?1.25:1)}
+ if(c.u)v+=c.u.ub?5:3;if(c.rarity==='danger')v-=4;return v/c.cost}
+// el jugador con investigación automática decide él los cruces y las peligrosas; la IA lo elige todo
+function autoScience(o,all=isBot(o)){const s=G.f[o].science;for(const k of Object.keys(TECH))if(!s.active[k]){
+ const c=scienceOpen(o,k).filter(c=>all||(!c.x&&c.rarity!=='danger')).map(c=>({c,v:scienceValue(o,c)*(all&&c.x?.75+.5*seeded((G.opt.seed||'SCI')+'|cruce|'+o+'|'+c.id)():1)})).sort((a,b)=>b.v-a.v)[0];if(c)chooseScience(o,c.c.id)}}
 // La dispersión encarece las cartas y permite competir a imperios compactos.
 function empireSprawl(o){
  const ps=G.planets.filter(p=>p.owner===o),systems=new Set(ps.map(p=>p.sys));
  const size=ps.length*8+systems.size*4+ps.reduce((a,p)=>a+p.pop,0)*.06;
- const capacity=45+governmentBonus(o,'admin')+scienceBonus(o,'admin')*200+(hasDoc(o,'exp1')?15:0);
+ const capacity=45+governmentBonus(o,'admin')+scienceBonus(o,'admin')+edictB(o,'admin')+(hasDoc(o,'exp1')?15:0);
  return{size,capacity,mult:1+Math.max(0,size-capacity)*.012};
 }
-function scienceCost(o,id){const c=SCI_CARDS[id];return c?Math.round(c.cost*empireSprawl(o).mult):0}
+function scienceCost(o,id){const c=SCI_CARDS[id];return c?Math.round(c.cost*empireSprawl(o).mult*(hasDoc(o,'dis1')?.92:1)):0}
 function scienceProduction(o){
  const out={fis:0,ing:0,bio:0};
  for(const p of G.planets)if(p.owner===o){
   const w={fis:1+(p.ptype==='helado'?.5:0)+(hasUb(p,'centro')?.4:0),ing:1+(p.spec==='industrial'||p.spec==='minero'?.6:0)+Math.min(.5,p.fac*.01),bio:1+(p.ptype==='oceanico'||p.ptype==='continental'?.4:0)+(p.bioSt==='apr'?.5:0)};
   const total=w.fis+w.ing+w.bio,r=research(p);for(const k of Object.keys(TECH))out[k]+=r*w[k]/total;
  }
+ for(const a of G.ships)if(a.owner===o&&a.mods&&a.mods.includes('neu'))for(const k in out)out[k]+=NEU_SCI*(a.slv||1)/3;
  for(const k of Object.keys(TECH))out[k]*=scientistMult(o,k);
  return out;
 }
+const sciGives=c=>!c.u?'':c.u.ub?`Edificio: ${UBLD[c.u.ub].n}`:c.u.cp?`Pieza de nave: ${COMP[c.u.cp].n}`:c.u.mod?`Módulo de estación: ${STAMOD[c.u.mod].n}`:c.u.ed?`Edicto: ${EDICTS[c.u.ed].n}`:'';
 function completeScience(o,id){const f=G.f[o],s=f.science,c=SCI_CARDS[id];if(!c||s.done.includes(id))return;
  const before=o===0?BUILDABLE.filter(k=>unl(o,k)):[];
- s.done.push(id);const count=scienceCount(o,c.branch);f.tech[c.branch]=Math.max(f.tech[c.branch],SCI_LEVELS.filter(n=>n<=count).length-1);
- s.active[c.branch]=null;s.offers[c.branch]=null;s.draw[c.branch]++;scienceOffers(o,c.branch);syncScience(f);
+ s.done.push(id);f.tech[c.branch]=Math.max(f.tech[c.branch],SCI_LEVELS.filter(n=>n<=scienceCount(o,c.branch)).length-1);
+ s.active[c.branch]=null;stepGoal(o);syncScience(f);if(isBot(o))botTpls(o);
  if(o===0){log('Tecnología completada: '+c.n+'.','g');pushNotif('sci',c.branch,c.n,'Investigación completada',{v:'sci'});
+  if(c.u&&!c.u.ru){log(sciGives(c)+'.','g');pushNotif('sci','star',sciGives(c),c.n,{v:c.u.cp?'dsg':c.u.ed?'doc':'sci'})}
+  if(c.x)moment(`Eliges ${c.n} y se cierra el camino de ${SCI_CARDS[c.x].n}.`);
   for(const k of BUILDABLE)if(unl(o,k)&&!before.includes(k)){log('Nuevo diseño de nave disponible: '+T[k].n+'.','g');pushNotif('sci','ship','Casco: '+T[k].n,'Desbloqueado en astilleros',{v:'dsg'})}
-  if(count===25)moment('Completas la rama de '+TECH[c.branch].n+'.','g');
+  if(SCI_LIST[c.branch].every(x=>hasSci(o,x.id)||scienceClosed(o,x.id)))moment('Completas la rama de '+TECH[c.branch].n+'.','g');
  }
 }
+// accidentes de las tecnologías peligrosas
+function scienceRisk(f){const c=sciOf(f.id);if(!c||!c.dg||(typeof isTuto==='function'&&isTuto()))return;
+ for(const id in SCI_RISK)if(c.set.has(id)&&Math.random()<SCI_RISK_P){const r=SCI_RISK[id],ps=G.planets.filter(p=>p.owner===f.id&&!isGas(p)),p=r.w?ps.sort((a,b)=>r.w(b)-r.w(a))[Math.random()*Math.min(3,ps.length)|0]:null;if(r.w&&!p)continue;
+  r.f(p,f);if(f.id===0){log(`Accidente de ${SCI_CARDS[id].n}${p?' en '+p.name:''}: ${r.d}`,'r',p?p.id:undefined);pushNotif('war',SCI_CARDS[id].branch,'Accidente: '+SCI_CARDS[id].n,p?p.name:'Todo el imperio',p?{p:p.id}:{v:'sci'})}return}}
 function stepScience(f){
- if(!f.science)initScience(f);if(isBot(f.id)||f.science.auto)autoScience(f.id);
- const s=f.science,rates=scienceProduction(f.id),extra=Math.max(0,f.rp||0)/3;f.rp=0;
+ if(!f.science)initScience(f);const s=f.science,pick=()=>{stepGoal(f.id);if(isBot(f.id)||s.auto)autoScience(f.id)};pick();
+ const rates=scienceProduction(f.id),extra=Math.max(0,f.rp||0)/3;f.rp=0;
  for(const k of Object.keys(TECH)){
   s.bank[k]+=rates[k]*(f.id?DF().sci:1)+extra;
   const id=s.active[k];if(id&&s.bank[k]>=scienceCost(f.id,id)){s.bank[k]-=scienceCost(f.id,id);completeScience(f.id,id)}
  }
- if(isBot(f.id)||s.auto)autoScience(f.id);
+ if(hasSci(f.id,'ing_21'))f.cry=(f.cry||0)+G.planets.reduce((a,p)=>a+(p.owner===f.id?p.fac:0),0)/30;
+ scienceRisk(f);pick();
 }
 
 
@@ -331,11 +382,11 @@ const T={
  cru:{n:'Crucero',spd:62,hp:120,atk:22,cr:240,ore:140,cry:14,cargo:0,scan:110,req:{fis:1}},
  des:{n:'Destructor',spd:70,hp:160,atk:36,cr:340,ore:200,cry:32,gas:12,cargo:0,scan:120,req:{fis:3}},
  aco:{n:'Acorazado',spd:50,hp:380,atk:70,cr:600,ore:280,cry:85,gas:28,mo:15,cargo:0,scan:130,req:{fis:5,ing:4}},
- vil:{n:'Escuadra Caelita',special:true,spd:95,hp:320,atk:68,cr:420,ore:0,cargo:0,scan:130},
- cyb:{n:'Escuadrón Cromo',special:true,spd:72,hp:210,atk:42,cr:260,ore:0,cargo:0,scan:115,troop:true},
- tit:{n:'Flota de Colosos',special:true,spd:58,hp:420,atk:62,cr:400,ore:0,cargo:0,scan:100,troop:true},
- sai:{n:'Cápsula Kharun',special:true,spd:105,hp:240,atk:58,cr:300,ore:0,cargo:0,scan:120},
- kyb:{n:'Luna Prisma',special:true,spd:42,hp:850,atk:125,cr:900,ore:0,cargo:0,scan:150},
+ vil:{n:'Escuadra Viltrumita',special:true,spd:95,hp:320,atk:68,cr:420,ore:0,cargo:0,scan:130},
+ cyb:{n:'Escuadrón Ciberpunk',special:true,spd:72,hp:210,atk:42,cr:260,ore:0,cargo:0,scan:115,troop:true},
+ tit:{n:'Flota de Titanes',special:true,spd:58,hp:420,atk:62,cr:400,ore:0,cargo:0,scan:100,troop:true},
+ sai:{n:'Cápsula Saiyajin',special:true,spd:105,hp:240,atk:58,cr:300,ore:0,cargo:0,scan:120},
+ kyb:{n:'Estrella Kyber',special:true,spd:42,hp:850,atk:125,cr:900,ore:0,cargo:0,scan:150},
  halo:{n:'Centinela del Anillo',special:true,spd:78,hp:290,atk:52,cr:340,ore:0,cargo:0,scan:160},
  pir:{n:'Corsario pirata',npc:true,spd:72,hp:65,atk:14,cr:0,ore:0,cargo:0,scan:90},
  pbase:{n:'Base pirata',npc:true,spd:0,hp:280,atk:24,cr:0,ore:0,cargo:0,scan:120},
@@ -368,14 +419,14 @@ const PFEATS={
  fauna:{n:'Fauna peligrosa',hid:true,bad:true,b:{grow:.85,def:1.2},d:'−15 % crecimiento · +20 % defensas'},
  urbe:{n:'Urbe en ruinas',hid:true,rare:true,b:{fac:1.1},d:'+10 % fábricas · convertirlo en Mundo Ciudad cuesta la mitad'},
  eden:{n:'Edén dormido',hid:true,rare:true,b:{grow:1.15},d:'+15 % crecimiento · convertirlo en Mundo Vergel cuesta la mitad'},
- viltrum:{n:'Legado Caelita',rare:true,b:{def:1.35,ship:.85,grow:.85},d:'+35 % defensas · −15 % coste de naves · −15 % crecimiento'},
- nightcity:{n:'Metrópoli de Neón',rare:true,b:{fac:1.3,tax:1.25,pop:1.15},d:'+30 % fábricas · +25 % ingresos · +15 % pob. máx.'},
- paradis:{n:'Murallas de Ostren',rare:true,b:{def:1.5,defCap:1.35},d:'+50 % defensas · +35 % límite de defensas'},
- arrakis:{n:'Dunas de Ámbar',rare:true,b:{tax:1.35,mine:1.2,grow:.9},d:'+35 % ingresos · +20 % minería · −10 % crecimiento'},
+ viltrum:{n:'Legado Viltrumita',rare:true,b:{def:1.35,ship:.85,grow:.85},d:'+35 % defensas · −15 % coste de naves · −15 % crecimiento'},
+ nightcity:{n:'Metrópoli Cyberpunk',rare:true,b:{fac:1.3,tax:1.25,pop:1.15},d:'+30 % fábricas · +25 % ingresos · +15 % pob. máx.'},
+ paradis:{n:'Murallas de Paradis',rare:true,b:{def:1.5,defCap:1.35},d:'+50 % defensas · +35 % límite de defensas'},
+ arrakis:{n:'Dunas de Especia',rare:true,b:{tax:1.35,mine:1.2,grow:.9},d:'+35 % ingresos · +20 % minería · −10 % crecimiento'},
  vegeta:{n:'Gravedad ×10',rare:true,b:{ship:.82,fac:1.2,grow:.9},d:'−18 % coste de naves · +20 % fábricas · −10 % crecimiento'},
- cadia:{n:'Bastión de Korvath',rare:true,b:{def:1.6,defCap:1.4,ship:.9},d:'+60 % defensas · +40 % límite de defensas · −10 % coste de naves'},
- pandora:{n:'Red Viva',rare:true,b:{sci:1.25,grow:1.2,pop:1.15},d:'+25 % ciencia · +20 % crecimiento · +15 % pob. máx.'},
- ciudadela:{n:'Enclave del Ágora',rare:true,b:{tax:1.3,sci:1.2,scan:1.3},d:'+30 % ingresos · +20 % ciencia · +30 % sensores'}};
+ cadia:{n:'Bastión de Cadia',rare:true,b:{def:1.6,defCap:1.4,ship:.9},d:'+60 % defensas · +40 % límite de defensas · −10 % coste de naves'},
+ pandora:{n:'Red de Eywa',rare:true,b:{sci:1.25,grow:1.2,pop:1.15},d:'+25 % ciencia · +20 % crecimiento · +15 % pob. máx.'},
+ ciudadela:{n:'Enclave de la Ciudadela',rare:true,b:{tax:1.3,sci:1.2,scan:1.3},d:'+30 % ingresos · +20 % ciencia · +30 % sensores'}};
 const SPECS={
  minero:{n:'Minero',col:'#e8c37a',b:{mine:1.3,tax:.9},d:'+30 % minería · −10 % ingresos'},
  industrial:{n:'Industrial',col:'#f4a24e',b:{fac:1.3,mine:.9},d:'+30 % fábricas · −10 % minería'},
@@ -390,11 +441,19 @@ const UBLD={
  escudo:{n:'Escudo planetario',col:'#7be08f',cr:280,ore:140,cry:10,req:{ing:2},b:{def:1.35,defCap:1.25},gar:1.3,d:'+35 % defensas, +25 % límite, +30 % guarnición y mitad de desgaste por asedio.'},
  ascensor:{n:'Ascensor orbital',col:'#f4a24e',cr:320,ore:160,cry:12,req:{ing:2},b:{mine:1.2,fac:1.2,ship:.9},d:'+20 % minería y fábricas, y −10 % coste de naves en este planeta.'},
  logistica:{n:'Centro logístico',col:'#f4c14e',cr:220,ore:90,req:{ing:1},b:{},tr:1.15,log:80,d:'+80 capacidad logística por turno y +15 % valor comercial.'},
- arcologia:{n:'Arcología biosférica',col:'#6fe3c4',cr:260,ore:120,gas:10,req:{bio:2},b:{pop:1.25,grow:1.2},st:8,d:'+25 % población máx., +20 % crecimiento y +8 % estabilidad.'}};
+ arcologia:{n:'Arcología biosférica',col:'#6fe3c4',cr:260,ore:120,gas:10,req:{bio:2},b:{pop:1.25,grow:1.2},st:8,d:'+25 % población máx., +20 % crecimiento y +8 % estabilidad.'},
+ observa:{n:'Observatorio profundo',col:'#8fb8ff',cr:230,ore:90,tec:'fis_5',b:{sci:1.15,scan:1.4},rp:3,d:'+15 % ciencia, +3 ciencia base y +40 % sensores en este planeta.'},
+ refineria:{n:'Refinería térmica',col:'#e8c37a',cr:260,ore:80,tec:'ing_5',b:{mine:1.3},d:'+30 % minería en este planeta.'},
+ complejo:{n:'Complejo fabril',col:'#ff9f43',cr:270,ore:140,tec:'ing_6',b:{fac:1.35},d:'+35 % fábricas en este planeta.'},
+ bastion:{n:'Bastión subterráneo',col:'#9fb4c8',cr:240,ore:160,tec:'ing_9',b:{def:1.2,defCap:1.2},gar:1.5,st:5,d:'+50 % guarnición, +20 % defensas y límite, y +5 % estabilidad.'},
+ mercado:{n:'Gran mercado',col:'#ffd76a',cr:280,ore:90,tec:'bio_7',b:{tax:1.1},tr:1.6,d:'+60 % valor comercial y +10 % impuestos del planeta.'},
+ academia:{n:'Academia planetaria',col:'#c7a8ff',cr:250,ore:100,tec:'bio_8',b:{sci:1.18},st:4,d:'+18 % ciencia y +4 % estabilidad en este planeta.'},
+ clinica:{n:'Clínica genómica',col:'#7ff0b0',cr:240,ore:90,gas:6,tec:'bio_10',b:{grow:1.35,pop:1.1},st:4,d:'+35 % crecimiento, +10 % población máx. y +4 % estabilidad.'}};
 const hasUb=(p,k)=>Array.isArray(p.ub)&&p.ub.includes(k);
+const ubMul=(p,k)=>{let m=1;for(const u of p.ub||[])m*=UBLD[u]?.[k]||1;return m};
 const ubMax=p=>p.pop>=180?3:p.pop>=80?2:1;
-const ubReqOk=(o,k)=>Object.entries(UBLD[k].req||{}).every(([b,l])=>TL(o,b)>=l);
-const ubReqTxt=k=>Object.entries(UBLD[k].req||{}).map(([b,l])=>TECH[b].n+' '+l).join(' y ');
+const ubReqOk=(o,k)=>(!UBLD[k].tec||hasSci(o,UBLD[k].tec))&&Object.entries(UBLD[k].req||{}).every(([b,l])=>TL(o,b)>=l);
+const ubReqTxt=k=>UBLD[k].tec?SCI_CARDS[UBLD[k].tec].n:Object.entries(UBLD[k].req||{}).map(([b,l])=>TECH[b].n+' '+l).join(' y ');
 const ubCost=(o,k)=>{const u=UBLD[k],m=(hasDoc(o,'pro3')?.8:1)*(hasRelic(o,'forja')?.85:1);return{cr:Math.round(u.cr*m),ore:Math.round(u.ore*m),cry:u.cry?Math.round(u.cry*m):0,gas:u.gas?Math.round(u.gas*m):0,mo:u.mo?Math.round(u.mo*m):0}};
 const canUb=(p,k)=>{const u=UBLD[k];if(!u||p.owner<0||isGas(p)||hasUb(p,k))return false;if((p.ub||[]).length>=ubMax(p))return false;return ubReqOk(p.owner,k)&&canAfford(p,ubCost(p.owner,k))};
 function buildUb(p,k){if(!canUb(p,k))return false;const c=ubCost(p.owner,k),f=G.f[p.owner];f.cr-=c.cr;spendOre(p,c.ore);if(c.cry)f.cry-=c.cry;if(c.gas)f.gas=(f.gas||0)-c.gas;if(c.mo)f.mo=(f.mo||0)-c.mo;if(!p.ub)p.ub=[];p.ub.push(k);clearCaches();return true}
@@ -482,7 +541,7 @@ const DOCTRINES={
   {k:'pro2',n:'Banca estelar',d:'+15 % ingresos por impuestos y fábricas'},
   {k:'pro3',n:'Ingeniería avanzada',d:'−20 % coste de edificios planetarios'}]},
  dis:{n:'Descubrimiento',col:'#a68bff',perks:[
-  {k:'dis1',n:'Red de sensores',d:'+25 % alcance de sensores y una cuarta carta tecnológica por rama'},
+  {k:'dis1',n:'Red de sensores',d:'+25 % alcance de sensores y −8 % coste de las tecnologías'},
   {k:'dis2',n:'Academias unificadas',d:'+15 % investigación'},
   {k:'dis3',n:'Bóvedas del saber',d:'+12 % investigación adicional y +35 % ciencia de anomalías'}]}};
 const ASCENSIONS={
@@ -502,7 +561,16 @@ const EDICTS={
  sobrecarga:{n:'Sobrecarga Industrial',up:3,d:'+25 % minería y fábricas · −10 % estabilidad · −3 cohesión/t'},
  fomento:{n:'Fomento Científico',up:3,d:'+20 % investigación · −15 % ingresos · −3 cohesión/t'},
  marcial:{n:'Ley Marcial',up:2,d:'+18 % estabilidad y +20 % defensas · −10 % crecimiento · −2 cohesión/t'},
- armada:{n:'Flota de Emergencia',up:3,d:'+15 % ataque y −15 % coste de naves · −15 % ciencia · −3 cohesión/t'}};
+ armada:{n:'Flota de Emergencia',up:3,d:'+15 % ataque y −15 % coste de naves · −15 % ciencia · −3 cohesión/t'},
+ // los del árbol de ciencia (tec) llevan sus bonos en b, que ya aplica B
+ asalto:{n:'Doctrina de asalto',up:3,tec:'fis_11',b:{atk:.12,def:-.2},d:'+12 % ataque de naves y tropas · −20 % defensas · −3 cohesión/t'},
+ salto:{n:'Corredores de salto',up:2,tec:'fis_18',b:{spd:.2,tax:-.06},d:'+20 % velocidad de tus naves · −6 % impuestos · −2 cohesión/t'},
+ forjas:{n:'Forjas sin descanso',up:3,tec:'ing_16',b:{fac:.2,ship:.08,stab:-8},d:'+20 % fábricas y −8 % coste de naves · −8 % estabilidad · −3 cohesión/t'},
+ transito:{n:'Franquicia de tránsito',up:2,tec:'bio_12',b:{trade:.25,def:-.1},d:'+25 % comercio · −10 % defensas · −2 cohesión/t'},
+ memoria:{n:'Archivo común',up:3,tec:'bio_13',b:{sci:.12,stab:4,grow:-.05},d:'+12 % ciencia y +4 % estabilidad · −5 % crecimiento · −3 cohesión/t'},
+ coordina:{n:'Coordinación imperial',up:2,tec:'bio_14',b:{admin:30,tax:-.05},d:'+30 de capacidad administrativa · −5 % impuestos · −2 cohesión/t'}};
+function edictB(o,k){const l=o>=0&&G&&G.f[o]&&G.f[o].edicts;if(!l||!l.length)return 0;let v=0;for(const e of l)v+=EDICTS[e]?.b?.[k]||0;return v}
+const edictOk=(o,k)=>!EDICTS[k].tec||hasSci(o,EDICTS[k].tec);
 const EDICT_ACT=30;
 const RELICS={
  orbe:{n:'Orbe de los Arquitectos',col:'#a68bff',d:'+15 % investigación en todo el imperio.'},
@@ -528,8 +596,8 @@ const EXC_COST={cr:120,ore:0},EXC_TURNS=4;
 const MEGAS={
  matriz:{n:'Matriz de Sensores',cr:1200,ore:600,gas:20,mo:10,t:8,col:'#4fd8ef',d:'Revela toda la galaxia y todas las flotas enemigas en tiempo real.'},
  megaast:{n:'Megaastillero',cr:1100,ore:700,gas:20,mo:10,t:8,col:'#f4a24e',d:'Bota hasta 2 naves/turno en este planeta y −15 % coste en su astillero.'},
- recolector:{n:'Recolector Estelar',cr:1000,ore:500,gas:15,mo:8,t:8,col:'#f4c14e',d:'+130 créditos/turno en este planeta.'}};
-const MEGA_REQ=12;
+ recolector:{n:'Recolector Estelar',cr:1000,ore:500,gas:15,mo:8,t:8,col:'#f4c14e',d:'Espejos gigantes que recogen la luz de la estrella.'}};
+const MEGA_REQ=10;
 /* ---------- mundos especiales: obras en cuatro fases que transforman un planeta ----------
  p.wc es la clase terminada (clave de WCLS) y p.wk {k,left,t,o} la obra en curso (o = imperio que la paga). */
 const WCLS={
@@ -573,9 +641,9 @@ const hasLaw=k=>!!(G&&G.council&&Array.isArray(G.council.laws)&&G.council.laws.i
 const hasEdict=(o,k)=>o>=0&&G&&G.f[o]&&Array.isArray(G.f[o].edicts)&&G.f[o].edicts.includes(k);
 const hasRelic=(o,k)=>o>=0&&G&&G.f[o]&&Array.isArray(G.f[o].relics)&&G.f[o].relics.includes(k);
 // bonos b de las reliquias de los precursores (las añade precursores.js)
-const relB=(o,k)=>{const l=o>=0&&G&&G.f[o]&&G.f[o].relics;if(!l||!l.length)return 0;let v=0;for(const r of l)v+=RELICS[r]?.b?.[k]||0;return v};
+const relB=(o,k)=>{const f=o>=0&&G&&G.f[o],l=f&&f.relics;let v=f&&f.mg&&f.mg[k]||0;if(!l||!l.length)return v;for(const r of l)v+=RELICS[r]?.b?.[k]||0;return v};
 const hasMega=(o,k)=>o>=0&&G&&G.planets.some(p=>p.owner===o&&p.megaDone===k);
-const buildLim=p=>p.megaDone==='megaast'?2:1;
+const buildLim=p=>1+(p.megaDone==='megaast'&&p.mv!=='b'?1:0)+(hasSci(p.owner,'ing_18')?1:0);
 const canBuildHere=p=>p.yard&&(p.built|0)<buildLim(p);
 function loadoutOf(o){
  if(o===CRI){const k=G&&G.crisis&&G.crisis.k;return k==='maquinas'?{w:'laser',d:'escudo'}:{w:'misil',d:'blindaje'}}
@@ -603,9 +671,17 @@ const COMP={
  motor:{s:'a',n:'Motor de fusión',c:{cr:20,ore:10},d:'+15 % de velocidad.'},
  sensor:{s:'a',n:'Sensores de largo alcance',c:{cr:15,ore:5},d:'+50 % de alcance de sensores.'},
  tiro:{s:'a',n:'Ordenador de tiro',c:{cr:25,ore:10},req:{fis:2},d:'+10 % de daño.'},
- nano:{s:'a',n:'Nanorreparadores',c:{cr:25,ore:10},req:{ing:2},d:'Repara un 10 % del casco por turno en cualquier lugar.'}};
+ nano:{s:'a',n:'Nanorreparadores',c:{cr:25,ore:10},req:{ing:2},d:'Repara un 10 % del casco por turno en cualquier lugar.'},
+ // piezas del árbol de ciencia (tec); x multiplica los datos de la nave si va en un hueco auxiliar
+ foton:{s:'w',n:'Lanza de fotones',m:1.25,c:{cr:25,ore:10,cry:5},tec:'fis_16',d:'+25 % de daño en su ranura y otro +25 % contra Blindaje. Sin puntos débiles.'},
+ singular:{s:'w',n:'Cañón de singularidad',m:1.7,c:{cr:50,ore:20,cry:10},tec:'fis_21',spd:-.03,d:'+70 % de daño en su ranura, sin afinidades. −3 % de velocidad.'},
+ fase:{s:'d',n:'Escudo de fase',m:1.2,c:{cr:25,ore:10,cry:5},tec:'fis_17',d:'+20 % de casco en su ranura. Resiste el Láser (−15 %) y no teme lo Cinético.'},
+ regen:{s:'d',n:'Blindaje regenerativo',m:1.2,c:{cr:25,ore:20},tec:'ing_17',d:'+20 % de casco en su ranura. Resiste lo Cinético (−15 %) y la nave repara un 6 % por turno en cualquier lugar.'},
+ reactor:{s:'a',n:'Reactor de helio',c:{cr:20,ore:10},tec:'fis_7',x:{atk:1.06,spd:1.08},d:'+6 % de daño y +8 % de velocidad.'},
+ curva:{s:'a',n:'Motor de curvatura',c:{cr:30,ore:10,cry:3},tec:'fis_13',x:{spd:1.35},d:'+35 % de velocidad.'},
+ celdas:{s:'a',n:'Casco celular',c:{cr:25,ore:25},tec:'ing_12',x:{hp:1.15},d:'+15 % de casco.'}};
 const DSG_MAX=12;
-const compOk=(o,k)=>!!COMP[k]&&Object.entries(COMP[k].req||{}).every(([b,l])=>TL(o,b)>=l);
+const compOk=(o,k)=>!!COMP[k]&&(!COMP[k].tec||hasSci(o,COMP[k].tec))&&Object.entries(COMP[k].req||{}).every(([b,l])=>TL(o,b)>=l);
 const isWarHull=t=>!!HULLS[t];
 // diseño estándar: todas las armas y defensas siguen la doctrina táctica del imperio
 function stdDesign(o,h){const lo=loadoutOf(o),H=HULLS[h];return{n:T[h].n+' estándar',h,w:Array(H.w).fill(lo.w),d:Array(H.d).fill(lo.d),a:Array(H.a).fill(null)}}
@@ -615,8 +691,8 @@ function dsgMods(ds){if(!ds||!HULLS[ds.h])return null;const r={atk:1,hp:1,spd:1,
  const w=ds.w||[],d=ds.d||[],a=(ds.a||[]).filter(Boolean);
  if(w.length)r.atk=w.reduce((s,k)=>s+((COMP[k]||{}).m||1),0)/w.length;
  if(d.length)r.hp=d.reduce((s,k)=>s+((COMP[k]||{}).m||1),0)/d.length;
- r.spd=Math.max(.5,1+d.reduce((s,k)=>s+((COMP[k]||{}).spd||0),0));
- for(const k of a){if(k==='motor')r.spd*=1.15;if(k==='sensor')r.scan*=1.5;if(k==='tiro')r.atk*=1.1;if(k==='nano')r.nano=true}
+ r.spd=Math.max(.5,1+[...d,...w].reduce((s,k)=>s+((COMP[k]||{}).spd||0),0));
+ for(const k of a){if(k==='motor')r.spd*=1.15;if(k==='sensor')r.scan*=1.5;if(k==='tiro')r.atk*=1.1;if(k==='nano')r.nano=true;const x=COMP[k]?.x;if(x)for(const q in x)r[q]*=x[q]}
  return r}
 function dsgCost(ds){const c={cr:0,ore:0,cry:0};if(!ds||!HULLS[ds.h])return c;const k=HULLS[ds.h].k;
  for(const x of [...(ds.w||[]),...(ds.d||[]),...(ds.a||[])]){const cc=x&&COMP[x]&&COMP[x].c;if(cc){c.cr+=(cc.cr||0)*k;c.ore+=(cc.ore||0)*k;c.cry+=(cc.cry||0)*k}}return c}
@@ -633,6 +709,10 @@ function saveTpl(o,t){const f=G.f[o];if(!f.tpls)f.tpls=[];const H=HULLS[t.h];if(
  const lo=loadoutOf(o),c={n:String(t.n||T[t.h].n).trim().slice(0,28)||T[t.h].n,h:t.h,w:fit(t.w,H.w,'w',lo.w),d:fit(t.d,H.d,'d',lo.d),a:fit(t.a,H.a,'a',null)};
  if(t.id!=null){const ex=f.tpls.find(x=>x.id===t.id);if(ex){Object.assign(ex,c);return ex}}
  if(f.tpls.length>=DSG_MAX)return null;f.tplN=(f.tplN||0)+1;const nt=Object.assign({id:f.tplN},c);f.tpls.push(nt);return nt}
+// plantillas de la IA: aprovechan las piezas que ha descubierto (una por casco, con el nombre de la clase)
+function botTpls(o){const f=G.f[o];if(!isBot(o)||!f.tpls&&!Object.values(COMP).some(c=>c.tec&&hasSci(o,c.tec)))return;const lo=loadoutOf(o),ok=l=>l.find(k=>compOk(o,k));
+ for(const h of Object.keys(HULLS)){const H=HULLS[h],w=ok(['singular','foton']),d=ok(['regen','fase']),a=['celdas','reactor','tiro','nano'].filter(k=>compOk(o,k));if(!w&&!d&&!a.some(k=>COMP[k].tec))continue;
+  const ex=(f.tpls||[]).find(t=>t.h===h);saveTpl(o,{id:ex?ex.id:null,n:T[h].n,h,w:Array.from({length:H.w},(_,i)=>w&&i%2===0?w:lo.w),d:Array.from({length:H.d},(_,i)=>d&&i%2===0?d:lo.d),a:a.slice(0,H.a)})}}
 function delTpl(o,id){const f=G.f[o];if(!f.tpls)return;f.tpls=f.tpls.filter(t=>t.id!==id);for(const p of G.planets)if(p.owner===o&&p.queue)p.queue=p.queue.filter(k=>kTid(k)!=String(id));for(const p of G.planets)if(p.owner===o&&p.lastShip&&String(p.lastShip).split('@')[1]==String(id))p.lastShip=kType(p.lastShip);
  if(o===0)for(const x of G.flts||[])for(const k of Object.keys(x.want))if(kTid(k)==String(id)){const b=kType(k);x.want[b]=(x.want[b]||0)+x.want[k];delete x.want[k]}}
 const dsSame=(a,b)=>JSON.stringify([a.h,a.w,a.d,a.a])===JSON.stringify([b.h,b.w,b.d,b.a]);
@@ -645,23 +725,23 @@ function mixOf(ships,o,kind,extra){const m={};let tot=0;const lo=loadoutOf(o);
   const sm=arr.reduce((a,k)=>a+(kind==='w'?((COMP[k]||{}).m||1):1),0);for(const k of arr){const v=wgt*(kind==='w'?((COMP[k]||{}).m||1):1)/sm;m[k]=(m[k]||0)+v;tot+=v}}
  if(extra){m[lo[kind]]=(m[lo[kind]]||0)+extra;tot+=extra}
  if(!tot)return{[lo[kind]]:1};for(const k in m)m[k]/=tot;return m}
-function wdMult(w,d){if(w==='laser')return d==='blindaje'?1.25:d==='escudo'?.85:1;if(w==='cinetica')return d==='escudo'?1.25:d==='blindaje'?.85:1;if(w==='misil')return d==='punto'?.7:1.2;return 1}
+function wdMult(w,d){if(w==='foton')return d==='blindaje'?1.25:d==='fase'?.9:1;if(d==='fase')return w==='laser'?.85:w==='misil'?1.2:1;if(d==='regen')return w==='cinetica'?.85:w==='laser'?1.1:w==='misil'?1.2:1;if(w==='laser')return d==='blindaje'?1.25:d==='escudo'?.85:1;if(w==='cinetica')return d==='escudo'?1.25:d==='blindaje'?.85:1;if(w==='misil')return d==='punto'?.7:1.2;return 1}
 function mixMult(wm,dm){let r=0;for(const w in wm)for(const d in dm)r+=wm[w]*dm[d]*wdMult(w,d);return r||1}
 function toggleEdict(o,k){const f=G&&G.f[o];if(!f||!EDICTS[k])return false;if(!f.edicts)f.edicts=[];
  const i=f.edicts.indexOf(k);if(i>=0){f.edicts.splice(i,1);return true}
- if((f.coh||0)<EDICT_ACT)return false;f.coh-=EDICT_ACT;f.edicts.push(k);return true}
+ if((f.coh||0)<EDICT_ACT||!edictOk(o,k))return false;f.coh-=EDICT_ACT;f.edicts.push(k);return true}
 const canExc=p=>p.owner>=0&&!p.exc&&!p.excDone&&((p.feats||[]).includes('ruinas')||(p.feats||[]).includes('hogar'))&&canAfford(p,EXC_COST);
 function startExc(p){if(!canExc(p))return false;G.f[p.owner].cr-=EXC_COST.cr;p.exc={left:EXC_TURNS};return true}
 function grantRelic(o,forced){const f=G&&G.f[o];if(!f)return null;if(!f.relics)f.relics=[];
  const pool=forced?[forced]:['orbe','forja','corazon','baliza','corona'].filter(k=>!f.relics.includes(k));
  const k=pool[0]?pool[Math.random()*pool.length|0]:null;
  if(k&&!f.relics.includes(k)){f.relics.push(k);return k}return null}
-function canMega(p,k){const m=MEGAS[k];if(!m||p.owner<0||!p.yard||p.mega||p.megaDone)return false;
+let canMega=function(p,k){const m=MEGAS[k];if(!m||p.owner<0||!p.yard||p.mega||p.megaDone)return false;
  if(techSum(p.owner)<MEGA_REQ||hasMega(p.owner,k)||G.planets.some(q=>q.owner===p.owner&&q.mega&&q.mega.k===k))return false;
- return canAfford(p,{cr:m.cr,ore:m.ore,gas:m.gas||0,mo:m.mo||0})}
-function startMega(p,k){if(!canMega(p,k))return false;const m=MEGAS[k],f=G.f[p.owner];f.cr-=m.cr;spendOre(p,m.ore);if(m.gas)f.gas=(f.gas||0)-m.gas;if(m.mo)f.mo=(f.mo||0)-m.mo;p.mega={k,left:m.t};return true}
+ return canAfford(p,{cr:m.cr,ore:m.ore,gas:m.gas||0,mo:m.mo||0})};
+let startMega=function(p,k){if(!canMega(p,k))return false;const m=MEGAS[k],f=G.f[p.owner];f.cr-=m.cr;spendOre(p,m.ore);if(m.gas)f.gas=(f.gas||0)-m.gas;if(m.mo)f.mo=(f.mo||0)-m.mo;p.mega={k,left:m.t};return true};
 function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
- let s=75+relB(o,'stab')+fedB(o,'stab')+governmentBonus(o,'stab')+factionStability(o)+governorBonus(p,'stab')+(10-p.tax)*1.5+Math.min(15,p.def*1.2);
+ let s=75+relB(o,'stab')-(p.mega&&p.mega.dob?10:0)+fedB(o,'stab')+governmentBonus(o,'stab')+factionStability(o)+governorBonus(p,'stab')+(10-p.tax)*1.5+Math.min(15,p.def*1.2);
  const gv=G.f[o].gov;if(gv){if(gv.authority==='dic')s+=(gv.pol?10:0)-Math.max(0,(gv.opp||0)-30)*.3;if(gv.purge>G.turn)s+=12;if(gv.resist>G.turn)s-=10}
  if(p.subj)s-=p.subj.m==='som'?20:5;
  if(p.mis>G.turn)s+=15;
@@ -671,7 +751,7 @@ function stab(p){if(p.owner<0||!G)return 50;const o=p.owner;
  if(p.tm)for(const m of p.tm)s+=m.s||0;if(G.f[o].tm)for(const m of G.f[o].tm)s+=m.s||0;
  if(p.spec==='fortaleza')s+=12;
  if(p.wc)s+=WCLS[p.wc].st-(p.hun?15:0);
- s-=(G.f[o].science?.done||[]).filter(id=>SCI_CARDS[id]?.rarity==='danger').length*2;
+ s+=scienceBonus(o,'stab')+edictB(o,'stab')-(sciOf(o)?.dg||0)*2;
  s+=bioMult(p,'st')+spB(p,'stab');for(const u of p.ub||[])if(UBLD[u]&&UBLD[u].st)s+=UBLD[u].st;if(p.prim){if(p.prim.st==='pro')s+=5;else if(p.prim.st==='done')s+=6;else if(p.prim.st==='exp')s-=10}if(p.errT>G.turn)s-=15;
  if(hab(p,o)<.35)s-=10;
  const wars=G.f.filter(f=>f.alive&&f.id!==o&&hostile(o,f.id)).length;
@@ -684,7 +764,7 @@ const docCost=n=>Math.round(60*(n+1)**1.45);
 function cohRate(o){if(o<0||!G||!G.f[o]||!G.f[o].alive)return 0;const ps=G.planets.filter(p=>p.owner===o);
  const pop=ps.reduce((a,p)=>a+p.pop,0),pz=o===0?rivals().filter(i=>G.f[i].alive&&G.dip&&G.dip[i]&&G.dip[i].met&&G.dip[i].state==='paz').length:0;
  const up=(G.f[o].edicts||[]).reduce((a,k)=>a+(EDICTS[k]?EDICTS[k].up:0),0),ubC=ps.reduce((a,p)=>a+(p.ub||[]).reduce((b,u)=>b+(UBLD[u]&&UBLD[u].coh||0),0),0);
- return factionCohesion(o)+(2+ps.length*1.2+pop/120+pz*.8+ubC+(hasRelic(o,'corona')?3:0)+relB(o,'coh'))*(1+.08*TL(o,'bio'))*(1+governmentBonus(o,'coh'))*(1+fedB(o,'coh'))-up}
+ return factionCohesion(o)+(2+ps.length*1.2+pop/120+pz*.8+ubC+(hasRelic(o,'corona')?3:0)+relB(o,'coh'))*(1+.08*TL(o,'bio'))*(1+governmentBonus(o,'coh'))*(1+fedB(o,'coh'))*(1+scienceBonus(o,'coh'))-up}
 function canUnlockDoc(o){const f=G&&G.f[o];if(!f||!f.alive)return false;const n=(f.doc||[]).length;return n<12&&(f.coh||0)>=docCost(n)}
 function canPickPerk(o,tree,idx){const f=G.f[o];if(!f)return false;const ds=f.doc||[],pk=DOCTRINES[tree].perks[idx];
  if(ds.includes(pk.k))return false;if(idx>0&&!ds.includes(DOCTRINES[tree].perks[idx-1].k))return false;return (f.coh||0)>=docCost(ds.length)}
@@ -694,7 +774,7 @@ const canAscend=o=>o>=0&&G&&G.f[o]&&G.f[o].alive&&!G.f[o].asc&&(G.f[o].doc||[]).
 function pickAsc(o,k){if(!canAscend(o)||!ASCENSIONS[k])return false;G.f[o].asc=k;return true}
 function isPeaceMajority(o){if(o<0||!G||!G.f[o])return false;const others=G.f.filter(f=>f.alive&&f.id!==o);if(!others.length)return true;
  return others.filter(f=>!hostile(o,f.id)).length>=others.length/2}
-const terraCost=o=>{let m=1;if(hasAsc(o,'biologica'))m*=.5;if(hasLaw('ecologia'))m*=.7;return{cr:Math.round(COST.terra.cr*m),ore:Math.round(COST.terra.ore*m)}};
+const terraCost=o=>{let m=1;if(hasAsc(o,'biologica'))m*=.5;if(hasLaw('ecologia'))m*=.7;if(hasSci(o,'bio_16'))m*=.7;return{cr:Math.round(COST.terra.cr*m),ore:Math.round(COST.terra.ore*m)}};
 const strCost=(o,k)=>{const c=COST[k],m=(hasDoc(o,'pro3')?.8:1)*(hasRelic(o,'forja')?.85:1);return{cr:Math.max(1,Math.round(c.cr*m)),ore:Math.round(c.ore*m)}};
 const shipCost=(p,key)=>shipCostD(p,kType(key),kTpl(p.owner,key));
 const shipCostD=(p,type,ds)=>{const t=T[type],o=p.owner,dc=dsgCost(ds);let k=pm(p,'ship')*(G.f[o]?.cship||1);
@@ -714,7 +794,7 @@ let G=null,sel=null,view=null,lens='pol',cam={x:W/2,y:H/2,z:.7},visS=new Set(),i
 const P=id=>G.planets[id];
 const CB_COLS=['#56b4e9','#e69f00','#009e73','#cc79a7','#f0e442','#d55e00','#0072b2','#b8c4d8'];
 const RC=o=>(o===0&&G&&G.custom)?G.custom:RACES[G.f[o].race],col=o=>o<-1?NEUT[o].col:(typeof UOPT!=='undefined'&&UOPT.cb)?CB_COLS[o%CB_COLS.length]:RC(o).col,emp=o=>o<-1?NEUT[o].emp:RC(o).emp;
-const B=(o,k)=>o<0?1:(RC(o).b[k]||1)*(k==='ship'?1-governmentBonus(o,k):1+governmentBonus(o,k))*(k==='ship'?Math.max(.5,1-scienceBonus(o,k)):1+scienceBonus(o,k))*(k==='ship'?(1-fedB(o,k))*(1-relB(o,k)):(1+fedB(o,k))*(1+relB(o,k))),TL=(o,k)=>o<0?0:G.f[o].tech[k];
+const B=(o,k)=>o<0?1:(RC(o).b[k]||1)*(k==='ship'?1-governmentBonus(o,k):1+governmentBonus(o,k))*(k==='ship'?Math.max(.5,1-scienceBonus(o,k)-edictB(o,k)):1+scienceBonus(o,k)+edictB(o,k))*(k==='ship'?(1-fedB(o,k))*(1-relB(o,k)):(1+fedB(o,k))*(1+relB(o,k))),TL=(o,k)=>o<0?0:G.f[o].tech[k];
 // ---------- habitantes por especie ----------
 // p.mix (y s.cargo.mix en los colonos embarcados) guarda la parte de cada especie {clave:0..1}, o null si todos son de la especie del dueño.
 // La clave es el índice en RACES (como texto) o 'x' para la especie propia del jugador. p.pop sigue siendo el total.
@@ -778,7 +858,7 @@ const BP=(p,k)=>p.owner<0?1:p.mix?B(p.owner,k)/(RC(p.owner).b[k]||1)*spB(p,k):B(
 function stepMix(p){if(!p.mix)return;const e=Object.entries(p.mix).map(([k,s])=>[k,s,maxPopR(p,p.owner,SPR(k))*(SPR(k).b.grow||1)]),avg=e.reduce((a,x)=>a+x[1]*x[2],0)||1,m={};
  let lo=0,hi=0;for(const [k,s,w] of e){const v=s*(1+.03*Math.max(-1,Math.min(1,w/avg-1)));if(v<=MIX_FLOOR)lo+=m[k]=Math.min(s,MIX_FLOOR);else hi+=m[k]=v}
  if(hi>0)for(const k in m)if(m[k]>MIX_FLOOR)m[k]*=(1-lo)/hi;p.mix=normMix(m,p.owner)}
-const empTol=o=>TL(o,'bio')*6+(hasAsc(o,'sintetica')?25:0)+(hasRelic(o,'corazon')?15:0),tolr=o=>tolOf(RC(o))+empTol(o);
+const empTol=o=>TL(o,'bio')*6+scienceBonus(o,'tol')+(hasAsc(o,'sintetica')?25:0)+(hasRelic(o,'corazon')?15:0),tolr=o=>tolOf(RC(o))+empTol(o);
 // habitabilidad de un planeta para una especie concreta (r) dentro del imperio o; hab y maxPop hacen la media de sus habitantes
 const habR=(p,o,r)=>isGas(p)?0:Math.max(p.wc?WCLS[p.wc].hab:0,r.u==='lito'&&LITHO.includes(p.ptype)?.45:0,1-Math.abs(p.temp-r.temp)/(tolOf(r)+empTol(o)));
 const habM=(p,o,m)=>{let v=0;for(const k in m)v+=m[k]*habR(p,o,SPR(k));return v};
@@ -796,9 +876,9 @@ const cap=p=>Math.floor((10+p.pop*.4)*obsM(p,OBS_CAP));
 const capDef=p=>Math.floor((4+p.pop*.1)*pm(p,'defCap')*(hasDoc(p.owner,'sup3')?1.25:1));
 const income=p=>{const o=p.owner,lm=(1+fedB(o,'cr'))*(hasLaw('librecom')?1.1:1)*(hasLaw('carrera')?.9:1)*(hasDoc(o,'pro2')?1.15:1)*(hasEdict(o,'fomento')?.85:1)*(o===0&&G&&G.crisis&&G.crisis.after==='paz'?1.15:1)*stabMult(p);
  const facM=(hasAsc(o,'sintetica')?1.2:1)*(hasEdict(o,'sobrecarga')?1.25:1);
- return (p.pop*p.tax*.008*BP(p,'tax')*pm(p,'tax')+p.fac*.5*(1+.08*TL(o,'ing'))*pm(p,'fac')*(1+governorBonus(p,'fac'))*facM)*lm+(p.megaDone==='recolector'?130:0)};
+ return (p.pop*p.tax*.008*BP(p,'tax')*pm(p,'tax')+p.fac*.5*(1+.08*TL(o,'ing'))*pm(p,'fac')*(1+governorBonus(p,'fac'))*facM)*lm+(p.megaDone==='recolector'&&p.mv!=='b'?100:0)};
 const research=p=>{const o=p.owner,m=(hasDoc(o,'dis2')?1.15:1)*(hasDoc(o,'dis3')?1.12:1)*(hasAsc(o,'energetica')?1.2:1)*(hasLaw('ciencia')&&isPeaceMajority(o)?1.15:1)*(hasEdict(o,'fomento')?1.2:1)*(hasEdict(o,'armada')?.85:1)*(hasRelic(o,'orbe')?1.15:1)*(hasRelic(o,'nucleo')?1.15:1)*(hasRTech(o,'cuant')?1.15:1)*stabMult(p);
- return (p.pop*.04+p.labs+(hasUb(p,'centro')?UBLD.centro.rp:0)+(p.prim&&p.prim.st==='pro'?5:0))*BP(p,'sci')*pm(p,'sci')*m};
+ return (p.pop*.04+p.labs+(p.ub||[]).reduce((a,u)=>a+(UBLD[u]?.rp||0),0)+(p.prim&&p.prim.st==='pro'?5:0))*BP(p,'sci')*pm(p,'sci')*m+(p.megaDone==='recolector'&&p.mv==='b'?55:0)};
 const mineRate=p=>p.mines*BP(p,'mine')*(1+.12*TL(p.owner,'ing'))*pm(p,'mine')*(hasDoc(p.owner,'pro1')?1.2:1)*(hasAsc(p.owner,'sintetica')?1.2:1)*(hasEdict(p.owner,'sobrecarga')?1.25:1)*(hasRTech(p.owner,'hipermin')?1.2:1)*stabMult(p);
 const growth=p=>{const o=p.owner,g=.06-p.tax*.004;return g>0?g*BP(p,'grow')*(1+.08*TL(o,'bio'))*pm(p,'grow')*(hasDoc(o,'exp1')?1.15:1)*(hasAsc(o,'biologica')?1.25:1)*(hasLaw('ecologia')?1.1:1)*(hasEdict(o,'marcial')?.9:1)*(hasRelic(o,'corazon')?1.15:1):g};
 const unl=(o,key)=>{const k=kType(key);return !!T[k]&&!T[k].npc&&!T[k].fixed&&!T[k].special&&Object.entries(T[k].req||{}).every(([b,l])=>TL(o,b)>=l)&&dsgReqOk(o,kTpl(o,key))};
@@ -811,10 +891,10 @@ function st(type,o,lv,ds){const t=T[type],dm=dsgMods(ds)||{atk:1,hp:1,spd:1,scan
  return{spd:Math.round(t.spd*B(o,'spd')*(1+.09*fi)*spdM*dm.spd),atk:Math.round(t.atk*B(o,'atk')*(1+.12*fi)*atkM*dm.atk),hp:Math.round(t.hp*(1+.12*ig)*B(o,'hp')*hpM*dm.hp),scan:Math.round(t.scan*B(o,'scan')*scanM*dm.scan)}}
 const shSt=s=>T[s.type].fixed?staSt(s):st(s.type,s.owner,s.lv,s.ds);
 /* ---------- estaciones orbitales: una «nave» fija con nivel (slv) y módulos (mods) ---------- */
-const STAMOD={bat:{n:'Baterías',d:'+120 % ataque y +50 % casco.'},mue:{n:'Muelle',d:'Repara un 25 % por turno a tus naves en órbita.'},rad:{n:'Radar',d:'+150 de alcance de sensores.'},col:{n:'Colector',d:'Solo en gigantes gaseosos: extrae +5 de cristal por turno de la atmósfera.'},lon:{n:'Lonja',d:'Centro comercial: recoge el comercio de los planetas cercanos (lente Comercio).'}};
+const STAMOD={bat:{n:'Baterías',d:'+120 % ataque y +50 % casco.'},mue:{n:'Muelle',d:'Repara un 25 % por turno a tus naves en órbita.'},rad:{n:'Radar',d:'+150 de alcance de sensores.'},col:{n:'Colector',d:'Solo en gigantes gaseosos: extrae +5 de cristal por turno de la atmósfera.'},lon:{n:'Lonja',d:'Centro comercial: recoge el comercio de los planetas cercanos (lente Comercio).'},neu:{n:'Detector de neutrinos',tec:'fis_19',d:'+5 de ciencia por turno y por nivel de la estación.'},pro:{n:'Proyector de escudos',tec:'ing_14',d:'+60 % de casco de la estación y +30 % de guarnición en su planeta.'}},NEU_SCI=5;
 const STA_UP=[null,{cr:180,ore:100},{cr:260,ore:130,req:['ing',2]},{cr:400,ore:200,cry:40,req:['ing',4]}],STA_MOD={cr:120,ore:60};
 function staSt(s){const b=st('est',s.owner,s.lv),L=s.slv||1,m=s.mods||[];
- return Object.assign({},b,{hp:Math.round(b.hp*L*(m.includes('bat')?1.5:1)),atk:Math.round(b.atk*L*(m.includes('bat')?2.2:1)),scan:b.scan+(m.includes('rad')?150:0),spd:0})}
+ return Object.assign({},b,{hp:Math.round(b.hp*L*(m.includes('bat')?1.5:1)*(m.includes('pro')?1.6:1)),atk:Math.round(b.atk*L*(m.includes('bat')?2.2:1)),scan:b.scan+(m.includes('rad')?150:0),spd:0})}
 const isSta=s=>!!T[s.type].fixed;
 const staAt=p=>G.ships.find(s=>s.at===p.id&&isSta(s));
 const staCount=o=>G.ships.filter(s=>s.owner===o&&isSta(s)).length;
@@ -833,7 +913,7 @@ function fitSta(s){const old=s.mhp,n=shSt(s).hp;s.mhp=n;s.hp=Math.min(n,s.hp+Mat
 function buildSta(p,o){if(!canSta(p,o))return null;pay(p,o,staPay(p,o,STA_UP[1]));const s=addShip(o,'est',p);s.slv=1;s.mods=[];s.name='Estación '+p.name;s.mhp=s.hp=shSt(s).hp;expelFrom(p,o);return s}
 function staUpWhy(s){const L=s.slv||1,n=STA_UP[L+1],p=P(s.at);if(!n)return 'Nivel máximo';if(n.req&&TL(s.owner,n.req[0])<n.req[1])return `Requiere ${TECH[n.req[0]].n} ${n.req[1]}`;if(!payable(p,s.owner,staPay(p,s.owner,n)))return 'Faltan recursos';return ''}
 function upSta(s){if(staUpWhy(s))return false;const p=P(s.at);pay(p,s.owner,staPay(p,s.owner,STA_UP[s.slv+1]));s.slv++;fitSta(s);return true}
-function modWhy(s,k){const p=P(s.at);if(k==='col'&&!gasBody(p))return 'Solo en gigantes gaseosos';if(s.mods.includes(k))return 'Ya instalado';if(s.mods.length>=s.slv)return 'Sin huecos: mejora la estación';if(!payable(p,s.owner,staPay(p,s.owner,STA_MOD)))return 'Faltan recursos';return ''}
+function modWhy(s,k){const p=P(s.at);if(k==='col'&&!gasBody(p))return 'Solo en gigantes gaseosos';if(STAMOD[k].tec&&!hasSci(s.owner,STAMOD[k].tec))return 'Requiere '+SCI_CARDS[STAMOD[k].tec].n;if(s.mods.includes(k))return 'Ya instalado';if(s.mods.length>=s.slv)return 'Sin huecos: mejora la estación';if(!payable(p,s.owner,staPay(p,s.owner,STA_MOD)))return 'Faltan recursos';return ''}
 function addMod(s,k){if(!STAMOD[k]||modWhy(s,k))return false;const p=P(s.at);pay(p,s.owner,staPay(p,s.owner,STA_MOD));s.mods.push(k);fitSta(s);return true}
 // Posturas de flota, veteranía, almirantes y tropas
 const POSTS={agr:{n:'Agresiva',d:'Combate con normalidad.'},def:{n:'Defensiva',d:'−20 % de daño recibido y −10 % de ataque.'},eva:{n:'Evasiva',d:'Se retira a tu planeta más cercano si el enemigo es claramente más fuerte.'},ase:{n:'Asedio',d:'En órbita de un planeta enemigo sin naves que lo defiendan: −50 % de producción, la población baja y se pierden edificios.'}};
@@ -856,42 +936,53 @@ const besieged=p=>p.owner>=0&&G.ships.some(s=>s.at===p.id&&s.post==='ase'&&T[s.t
 // el combate terrestre (p.gb) dura varios turnos hasta que cae la guarnición o los invasores.
 const ARMY=25,GAR_FORT=1.25;
 const armyStr=o=>Math.round(ARMY*(1+.08*TL(o,'fis'))*B(o,'atk'));
-const garMax=p=>p.owner<0?0:Math.round((8+p.pop/6+p.def*2)*(1+.08*TL(p.owner,'ing'))*BP(p,'def')*(hasLaw('defensa')?1.25:1)*(hasEdict(p.owner,'marcial')?1.2:1)*(hasUb(p,'escudo')?UBLD.escudo.gar:1));
+const garMax=p=>p.owner<0?0:Math.round((8+p.pop/6+p.def*2)*(1+.08*TL(p.owner,'ing'))*BP(p,'def')*(hasLaw('defensa')?1.25:1)*(hasEdict(p.owner,'marcial')?1.2:1)*ubMul(p,'gar')*(hasSci(p.owner,'ing_24')?1.25:1)*(staAt(p)?.mods?.includes('pro')?1.3:1)*(p.leg?1.4:1));
 const garOf=p=>p.owner<0?0:Math.round(p.gar??garMax(p));
 // transportes de tropas necesarios (con margen) para tomar un planeta poblado; 0 en colonias diminutas
 const troopsNeed=(p,o)=>p.pop<25?0:Math.max(1,Math.ceil((p.owner>=0?garOf(p):8+p.pop/6)*1.45/(o!=null&&o>=0?armyStr(o):ARMY)));
-const troopsAt=(p,o)=>G.ships.filter(s=>s.at===p.id&&s.owner===o&&T[s.type].troop&&(s.dest==null||s.dest===p.id));
+const troopsAt=(p,o)=>G.ships.filter(s=>s.at===p.id&&s.owner===o&&T[s.type].troop&&!LEGT[s.type]&&(s.dest==null||s.dest===p.id));
+// unidades legendarias que bajan con las tropas (f: transportes a los que equivalen, k: su unidad en desembarco.js). No se gastan: vuelven a órbita si se gana
+// y se pierden si caen. s.noland las deja en órbita; p.leg es la que guarda un planeta rival (+40 % de guarnición)
+const LEGT={tit:{f:3,k:'col'},vil:{f:2,k:'cae'}};
+const legsIn=(p,o)=>G.ships.filter(s=>s.at===p.id&&s.owner===o&&LEGT[s.type]&&(s.dest==null||s.dest===p.id)),legAt=(p,o)=>legsIn(p,o).filter(s=>!s.noland&&s.hp>=s.mhp*.3);
+const legStr=s=>Math.round(LEGT[s.type].f*armyStr(s.owner)*Math.min(1,s.hp/s.mhp)),landStr=(p,o)=>troopsAt(p,o).length*armyStr(o)+legAt(p,o).reduce((a,s)=>a+legStr(s),0);
+// fin del combate para las legendarias: vuelven a órbita con la vida que les quede o se pierden. Devuelve la fuerza que se llevan
+function legBack(p,ok){const gb=p.gb,l=gb&&gb.leg;if(!l)return 0;let f=0;const k=Math.min(1,gb.str/Math.max(1,gb.s0??gb.a0));gb.leg=null;
+ for(const e of l){if(!ok||e.q===0){if(gb.o===0){log(`${e.s.name} cae en combate en ${p.name}.`,'r',p.id);moment(`Pierdes ${e.s.name} en ${p.name}.`,'r')}continue}
+  const q=(e.q??1)*k;f+=e.f*q;e.s.hp=Math.max(e.s.mhp*.1,e.s.hp*q);G.ships.push(Object.assign(e.s,{at:p.id,sys:p.sys,x:p.x,y:p.y,dest:null,goal:null}))}return f}
 const invOdds=(a,d)=>a>=d*1.6?'victoria segura':a>=d*1.25?'favorable':a>=d*.9?'igualada':'desfavorable';
 // por qué no se puede desembarcar todavía ('' si se puede)
 function landWhy(p,o){if(p.owner<0||!hostile(o,p.owner))return 'paz';if(p.pop<25)return 'vacio';if(p.gb&&p.gb.o!==o)return 'otro';
- if(p.def>=1)return 'def';if(G.ships.some(s=>s.at===p.id&&s.owner===p.owner&&T[s.type].atk>0))return 'flota';if(!troopsAt(p,o).length)return 'tropas';return ''}
-function conquerPlanet(p,w,quiet){const old=p.owner,was=mixP(p),pop0=p.pop;OWNV++;
+ if(p.def>=1)return 'def';if(G.ships.some(s=>s.at===p.id&&s.owner===p.owner&&T[s.type].atk>0))return 'flota';if(!troopsAt(p,o).length&&!legAt(p,o).length)return 'tropas';return ''}
+function conquerPlanet(p,w,quiet){const old=p.owner,was=mixP(p),pop0=p.pop;OWNV++;if(p.gb&&p.gb.leg)legBack(p,1);
+ if(p.leg){if(w===0){log(`Derrotas a ${p.leg==='tit'?'los Titanes':'los Viltrumitas'} que guardaban ${p.name}.`,'g',p.id);moment(`Derrotas a ${p.leg==='tit'?'los Titanes':'los Viltrumitas'} en ${p.name}.`,'g')}p.leg=null}
  const gOn=w===0&&!!(G.f[0]&&G.f[0].govNew);
  if(w>=0&&RU(w)==='guer'){const loot=Math.round(p.pop*2.5+p.ore*.5);G.f[w].cr+=loot;p.ore*=.5;if(w===0)log(`Botín de guerra en ${p.name}: +${loot} créditos.`,'g',p.id)}
  p.mis=w>=0&&RU(w)==='mis'?G.turn+25:0;
  p.subj=w>=0&&old>=0&&G.f[w]?.gov?.authority==='sup'&&(was[spKey(w)]||0)<.5?{m:'som',t:G.turn}:null;p.riot=0;
- Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,occ:w>=0&&old>=0&&!(p.occ&&p.occ.f===w)?{f:old,t:G.turn}:null,tax:10,spec:gOn?autoSpecFor(p):null,gov:gOn,govLast:gOn?'Gobernador asignado':'',terra:false,exc:null,mega:null,queue:[],lastShip:null,gb:null,mix:normMix(was,w),emb:null,tm:null});
+ Object.assign(p,{owner:w,pop:Math.max(5,p.pop*.5),mines:Math.floor(p.mines*.6),fac:Math.floor(p.fac*.6),labs:Math.floor(p.labs*.5),def:0,occ:w>=0&&old>=0&&!(p.occ&&p.occ.f===w)?{f:old,t:G.turn}:null,tax:10,spec:gOn?autoSpecFor(p):null,gov:gOn,govLast:gOn?'Gobernador asignado':'',terra:false,exc:null,mega:typeof megaLoot==='function'?megaLoot(p,w):null,queue:[],lastShip:null,gb:null,mix:normMix(was,w),emb:null,tm:null});
  expelFrom(p,w);if(w>=0&&old>=0){G.f[old].hit={o:w,t:G.turn};addWx(old,5+20*pop0/Math.max(1,pop0+G.planets.reduce((a,q)=>a+(q.owner===old?q.pop:0),0)));addWx(w,-3)}
  if(w===0){G.stats.conq++;moment(`Conquistas ${p.name}${old>0&&G.dip[old].met?', que era de '+empA(old):''}.`,'g')}else if(old===0)moment(`${NameOf(w)} te ${vb(w,'arrebata','arrebatan')} ${p.name}.`,'r');
- if(!quiet&&(w===0||old===0||inR.has(p.id)))log(`${emp(w)} conquista ${p.name}, que era de ${emp(old)}.`,w===0?'g':old===0?'r':'',p.id);
+ if(!quiet&&(w===0||old===0||inR.has(p.id)))log(`${NameOf(w)} ${vb(w,'conquista','conquistan')} ${p.name}, que era de ${nameOf(old)}.`,w===0?'g':old===0?'r':'',p.id);
  if(!quiet&&w===0&&p.mix)log(`${p.name} conserva a sus habitantes: ${popsOf(p).slice(0,3).map(x=>x.r.n+' '+Math.round(x.s*100)+' %').join(' · ')}.`,'',p.id);
  if(w>=0&&old>=0&&!quiet)sendRefugees(p,w,old,was,pop0);
  return{from:old,to:w}}
-function landTroops(p,o){if(landWhy(p,o))return false;const ts=troopsAt(p,o),str=ts.length*armyStr(o),u=new Set(ts.map(s=>s.id));
+function landTroops(p,o){if(landWhy(p,o))return false;const ts=troopsAt(p,o),lg=legAt(p,o).map(s=>({s,f:legStr(s)})),str=landStr(p,o),u=new Set([...ts,...lg.map(e=>e.s)].map(s=>s.id));
  G.ships=G.ships.filter(s=>!u.has(s.id));if(p.gar==null)p.gar=garMax(p);
- if(p.gb&&p.gb.o===o){p.gb.str+=str;p.gb.a0+=str}else p.gb={o,str,a0:str,d0:p.gar,t:G.turn,r:0};
+ if(p.gb&&p.gb.o===o){p.gb.str+=str;p.gb.a0+=str;if(p.gb.s0!=null)p.gb.s0+=str}else p.gb={o,str,a0:str,d0:p.gar,t:G.turn,r:0};
+ if(lg.length)p.gb.leg=[...(p.gb.leg||[]),...lg];
  if(o===0)log(`Tus tropas desembarcan en ${p.name}: fuerza ${str} contra una guarnición de ${Math.round(p.gar)} (${invOdds(p.gb.str,p.gar*GAR_FORT)}).`,'g',p.id);
  else if(p.owner===0){log(`¡${EmpA(o)} ${vb(o,'desembarca','desembarcan')} tropas en ${p.name}! Fuerza ${str} contra tu guarnición de ${Math.round(p.gar)}.`,'r',p.id);moment(`${EmpA(o)} ${vb(o,'invade','invaden')} ${p.name}.`,'r')}
- else if(inR.has(p.id))log(`${EmpA(o)} ${vb(o,'desembarca','desembarcan')} tropas en ${p.name}.`,'',p.id);
+ else if(inR.has(p.id))log(`${NameOf(o)} ${vb(o,'desembarca','desembarcan')} tropas en ${p.name}.`,'',p.id);
  return true}
 // tus transportes en órbita de un planeta propio se suman a su guarnición
 function reinforce(p){const ts=troopsAt(p,p.owner);if(p.owner<0||!ts.length)return false;const u=new Set(ts.map(s=>s.id));
  if(p.gar==null)p.gar=garMax(p);p.gar=Math.min(garMax(p)*2+ts.length*armyStr(p.owner),p.gar+ts.length*armyStr(p.owner));G.ships=G.ships.filter(s=>!u.has(s.id));
  if(p.owner===0)log(`${ts.length>1?ts.length+' transportes refuerzan':'Un transporte refuerza'} la guarnición de ${p.name} (${Math.round(p.gar)}).`,'g',p.id);return true}
 // final del combate terrestre: cae la guarnición o caen los invasores (también lo usa desembarco.js)
-function groundWin(p){const {o:w,str:left,r}=p.gb;conquerPlanet(p,w);p.gar=Math.min(garMax(p),left);
+function groundWin(p){const {o:w,r}=p.gb,left=Math.max(1,p.gb.str-legBack(p,1));conquerPlanet(p,w);p.gar=Math.min(garMax(p),left);
  if(w===0)log(`¡${p.name} es tuyo! La guarnición se rinde tras ${r} turno${r>1?'s':''} de combate terrestre.`,'g',p.id)}
-function groundLose(p){const o=p.gb.o;p.gb=null;
+function groundLose(p){const o=p.gb.o;legBack(p,0);p.gb=null;
  if(o===0){log(`La invasión de ${p.name} fracasa: tus tropas han sido aniquiladas. Guarnición restante: ${Math.round(p.gar)}.`,'r',p.id);moment(`Fracasa tu invasión de ${p.name}.`,'r')}
  else if(p.owner===0){log(`¡Rechazas la invasión de ${empA(o)} en ${p.name}!`,'g',p.id);moment(`Rechazas la invasión de ${p.name}.`,'g')}}
 function stepGround(){
@@ -901,9 +992,9 @@ function stepGround(){
    if(o===p.owner){if(p.gb)reinforce(p);continue}
    if(landWhy(p,o))continue;const str=troopsAt(p,o).length*armyStr(o);if((p.gb&&p.gb.o===o)||str>=garOf(p)*GAR_FORT*1.15)landTroops(p,o)}}
  for(const p of G.planets){
-  if(p.owner<0){p.gar=null;p.gb=null;continue}
+  if(p.owner<0){legBack(p,1);p.gar=null;p.gb=null;continue}
   const mx=garMax(p);if(p.gar==null)p.gar=mx;const gb=p.gb;
-  if(gb&&(!G.f[gb.o]||!G.f[gb.o].alive||!hostile(gb.o,p.owner))){if(gb.o===0||p.owner===0)log(`Cesan los combates en ${p.name}: las tropas invasoras se retiran.`,'',p.id);p.gb=null}
+  if(gb&&(!G.f[gb.o]||!G.f[gb.o].alive||!hostile(gb.o,p.owner))){if(gb.o===0||p.owner===0)log(`Cesan los combates en ${p.name}: las tropas invasoras se retiran.`,'',p.id);legBack(p,1);p.gb=null}
   else if(gb){gb.r++;
    const dA=Math.max(2,gb.str*rnd(.3,.45)),dD=Math.max(1,p.gar*rnd(.3,.45)*GAR_FORT);
    p.gar=Math.max(0,p.gar-dA);gb.str=Math.max(0,gb.str-dD);p.pop=Math.max(5,p.pop*.96);
@@ -915,7 +1006,7 @@ function stepGround(){
   else p.gar=Math.min(Math.max(mx,p.gar),p.gar+mx*.1);
   if(p.gar>mx*2+60)p.gar=mx*2+60}}
 function upgradeDiff(s){const lv=s.lv;if(!lv)return 0;const o=s.owner;return Math.max(0,TL(o,'fis')-(lv.fis||0))+Math.max(0,TL(o,'ing')-(lv.ing||0))+(dsOld(s)&&dsgReqOk(o,tplOf(o,s.ds.tid))?1:0)}
-function upgradeCost(s,p){const d=upgradeDiff(s);if(!d)return null;const pl=p||(s.at!=null?P(s.at):null),c=pl?shipCost(pl,s.type):T[s.type],k=Math.min(.75,d*.12);return{cr:Math.max(10,Math.round(c.cr*k)),ore:Math.max(5,Math.round(c.ore*k)),d}}
+function upgradeCost(s,p){const d=upgradeDiff(s);if(!d)return null;const pl=p||(s.at!=null?P(s.at):null),c=pl?shipCost(pl,s.type):T[s.type],k=Math.min(.75,d*.12)*(hasSci(s.owner,'ing_22')?.5:1);return{cr:Math.max(10,Math.round(c.cr*k)),ore:Math.max(5,Math.round(c.ore*k)),d}}
 function upgradeShip(s,p){if(!p||p.owner!==s.owner||!p.yard||s.at!==p.id)return false;const c=upgradeCost(s,p);if(!c||!canAfford(p,c))return false;G.f[s.owner].cr-=c.cr;p.ore-=c.ore;const oldM=s.mhp;s.lv={fis:TL(s.owner,'fis'),ing:TL(s.owner,'ing')};if(dsOld(s)){const t=tplOf(s.owner,s.ds.tid);s.ds=snapDs(t);s.name=s.name.replace(/^.*?(\s\d+)$/,t.n+'$1')}const nm=shSt(s).hp;s.mhp=nm;s.hp=Math.min(nm,s.hp+Math.max(0,nm-oldM));return true}
 let RNG=Math.random;
 const rnd=(a,b)=>a+RNG()*(b-a);
@@ -1066,7 +1157,7 @@ function lanePrev(src){if(laneCache.lanes!==G.lanes)laneCache={lanes:G.lanes,pre
   for(const v of sysNeighbors(u)){const w=wormOf(u)===v?30:dst(SY(u),SY(v));if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}}}
  return laneCache.prev[src]=prev}
 const capitalOf=o=>G.planets.filter(p=>p.owner===o).sort((a,b)=>b.pop-a.pop)[0];
-const tradeVal=p=>p.pop*TRADE_K*pm(p,'tax')*BP(p,'trade')*(1+.08*TL(p.owner,'bio'))*(hasUb(p,'bolsa')?UBLD.bolsa.tr:1);
+const tradeVal=p=>p.pop*TRADE_K*pm(p,'tax')*BP(p,'trade')*(1+.08*TL(p.owner,'bio'))*ubMul(p,'tr');
 function tradePartners(o){if(o===0)return G.dip.filter(d=>d&&d.trade&&d.state==='paz').length;
  return (G.dip[o]&&G.dip[o].trade&&G.dip[o].state==='paz'?1:0)+G.f.filter(x=>x.id&&x.id!==o&&x.alive&&getAid&&getAid(o,x.id)&&getAid(o,x.id).state==='ali').length}
 function segD(s,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((s.x-a.x)*dx+(s.y-a.y)*dy)/l));return Math.hypot(a.x+t*dx-s.x,a.y+t*dy-s.y)}
@@ -1229,12 +1320,12 @@ function convertSys(){if(G.sys)return;
   if(s.at!=null){const p=P(s.at);s.x=p.x;s.y=p.y;s.sys=p.sys;s.hop=null;continue}
   const d=s.dest!=null?P(s.dest):nearest(s,G.planets);if(!d)continue;
   const fr=nearest(s,G.sys.filter(q=>q.id!==d.sys));s.sys=null;s.hop=d.sys;s.hf=fr?fr.id:d.sys;if(s.dest==null){s.dest=d.id;s.goal=d.id}}}
-function addShip(o,type,p,ds){const t=T[type],lv={fis:TL(o,'fis'),ing:TL(o,'ing')},m=st(type,o,lv,ds).hp;const s={id:G.nid++,owner:o,type,lv,x:p.x,y:p.y,at:p.id,sys:p.sys,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:(ds?ds.n:t.n)+' '+(G.nid-1)};if(ds)s.ds=ds;G.ships.push(s);if(o===0&&typeof visS!=='undefined')visS.add(s.id);return s}
+function addShip(o,type,p,ds){const t=T[type],lv={fis:TL(o,'fis'),ing:TL(o,'ing')},m=st(type,o,lv,ds).hp;const s={id:G.nid++,owner:o,type,lv,x:p.x,y:p.y,at:p.id,sys:p.sys,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:(ds?ds.n:t.n)+' '+(G.nid-1)};if(ds)s.ds=ds;if(t.atk&&!t.fixed&&hasSci(o,'ing_23'))s.xp=3;G.ships.push(s);if(o===0&&typeof visS!=='undefined')visS.add(s.id);return s}
 function addNeut(o,type,p,lv){lv=lv||{fis:0,ing:0};const t=T[type],m=st(type,o,lv).hp;const s={id:G.nid++,owner:o,type,lv,x:p.x,y:p.y,at:p.id,sys:p.sys,dest:null,hp:m,mhp:m,cargo:{pop:0,ore:0},name:t.n};G.ships.push(s);return s}
 // mantenimiento: cada nave cuesta un 3 % de su precio por turno, pero las que caben en la capacidad naval (4 + 1 por planeta) no pagan;
 // las estaciones pagan siempre la mitad por nivel
 const UPK=.04;
-const upkOf=s=>{const t=T[s.type];return t.npc||s.owner<0?0:t.cr*UPK*(t.fixed?.5*(s.slv||1):1)*B(s.owner,'ship')*(RC(s.owner).b.upk||1)};
+const upkOf=s=>{const t=T[s.type];return t.npc||s.owner<0?0:t.cr*UPK*(t.fixed?.5*(s.slv||1):1)*B(s.owner,'ship')*(1-scienceBonus(s.owner,'upk'))*(RC(s.owner).b.upk||1)};
 const navCap=o=>(fedOf(o)?.lv>=2?6:4)+G.planets.filter(p=>p.owner===o).length;
 function upkeep(o){let st=0,tot=0,n=0;for(const s of G.ships){if(s.owner!==o||s.fed)continue;if(isSta(s))st+=upkOf(s);else{tot+=upkOf(s);n++}}
  const cap=navCap(o);return st+(n>cap?tot*(n-cap)/n:0)}
@@ -1426,7 +1517,7 @@ function stepGovernors(){const f=G&&G.f[0];if(!f||!f.alive||isTuto())return{bld:
   if(!act&&!p.exc&&!p.excDone&&canExc(p)&&f.cr-EXC_COST.cr>=res+200&&startExc(p)){prj++;act='Excavando ruinas';pushNotif('gov','star','Excavación iniciada',p.name+' · Gobernador',{p:p.id})}
   if(!act&&p.spec==='astillero'&&!p.yard&&canAfford(p,COST.yard)&&f.cr-COST.yard.cr>=res+120&&buildYard(p)){prj++;act='Astillero construido';pushNotif('gov','ship','Astillero construido',p.name+' · Gobernador',{p:p.id})}
   if(!act&&p.pop>=60&&(p.ub||[]).length<ubMax(p)&&f.cr>=res+340){
-   const pref=p.spec==='minero'?['ascensor','logistica','monumento']:p.spec==='industrial'?['ascensor','bolsa','arcologia']:p.spec==='cientifico'?['centro','arcologia','monumento']:p.spec==='fortaleza'?['escudo','monumento','ascensor']:p.spec==='astillero'?['ascensor','logistica','escudo']:st_<48?['monumento','arcologia','bolsa']:['bolsa','centro','arcologia','monumento'];
+   const pref=p.spec==='minero'?['refineria','ascensor','logistica','monumento']:p.spec==='industrial'?['complejo','ascensor','bolsa','arcologia']:p.spec==='cientifico'?['centro','academia','observa','arcologia','monumento']:p.spec==='fortaleza'?['bastion','escudo','monumento','ascensor']:p.spec==='astillero'?['ascensor','logistica','escudo']:st_<48?['monumento','arcologia','bolsa']:['bolsa','centro','arcologia','monumento'];
    const uk=pref.find(k=>canUb(p,k)&&f.cr-ubCost(0,k).cr>=res+100);
    if(uk&&buildUb(p,uk)){prj++;act=UBLD[uk].n;pushNotif('gov','pl',UBLD[uk].n,p.name+' · Gobernador',{p:p.id})}}
   const w=W[p.spec]||{mines:.85,fac:.85,labs:1.35};
@@ -1451,7 +1542,7 @@ function seen(p){const first=!G.known[p.id];
   log(`Escáneres descubren un mundo habitable en ${p.name} (${PTYPES[p.ptype].n.toLowerCase()}, ${Math.round(hab(p,0)*100)} %).`,'g',p.id);
   pushNotif('col','pl','Mundo habitable: '+p.name,`${PTYPES[p.ptype].n} · ${Math.round(hab(p,0)*100)} %`,{p:p.id});
   if(typeof addFx==='function')addFx('pulse',p.x,p.y,'#7be08f')}}
-function updVis(){const src=sensors(0),allVis=hasMega(0,'matriz');inR=new Set();visS=new Set();
+function updVis(){const src=sensors(0),allVis=G.planets.some(p=>p.owner===0&&p.megaDone==='matriz'&&p.mv!=='b');inR=new Set();visS=new Set();
  const intel=o=>o>0&&G.dip&&G.dip[o]&&(G.dip[o].ally||(G.dip[o].spy||0)>G.turn);
  const see=(x,y)=>{if(allVis)return true;return src.some(([a,b,r])=>(a-x)**2+(b-y)**2<=r*r)};
  for(const p of G.planets)if(p.owner===0||intel(p.owner)||see(p.x,p.y)){inR.add(p.id);seen(p)}
@@ -1482,7 +1573,7 @@ function econ(p){const f=G.f[p.owner],sg=besieged(p),m=mineRate(p)*(sg?.5:1);
    if(rt){log(`¡Tecnología rara descubierta en ${p.name}: ${RTECH[rt].n} (${RTECH[rt].d})!`,'g',p.id);moment(`Tecnología rara en ${p.name}: ${RTECH[rt].n}.`,'g')}
    if(!rk&&!rt){f.cr+=220;f.rp+=100;log(`Excavación en ${p.name} completada: +220 cr y +100 ciencia.`,'g',p.id)}
    if(typeof addFx==='function')addFx('pulse',p.x,p.y,'#f4c14e');if(typeof playSfx==='function')playSfx('col')}}
- if(p.mega&&--p.mega.left<=0){const mk=p.mega.k;p.mega=null;p.megaDone=mk;
+ if(p.mega&&typeof megaStep!=='function'&&--p.mega.left<=0){const mk=p.mega.k;p.mega=null;p.megaDone=mk;
   if(p.owner===0){log(`¡Megaproyecto completado en ${p.name}: ${MEGAS[mk].n}!`,'g',p.id);moment(`Completas el megaproyecto ${MEGAS[mk].n} en ${p.name}.`,'g');if(typeof addFx==='function')addFx('pulse',p.x,p.y,MEGAS[mk].col);if(typeof playSfx==='function')playSfx('col')}}
  if(stab(p)<25&&p.pop>20&&Math.random()<.25){p.pop=Math.max(10,p.pop*.92);p.def=Math.max(0,p.def-1);
   if(p.owner===0)log(`Disturbios por baja estabilidad en ${p.name}: baja la población y las defensas.`,'r',p.id)}
@@ -1603,16 +1694,16 @@ function battle(p){
   if(winO===0){G.f[0].cr+=800;G.f[0].rp+=300;G.f[0].coh=(G.f[0].coh||0)+250;grantRelic(0,'nucleo');
    moment(`Destruyes el Nexo de la Crisis en ${p.name} y salvas la galaxia.`,'g');
    log(`¡VICTORIA SOBRE LA CRISIS! Destruyes el Nexo en ${p.name}: +800 cr, +300 ciencia, +250 cohesión y Reliquia «Núcleo de la Crisis».`,'g',p.id)}
-  else if(winO>0){G.f[winO].cr+=600;grantRelic(winO,'nucleo');moment(`${NameOf(winO)} ${vb(winO,'destruye','destruyen')} el Nexo de la Crisis en ${p.name}.`,'g');log(`${EmpA(winO)} ${vb(winO,'destruye','destruyen')} el Nexo de la Crisis en ${p.name}.`,'g',p.id)}
+  else if(winO>0){G.f[winO].cr+=600;grantRelic(winO,'nucleo');moment(`${NameOf(winO)} ${vb(winO,'destruye','destruyen')} el Nexo de la Crisis en ${p.name}.`,'g');log(`${NameOf(winO)} ${vb(winO,'destruye','destruyen')} el Nexo de la Crisis en ${p.name}.`,'g',p.id)}
   else log(`El Nexo de la Crisis ha caído en ${p.name}. La galaxia respira de nuevo.`,'g',p.id)}
  if(deadPbase.length){const winO=pin?0:(rem.find(s=>s.owner>=0)||{}).owner;
   if(G.pirates){G.pirates.base=null;G.pirates.slain=(G.pirates.slain||0)+1}
   if(winO===0){G.f[0].cr+=400;G.f[0].rp+=100;moment(`Destruyes la base pirata de ${p.name}.`,'g');log(`¡Base pirata destruida en ${p.name}! Botín: +400 cr y +100 de investigación.`,'g',p.id)}
-  else if(winO>0){G.f[winO].cr+=300;if(inR.has(p.id))log(`${emp(winO)} destruye la base pirata en ${p.name}.`,'',p.id)}}
+  else if(winO>0){G.f[winO].cr+=300;if(inR.has(p.id))log(`${NameOf(winO)} ${vb(winO,'destruye','destruyen')} la base pirata en ${p.name}.`,'',p.id)}}
  {const dm=here.filter(s=>s.hp<=0&&(s.owner===PIR||s.owner===MAQ));if(dm.length&&typeof midKill==='function')midKill(dm,p,pin?0:(rem.find(s=>s.owner>=0)||{}).owner,os.filter(o=>o>=0))}
  if(deadMon.length){const winO=pin?0:(rem.find(s=>s.owner>=0)||{}).owner;
   if(winO===0){G.f[0].cr+=300;G.f[0].rp+=140;moment(`Abates un Leviatán del vacío en ${p.name}.`,'g');log(`¡Leviatán abatido en ${p.name}! Botín: +300 cr y +140 de investigación.`,'g',p.id)}
-  else if(winO>0){G.f[winO].cr+=250;G.f[winO].rp+=80;if(inR.has(p.id))log(`${emp(winO)} abate un Leviatán en ${p.name}.`,'',p.id)}}
+  else if(winO>0){G.f[winO].cr+=250;G.f[winO].rp+=80;if(inR.has(p.id))log(`${NameOf(winO)} ${vb(winO,'abate','abaten')} un Leviatán en ${p.name}.`,'',p.id)}}
  let conq=null;
  if(p.owner>=0&&p.def<=0&&!rem.some(s=>s.owner===p.owner)){
   if(rem.some(s=>s.owner===CRI)){const old=p.owner;
@@ -1638,15 +1729,20 @@ function battle(p){
  if(pin){const mine=here.filter(s=>s.owner===0&&s.hp<=0).length,theirs=here.filter(s=>hostile(0,s.owner)&&s.hp<=0).length;G.stats.kills+=theirs;if(mine||theirs||p.owner===0||conq)log(`Batalla en ${p.name}: pierdes ${mine} nave(s) y destruyes ${theirs}.`,conq?(conq.to===0?'g':'r'):theirs>=mine?'g':'r',p.id,bid);
   if(theirs>=3&&(G.stats.heroTurn||0)<=G.turn&&!isTuto()){G.stats.heroTurn=G.turn+12;G.events.push({k:'heroe',p:p.id})}}
  else if(inR.has(p.id)&&here.some(s=>s.hp<=0))log(`Combate entre rivales en ${p.name}.`,'',p.id,bid);
- if(conq&&(conq.to===0||conq.from===0||inR.has(p.id)))log(`${emp(conq.to)} conquista ${p.name}, que era de ${emp(conq.from)}.`,conq.to===0?'g':conq.from===0?'r':'',p.id,bid);
+ if(conq&&(conq.to===0||conq.from===0||inR.has(p.id)))log(`${NameOf(conq.to)} ${vb(conq.to,'conquista','conquistan')} ${p.name}, que era de ${nameOf(conq.from)}.`,conq.to===0?'g':conq.from===0?'r':'',p.id,bid);
 }
+
+// un edicto a la vez, el que mejor le va, cuando le sobra cohesión después de la siguiente doctrina
+function edictsAI(o){const f=G.f[o];if(!f.edicts)f.edicts=[];if(f.edicts.length||G.turn%5!==o%5||(f.coh||0)<EDICT_ACT+20||((f.doc||[]).length<12&&(f.coh||0)<docCost((f.doc||[]).length)*.5+EDICT_ACT)||cohRate(o)<5)return;
+ const l={agresivo:['asalto','forjas','memoria','transito'],cientifico:['memoria','coordina','forjas','transito'],mercader:['transito','forjas','memoria','coordina'],diplomatico:['memoria','transito','coordina','forjas'],expansionista:['coordina','forjas','salto','memoria']}[RC(o).pers]||['memoria','transito'];
+ const k=l.find(k=>edictOk(o,k));if(k)toggleEdict(o,k)}
 
 function ai(o){
  const f=G.f[o],pers=RC(o).pers,mine=G.planets.filter(p=>p.owner===o).sort((a,b)=>b.pop-a.pop),myS=G.ships.filter(s=>s.owner===o&&!isSta(s));
  if(canUnlockDoc(o)){const pref=({agresivo:['sup','exp','pro','dis'],expansionista:['exp','sup','pro','dis'],cientifico:['dis','pro','exp','sup'],mercader:['pro','dis','exp','sup'],diplomatico:['pro','exp','dis','sup']})[RC(o).pers]||['pro','sup','dis','exp'];
   for(const tr of pref){const idx=DOCTRINES[tr].perks.findIndex((_,j)=>canPickPerk(o,tr,j));if(idx>=0){unlockPerk(o,tr,idx);break}}}
  if(canAscend(o)){const ap=({agresivo:'energetica',cientifico:'energetica',mercader:'sintetica',diplomatico:'sintetica',expansionista:'biologica'})[RC(o).pers]||'sintetica';pickAsc(o,ap)}
- autoScience(o,true);governmentAI(o);
+ autoScience(o,true);governmentAI(o);edictsAI(o);
  // mundos especiales: hábitats en gigantes gaseosos propios, ciudad en los más poblados y vergel en mundos perfectos; compra lo que le falte
  if(f.cr>800&&techSum(o)>=7&&!G.planets.some(q=>q.wk&&q.wk.o===o)){
   const go=(k,l)=>{for(const q of l){const w=wcWhy(q,k,o);if(w&&w!=='Faltan recursos')continue;const c=wcCost(q,k,o),y=wcPay(q,k,o),d={ore:Math.ceil(c.ore-oreAvail(y)),cry:Math.ceil(c.cry-(f.cry||0)),gas:Math.ceil(c.gas-(f.gas||0))};
@@ -1674,18 +1770,18 @@ function ai(o){
  let needTro=f.war&&P(f.war.tg).owner>=0?troopsNeed(P(f.war.tg),o):0;
  for(const q of G.planets)if(q.owner>=0&&q.owner!==o&&hostile(o,q.owner)&&q.pop>=25&&myS.some(x=>x.at===q.id&&T[x.type].atk>0))needTro+=troopsNeed(q,o);
  const wantTro=Math.min(30,Math.max(Math.min(3,1+Math.floor(nWar/5)),needTro+1));
- for(const y of mine.filter(p=>p.yard)){
+ for(const y of mine.filter(p=>p.yard).flatMap(p=>Array(buildLim(p)).fill(p))){
   if(cols.length<Math.min(colLim,free.length)&&y.pop>90){const c=buildShip(y,'col');if(c)cols.push(c)}
   else if(mine.length>=2&&cars.length<Math.max(1,Math.floor(mine.length/4))&&f.cr>260&&mine.some(p=>p.ore>300)&&y.ore<180){const ca=buildShip(y,'car');if(ca){ca.auto=true;cars.push(ca)}}
   else if(G.turn>12&&nWar>=3&&nTro<wantTro&&f.cr>T.tro.cr+60){if(buildShip(y,'tro'))nTro++}
-  else if(G.turn>4){const best=['aco','des','cru','fra'].find(k=>unl(o,k)&&oreAvail(y)>=shipCost(y,k).ore&&(f.cry||0)>=shipCost(y,k).cry&&(f.gas||0)>=(shipCost(y,k).gas||0)&&(f.mo||0)>=(shipCost(y,k).mo||0))||'fra';if(!buildShip(y,best)&&G.turn%3===0&&f.cr>shipCost(y,'fra').cr*2)buildShip(y,'fra')}}
+  else if(G.turn>4){const vt=k=>{const t=(f.tpls||[]).find(t=>t.h===k);return t&&dsgReqOk(o,t)?k+'@'+t.id:k},best=['aco','des','cru','fra'].flatMap(k=>vt(k)===k?[k]:[vt(k),k]).find(k=>unl(o,k)&&f.cr>=shipCost(y,k).cr*(k.includes('@')?1.3:0)&&oreAvail(y)>=shipCost(y,k).ore&&(f.cry||0)>=shipCost(y,k).cry&&(f.gas||0)>=(shipCost(y,k).gas||0)&&(f.mo||0)>=(shipCost(y,k).mo||0))||'fra';if(!buildShip(y,best)&&G.turn%3===0&&f.cr>shipCost(y,'fra').cr*2)buildShip(y,'fra')}}
  // cargueros de la IA: usan logística automática
   for(const ca of cars){if(!ca.auto&&!ca.route)ca.auto=true;if(ca.auto)autoFreighter(ca)}
  if(f.cr>700){const c=mine.find(p=>!p.yard&&p.pop>80&&p.ore>=150);if(c)buildYard(c)}
  // estaciones: una nueva en el planeta más expuesto y módulos o mejoras para las que hay
  if(f.cr>480&&staCount(o)<maxSta(o)){const foes=G.planets.filter(q=>q.owner>=0&&q.owner!==o);const cp=mine.filter(p=>!staAt(p)&&p.pop>60&&canSta(p,o)).sort((a,b)=>Math.min(...foes.map(q=>dst(a,q)),9e9)-Math.min(...foes.map(q=>dst(b,q)),9e9))[0];if(cp)buildSta(cp,o)}
- else if(f.cr>420){const mOrd=pers==='mercader'?['lon','bat','mue','rad']:pers==='cientifico'?['rad','lon','bat','mue']:['bat','lon','mue','rad'];
-  for(const s of G.ships.filter(s=>s.owner===o&&isSta(s))){if(s.mods.length<s.slv){const k=mOrd.find(k=>!s.mods.includes(k));if(k&&addMod(s,k))break}else if(f.cr>650&&upSta(s))break}}
+ else if(f.cr>420){const mOrd=pers==='mercader'?['lon','neu','bat','pro','mue','rad']:pers==='cientifico'?['neu','rad','lon','bat','pro','mue']:['bat','pro','lon','neu','mue','rad'];
+  for(const s of G.ships.filter(s=>s.owner===o&&isSta(s))){if(s.mods.length<s.slv){const k=mOrd.find(k=>!s.mods.includes(k)&&(!STAMOD[k].tec||hasSci(o,STAMOD[k].tec)));if(k&&addMod(s,k))break}else if(f.cr>650&&upSta(s))break}}
  // superficie: despejar obstáculos y estudiar o aprovechar biosferas cuando sobra dinero
  if(f.cr>320){const cp=mine.filter(p=>!p.clr&&p.obs.length&&p.pop>40).sort((a,b)=>b.pop-a.pop)[0];if(cp){const k=cp.obs.find(k=>canClear(cp,k));if(k)startClear(cp,k)}}
  if(f.cr>260)for(const p of mine.filter(p=>p.bio)){const bi=BIOS[p.bio],bad=Object.values(bi.b).every(v=>v<1)&&!(bi.st>0);
@@ -1694,9 +1790,10 @@ function ai(o){
  if(TL(o,'bio')>=TERRA_REQ&&f.cr>850){const tp=mine.find(p=>!p.terra&&needsTerra(p,o)&&(Math.abs(p.temp-domR(p).temp)>=20||(p.feats||[]).includes('toxica'))&&canTerra(p));if(tp)buildTerra(tp)}
  if(f.cr>350){const ep=mine.find(p=>canExc(p));if(ep)startExc(ep)}
  if(f.cr>520){const up=mine.find(p=>p.pop>=55&&(p.ub||[]).length<ubMax(p));
-  if(up){const pref=up.spec==='cientifico'?['centro','arcologia','monumento']:up.spec==='astillero'||up.spec==='minero'||up.spec==='industrial'?['ascensor','bolsa','escudo']:up.spec==='fortaleza'?['escudo','ascensor','monumento']:pers==='cientifico'?['centro','arcologia','monumento']:pers==='mercader'?['bolsa','ascensor','arcologia']:pers==='agresivo'?['ascensor','escudo','monumento']:['bolsa','centro','arcologia','monumento'];
+  if(up){const pref=up.spec==='cientifico'?['centro','academia','observa','arcologia','monumento']:up.spec==='minero'?['refineria','ascensor','bolsa','escudo']:up.spec==='astillero'||up.spec==='industrial'?['ascensor','complejo','bolsa','escudo']:up.spec==='fortaleza'?['bastion','escudo','ascensor','monumento']:pers==='cientifico'?['centro','academia','observa','arcologia','monumento']:pers==='mercader'?['mercado','bolsa','complejo','ascensor','arcologia']:pers==='agresivo'?['complejo','refineria','ascensor','escudo','monumento']:pers==='expansionista'?['clinica','bolsa','arcologia','refineria','centro','monumento']:['bolsa','mercado','academia','centro','arcologia','monumento'];
    const uk=pref.find(k=>canUb(up,k))||Object.keys(UBLD).find(k=>canUb(up,k));if(uk)buildUb(up,uk)}}
- if(techSum(o)>=MEGA_REQ&&f.cr>1500){const mp=mine.find(p=>p.yard&&!p.mega&&!p.megaDone);if(mp){const mk=['recolector','megaast','matriz'].find(k=>canMega(mp,k));if(mk)startMega(mp,mk)}}
+ if(typeof megaAI==='function')megaAI(o,f,mine,pers);
+ else if(techSum(o)>=MEGA_REQ&&f.cr>1500){const mp=mine.find(p=>p.yard&&!p.mega&&!p.megaDone);if(mp){const mk=['recolector','megaast','matriz'].find(k=>canMega(mp,k));if(mk)startMega(mp,mk)}}
  const w=k=>k==='labs'?(pers==='cientifico'?1.35:2):k==='fac'?(pers==='mercader'?.78:1):1;
  const reserve=G.turn>4?T[['aco','des','cru','fra'].find(k=>unl(o,k))].cr+30:60;
  for(const p of mine){let k=0;while(k++<30&&f.cr>reserve){const ord=['mines','fac','labs'].sort((a,b)=>p[a]*w(a)-p[b]*w(b));if(!ord.some(x=>buildStr(p,x,1)))break}
@@ -1813,7 +1910,7 @@ function obTotals(o){const t={ore:0,cry:0,gas:0,mo:0,sci:0,cr:0};for(const [,ob]
 function stepObs(){for(const S of G.sys){if(!S.ob)continue;const so=sysOwnS(S.id);
   for(const ob of S.ob){if(ob.o<0)continue;
    if(ob.o>=0&&(!G.f[ob.o]||!G.f[ob.o].alive)){ob.o=-1;continue}
-   if(so>=0&&so!==ob.o){const old=ob.o;ob.o=so;if(old===0||so===0)log(`${so===0?'Tomas':`${EmpA(so)} ${vb(so,'toma','toman')}`} la estación de extracción del ${SOBJ[ob.k].n.toLowerCase()} de ${S.name}${old===0?'':''}.`,so===0?'g':'r');continue}
+   if(so>=0&&so!==ob.o){const old=ob.o;ob.o=so;if(old===0||so===0)log(`${so===0?'Tomas':`${NameOf(so)} ${vb(so,'toma','toman')}`} la estación de extracción del ${SOBJ[ob.k].n.toLowerCase()} de ${S.name}${old===0?'':''}.`,so===0?'g':'r');continue}
    const y=obYield(ob.o,ob.k),f=G.f[ob.o];if(y.cr)f.cr+=y.cr*(ob.o?DF().inc:1);if(y.sci)f.rp+=y.sci*(ob.o?DF().sci:1);if(y.cry)f.cry=(f.cry||0)+y.cry;if(y.gas)f.gas=(f.gas||0)+y.gas;if(y.mo)f.mo=(f.mo||0)+y.mo;if(y.ore){const h=obHub(ob.o,S);if(h)h.ore+=y.ore}}}
  // la IA explota los objetos de sus sistemas cuando le sobra dinero
  if(!isTuto())for(let o=0;o<G.f.length;o++){const f=G.f[o];if(!isBot(o)||!f.alive||f.cr<OB_COST.cr+260)continue;
@@ -1848,7 +1945,7 @@ function endTurn(){
  for(const p of G.planets)if(p.owner===0&&p.yard&&p.queue&&p.queue.length){
   while(canBuildHere(p)&&p.queue.length){const nt=p.queue[0];if(!unl(0,nt)||!canAfford(p,shipCost(p,nt)))break;p.queue.shift();const sh=buildShip(p,nt);if(sh)log(`${sh.name} sale del astillero de ${p.name} (cola).`,'g',p.id)}}
  if(typeof fltPost==='function')fltPost();
- if(!isTuto()){if(typeof corpStep==='function')inc+=corpStep();if(typeof debStep==='function')inc+=debStep();inc+=stepAutoMarket(0);stepGovernors()}
+ if(!isTuto()){if(typeof corpStep==='function')inc+=corpStep();if(typeof debStep==='function')inc+=debStep();if(typeof legStep==='function')legStep();if(typeof megaStep==='function')megaStep();inc+=stepAutoMarket(0);stepGovernors()}
  inc+=stepGovernment();
  stepRaces();
  for(const f of G.f){if(!f.alive)continue;f.coh=(f.coh||0)+cohRate(f.id);
@@ -1858,6 +1955,7 @@ function endTurn(){
  for(const s of G.ships){if(s.owner<0||isSta(s))continue;const p=s.at!=null?P(s.at):null;
   if(p&&p.owner===s.owner){s.hp=Math.min(s.mhp,s.hp+s.mhp*(p.yard?.25:.1)*pm(p,'rep'));continue}
   if(s.ds&&(s.ds.a||[]).includes('nano'))s.hp=Math.min(s.mhp,s.hp+s.mhp*.1);
+  if(s.ds&&(s.ds.d||[]).includes('regen'))s.hp=Math.min(s.mhp,s.hp+s.mhp*.06);
   if(hasRTech(s.owner,'nanorep'))s.hp=Math.min(s.mhp,s.hp+s.mhp*.08);
   if(RU(s.owner)==='flota')s.hp=Math.min(s.mhp,s.hp+s.mhp*.1);
   }

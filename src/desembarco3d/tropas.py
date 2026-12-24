@@ -3,7 +3,7 @@
 import os;exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','batalla3d','taller.py'),encoding='utf-8').read())
 from mathutils import noise
 for n in('cas','cas2','tela','goma','luz','roca','hoja','hormigon','hormigon2'):mat(n,(.5,.5,.5),.2,.6,(1,1,1) if n=='luz' else None)
-ao_dist=lambda n:.12 if n[:2]=='so' else .5 if n[:2] in('ta','ar') else 1.
+ao_dist=lambda n:.12 if n[:2]=='so' else .25 if n[:2]=='le' else .9 if n[:3]=='co_' else .5 if n[:2] in('ta','ar') else 1.
 S=dict(h='cas',h2='cas2',p='blue',w='win',g='luz');E_=dict(h='hormigon',h2='hormigon2',p='blue',w='win',g='luz')
 RZ=lambda a:Matrix.Rotation(a,4,'Z');RX=lambda a:Matrix.Rotation(a,4,'X');RY=lambda a:Matrix.Rotation(a,4,'Y');TR=lambda x,y=0,z=0:Matrix.Translation((x,y,z))
 I=lambda u,v,h:V((u,v,h))
@@ -64,6 +64,37 @@ for y in(-1,1):m.block(lambda u,v,h:V((u,y*(.24+h),-.16+v)),-.18,.14,0,.26,-.03,
 m.tube((.2,0,0),(1.75,0,0),.062,'dark',14,.05);m.tube((.26,0,0),(.75,0,0),.092,'cas',14,.08);m.tube((1.62,0,0),(1.86,0,0),.082,'cas2',14)
 for i in range(3):m.tube((.86+i*.13,0,0),(.92+i*.13,0,0),.072,'luz' if i==1 else 'cas2',14)
 mark('g','ar_t',(1.88,0,0));m.build()
+# ---- titán: torso, muslo, pierna y brazo aparte (la escena los mueve desde la cadera, la rodilla y el hombro)
+r=R(207);m=Mesh('co_c')
+loft(m,[(-.95,0,2.98,.62,.18,.50,.46,.46,.40),(-.62,0,3.0,.98,.26,.86,.78,.76,.56),(.30,0,3.0,1.0,.28,.88,.80,.78,.52),(.78,0,2.94,.72,.2,.56,.52,.52,.36)],r,S,.42,.44,.45,.10)
+loft(m,[(-.5,0,2.05,.46,.12,.24,.26,.36,.3),(-.3,0,2.05,.6,.16,.34,.36,.48,.4),(.3,0,2.05,.6,.16,.34,.36,.48,.4),(.52,0,2.05,.44,.12,.22,.24,.34,.28)],r,S,.32,.36,.4,.0)
+m.lathe([(.40,2.2),(.46,2.3),(.42,2.45),(.5,2.55)],'dark',18)
+loft(m,[(.30,0,4.02,.24,.07,.16,.16,.18,.2),(.44,0,4.02,.30,.09,.22,.18,.22,.24),(.74,0,3.98,.26,.08,.17,.16,.18,.2),(.88,0,3.95,.16,.05,.08,.10,.10,.12)],r,S,.2,.24,.4,0)
+m.block(lambda u,v,h:V((.86+h,u,3.97+v)),-.17,.17,-.02,.035,-.05,.03,'luz',.01)
+for y in(-1,1):
+    m.ball((0,y*1.06,3.42),(.40,.34,.42),'cas2',18,12);loft(m,[(-.52,y*1.12,3.62,.30,.1,.24,.2,.2,.24),(-.3,y*1.16,3.66,.42,.14,.34,.26,.28,.34),(.3,y*1.16,3.66,.42,.14,.34,.26,.28,.34),(.52,y*1.12,3.6,.3,.1,.22,.18,.2,.24)],r,S,.3,.32,.4,.0)
+    m.block(lambda u,v,h:V((u,y*(1.58+h),3.5+v)),-.26,.26,0,.24,-.04,.03,'blue',.02)
+    m.block(lambda u,v,h:V((-.55+u,y*.52+v,3.86+h)),0,.7,-.19,.19,0,.34,'cas',.06);m.tube((.12,y*.52,4.04),(1.24,y*.52,4.04),.075,'dark',14,.065);m.tube((.15,y*.52,4.04),(.55,y*.52,4.04),.115,'cas2',14,.10);m.tube((1.12,y*.52,4.04),(1.3,y*.52,4.04),.10,'cas2',14);mark('g','co_c',(1.34,y*.52,4.04))
+    m.lathe([(.20,0),(.26,.1),(.26,.55),(.16,.66),(0,.66)],'cas2',16,TR(-.98,y*.38,3.2)@RY(-.35),{3:'dark'});m.tube((-1.0,y*.38,3.3),(-1.02,y*.38,3.36),.27,'luz',16)
+    for k in range(3):m.block(lambda u,v,h,k=k:V((.74+h,y*.30+u,2.72+k*.17+v)),-.13,.13,0,.07,0,.03,'dark',.01)
+m.block(lambda u,v,h:V((.80+h,u,3.24+v)),-.20,.20,-.13,.13,-.04,.05,'cas2',.03);m.ball((.86,0,3.24),(.05,.11,.11),'luz',14,9);ant(m,(-.7,-.55,3.9),.6,S);m.build()
+def tramo(nom,L,a,b,cod,pie=False):
+    r=R(len(nom)*31+int(L*100));m=Mesh(nom);m.lathe([(0,-cod),(a*.9,-cod),(a,-cod+.05),(a,cod-.05),(a*.9,cod),(0,cod)],'cas2',18,RX(math.pi/2));m.tube((0,0,0),(0,0,-L),b*.62,'dark',14)
+    edif(m,r,-b,b*1.05,-b*.92,b*.92,-L*.92,-L*.20,T=S,size=.34,k=.36,pw=0,pg=.3);m.block(lambda u,v,h:V((b*1.0+h,u,-L*.62+v)),-b*.5,b*.5,0,L*.26,0,.05,'blue',.015)
+    for y in(-1,1):m.tube((-b*.7,y*b*.8,-L*.1),(-b*.8,y*b*.8,-L*.85),.05,'cas2',8)
+    if pie:
+        m.block(lambda u,v,h:V((u,v,-L-.02+h)),-.42,.62,-.36,.36,-.10,.16,'cas',.07)
+        for q in(-1,0,1):m.block(lambda u,v,h:V((.56+u,q*.24+v,-L-.02+h)),0,.24,-.10,.10,-.10,.09,'cas2',.04)
+        m.block(lambda u,v,h:V((-.38-u,v,-L-.02+h)),0,.2,-.2,.2,-.10,.10,'cas2',.04)
+    return m
+tramo('co_m',.95,.33,.30,.30).build();tramo('co_s',.93,.27,.33,.27,True).build()
+m=tramo('co_a',.80,.27,.24,.24);m.build()
+m=tramo('co_b',.86,.25,.31,.25);m.block(lambda u,v,h:V((u,v,-1.36+h)),-.30,.34,-.28,.28,0,.44,'cas',.08)
+for q in range(4):m.block(lambda u,v,h:V((.30+h,-.21+q*.14+u,-1.30+v)),-.055,.055,0,.30,-.02,.10,'cas2',.03)
+m.lathe([(.36,0),(.40,.05),(.36,.10)],'luz',18,TR(0,0,-.90));m.build()
+# ---- viltrumitas: los mismos guerreros de las batallas
+for n,c in(('traje',(.9,.92,.95)),('gris',(.2,.22,.26)),('piel',(.7,.45,.33)),('pelo',(.04,.03,.03))):mat(n,c,.1,.4)
+q=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','batalla3d','legendarias.py'),encoding='utf-8').read();exec(q[q.index('# ---- Guerrero'):q.index('# ---- Estrella de cristal')])
 # ---- nave de desembarco: panza plana, cuatro motores que empujan hacia abajo y rampa
 r=R(5);m=Mesh('na_v')
 loft(m,[(-2.5,0,1.35,.75,.2,.35,.45,.6,.55),(-1.9,0,1.3,1.0,.3,.55,.65,.7,.8),(.9,0,1.3,1.0,.3,.55,.65,.7,.8),(1.8,0,1.2,.8,.25,.42,.5,.5,.62),(2.7,0,1.05,.42,.14,.16,.24,.22,.3)],r,S,.7,.7,.35,.08)

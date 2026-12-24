@@ -32,6 +32,10 @@ function tintedShip(type,c,o=0){const ak=shipArt(type,o),im=ak&&IMG[ak];if(!im||
  g.globalCompositeOperation='source-atop';g.fillStyle=rgba(c,.34);g.fillRect(0,0,cv_.width,cv_.height);
  g.globalCompositeOperation='source-over';
  return SHIPC[key]=cv_}
+// la nave ya reducida a su tamaño en pantalla y con su resplandor: difuminar la sombra en cada fotograma es muy caro
+function shipSprite(type,c,o,d){d=Math.max(8,Math.round(d/2)*2);const key=shipArt(type,o)+'|'+c+'|'+d+'|'+dpr;let q=SHIPC[key];if(q)return q;
+ const im=tintedShip(type,c,o),s=d+20,cv_=document.createElement('canvas');cv_.width=cv_.height=Math.ceil(s*dpr);const g=cv_.getContext('2d');g.scale(dpr,dpr);g.imageSmoothingQuality='high';g.shadowColor=c;g.shadowBlur=6*dpr;g.drawImage(im,10,10,d,d);
+ return SHIPC[key]={c:cv_,s}}
 const PL_VARS={};
 function planetArt(p){const pt=PTYPES[p.ptype];if(!pt)return null;
  let vs=PL_VARS[p.ptype];if(!vs){const b=pt.art,st=b.replace(/-\d+$/,'');vs=PL_VARS[p.ptype]=[b,st+'-2',st+'-3'].filter((k,i,a)=>a.indexOf(k)===i&&hasArt(k))}

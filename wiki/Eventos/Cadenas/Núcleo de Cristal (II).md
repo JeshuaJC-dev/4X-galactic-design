@@ -8,7 +8,7 @@ tags: [evento, cadenas]
 # Núcleo de Cristal (II)
 
 **Categoría:** Cadenas
-**Cadena:** [[Luna Prisma]] — parte 2 de 3 · anterior: [[Proyecto Luna Prisma (I)]] · siguiente: [[La Luna Prisma está operativa (III)]]
+**Cadena:** [[Estrella Kyber]] — parte 2 de 3 · anterior: [[Proyecto Estrella Kyber (I)]] · siguiente: [[La Estrella Kyber está operativa (III)]]
 
 
 ![[evento-luna-prisma.webp|520]]

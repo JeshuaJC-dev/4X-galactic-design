@@ -6,7 +6,7 @@
 Juego de estrategia espacial por turnos (4X) para un jugador, que se juega en el navegador. Sin dependencias ni servidor: todo el juego es un único `index.html`.
 
 - Eliges una de 12 especies, cada una con su temperatura ideal y sus rasgos.
-- Colonizas planetas según su temperatura, gestionas economía (impuestos, minas, fábricas, laboratorios), investigas 5 ramas de ciencia y construyes 7 tipos de nave.
+- Colonizas planetas según su temperatura, gestionas economía (impuestos, minas, fábricas, laboratorios), eliges tu camino en un árbol de 75 tecnologías y construyes 7 tipos de nave.
 - Te enfrentas a entre 1 y 5 imperios de la IA con personalidad y diplomacia (paz, guerra, comercio, tributos).
 - Antes de empezar eliges el tamaño y la forma de la galaxia, el número de rivales, la dificultad y, si quieres, una semilla para repetir la misma galaxia.
 - Sucesos con decisiones, anomalías al explorar y objetivos con recompensa.

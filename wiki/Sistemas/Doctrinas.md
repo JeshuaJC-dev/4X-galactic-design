@@ -26,7 +26,7 @@ Las doctrinas se adoptan con Cohesión y dan rasgos permanentes al imperio.
 
 ## Descubrimiento
 
-- **Red de sensores:** +25 % alcance de sensores y una cuarta carta tecnológica por rama
+- **Red de sensores:** +25 % alcance de sensores y −8 % coste de las tecnologías
 - **Academias unificadas:** +15 % investigación
 - **Bóvedas del saber:** +12 % investigación adicional y +35 % ciencia de anomalías
 

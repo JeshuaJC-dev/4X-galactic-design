@@ -1,5 +1,6 @@
 // Juega un desembarco entero en el navegador, con clics de ratón, y comprueba que el resultado llega a la partida.
-// Uso: node tests/desembarco-ui.js   (FOTOS=carpeta guarda capturas, TIPO=helado cambia el planeta, TRO=8 los transportes, TARDE=1 sale a medias, IDIOMA=de)
+// Uso: node tests/desembarco-ui.js   (FOTOS=carpeta guarda capturas, TIPO=helado cambia el planeta, TRO=8 los transportes, TARDE=1 sale a medias, IDIOMA=de,
+//      LEG=tit,vil baja con unidades legendarias y DLEG=tit se las pone al defensor)
 const recargar = require('./recargar.js'), { chromium } = require('playwright-core'), path = require('path'), fs = require('fs'), assert = require('assert');
 const src = fs.readFileSync(path.join(__dirname, '../src/desembarco.js'), 'utf8').split('/* ---------- unión con la partida')[0];
 const R = new Function(src + 'return{dAI,dZone,dBombWhy,ddist,dLive,dSum}')();
@@ -14,14 +15,15 @@ const R = new Function(src + 'return{dAI,dZone,dBombWhy,ddist,dLive,dSum}')();
   if (await page.locator('#help').isVisible()) await page.click('#help [data-close]');
   const resolve = async () => { for (let k = 0; k < 30 && await page.locator('#evc').isVisible(); k++) await page.locator('#evo button:not(:disabled)').first().click(); };
   await resolve();
-  const tid = await page.evaluate(([nTro, tipo]) => {
+  const tid = await page.evaluate(([nTro, tipo, leg, dleg]) => {
     const G = JSON.parse(localStorage.getItem('imperios-vacio-v2')), p = G.planets.filter(q => q.owner === 1).sort((a, b) => b.pop - a.pop)[0];
     G.ships = G.ships.filter(s => !(s.owner === 1 && s.at === p.id)); p.def = 0; p.queue = []; if (tipo) p.ptype = tipo;
     Object.assign(G.dip[1], { met: true, state: 'war', since: G.turn, truce: 0 }); const h = G.ships.find(s => s.owner === 0);
     const mk = (k, type, hp, post) => Object.assign(JSON.parse(JSON.stringify(h)), { id: 80000 + k, type, hp, mhp: hp, at: p.id, sys: p.sys, x: p.x, y: p.y, dest: null, goal: null, hop: null, hf: null, grp: 0, auto: false, post, cargo: { pop: 0, ore: 0 } });
     for (let k = 0; k < 6; k++) G.ships.push(mk(k, 'cru', 400, 'ase')); for (let k = 0; k < nTro; k++) G.ships.push(mk(50 + k, 'tro', 35, 'agr'));
+    leg.forEach((t, k) => G.ships.push(Object.assign(mk(90 + k, t, t === 'tit' ? 420 : 320, 'agr'), { name: t === 'tit' ? 'Flota de Titanes' : 'Escuadra Viltrumita' }))); if (dleg) p.leg = dleg;
     G.known[p.id] = { o: 1, pop: Math.round(p.pop), def: 0, t: G.turn }; localStorage.setItem('imperios-vacio-v2', JSON.stringify(G)); return p.id;
-  }, [+process.env.TRO || 5, process.env.TIPO]);
+  }, [+(process.env.TRO || 5), process.env.TIPO, (process.env.LEG || '').split(',').filter(Boolean), process.env.DLEG]);
   await recargar(page); if (await page.locator('#help').isVisible()) await page.click('#help [data-close]'); await resolve();
   const foto = async n => { if (process.env.FOTOS) await page.screenshot({ path: path.join(process.env.FOTOS, n + '.png') }); };
   await page.evaluate(id => { const b = document.createElement('button'); b.dataset.sp = id; document.body.appendChild(b); b.click(); b.remove(); }, tid);
@@ -45,7 +47,7 @@ const R = new Function(src + 'return{dAI,dZone,dBombWhy,ddist,dLive,dSum}')();
   // salir ahora no gasta nada
   if (process.env.TARDE) { await page.click('[data-des="close"]'); assert(await page.locator('#d3d').isHidden()); assert(await page.locator('[data-a="landgo"]:not(:disabled)').count()); await page.click('[data-a="landgo"]'); await page.waitForSelector('#d3d.on', { timeout: 60000 }); }
   await page.click('[data-des="go"]'); await page.waitForTimeout(1900); await foto('des-bajada'); await libre();
-  assert.strictEqual((await D()).fase, 'juego'); await page.click('[data-des="speed"]'); await page.click('[data-des="speed"]');
+  assert.strictEqual((await D()).fase, 'juego'); await foto('des-abajo'); if (!process.env.LENTO) { await page.click('[data-des="speed"]'); await page.click('[data-des="speed"]'); }
   for (let t = 0; t < 10; t++) {
     d = await D(); if (d.fase === 'fin') break; if (process.env.TARDE && t === 2) break;
     if (d.orb && t && d.fase === 'juego') { const n = h => R.dBombWhy(d, h) ? -9 : d.u.filter(u => u.hp > 0 && R.ddist(u.h, h) <= 1).reduce((a, u) => a + (u.o ? 1 : -2), 0), b = d.c.map((_, h) => h).sort((a, b) => n(b) - n(a))[0]; if (n(b) > 0) { await page.click('[data-des="bomb"]'); await clic(b); const n0 = d.orb; assert.strictEqual((await D()).orb, n0 - 1, 'no ha bombardeado'); await page.waitForTimeout(700); await foto('des-bombardeo'); await libre(); } }

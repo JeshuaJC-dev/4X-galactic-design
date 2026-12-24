@@ -5,11 +5,13 @@ const can3D=rep=>!!(rep&&rep.rounds&&rep.rounds.length&&typeof WebGL2RenderingCo
 function load3D(){return b3Load||(b3Load=new Promise((ok,no)=>{if(window.BAT3D)return ok();const s=document.createElement('script');s.src='batalla3d.js?v='+PATCHES[0].v;s.onload=()=>window.BAT3D?ok():no(Error('visor'));s.onerror=()=>{s.remove();no(Error('red'))};document.head.append(s)}).catch(e=>{b3Load=null;throw e}))}
 // datos para el visor; los informes de partidas anteriores a la 0.9.12 no traen `view`, `kt` ni `hf` y se completan a partir de las bajas totales
 const inB3=(rep,s)=>!rep.view||rep.view.team[s.o]>=0;
+// el visor conoce cuatro armas y cuatro defensas: las piezas del árbol de ciencia usan el efecto más parecido
+const B3EQ={foton:'laser',singular:'laser',lanza:'laser',fase:'escudo',regen:'blindaje'},b3mix=m=>{const r={};for(const k in m)r[B3EQ[k]||k]=(r[B3EQ[k]||k]||0)+m[k];return r};
 function battleData(rep){const v=rep.view||{},lead=rep.sides.some(s=>s.o===0)?0:rep.sides[0].o,pl=G.planets[rep.p]&&P(rep.p),po=v.po!=null?v.po:((rep.sides.find(s=>s.start.def>0)||{}).o??-1);
  const pend={};if(!rep.view)for(const s of rep.sides)pend[s.o]=Object.keys(s.lost.ships).sort((a,b)=>T[a].hp-T[b].hp).flatMap(k=>Array(s.lost.ships[k]).fill(k));
  const lose=(a,n)=>{const m={};for(const k of a.splice(0,n))m[k]=(m[k]||0)+1;return m};
  return{seed:rep.id*31+rep.t,planet:{type:v.pt||(pl&&pl.ptype)||'continental',owner:rep.sides.some(s=>s.o===po)?po:-1,pop:v.pp!=null?v.pp:po>=0?1:0},
-  sides:rep.sides.filter(s=>inB3(rep,s)).map(s=>({o:s.o,sp:s.o<0?undefined:shipSty(s.o),team:v.team?v.team[s.o]:s.o===lead?0:1,color:col(s.o),ships:s.start.ships,def:s.start.def||0,wm:v.wm?v.wm[s.o]:{[(s.start.lo||{}).w||'laser']:1},dm:v.dm?v.dm[s.o]:{[(s.start.lo||{}).d||'escudo']:1}})),
+  sides:rep.sides.filter(s=>inB3(rep,s)).map(s=>({o:s.o,sp:s.o<0?undefined:shipSty(s.o),team:v.team?v.team[s.o]:s.o===lead?0:1,color:col(s.o),ships:s.start.ships,def:s.start.def||0,wm:v.wm?b3mix(v.wm[s.o]):{[(s.start.lo||{}).w||'laser']:1},dm:v.dm?b3mix(v.dm[s.o]):{[(s.start.lo||{}).d||'escudo']:1}})),
   rounds:rep.rounds.map(r=>r.kt?r:{...r,kt:Object.fromEntries(rep.sides.map(s=>[s.o,lose(pend[s.o]||[],r.lost[s.o]||0)]))}),v:PATCHES[0].v,low:UOPT.fx!=='alta',calm:matchMedia('(prefers-reduced-motion: reduce)').matches}}
 // explosión sintetizada, con volumen según el tamaño de la nave
 let boomBuf=null,boomT=0;function boomSfx(k){if(!sfxOn||!UOPT.sfxV||!(B3||DV)||performance.now()-boomT<90)return;boomT=performance.now();try{const AC=window.AudioContext||window.webkitAudioContext;if(!actx)actx=new AC();

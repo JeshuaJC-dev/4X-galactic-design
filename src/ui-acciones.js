@@ -117,8 +117,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'upgall':{const pl=d.id!=null?P(+d.id):(mv.length&&mv[0].at!=null?P(mv[0].at):null);if(!pl||pl.owner!==0||!pl.yard)break;
    const list=(d.id!=null?G.ships.filter(x=>x.at===pl.id&&x.owner===0):mv).filter(x=>x.at===pl.id&&upgradeDiff(x)>0);
    let n=0;for(const x of list)if(upgradeShip(x,pl))n++;if(n){playSfx('build');log(`${n} nave${n>1?'s':''} modernizada${n>1?'s':''} en ${pl.name}.`,'g',pl.id)}break}
-  case 'res':{const k=d.k,id=SCI_CARDS[k]?k:scienceOffers(0,k)?.[0];if(id&&chooseScience(0,id))playSfx('click');break}
-  case 'sciauto':G.f[0].science.auto=!G.f[0].science.auto;if(G.f[0].science.auto)autoScience(0);break;
+  case 'res':case 'sciauto':case 'scisel':case 'scitab':case 'scibr':case 'scigoal':sciDo(d);break;
 
   case 'perk':if(unlockPerk(0,d.tr,+d.i)){playSfx('col');log(`Doctrina adoptada: ${DOCTRINES[d.tr].perks[+d.i].n}.`,'g')}break;
   case 'asc':if(pickAsc(0,d.k)){playSfx('col');log(`Senda de Ascensión elegida: ${ASCENSIONS[d.k].n}.`,'g');moment(`Tu imperio abraza la ${ASCENSIONS[d.k].n}.`,'g')}break;
@@ -149,7 +148,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'xset':if(s&&s.at!=null){const pl=P(s.at),x=xf(s),f=+d.f;if(d.k==='col'){const [mn,mx]=xfCol(s);x.col=mn+Math.round((mx-mn)*f)}else if(d.k==='coo')x.coo=Math.round(s.cargo.ore*f);else x[d.k]=Math.round(xfMax(s,pl,d.k)*f)}break;
   case 'xfer':if(s&&s.at!=null){const pl=P(s.at),x=xf(s);for(const k of ['pop','ore'])if(x[k]!=null)setCargo(s,pl,k,x[k]);delete XF[s.id];playSfx('click')}break;
   case 'dgift':{const i=+d.id;if(G.f[0].cr>=100){G.f[0].cr-=100;G.f[i].cr+=100;addMem(i,'Regalo diplomático',12,3);log(`Regalas 100 créditos a ${emp(i)}.`)}break}
-  case 'dtrade':{const i=+d.id;if(tradeOk(i)){G.dip[i].trade=true;addMem(i,'Acuerdo comercial firmado',5,4);G.stats.trades=(G.stats.trades||0)+1;log(`Acuerdo comercial con ${emp(i)}: +15 cr por turno.`,'g')}else{G.dip[i].ask=G.turn+3;log(`${emp(i)} rechaza el acuerdo comercial.`,'r')}break}
+  case 'dtrade':{const i=+d.id;if(tradeOk(i)){G.dip[i].trade=true;addMem(i,'Acuerdo comercial firmado',5,4);G.stats.trades=(G.stats.trades||0)+1;log(`Acuerdo comercial con ${emp(i)}: +15 cr por turno.`,'g')}else{G.dip[i].ask=G.turn+3;log(`${EmpA(i)} ${vb(i,'rechaza','rechazan')} el acuerdo comercial.`,'r')}break}
   case 'dcancel':{const i=+d.id;G.dip[i].trade=false;addMem(i,'Cancelaste el comercio',-12,-6);log(`Cancelas el comercio con ${emp(i)}.`);break}
   case 'doreb':{if(tradeOreBuy(+d.id))playSfx('build');break}
   case 'dores':{if(tradeOreSell(+d.id))playSfx('build');break}
@@ -159,7 +158,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'dguar':{if(toggleGuar(+d.id))playSfx('click');break}
   case 'demb':{if(toggleEmb(+d.id))playSfx('alert');break}
   case 'dclaim':{if(claimEnemy(+d.id,d.k!=null?+d.k:null))playSfx('click');break}
-  case 'dtrib':{const i=+d.id,dd=G.dip[i];dd.ask=G.turn+5;if(tribOk(i)){const n=100+G.turn*2,pay=Math.min(n,Math.floor(G.f[i].cr));G.f[i].cr-=pay;G.f[0].cr+=pay;addMem(i,'Tributo exigido',-20,-6);log(`${emp(i)} paga un tributo de ${pay} créditos.`,'g')}else{addMem(i,'Intento de extorsión',-15,-4);log(`${emp(i)} se niega a pagar tributo.`,'r')}break}
+  case 'dtrib':{const i=+d.id,dd=G.dip[i];dd.ask=G.turn+5;if(tribOk(i)){const n=100+G.turn*2,pay=Math.min(n,Math.floor(G.f[i].cr));G.f[i].cr-=pay;G.f[0].cr+=pay;addMem(i,'Tributo exigido',-20,-6);log(`${EmpA(i)} ${vb(i,'paga','pagan')} un tributo de ${pay} créditos.`,'g')}else{addMem(i,'Intento de extorsión',-15,-4);log(`${EmpA(i)} se ${vb(i,'niega','niegan')} a pagar tributo.`,'r')}break}
   case 'dwar':{const i=+d.id;confirmWar=confirmWar===i?0:i;render();return}
   case 'dwarcb':{const i=+d.id;if(!canCB(i,d.k))break;const fw=fedOf(0),ok=playerDeclareWar(i,d.k);if(!ok&&fw&&fw.laws.guerra!=='lib'){dipTab='fed';playSfx('alert')}confirmWar=0;delete PZ[i];fillMissions();break}
   case 'pz':{const i=+d.id,t=pzOf(i),k=d.k;if(k==='quo'||k==='bla'){t.base=k;t.vas=false}else if(k==='vas')t.vas=!t.vas;else if(k==='win'||k==='pay')t.rep=t.rep===k?'':k;else{const p=+k.slice(1);t.ask=t.ask.includes(p)?t.ask.filter(x=>x!==p):[...t.ask,p]}playSfx('click');render();return}
@@ -178,6 +177,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'obuild':{const id=+d.id,S=SY(Math.floor(id/10));if(buildOb(0,S.id,id%10)){playSfx('build');log(`Estación de extracción construida en el ${SOBJ[S.ob[id%10].k].n.toLowerCase()} de ${S.name}: ${yTxt(obYield(0,S.ob[id%10].k))} por turno.`,'g')}break}
   case 'land':{const pl=P(+d.id);if(pl&&landTroops(pl,0)){playSfx('bat');if(typeof addFx==='function')addFx('bat',pl.x,pl.y,col(0),col(pl.owner))}break}
   case 'landgo':openDes(+d.id);break;
+  case 'legdown':{const s=G.ships.find(x=>x.id===+d.id);if(s&&s.owner===0){s.noland=s.noland?0:1;playSfx('click')}break}
   case 'garinf':{const pl=P(+d.id);if(pl&&reinforce(pl))playSfx('build');break}
   case 'dally':{const i=+d.id;if(makeAlly(i))playSfx('col');break}
   case 'fedtype':FEDK=d.k;break;
@@ -198,6 +198,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'presend':if(preSend())playSfx('click');break;
   case 'prefire':if(preFire(+d.id))playSfx('alert');break;
   case 'sitaim':case 'sitmid':case 'sitreb':case 'sitloan':case 'sitcon':case 'sitgo':if(sitDo(d))playSfx('click');break;
+  case 'megdo':case 'megact':if(megDo(d))playSfx('click');break;
   case 'prgo':case 'prsize':case 'prask':case 'prlend':case 'prtake':case 'prpay':case 'prstop':if(loanDo(d))playSfx('click');break;
   case 'cotab':case 'cosel':case 'cobuy':case 'cosell':case 'cofav':case 'cocut':case 'codoor':case 'cogo':case 'coask':case 'conatq':case 'conat':if(corpDo(d))playSfx(d.a==='cobuy'?'build':'click');break;
   case 'ptruce':if(G.f[0].cr>=120&&G.pirates){G.f[0].cr-=120;G.pirates.truce=G.turn+15;log('Pagas 120 créditos de peaje a los piratas: tregua de 15 turnos.','g')}break;

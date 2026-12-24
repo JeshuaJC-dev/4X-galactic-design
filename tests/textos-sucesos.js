@@ -4,11 +4,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
 // los logros están en la interfaz: se leen sus textos fijos
 const ach=[...src('ui-inicio.js').matchAll(/\{(?:k:'\w+',)?n:'([^']+)',d:'([^']+)'(?:,c:|,o:|\},)/g)].flatMap(m=>[m[1],m[2]]);assert(ach.length>=52);
-const load=lang=>new Function('document','localStorage','LG','LISTA','ACHT','assert',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js'].map(src).join('\n')+`
+const load=lang=>new Function('document','localStorage','LG','LISTA','ACHT','assert',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Map(),RND=Math.random;let K_='';save=()=>{};log=()=>{};showEnd=()=>{};
 const add=x=>{assert(typeof x==='string'&&!/[{}]|undefined|NaN/.test(x),K_+': '+x);if(x)TX_.set(x,K_)},val=(x,c)=>typeof x==='function'?x(c):x;moment=m=>add(m);
-const keys=Object.keys(EV).filter(k=>!SUC[k]&&!EV[k].prec&&!EV[k].mid&&!['sit_deu','pre_socio','pide','opa','impago'].includes(k));assert(keys.length>60);
+const keys=Object.keys(EV).filter(k=>!SUC[k]&&!EV[k].prec&&!EV[k].mid&&!/^mega_/.test(k)&&!['sit_deu','pre_socio','pide','opa','impago'].includes(k));assert(keys.length>60);
 for(const k of keys)for(let i=0;i<(k==='eleccion'?5:EV[k].o.length);i++)for(const [suerte,modo] of [[.01,'libre'],[.99,'libre'],[.01,'propio'],[.99,'tope']])for(const foe of k==='contact'||k==='war'?[0,1,2,3,4,5,6,7,8,9,10,11]:[1,3]){
  K_='';Math.random=RND;moment=()=>{};newGame(0,{seed:'T'+k,rivals:3,size:'m',crisis:'on'});moment=m=>add(m);K_=k;const f=G.f[0];Object.assign(f,{cr:5000,cry:300,coh:300});f.wx=100;G.crisis=G.crisis||{};if(/^crisis/.test(k))G.crisis.k=Object.keys(CRISIS_TYPES)[i%Object.keys(CRISIS_TYPES).length];
  for(const j of [1,2,3])Object.assign(G.dip[j],{met:true,state:k==='agot'||k==='peaceoffer'?'war':'paz',op:modo==='propio'?-60:10,since:1});

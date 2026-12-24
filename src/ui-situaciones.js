@@ -16,7 +16,7 @@ function sitActs(x){const [k,id]=x.id.split(':');
  if(k==='deu'){const ln=G.f[0].loan;return sitBtn('sitloan','Pedir un préstamo',`+${LOAN.cr} · devuelves ${LOAN.n} × ${LOAN.t} t`,ln?`Ya debes ${ln.n} × ${ln.t} t`:'')+sitBtn('sitgo','Vender en el mercado','Mineral y cristal','','data-k="mkt"')+sitBtn('sitgo','Revisar las flotas',`Mantenimiento: ${Math.round(upkeep(0))} por turno`,'','data-k="flt"')}
  if(k==='con'){const d=G.dip[+id];return sitBtn('sitcon','Enviar lingüistas','40 créditos · +25',ctWhy(+id),`data-id="${id}" data-k="go"`)+sitBtn('sitcon',d.cm==='obs'?'Saludar abiertamente':'Observar en silencio',d.cm==='obs'?'Más rápido':'Más lento · 15 t de espionaje','',`data-id="${id}" data-k="mode"`)}
  return sitBtn('sitgo','Negociar la paz','Diplomacia','','data-k="dip"')}
-function sitCard(x){const mid=x.id==='mid',m=G.mid,p=x.p!=null?P(x.p):null;
+function sitCard(x){if(x.mg)return megCard(P(x.p),true);const mid=x.id==='mid',m=G.mid,p=x.p!=null?P(x.p):null;
  let info='';
  if(mid){const t=midTruce(),c=[];if(t)c.push(`<span class="good">${tr(`Tregua contigo: ${t} t`)}</span>`);if(m.coal&&m.coal.t>G.turn)c.push(`<span style="color:var(--ac)">${tr('Frente común')}: ${m.coal.m.filter(i=>G.f[i].alive).map(i=>`${dot(i)}${G.dip[i].met?tr(emp(i)):tr('Desconocido')}`).join(' ')}</span>`);if(midAim()!=null)c.push(`<span>${tr('Apunta a')} ${dot(m.aim.o)}${tr(emp(m.aim.o))} (${m.aim.t-G.turn} t)</span>`);
   if(m.k==='maq'){const h=maqSys().size;c.push(`<span>${tr(`Sistemas tomados: ${h} de ${maqNeed()}`)}</span>`)}else c.push(`<span>${tr(`Corsarios en activo: ${G.ships.filter(s=>s.type==='pir').length}`)}</span>`);

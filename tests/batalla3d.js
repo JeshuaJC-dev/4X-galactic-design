@@ -52,7 +52,7 @@ async function rules() {
   }
   ok(`${L.length} batallas reales: las bajas del visor coinciden con el informe (${big} con naves agrupadas, ${by} imperios de paso)`); return L;
 }
-// unidades legendarias (guerreros, Luna Prisma y Centinela): sus remates no cambian quién cae, en ningún bando ni sin sus modelos
+// unidades legendarias (guerreros, Estrella Kyber y Centinela): sus remates no cambian quién cae, en ningún bando ni sin sus modelos
 async function legends() {
   const { chromium } = require('playwright-core'), b = await chromium.launch({ channel: process.env.CANAL || 'msedge', args: ['--ignore-gpu-blocklist'] });
   const L = { vil: 1, kyb: 1, halo: 1, fra: 2 }, N = { aco: 2, des: 2, cru: 3, fra: 3 }, side = (o, team, ships) => ({ o, team, ships, color: team ? '#ff9340' : '#4fd8ef', wm: { laser: .6, misil: .4 }, dm: { escudo: .5, blindaje: .5 } });

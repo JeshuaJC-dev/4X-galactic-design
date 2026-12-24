@@ -1,7 +1,7 @@
 // Préstamos entre imperios, impagos, concesiones, compra de acciones a rivales, nacionalizaciones y traducciones. FALTAN=1 lista lo que no está traducido.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-const T=new Function('document','localStorage','LG','assert',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js'].map(src).join('\n')+`
+const T=new Function('document','localStorage','LG','assert',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Set(),RND=Math.random;let rec=true;save=()=>{};showEnd=()=>{};
 const txt=x=>{assert(typeof x==='string'&&!/[{}]|undefined|NaN|null/.test(x),String(x));if(x&&rec)TX_.add(x);return x},val=(x,c)=>typeof x==='function'?x(c):x;

@@ -18,7 +18,7 @@ Juego de estrategia espacial **4X por turnos**, para un jugador, en el navegador
 ## Reglas del juego
 
 - [[Gobierno]] · [[Doctrinas]] · [[Ascensiones]] · [[Leyes del Consejo]]
-- [[Tecnología]] · [[Naves]] · [[Planetas]]
+- [[Tecnología]] · [[Naves]] · [[Planetas]] · [[Megaproyectos]]
 - [[Formas de ganar]] · [[Crisis galáctica]]
 
 ## Eventos por tipo

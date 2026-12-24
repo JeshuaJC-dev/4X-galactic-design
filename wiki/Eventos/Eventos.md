@@ -110,19 +110,19 @@ Historias de tres partes: cada decisión abre la siguiente.
 - [[Ecos de la colmena (I)]]
 - [[Mutación adaptativa (II)]]
 - [[Salto bioingeniero (III)]]
-- [[Ecos de Caelis (I)]]
-- [[El emisario caelita (II)]]
-- [[Legado de Caelis (III)]]
-- [[Luces de Puerto Neón (I)]]
+- [[Ecos de Viltrum (I)]]
+- [[El emisario viltrumita (II)]]
+- [[Legado de Viltrum (III)]]
+- [[Luces de Night City (I)]]
 - [[Guerra en la Red (II)]]
-- [[Leyendas de Puerto Neón (III)]]
-- [[Las Murallas de Ostren (I)]]
-- [[El dilema de Karvia (II)]]
-- [[La Marcha de los Colosos (III)]]
-- [[Proyecto Luna Prisma (I)]]
+- [[Leyendas de Night City (III)]]
+- [[Las Murallas de Paradis (I)]]
+- [[El dilema de Marley (II)]]
+- [[El Retumbar (III)]]
+- [[Proyecto Estrella Kyber (I)]]
 - [[Núcleo de Cristal (II)]]
-- [[La Luna Prisma está operativa (III)]]
-- [[El Anillo Durmiente (I)]]
+- [[La Estrella Kyber está operativa (III)]]
+- [[El Anillo Sagrado (I)]]
 - [[Contención del Anillo (II)]]
 - [[Herencia del Anillo (III)]]
 
@@ -137,21 +137,21 @@ La gran amenaza galáctica de final de partida y sus secuelas.
 
 Planetas únicos con su propio suceso.
 
-- [[Sahrim- el mundo del ámbar]]
-- [[Gravón- gravedad ×10]]
-- [[Bastión de Korvath]]
-- [[Lumbria- la Red Viva]]
-- [[El Ágora]]
+- [[Arrakis- el mundo de la Especia]]
+- [[Planeta Vegeta- gravedad ×10]]
+- [[Bastión de Cadia]]
+- [[Pandora- la red de Eywa]]
+- [[La Ciudadela]]
 
 ## Cadenas
 
 - [[Los precursores]]
 - [[Mercenarios y contrabando]]
 - [[Ecos de la colmena]]
-- [[Caelis]]
-- [[Puerto Neón]]
+- [[Viltrum]]
+- [[Night City]]
 - [[Las Murallas]]
-- [[Luna Prisma]]
+- [[Estrella Kyber]]
 - [[El Anillo]]
 
 ## Eventos sin imagen
@@ -192,11 +192,11 @@ Planetas únicos con su propio suceso.
 - Salto bioingeniero (III) (ch_eco_3)
 - Crisis Galáctica (crisis)
 - Secuelas de la Crisis Galáctica (crisis_after)
-- Sahrim- el mundo del ámbar (arrakis)
-- Gravón- gravedad ×10 (vegeta)
-- Bastión de Korvath (cadia)
-- Lumbria- la Red Viva (pandora)
-- El Ágora (ciudadela)
+- Arrakis- el mundo de la Especia (arrakis)
+- Planeta Vegeta- gravedad ×10 (vegeta)
+- Bastión de Cadia (cadia)
+- Pandora- la red de Eywa (pandora)
+- La Ciudadela (ciudadela)
 - Fuga de siervos (s_fuga)
 - La red de los faros apagados (s_red)
 - Marcha por la ciudadanía (s_marcha)

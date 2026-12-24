@@ -1,7 +1,7 @@
 // Compañías: fundación, bolsa, expansión, bloqueos, control, embargos, herencia, quiebra, partidas antiguas, IA y traducciones.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const src=f=>fs.readFileSync(path.join(__dirname,'..','src',f),'utf8');
-const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js'].map(src).join('\n')+`
+const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic.js','meta.js','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Set();let rec=false;save=()=>{};showEnd=()=>{};
 return function(assert){
