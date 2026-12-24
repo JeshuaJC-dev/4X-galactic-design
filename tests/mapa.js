@@ -9,7 +9,7 @@ const hook = `
   igual(dx,dy){draw();n=0;cam.x+=dx/cam.z;cam.y+=dy/cam.z;draw();const k=n,a=px();galV++;draw();return{pintadas:k,distintos:dif(a,px()),total:a.length/4}},
   // un cambio debe verse sin repintar a mano
   cambia(f){draw();draw();const a=px();n=0;f();draw();const b=px(),k=n;galV++;draw();return{pintadas:k,cambio:dif(a,b),viejo:dif(b,px())}},
-  casos(){const S=G.sys.find(s=>sysKnown(s.id)&&s.id!==SY(home().sys).id),o={};
+  casos(){const S=G.sys.find(s=>sysKnown(s.id)&&s.id!==SY(home().sys).id&&G.planets.some(p=>p.sys===s.id&&p.owner!==0)),o={};
    o['bajo el ratón']=this.cambia(()=>{hov={k:'sys',id:S.id}});o['ratón fuera']=this.cambia(()=>{hov=null});o['otro modo de mapa']=this.cambia(()=>{pickLens('hab')});pickLens('hab');render();
    o['todas las etiquetas']=this.cambia(()=>{UOPT.labels=UOPT.labels==='todas'?'mias':'todas'});o['cambio de dueño']=this.cambia(()=>{const p=G.planets.find(p=>p.owner!==0&&p.sys===S.id);p.owner=0;p.pop=50;OWNV++;render()});
    o['acercar']=this.cambia(()=>{cam.z=.9});o['perspectiva']=this.cambia(()=>{UOPT.incl=true;render()});return o},

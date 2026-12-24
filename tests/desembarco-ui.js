@@ -7,6 +7,7 @@ const R = new Function(src + 'return{dAI,dZone,dBombWhy,ddist,dLive,dSum}')();
 (async () => {
   const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--enable-unsafe-swiftshader'] });
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 810 }, locale: 'es-ES' })).newPage(), errors = [], T0 = Date.now();
+  page.setDefaultTimeout(120000); // en servidores sin tarjeta gráfica el arranque puede pasar de 30 s
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && !/ERR_FAILED|WebGLProgram/.test(m.text()) && errors.push(m.text()));
   await page.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
   if (process.env.IDIOMA) await page.addInitScript(l => { if (!localStorage.getItem('imperios-vacio-opciones')) localStorage.setItem('imperios-vacio-opciones', JSON.stringify({ lang: l })); }, process.env.IDIOMA);
