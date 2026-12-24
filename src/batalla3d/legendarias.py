@@ -4,15 +4,6 @@ import os;exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tal
 for n,c in(('traje',(.9,.92,.95)),('gris',(.2,.22,.26)),('piel',(.7,.45,.33)),('pelo',(.04,.03,.03)),('luz',(.02,.05,.06)),('brasa',(.02,.05,.06)),('cristal',(.6,.8,.9))):mat(n,c,.1,.4)
 ao_dist=lambda n:.25 if n[-2]=='g' else 1.6
 # ---- Guerrero: cuerpo a lo largo de X (cabeza en +X, pecho hacia -Z); «giro» lo pone de pie
-def curva(P,n):
-    o=[]
-    for i in range(len(P)-1):
-        a,b,c,d=[V(P[max(0,min(len(P)-1,k))]) for k in(i-1,i,i+1,i+2)]
-        for j in range(n):
-            t=j/n;o.append(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
-    return o+[V(P[-1])]
-def miembro(m,P,R_,ma,n=12,k=5,sq=1.):
-    pts=curva(P,k);rad=[p.x for p in curva([(q,0,0) for q in R_],k)];flesh(m,pts,rad,ma,n,sq)
 def guerrero(nom,brD,brI,piD,piI,cara,alto,giro=False):
     m=Mesh(nom)
     miembro(m,[(-.2,0,.0),(-.05,0,.0),(.12,0,-.01),(.34,0,-.03),(.54,0,-.03),(.68,0,0),(.76,0,.01)],[.13,.175,.15,.2,.225,.17,.075],'traje',20,5,.70)

@@ -235,7 +235,7 @@ function invHTML(p){if(p.owner<0||isGas(p))return '';const o=p.owner,vis=o===0||
  if(p.gb){const g=p.gb,mine=g.o===0,tot=Math.max(1,g.str+p.gar),odds=invOdds(g.str,p.gar*GAR_FORT);
   return `<div class="tech warb" style="margin-top:10px"><div class="th"><b>Combate terrestre · turno ${g.r+1}</b><span class="${(mine?odds==='desfavorable':odds!=='desfavorable')?'bad':'good'}">${mine?odds:o===0?'te invaden':odds}</span></div>
    <div class="gbar"><i style="width:${g.str/tot*100}%;background:${col(g.o)}"></i><i style="background:${col(o)}"></i></div>
-   <div class="ml"><span>${mine?'Tus tropas':'Invasores ('+RC(g.o).n+')'} <b>${Math.round(g.str)}</b> <small>de ${Math.round(g.a0)}</small></span><span>Guarnición <b>${Math.round(p.gar)}</b>${o===0?'':' ('+RC(o).n+')'}</span></div>
+   <div class="ml"><span>${mine?'Tus tropas':'Invasores ('+RC(g.o).n+')'} <b>${Math.round(g.str)}</b> <small>/ ${Math.round(g.a0)}</small></span><span>Guarnición <b>${Math.round(p.gar)}</b>${o===0?'':' ('+RC(o).n+')'}</span></div>
    <p class="note" style="margin:4px 0 0">${mine?'Los combates siguen cada turno hasta que caiga la guarnición o tus tropas. Desembarcar más transportes refuerza el asalto. La población sufre bajas mientras dura.':'Tu guarnición resiste con ventaja de atrincheramiento. Trae transportes de tropas a la órbita para reforzarla.'}</p>
    ${(()=>{const ts=troopsAt(p,0);if(!ts.length)return '';return mine?`<div class="acts"><button class="pri" data-a="land" data-id="${p.id}" ${landWhy(p,0)?'disabled':''}>Reforzar el asalto <small>+${ts.length*armyStr(0)}</small></button></div>`:o===0?`<div class="acts"><button class="pri" data-a="garinf" data-id="${p.id}">Reforzar la guarnición <small>+${ts.length*armyStr(0)}</small></button></div>`:''})()}</div>`}
  if(p.pop<25)return '';
@@ -249,8 +249,8 @@ function invHTML(p){if(p.owner<0||isGas(p))return '';const o=p.owner,vis=o===0||
  return `<div class="tech warb" style="margin-top:10px"><div class="th"><b>Invasión</b><span>Guarnición ${gar}${besieged(p)?' · bombardeada':''}</span></div>
   <div class="kv"><div><small>Tus tropas en órbita</small><b>${ts.length?ts.length+' · fuerza '+str:'ninguna'}</b></div><div><small>Pronóstico</small><b class="${!str?'':invOdds(str,gar*GAR_FORT)==='desfavorable'?'bad':invOdds(str,gar*GAR_FORT)==='igualada'?'':'good'}">${str?invOdds(str,gar*GAR_FORT):'—'}</b></div></div>
   ${msg?`<p class="note" style="margin:6px 0 0">${msg}</p>`:''}
-  <p class="note" style="margin:4px 0 0">Pon tus naves de guerra en postura de <b>asedio</b> para bombardear la guarnición antes de desembarcar.</p>
-  <div class="acts"><button class="pri" data-a="land" data-id="${p.id}" ${why?'disabled':''}>Desembarcar tropas${str?` <small>fuerza ${str} vs ${gar}</small>`:''}</button></div></div>`}
+  <p class="note" style="margin:4px 0 0">Pon tus naves de guerra en postura de asedio para bombardear la guarnición antes de desembarcar.</p>
+  <div class="acts">${canDes()&&!p.gb?`<button class="pri" data-a="landgo" data-id="${p.id}" ${desWhy(p)?'disabled':''} title="${tr('Tú das las órdenes en la superficie, turno a turno.')}">${tr('Dirigir el desembarco')}</button>`:''}<button class="${canDes()&&!p.gb?'':'pri'}" data-a="land" data-id="${p.id}" ${why?'disabled':''} title="${tr('Tus tropas combaten solas durante varios turnos.')}">${tr(canDes()&&!p.gb?'Desembarco automático':'Desembarcar tropas')}${str?` <small>${str} vs ${gar}</small>`:''}</button></div></div>`}
 function planetHTML(p){
  const own=p.owner===0,k=G.known[p.id],o=own?0:k?k.o:null,pt=PTYPES[p.ptype]||PTYPES.continental;
  if(!own&&!k){const sk=sysKnown(p.sys);

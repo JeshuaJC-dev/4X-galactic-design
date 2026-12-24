@@ -177,6 +177,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'dsgcancel':DSG=null;break;
   case 'obuild':{const id=+d.id,S=SY(Math.floor(id/10));if(buildOb(0,S.id,id%10)){playSfx('build');log(`Estación de extracción construida en el ${SOBJ[S.ob[id%10].k].n.toLowerCase()} de ${S.name}: ${yTxt(obYield(0,S.ob[id%10].k))} por turno.`,'g')}break}
   case 'land':{const pl=P(+d.id);if(pl&&landTroops(pl,0)){playSfx('bat');if(typeof addFx==='function')addFx('bat',pl.x,pl.y,col(0),col(pl.owner))}break}
+  case 'landgo':openDes(+d.id);break;
   case 'garinf':{const pl=P(+d.id);if(pl&&reinforce(pl))playSfx('build');break}
   case 'dally':{const i=+d.id;if(makeAlly(i))playSfx('col');break}
   case 'fedtype':FEDK=d.k;break;

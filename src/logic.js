@@ -888,6 +888,12 @@ function landTroops(p,o){if(landWhy(p,o))return false;const ts=troopsAt(p,o),str
 function reinforce(p){const ts=troopsAt(p,p.owner);if(p.owner<0||!ts.length)return false;const u=new Set(ts.map(s=>s.id));
  if(p.gar==null)p.gar=garMax(p);p.gar=Math.min(garMax(p)*2+ts.length*armyStr(p.owner),p.gar+ts.length*armyStr(p.owner));G.ships=G.ships.filter(s=>!u.has(s.id));
  if(p.owner===0)log(`${ts.length>1?ts.length+' transportes refuerzan':'Un transporte refuerza'} la guarnición de ${p.name} (${Math.round(p.gar)}).`,'g',p.id);return true}
+// final del combate terrestre: cae la guarnición o caen los invasores (también lo usa desembarco.js)
+function groundWin(p){const {o:w,str:left,r}=p.gb;conquerPlanet(p,w);p.gar=Math.min(garMax(p),left);
+ if(w===0)log(`¡${p.name} es tuyo! La guarnición se rinde tras ${r} turno${r>1?'s':''} de combate terrestre.`,'g',p.id)}
+function groundLose(p){const o=p.gb.o;p.gb=null;
+ if(o===0){log(`La invasión de ${p.name} fracasa: tus tropas han sido aniquiladas. Guarnición restante: ${Math.round(p.gar)}.`,'r',p.id);moment(`Fracasa tu invasión de ${p.name}.`,'r')}
+ else if(p.owner===0){log(`¡Rechazas la invasión de ${empA(o)} en ${p.name}!`,'g',p.id);moment(`Rechazas la invasión de ${p.name}.`,'g')}}
 function stepGround(){
  // la IA desembarca cuando sus tropas en órbita superan la guarnición, y refuerza sus planetas invadidos
  for(const p of G.planets){if(p.owner<0)continue;
@@ -902,11 +908,8 @@ function stepGround(){
    const dA=Math.max(2,gb.str*rnd(.3,.45)),dD=Math.max(1,p.gar*rnd(.3,.45)*GAR_FORT);
    p.gar=Math.max(0,p.gar-dA);gb.str=Math.max(0,gb.str-dD);p.pop=Math.max(5,p.pop*.96);
    const me=gb.o===0||p.owner===0;
-   if(p.gar<=.5){const w=gb.o,left=gb.str;conquerPlanet(p,w);p.gar=Math.min(garMax(p),left);
-    if(w===0)log(`¡${p.name} es tuyo! La guarnición se rinde tras ${gb.r} turno${gb.r>1?'s':''} de combate terrestre.`,'g',p.id)}
-   else if(gb.str<=.5){p.gb=null;
-    if(gb.o===0){log(`La invasión de ${p.name} fracasa: tus tropas han sido aniquiladas. Guarnición restante: ${Math.round(p.gar)}.`,'r',p.id);moment(`Fracasa tu invasión de ${p.name}.`,'r')}
-    else if(p.owner===0){log(`¡Rechazas la invasión de ${empA(gb.o)} en ${p.name}!`,'g',p.id);moment(`Rechazas la invasión de ${p.name}.`,'g')}}
+   if(p.gar<=.5)groundWin(p);
+   else if(gb.str<=.5)groundLose(p);
    else if(me)log(`Combate terrestre en ${p.name}: ${gb.o===0?'tus tropas':'invasores'} ${Math.round(gb.str)} · guarnición ${Math.round(p.gar)}.`,gb.o===0?'':'r',p.id)}
   else if(besieged(p)){const bomb=G.ships.filter(s=>s.at===p.id&&s.post==='ase'&&T[s.type].atk>0&&hostile(s.owner,p.owner)).reduce((a,s)=>a+shSt(s).atk,0);p.gar=Math.max(0,p.gar-Math.max(1,bomb*.05))}
   else p.gar=Math.min(Math.max(mx,p.gar),p.gar+mx*.1);

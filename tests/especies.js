@@ -40,7 +40,7 @@ return function(assert){
  R('Humanos');const y0=obYield(0,'pec').ore;R('Tharn');assert.equal(obYield(0,'pec').ore,+(y0*2).toFixed(1));
  // Tharn de la IA: botín una sola vez por mundo libre
  const f1=G.f[1],r1=f1.race;f1.race=RACES.findIndex(r=>r.n==='Tharn');const w=G.planets.find(p=>p.owner<0),sc=addShip(1,'col',w),rnd0=Math.random;Math.random=()=>.1;
- const k0=f1.cr;arriveAt(sc,w);assert.equal(f1.cr,k0+15);arriveAt(sc,w);assert.equal(f1.cr,k0+15);Math.random=rnd0;
+ const k0=f1.cr;arriveAt(sc,w);assert.equal(f1.cr,k0+10);arriveAt(sc,w);assert.equal(f1.cr,k0+10);Math.random=rnd0;
  // contacto telepático con unos Humanos: también +20 de opinión
  f1.race=RACES.findIndex(r=>r.n==='Humanos');R('Syllar');G.dip[1].met=false;G.dip[1].op=0;stepRaces();assert.equal(G.dip[1].op,20);f1.race=r1;
  // Myrr: no se extiende por un sistema ajeno

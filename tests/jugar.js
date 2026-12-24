@@ -49,6 +49,8 @@ const path = require('path');
       await b.click();
     }
     if (await page.locator('#endc').isVisible()) break;
+    // un suceso puede abrir un panel (la bolsa abre el Mercado) y en el móvil tapa el botón de turno
+    if (mobile && await page.locator('#cmdx').isVisible()) await page.click('#cmdx');
     if (process.env.PERF) timings.push(await page.evaluate(() => {
       const t = performance.now(); document.querySelector('#endb').click(); return performance.now() - t;
     }));

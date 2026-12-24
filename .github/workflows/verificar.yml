@@ -37,7 +37,7 @@ jobs:
               exit 1
             }
           }
-          $tests = @('victorias.js','vasallos.js','invasion.js','plantillas.js','guardados.js','cache.js','ciencia.js','ciencia-ui.js','gobierno.js','gobierno-ui.js','flotas.js','flotas-ui.js','legendarios.js','textos-sucesos.js','precursores.js','precursores-ui.js','situaciones.js','situaciones-ui.js','companias.js','companias-ui.js','deudas.js','deudas-ui.js','portada.js')
+          $tests = @('victorias.js','vasallos.js','invasion.js','plantillas.js','guardados.js','cache.js','ciencia.js','ciencia-ui.js','gobierno.js','gobierno-ui.js','flotas.js','flotas-ui.js','legendarios.js','textos-sucesos.js','precursores.js','precursores-ui.js','situaciones.js','situaciones-ui.js','companias.js','companias-ui.js','deudas.js','deudas-ui.js','desembarco.js','desembarco-ui.js','portada.js')
           foreach ($test in $tests) { Probar $test @($test) }
           $env:SOLO = 'reglas'; Probar 'batalla3d' @('batalla3d.js'); $env:SOLO = $null
           Probar 'escritorio' @('jugar.js', '50')

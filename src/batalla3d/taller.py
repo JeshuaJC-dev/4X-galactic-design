@@ -181,6 +181,16 @@ def flesh(m,pts,rad,ma,n=16,sq=.8,rib=0,alt=None):
     for i in range(len(R_)-1):
         for j in range(n):m.face([R_[i][j],R_[i][(j+1)%n],R_[i+1][(j+1)%n],R_[i+1][j]][::-1],alt if alt and j in(n//4,n//4-1) else ma)
     m.face(R_[0],ma);m.face(R_[-1][::-1],ma)
+# curva suave por puntos y miembro (brazo, pierna, torso) que la sigue
+def curva(P,n):
+    o=[]
+    for i in range(len(P)-1):
+        a,b,c,d=[V(P[max(0,min(len(P)-1,k))]) for k in(i-1,i,i+1,i+2)]
+        for j in range(n):
+            t=j/n;o.append(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
+    return o+[V(P[-1])]
+def miembro(m,P,R_,ma,n=12,k=5,sq=1.):
+    pts=curva(P,k);rad=[p.x for p in curva([(q,0,0) for q in R_],k)];flesh(m,pts,rad,ma,n,sq)
 # cristal o esquirla
 def shard(m,a,b,w,ma,q=.35,n=5,tw=0):
     a,b=V(a),V(b);d=b-a;k=d.to_track_quat('Z','Y');c=a+d*q;R_=[c+k@V((w*math.cos(6.28318*i/n+tw),w*.55*math.sin(6.28318*i/n+tw),0)) for i in range(n)]
