@@ -3,7 +3,7 @@ tipo: raza
 imperio: Unión Terrana
 color: "#4fd8ef"
 temperatura_ideal: 50
-tolerancia: 47
+tolerancia: 42
 tags: [raza]
 ---
 # Humanos
@@ -24,7 +24,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 50°
-- **Tolerancia:** ±47° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±42° (fuera de ese rango sus colonias crecen peor)
 
 ## Dificultad
 

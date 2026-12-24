@@ -48,7 +48,9 @@ function openCtx(x,y,pid){const ss=movers(),p=P(pid),tr=trip(ss,p),c=$('#ctx');
 function closeCtx(){const c=$('#ctx');if(c)c.hidden=true}
 
 /* ---------- actions ---------- */
-function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length===1?mv[0]:null;
+// acciones a las que responde el líder: se mira cómo cambia la relación
+const LACT=new Set('dgift dtrade dcancel doreb dores dscib dopen ddef dguar demb dtrib dvas dfree dally dcall dwarcb pzsign spy'.split(' '));
+function act(d){OWNV++;const was=LACT.has(d.a)&&d.id!=null?leadSnap(+d.id):null;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.length===1?mv[0]:null;
  if(String(d.a).startsWith('flt')&&fltAct(d,mv)){save();render();return}
  switch(d.a){
   case 'entersys':openSys(+d.id);return;
@@ -147,6 +149,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'emb':if(s&&s.at!=null){P(s.at).emb=d.k||null;delete xf(s).pop}break;
   case 'xset':if(s&&s.at!=null){const pl=P(s.at),x=xf(s),f=+d.f;if(d.k==='col'){const [mn,mx]=xfCol(s);x.col=mn+Math.round((mx-mn)*f)}else if(d.k==='coo')x.coo=Math.round(s.cargo.ore*f);else x[d.k]=Math.round(xfMax(s,pl,d.k)*f)}break;
   case 'xfer':if(s&&s.at!=null){const pl=P(s.at),x=xf(s);for(const k of ['pop','ore'])if(x[k]!=null)setCargo(s,pl,k,x[k]);delete XF[s.id];playSfx('click')}break;
+  case 'lead':dipSel=+d.id;confirmWar=0;playSfx('click');break;
   case 'dgift':{const i=+d.id;if(G.f[0].cr>=100){G.f[0].cr-=100;G.f[i].cr+=100;addMem(i,'Regalo diplomático',12,3);log(`Regalas 100 créditos a ${emp(i)}.`)}break}
   case 'dtrade':{const i=+d.id;if(tradeOk(i)){G.dip[i].trade=true;addMem(i,'Acuerdo comercial firmado',5,4);G.stats.trades=(G.stats.trades||0)+1;log(`Acuerdo comercial con ${emp(i)}: +15 cr por turno.`,'g')}else{G.dip[i].ask=G.turn+3;log(`${EmpA(i)} ${vb(i,'rechaza','rechazan')} el acuerdo comercial.`,'r')}break}
   case 'dcancel':{const i=+d.id;G.dip[i].trade=false;addMem(i,'Cancelaste el comercio',-12,-6);log(`Cancelas el comercio con ${emp(i)}.`);break}
@@ -203,6 +206,7 @@ function act(d){OWNV++;const mv=movers(),p=sel&&sel.k==='p'?P(sel.id):null,s=mv.
   case 'cotab':case 'cosel':case 'cobuy':case 'cosell':case 'cofav':case 'cocut':case 'codoor':case 'cogo':case 'coask':case 'conatq':case 'conat':if(corpDo(d))playSfx(d.a==='cobuy'?'build':'click');break;
   case 'ptruce':if(G.f[0].cr>=120&&G.pirates){G.f[0].cr-=120;G.pirates.truce=G.turn+15;log('Pagas 120 créditos de peaje a los piratas: tregua de 15 turnos.','g')}break;
   default:return}
+ if(was)leadReact(+d.id,was);
  if(!String(d.a).startsWith('dwar'))confirmWar=0;checkMissions();
  save();render()}
 

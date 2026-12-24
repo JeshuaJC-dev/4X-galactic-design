@@ -22,7 +22,7 @@ return function(assert){
  // Solanos: mercado
  R('Humanos');const b0=mktPrice('ore',false,0),v0=mktPrice('ore',true,0);R('Solanos');assert(mktPrice('ore',false,0)<b0&&mktPrice('ore',true,0)>v0);
  // Ondari: más población en mundos oceánicos
- const oc=G.planets.find(p=>p.ptype==='oceanico'&&p.owner<0);R('Ondari');const ond=RC(0);ond.u=null;const m0=maxPop(oc,0);ond.u='flo';assert(maxPop(oc,0)>=m0*1.14||m0<=20);
+ const oc=G.planets.find(p=>p.ptype==='oceanico'&&p.owner<0);R('Ondari');const ond=RC(0);ond.u=null;const m0=maxPop(oc,0);ond.u='flo';assert(maxPop(oc,0)>=m0*1.09||m0<=20);
  // Grakk: mundos rocosos habitables
  const ar=G.planets.find(p=>['arido','volcanico','yermo'].includes(p.ptype)&&p.owner<0);R('Grakk');assert(hab(ar,0)>=.45);
  // Lumini: cristal doble y cristal sobrante a investigación

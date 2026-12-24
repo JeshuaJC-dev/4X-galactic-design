@@ -18,7 +18,7 @@ tags: [raza]
 
 - 🟢 **Prolíficos**: Crecimiento +25 %
 - 🟢 **Tripulaciones austeras**: Mantenimiento de naves −30 %
-- 🔴 **Derrochadores**: Impuestos −15 %
+- 🔴 **Derrochadores**: Impuestos −8 %
 - 🔴 **Frágiles**: Casco −15 %
 
 **Mecánica única · Enjambre:** Sus colonias nuevas nacen con hasta 10k colonos extra, pero los planetas casi llenos pierden 10 de estabilidad.

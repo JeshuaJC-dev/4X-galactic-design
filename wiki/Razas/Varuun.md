@@ -16,9 +16,9 @@ tags: [raza]
 
 ## Rasgos
 
-- 🟢 **Ingenieros navales**: Coste de naves −7 %
+- 🟢 **Ingenieros navales**: Coste de naves −10 %
 - 🟢 **Nómadas**: Velocidad +25 % · Sensores +25 %
-- 🔴 **Derrochadores**: Impuestos −15 %
+- 🔴 **Derrochadores**: Impuestos −8 %
 - 🔴 **Confiados**: Defensas planetarias −25 %
 - 🔴 **Poco fértiles**: Crecimiento −15 %
 

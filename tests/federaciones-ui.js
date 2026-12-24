@@ -29,9 +29,9 @@ const K = 'imperios-vacio-v2', D = process.env.FOTOS;
     await p.locator('.fdo').last().scrollIntoViewIfNeeded(); await shot(3);
     const law = p.locator('[data-a="fedlaw"]').last(); await law.click(); g = await saved(); assert(g.feds[1].last && g.feds[1].last.k === 'law'); assert.equal(await p.locator('.fdlast').count(), 1);
     // declarar la guerra: previsión del voto y aviso del bloque rival
-    await p.click('[data-dtab="emp"]'); assert.equal(await p.locator('[data-a="dwar"][data-id="1"]').count(), 0, 'sin guerra entre miembros');
-    await p.click('[data-a="dwar"][data-id="5"]'); assert.equal(await p.locator('.fdw').count(), 2); await p.locator('.fdw').first().scrollIntoViewIfNeeded(); await shot(4); await spanish('.cbs');
-    await mod(`g.feds[1].laws.guerra='may'`); await open(); await p.keyboard.press('p'); await p.waitForTimeout(250); await p.click('[data-a="dwar"][data-id="5"]'); await p.click('[data-a="dwarcb"][data-id="5"][data-k="sin"]');
+    await p.click('[data-dtab="emp"]'); await p.click('[data-a="lead"][data-id="1"]'); assert.equal(await p.locator('[data-a="dwar"][data-id="1"]').count(), 0, 'sin guerra entre miembros');
+    await p.click('[data-a="lead"][data-id="5"]'); await p.click('[data-a="dwar"][data-id="5"]'); assert.equal(await p.locator('.fdw').count(), 2); await p.locator('.fdw').first().scrollIntoViewIfNeeded(); await shot(4); await spanish('.cbs');
+    await mod(`g.feds[1].laws.guerra='may'`); await open(); await p.keyboard.press('p'); await p.waitForTimeout(250); await p.click('[data-a="lead"][data-id="5"]'); await p.click('[data-a="dwar"][data-id="5"]'); await p.click('[data-a="dwarcb"][data-id="5"][data-k="sin"]');
     g = await saved(); assert.equal(g.dip[5].state, 'war'); assert.equal(g.dip[4].state, 'war', 'entra el bloque rival'); assert.equal(g.aidip['1-4'].state, 'war'); assert.equal(g.aidip['2-5'].state, 'war');
     // votación propuesta por otro miembro
     await mod(`const f=g.feds[1];f.lead=1;f.vote={k:'law',arg:'cuota:alta',by:1,t:40,left:4,votes:{1:'yes',2:'no'}};g.events=[{k:'fedvote',o:1,fed:f.id}]`); await open(); await p.waitForTimeout(300);

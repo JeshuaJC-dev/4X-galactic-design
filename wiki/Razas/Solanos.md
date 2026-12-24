@@ -16,7 +16,7 @@ tags: [raza]
 
 ## Rasgos
 
-- 🟢 **Mercaderes natos**: Impuestos +10 % · Comercio +20 %
+- 🟢 **Mercaderes natos**: Impuestos +5 % · Comercio +15 %
 - 🟢 **Mineros natos**: Minería +40 %
 - 🔴 **Reacios a luchar**: Ataque −12 %
 - 🔴 **Confiados**: Defensas planetarias −25 %

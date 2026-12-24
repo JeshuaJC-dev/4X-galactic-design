@@ -27,7 +27,7 @@ const K = 'imperios-vacio-v2', D = process.env.FOTOS;
     await p.evaluate(k => { const g = JSON.parse(localStorage.getItem(k)), l = g.planets.filter(x => x.owner === 1 && !g.dip[1].clms.includes(x.id)).slice(-2); for (const q of l) { q.owner = 0; q.occ = { f: 1, t: 30 }; } g.turn = 45; g.f[1].wx = 80; Object.assign(g.dip[2], { met: true, state: 'war', since: 44, truce: 0 }); g.f[0].wx = 45; g.events = []; g.dip[1].war.k = 900; localStorage.setItem(k, JSON.stringify(g)); }, K);
     await open();
     const ask = 'a' + g.dip[1].clms[0]; assert.equal(await act('pz', 'quo').getAttribute('aria-pressed'), 'true'); await act('pz', ask).click(); assert.equal(await act('pz', ask).getAttribute('aria-pressed'), 'true');
-    const t2 = await p.locator('.warx').first().innerText(); assert.equal(await p.locator('.warx').count(), 2, 'dos guerras a la vez'); if (lang !== 'es') assert(!/desgaste|Marcador|Condiciones|Exigir|Disposici|Aceptar|negar|ocupa/i.test(t2), t2);
+    const t2 = await p.locator('.warx').first().innerText(); assert.equal(await p.locator('.lrow .war').count(), 2, 'dos guerras a la vez'); if (lang !== 'es') assert(!/desgaste|Marcador|Condiciones|Exigir|Disposici|Aceptar|negar|ocupa/i.test(t2), t2);
     if (D) { await p.locator('.pzr').first().scrollIntoViewIfNeeded(); await p.screenshot({ path: `${D}/gue2-${lang}-${w}.png` }); }
     await act('pzsign').click(); g = await saved(); assert.equal(g.dip[1].state, 'paz', t2); assert.equal(g.planets[+ask.slice(1)].owner, 0); assert(!g.planets.some(q => q.occ));
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); assert.deepEqual(errors, []); await cx.close();

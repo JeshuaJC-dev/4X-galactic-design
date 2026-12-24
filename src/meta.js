@@ -5,7 +5,7 @@ const PERS={
  cientifico:{n:'Científico',base:5,war:-40,ratio:1.3,trade:.03,sci:.08,dem:.01},
  expansionista:{n:'Expansionista',base:-10,war:-10,ratio:1.1,trade:.02,sci:.01,dem:.04},
  agresivo:{n:'Agresivo',base:-20,war:10,ratio:.9,trade:.01,sci:.01,dem:.06}};
-[['Presidenta Elena Varga','diplomatico','Saludos, vecinos. La galaxia es grande: hay sitio para todos si sabemos hablar.','Nos habéis dejado sin alternativa.'],
+[['Presidente Elías Varga','diplomatico','Saludos, vecinos. La galaxia es grande: hay sitio para todos si sabemos hablar.','Nos habéis dejado sin alternativa.'],
  ['Señor de la guerra Sszar','agresivo','Huelo vuestro miedo a través del vacío. Interesante.','Vuestros mundos arderán bajo nuestras garras.'],
  ['Reina Ktik-Ah','expansionista','La Colmena crece. La Colmena observa. La Colmena decidirá.','La Colmena necesita vuestros mundos.'],
  ['Gran Mercader Oruno','mercader','¡Clientes nuevos! Seguro que podemos hacer grandes negocios juntos.','Lamentablemente, la guerra también es un negocio.'],
@@ -15,7 +15,7 @@ const PERS={
  ['Marea Alta Sheluun','mercader','Las corrientes nos traen hasta vosotros. Fluyamos juntos y prosperaremos.','Hasta el mar más tranquilo conoce la tormenta.'],
  ['Gran Roca Durmak','agresivo','Vuestros planetas parecen… nutritivos.','Os masticaremos como a la piedra.'],
  ['La Voz Única','cientifico','Ya sabíamos que vendríais. Os escuchamos desde hace tiempo.','Vuestros pensamientos se han vuelto hostiles. Respondemos igual.'],
- ['Capitana Ysra Vel','agresivo','No tenemos hogar, solo rumbo. ¿Qué rumbo tomáis vosotros?','La Armada nunca retrocede.'],
+ ['Capitán Ysran Vel','agresivo','No tenemos hogar, solo rumbo. ¿Qué rumbo tomáis vosotros?','La Armada nunca retrocede.'],
  ['El Primer Esporo','expansionista','Crecemos despacio. Crecemos siempre.','Os cubriremos como cubrimos la roca.']].forEach((x,i)=>{const r=RACES[i];r.lead=x[0];r.pers=x[1];r.hi=x[2];r.wq=x[3]});
 // enganches de las federaciones: federaciones.js los sustituye; sin él, no hacen nada
 const FH={go:()=>true,war(){},join(){},peace(){},canPeace:()=>true,ask:()=>false,step(){}};
@@ -28,9 +28,11 @@ const opTxt=v=>v>=50?'Amistosa':v>=15?'Cordial':v>-15?'Neutral':v>-50?'Fría':'H
 const trustTxt=v=>v>=25?'Alta':v>=10?'Buena':v>-10?'Neutra':v>-25?'Baja':'Rota';
 function addMem(i,m,v=0,tr=0){const d=G.dip&&G.dip[i];if(!d)return;
  if(!Array.isArray(d.mem))d.mem=[];
- d.mem.unshift({t:G.turn,m,v});if(d.mem.length>6)d.mem.length=6;
+ d.mem.unshift({t:G.turn,m,v});if(d.mem.length>6)d.mem.length=6;if(typeof remNote==='function')remNote(i,m);
  if(v)d.op=Math.max(-100,Math.min(100,d.op+v));
  if(tr)d.trust=Math.max(-50,Math.min(50,(d.trust||0)+tr))}
+// lo que un líder te guarda (lideres.js); sin ese archivo, nada
+const gr=i=>typeof grudge==='function'?grudge(i):0;
 function globalTrust(tr,m){for(const j of rivals())if(G.f[j].alive&&G.dip[j]&&G.dip[j].met)addMem(j,m,Math.round(tr*.6),tr)}
 function initMeta(){
  if(typeof clearCaches==='function')clearCaches();
@@ -98,7 +100,7 @@ function releaseVassal(i){const d=G.dip[i];if(!d||!d.vas)return false;d.vas=fals
  log(`Concedes la independencia a ${emp(i)}.`,'g');moment(`${EmpA(i)} ${vb(i,'recupera','recuperan')} su independencia por tu decisión.`,'g');return true}
 function stepVassal(i){const d=G.dip[i],f=G.f[i],pe=PERS[RC(i).pers];
  d.state='paz';d.trade=true;d.open=true;d.emb=false;
- d.op=Math.max(-100,Math.min(100,d.op+(pe.base-d.op)*.03+(d.trust||0)*.02-.25));
+ d.op=Math.max(-100,Math.min(100,d.op+(pe.base+gr(i)-d.op)*.03+(d.trust||0)*.02-.25));
  const t=Math.min(vasTrib(i),Math.floor(f.cr));d.vtr=t;if(t>0){f.cr-=t;G.f[0].cr+=t}
  vasWars(i);
  // independencia: si ya no te teme y te guarda rencor, rompe el vínculo
@@ -112,7 +114,7 @@ function diplo(){for(let i=1;i<G.f.length;i++){const d=G.dip[i],f=G.f[i];if(!f.a
  const border=myPs.some(p=>hisPs.some(q=>dst(p,q)<220));
  if(d.claim!=null&&P(d.claim).owner!==0)d.claim=null;
  if(d.clms&&d.clms.length)d.clms=d.clms.filter(id=>{const p=P(id);return p.owner===i||(p.owner===0&&p.occ&&p.occ.f===i)});
- d.op+=(G.f[0].rights&&rightOf(0,spKey(i))==='ser'?-1:0)+(pe.base-d.op)*.05+(d.trust||0)*.02+(d.trade&&d.state==='paz'?1.5:0)+(d.open&&d.state==='paz'?.4:0)+(d.def&&d.state==='paz'?.8:0)+(d.guar&&d.state==='paz'?.6:0)+(d.ally&&d.state==='paz'?1.5:0)+(RU(0)==='mis'||RU(i)==='mis'?.5:0)-(d.emb?1.2:0)-(d.claim!=null?.6:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
+ d.op+=(G.f[0].rights&&rightOf(0,spKey(i))==='ser'?-1:0)+(pe.base+gr(i)-d.op)*.05+(d.trust||0)*.02+(d.trade&&d.state==='paz'?1.5:0)+(d.open&&d.state==='paz'?.4:0)+(d.def&&d.state==='paz'?.8:0)+(d.guar&&d.state==='paz'?.6:0)+(d.ally&&d.state==='paz'?1.5:0)+(RU(0)==='mis'||RU(i)==='mis'?.5:0)-(d.emb?1.2:0)-(d.claim!=null?.6:0)-(border?(pe.base<0?1.5:.8):0);d.op=Math.max(-100,Math.min(100,d.op));
  if(d.state==='paz'&&(d.trade||d.def||d.ally||d.open))d.trust=Math.min(50,(d.trust||0)+.15);
  if(d.trade&&d.state==='paz'&&!d.emb){const tc=hasLaw('librecom')?25:15;G.f[0].cr+=tc*(RU(0)==='dipl'?2:1);f.cr+=tc*(RU(i)==='dipl'?2:1)}
  if(d.emb&&d.state==='paz')f.cr=Math.max(0,f.cr-15);
@@ -319,7 +321,7 @@ function peaceWhy(i,t){const d=G.dip[i];if(d.state!=='war')return 'no hay guerra
  if(t.rep==='pay'&&G.f[0].cr<peaceRepCr(i))return 'te faltan créditos';if((t.ask||[]).length>=G.planets.filter(p=>p.owner===i).length&&!t.vas)return 'no entregarán todos sus sistemas';
  if(t.vas&&!vasBeat(i))return 'antes tienes que derrotarlos';
  return peaceWill(i)>=peaceCost(i,t)?null:'piden mejores condiciones'}
-function givePlanet(p,to){const was=mixP(p);Object.assign(p,{owner:to,def:0,spec:null,terra:false,exc:null,mega:typeof megaLoot==='function'?megaLoot(p,to):null,queue:[],lastShip:null,gb:null,occ:null,subj:null,riot:0,gov:false,emb:null,mix:p.pop>0?normMix(was,to):null});
+function givePlanet(p,to){if(to>0&&p.owner===0&&G.dip[to]?.rem?.mundo?.p===p.name)delete G.dip[to].rem.mundo;const was=mixP(p);Object.assign(p,{owner:to,def:0,spec:null,terra:false,exc:null,mega:typeof megaLoot==='function'?megaLoot(p,to):null,queue:[],lastShip:null,gb:null,occ:null,subj:null,riot:0,gov:false,emb:null,mix:p.pop>0?normMix(was,to):null});
  OWNV++;p.gar=garMax(p)*.5;const sa=staAt(p);if(sa&&sa.owner>=0)sa.owner=to}
 function settleOcc(a,b,back){for(const p of G.planets)if(p.occ&&((p.owner===a&&p.occ.f===b)||(p.owner===b&&p.occ.f===a))){if(back&&G.f[p.occ.f].alive){const to=p.occ.f;givePlanet(p,to);if(to===0)log(`Recuperas ${p.name} por el tratado de paz.`,'g',p.id);else if(a===0)log(`Devuelves ${p.name} a ${emp(to)}.`,'',p.id)}else p.occ=null}}
 function makePeace(i,t={base:'quo'}){const d=G.dip[i],kept=t.base==='quo'&&!t.vas?occBy(0,i).length:0;let extra='';
@@ -341,7 +343,7 @@ function offerPeace(i,t){const d=G.dip[i];if(d.ask>G.turn)return false;if(peaceW
 const REND_F=.45,REND_P=2.5,empVal=o=>G.planets.reduce((a,p)=>a+(p.owner===o?plVal(p):0),0);
 function annexEmp(i,w){const ps=G.planets.filter(p=>p.owner===i);for(const p of ps){givePlanet(p,w);p.tm=(p.tm||[]).concat({s:-12,t:G.turn+15})}
  G.ships=G.ships.filter(s=>s.owner!==i||s.fed||isSta(s));for(const s of G.ships)if(s.owner===i&&isSta(s))s.owner=w;G.f[i].alive=false;G.f[i].war=null;OWNV++}
-function rendTo(i){const f=G.f[i],v=empVal(i),pk=f.pk||0;n=G.planets.filter(p=>p.owner===i).length;if(!v||pk<110||(v>=pk*REND_F&&n>f.pn*REND_F))return -1;
+function rendTo(i){const f=G.f[i],v=empVal(i),pk=f.pk||0,n=G.planets.filter(p=>p.owner===i).length;if(!v||pk<110||(v>=pk*REND_F&&n>f.pn*REND_F))return -1;
  const h=f.hit;return h&&G.turn-h.t<=25&&G.f[h.o]?.alive&&hostile(h.o,i)&&power(h.o)>=REND_P*power(i)?h.o:-1}
 function stepRend(){for(const f of G.f){if(!f.alive)continue;f.pk=Math.max(f.pk||0,empVal(f.id));f.pn=Math.max(f.pn||0,G.planets.filter(p=>p.owner===f.id).length);if(!isBot(f.id)||isVas(f.id))continue;
  const w=rendTo(f.id);if(w<0)continue;
@@ -412,13 +414,13 @@ function runSpyOp(i,k){if(!canSpy(i,k))return null;const op=SPY_OPS[k],d=G.dip[i
  G.f[0].cr-=op.cr;G.f[0].coh-=op.coh;d.spyCd=G.turn+5;
  if(k==='red'){d.spy=Math.max(d.spy||0,G.turn+12);updVis();const msg=`Red de espías activa sobre ${emp(i)} durante 12 turnos.`;log(msg,'g');return msg}
  if(k==='robo'){const diff=Math.max(0,techSum(i)-techSum(0)),gain=120+Math.min(120,diff*25);G.f[0].rp+=gain;
-  const caught=Math.random()<.25;if(caught)d.op=Math.max(-100,d.op-20);
+  const caught=Math.random()<.25;if(caught)addMem(i,'Pillaron a tus espías',-20);
   const msg=`Espías roban +${gain} de investigación a ${emp(i)}${caught?' (descubiertos: −20 opinión)':''}.`;log(msg,caught?'r':'g');return msg}
  if(k==='sabo'){const ps=G.planets.filter(p=>p.owner===i);
   const tg=ps.sort((a,b)=>b.def-a.def)[0];
   if(!tg){const msg=`Sin objetivos que sabotear en ${emp(i)}.`;log(msg);return msg}
   const lost=Math.max(1,Math.ceil(tg.def*.4));tg.def=Math.max(0,tg.def-lost);
-  const caught=Math.random()<.35;if(caught)d.op=Math.max(-100,d.op-25);
+  const caught=Math.random()<.35;if(caught)addMem(i,'Pillaron a tus espías',-25);
   const msg=`Sabotaje en ${tg.name}: −${lost} defensas${caught?' (descubiertos: −25 opinión)':''}.`;log(msg,caught?'r':'g',tg.id);return msg}
  if(k==='disc'){const others=rivals().filter(j=>j!==i&&G.f[j].alive);
   if(!others.length){const msg='No hay otros imperios rivales entre los que sembrar discordia.';log(msg);return msg}

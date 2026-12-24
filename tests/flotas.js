@@ -39,7 +39,7 @@ return function(assert){
  [f,h,q]=setup('FLT-2');const d=fltNew(mk('fra',h,6));d.auto=true;const pre=fltPre();G.ships=G.ships.filter(s=>s!==fltShips(d)[0]);fltPost();assert(LOGS.some(t=>/1\\.ª Flota: 1 nave perdida/.test(t)));assert.equal(fltSum(fltMiss(d)),0,'repuesta');
  f.cr=5;G.ships=G.ships.filter(s=>s!==fltShips(d)[0]);h.built=q.built=0;fltPost();assert.equal(fltSum(fltMiss(d)),1,'sin dinero no encarga');assert.equal(fltSum(fltQueued(d)),0);
  // destruida: se conserva la composición para rehacerla, y deja de gastar sola
- f.cr=20000;fltPre();G.ships=G.ships.filter(s=>s.fl!==d.id);fltPost();assert.equal(d.auto,false);assert.equal(fltSum(d.want),6);assert(G.flts.includes(d));h.built=q.built=0;fltReinf(d);for(let i=0;i<6;i++)endTurn();assert.equal(fltCore(d).length,6,'se rehace entera');
+ f.cr=20000;fltPre();G.ships=G.ships.filter(s=>s.fl!==d.id);fltPost();assert.equal(d.auto,false);assert.equal(fltSum(d.want),6);assert(G.flts.includes(d));h.built=q.built=0;fltReinf(d);for(let i=0;i<10;i++)endTurn();assert.equal(fltCore(d).length,6,'se rehace entera');
  // reparar: planeta propio con astillero
  for(const s of fltShips(d))s.hp=s.mhp*.3;assert(fltHull(fltShips(d))<.31);assert(fltDock(d).yard);
  // plantillas: borrar una pasa la composición a la nave estándar

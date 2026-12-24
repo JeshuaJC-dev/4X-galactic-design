@@ -3,7 +3,7 @@ tipo: raza
 imperio: Micelio Myrr
 color: "#c93a5a"
 temperatura_ideal: 58
-tolerancia: 42
+tolerancia: 46
 tags: [raza]
 ---
 # Myrr
@@ -18,6 +18,7 @@ tags: [raza]
 
 - 🟢 **Constructores de murallas**: Defensas planetarias +35 %
 - 🟢 **Pueblo unido**: Estabilidad +15
+- 🟢 **Gregarios**: Población máxima +15 %
 - 🔴 **Lentos**: Velocidad −20 %
 - 🔴 **Vida breve**: Experiencia de líderes −50 %
 
@@ -26,7 +27,7 @@ tags: [raza]
 ## Clima
 
 - **Temperatura ideal:** 58°
-- **Tolerancia:** ±42° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±46° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]

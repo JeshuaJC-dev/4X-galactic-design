@@ -3,7 +3,7 @@ tipo: raza
 imperio: Confluencia Ondari
 color: "#4a7dff"
 temperatura_ideal: 48
-tolerancia: 16
+tolerancia: 15
 tags: [raza]
 ---
 # Ondari
@@ -20,12 +20,12 @@ tags: [raza]
 - 🔴 **Delicados**: Tolerancia al clima −12°
 - 🔴 **Reacios a luchar**: Ataque −12 %
 
-**Mecánica única · Ciudades flotantes:** +15 % de población máxima en mundos oceánicos y continentales.
+**Mecánica única · Ciudades flotantes:** +10 % de población máxima en mundos oceánicos y continentales.
 
 ## Clima
 
 - **Temperatura ideal:** 48°
-- **Tolerancia:** ±16° (fuera de ese rango sus colonias crecen peor)
+- **Tolerancia:** ±15° (fuera de ese rango sus colonias crecen peor)
 
 ---
 Volver a [[Razas]] · [[00 Inicio]]

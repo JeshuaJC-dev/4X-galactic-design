@@ -5,6 +5,7 @@ function render(){senDirty=true;galV++;syncLens();
  document.documentElement.style.setProperty('--ac',col(0));
  renderTop();renderRail();renderOutl();renderSide();renderNotifs();if(typeof renderDigest==='function')renderDigest();renderAlerts();renderLens();draw();drawMini();
  renderAuto();tutoTick();checkAch();$('#endb').disabled=!!G.over;$('#endt2').textContent='Turno '+G.turn+(G.over?' · partida terminada':'');
+ leadSync();
 }
 function navItems(){const f=G.f[0],noRes=scienceIdle(0);
  const docOk=canUnlockDoc(0)||canAscend(0);
@@ -181,7 +182,7 @@ function worldHTML(p){
 let megaHTML=()=>'';   // en ui-megaproyectos.js
 function terraHTML(p){if(isGas(p))return '';const rate=hasAsc(0,'biologica')?10:5,tc=terraCost(0);
  if(p.terra){const trg=domR(p).temp,left=Math.max(1,Math.ceil(Math.abs(trg-p.temp)/rate)),tx=(p.feats||[]).includes('toxica');
-  return `<h3>Terraformación</h3><p class="res">En curso: ${p.temp}° → ${trg}° (${rate}°/turno · ~${left} t)${tx?' · purificará la atmósfera tóxica':''}</p>`}
+  return `<h3>Terraformación</h3><p class="res">En curso: ${p.temp}° → ${trg}° (${rate}°/turno · ~${left} t)${tx?'. Purificará la atmósfera tóxica':''}</p>`}
  if(!needsTerra(p,0))return '';
  const hasBio=TL(0,'bio')>=TERRA_REQ,ok=canTerra(p),tx=(p.feats||[]).includes('toxica');
  return `<h3>Terraformación</h3><div class="tile"><b>Proyecto de terraformación</b><small>Mueve la temperatura ${rate}° por turno hacia ${p.mix?'el ideal de la mayoría':'tu ideal'} (${domR(p).temp}°)${tx?' y purifica la atmósfera tóxica':''} · ${costH(tc,p)}</small><div class="btns"><button data-a="terra" ${ok?'':'disabled'}>${hasBio?'Iniciar terraformación':'Requiere Biología '+TERRA_REQ}</button></div></div>`}
@@ -745,7 +746,7 @@ function fedHTML(){const fd=fedOf(0),others=(G.feds||[]).filter(f=>f!==fd&&fedKn
  if(!fd){const cand=rivals().filter(i=>G.f[i].alive&&G.dip[i].met);
   return `<p class="sub">${tr('Un bloque de imperios con leyes propias: alianza entre todos, ventajas que crecen con el tiempo y una flota común. A cambio, la guerra ya no la decides solo.')}</p>
   <h3>${tr('Elige qué tipo quieres fundar')}</h3><div class="fdt">${Object.entries(FEDT).map(([k,t])=>`<button data-a="fedtype" data-k="${k}" aria-pressed="${FEDK===k}" style="--pc:${t.col}">${fedEmb(k)}<b>${tr(t.n)}</b><small>${tr(t.d)}</small><small class="good">${fedFx(k,1)}<br>${tr('Nivel')} 5: ${fedFx(k,5)}</small></button>`).join('')}</div>
-  <h3>${tr('Con quién')}</h3>${cand.length?`<div class="fdl">${cand.map(i=>{const w=fedWhy(i),no=w||(G.f[0].coh||0)<FED_COH;return `<div class="fdp">${portrait(G.f[i].race,44)}<div><b data-notr style="color:${col(i)}">${tr(RC(i).emp)}</b><small>${tr('Opinión sobre ti')}: <b class="${G.dip[i].op>=FED_OP?'good':'bad'}">${Math.round(G.dip[i].op)}</b> / ${FED_OP}${w?` · <span class="bad">${tr(w)}</span>`:''}</small></div><button data-a="fedfound" data-id="${i}" class="${no?'':'pri'}" ${no?'disabled':''}>${tr('Fundar')} <small>${FED_COH} ${tr('cohesión')}</small></button></div>`}).join('')}</div>`:`<p class="note">${tr('Aún no conoces a ningún imperio.')}</p>`}${oth}`}
+  <h3>${tr('Con quién')}</h3>${cand.length?`<div class="fdl">${cand.map(i=>{const w=fedWhy(i),no=w||(G.f[0].coh||0)<FED_COH;return `<div class="fdp">${leadPort(i,44)}<div><b data-notr style="color:${col(i)}">${tr(RC(i).emp)}</b><small>${tr('Opinión sobre ti')}: <b class="${G.dip[i].op>=FED_OP?'good':'bad'}">${Math.round(G.dip[i].op)}</b> / ${FED_OP}${w?` · <span class="bad">${tr(w)}</span>`:''}</small></div><button data-a="fedfound" data-id="${i}" class="${no?'':'pri'}" ${no?'disabled':''}>${tr('Fundar')} <small>${FED_COH} ${tr('cohesión')}</small></button></div>`}).join('')}</div>`:`<p class="note">${tr('Aún no conoces a ningún imperio.')}</p>`}${oth}`}
  const t=FEDT[fd.t],nx=FED_XP[fd.lv],pv=FED_XP[fd.lv-1],un=fedUni(fd),du=Object.values(un).reduce((a,b)=>a+b,.2),fl=fedFleet(fd),sh=fedShip(fd),mx=FED_FLEET(fd.lv),lead=fd.lead===0;
  const cand=fd.m.length<fedMax()?rivals().filter(i=>G.f[i].alive&&G.dip[i].met&&!isVas(i)&&!fedOf(i)&&!fd.m.some(o=>atWar(o,i))):[];
  let h=`<div class="fdhero" style="--pc:${t.col}">${fedEmb(fd.t)}<div><b class="fdn" data-notr>${fedName(fd)}</b><small>${tr(t.d)}</small><div class="good">${fedFx(fd.t,fd.lv)}</div></div></div>
@@ -753,7 +754,7 @@ function fedHTML(){const fd=fedOf(0),others=(G.feds||[]).filter(f=>f!==fd&&fedKn
  <div class="kv"><div><small>${tr('Unidad')}</small><b class="${fd.uni<25?'bad':fd.uni>=60?'good':''}">${Math.round(fd.uni)} <small>(${du>=0?'+':'−'}${Math.abs(du).toFixed(1)}/t)</small></b></div><div><small>${tr('Presidencia')}</small><b data-notr>${lead?tr('Tú'):tr(RC(fd.lead).emp)} <small>· ${tr('relevo en')} ${Math.max(0,fd.next-G.turn)} t</small></b></div></div>
  <p class="note">${tr('La unidad sube si los miembros se aprecian o comparten enemigo. Cuanto mayor es, antes sube de nivel; si cae a cero, alguien se marcha.')}</p>
  ${fd.last?`<p class="note fdlast"><b class="${fd.last.ok?'good':'bad'}">${tr(fd.last.ok?'Aprobado':'Rechazado')}</b> <span data-notr>${fedVoteTxt(fd.last)}</span> · ${tr('turno')} ${fd.last.t} ${fedDots(fd,fd.last)}</p>`:''}
- <h3>${tr('Miembros')} · ${fd.m.length} / ${fedMax()}</h3><div class="fdl">${fd.m.map(o=>`<div class="fdp${fd.lead===o?' lead':''}">${portrait(G.f[o].race,44)}<div><b data-notr style="color:${col(o)}">${o===0?tr('Tú'):tr(RC(o).emp)}${fd.lead===o?` ★`:''}</b><small>${o===0?tr('Tu imperio'):`${tr('Opinión sobre ti')}: ${Math.round(G.dip[o].op)}`}</small></div>${o===0||fd.m.length<3?'':fedOpen==='k'+o?fedBtn(fd,'fedkick','kick',o,tr('Expulsar'),'','danger'):`<button data-a="fedopen" data-k="k${o}">${tr('Expulsar')}…</button>`}</div>`).join('')}</div>
+ <h3>${tr('Miembros')} · ${fd.m.length} / ${fedMax()}</h3><div class="fdl">${fd.m.map(o=>`<div class="fdp${fd.lead===o?' lead':''}">${o?leadPort(o,44):portrait(G.f[o].race,44)}<div><b data-notr style="color:${col(o)}">${o===0?tr('Tú'):tr(RC(o).emp)}${fd.lead===o?` ★`:''}</b><small>${o===0?tr('Tu imperio'):`${tr('Opinión sobre ti')}: ${Math.round(G.dip[o].op)}`}</small></div>${o===0||fd.m.length<3?'':fedOpen==='k'+o?fedBtn(fd,'fedkick','kick',o,tr('Expulsar'),'','danger'):`<button data-a="fedopen" data-k="k${o}">${tr('Expulsar')}…</button>`}</div>`).join('')}</div>
  ${cand.length?`<h4>${tr('Proponer un nuevo miembro')}</h4><div class="fdo">${cand.map(i=>fedBtn(fd,'fedadd','add',i,`<span data-notr>${tr(RC(i).emp)}</span>`)).join('')}</div>`:''}
  <h3>${tr('Leyes')}</h3><p class="note">${tr('Pulsa una opción para someterla a votación.')} ${lead?tr('Como presides, proponer es gratis.'):`${tr('Proponer sin presidir cuesta cohesión')}: ${FED_PROP}.`}</p>
  ${(fd.lawT||0)>G.turn?`<p class="note warn">${tr('Turnos hasta poder cambiar otra ley')}: ${fd.lawT-G.turn}</p>`:''}
@@ -764,58 +765,7 @@ function fedHTML(){const fd=fedOf(0),others=(G.feds||[]).filter(f=>f!==fd&&fedKn
 function dipHTML(){const hasV=G.council&&G.council.vote&&G.council.vote.votes[0]==null;if(dipTab==='mkt')dipTab='emp';for(const i in PZ)if(G.dip[i]?.state!=='war')delete PZ[i];
  let h=`<h2>Diplomacia y Consejo Galáctico</h2><div class="tabs"><button data-dtab="emp" aria-pressed="${dipTab==='emp'}">Imperios</button><button data-dtab="con" aria-pressed="${dipTab==='con'}">Consejo Galáctico${hasV?' · ●':''}</button><button data-dtab="fed" aria-pressed="${dipTab==='fed'}">Federación</button></div>`;
  if(dipTab==='con')return h+councilHTML();if(dipTab==='fed')return h+fedHTML();
- h+=`<p class="sub" style="margin-bottom:12px">Sala de embajadas: firma comercio o alianzas militares, exige vasallaje, coordina guerras o lanza operaciones de espionaje.</p><div class="cmd2">`;
- for(let i=1;i<G.f.length;i++){const d=G.dip[i],r=RC(i),f=G.f[i];
-  if(!d.met){h+=`<div class="tech"><div class="th"><b>Imperio desconocido</b><span>sin contacto</span></div><p class="note">Encuentra sus naves o planetas para establecer contacto.</p></div>`;continue}
-  const op=Math.round(d.op),rt=ratio(i),pw=rt>1.3?'<span class="bad">Más fuerte que tú</span>':rt<.77?'<span class="good">Más débil que tú</span>':'Parecido al tuyo',wait=d.ask>G.turn;
-  h+=`<div class="tech${d.state==='war'?' warb':''}"><div class="hd" style="margin-bottom:10px">${portrait(f.race,60)}<div><b style="font:700 18px/1.1 Oxanium,sans-serif;color:${r.col}">${r.emp}</b><p class="sub" style="margin:2px 0 0">${r.lead} · ${PERS[r.pers].n.toLowerCase()}</p></div></div>`;
-  if(!f.alive){h+='<p class="note">Este imperio ha sido eliminado.</p></div>';continue}
-  const rels=[];
-  for(let j=1;j<G.f.length;j++){if(j===i||!G.f[j].alive||!G.dip[j].met)continue;const ad=getAid(i,j);if(!ad)continue;
-   if(ad.state==='war')rels.push(`<span class="bad">En guerra con ${RC(j).n}</span>`);
-   else if(ad.state==='ali')rels.push(`<span class="good">Aliado con ${RC(j).n}</span>`)}
-  const lo=loadoutOf(i),spyL=(d.spy||0)>G.turn?d.spy-G.turn:0,spyCd=(d.spyCd||0)>G.turn?d.spyCd-G.turn:0,trv=Math.round(d.trust||0);
-  const tags=[];
-  if(d.state==='war')tags.push('En guerra');
-  else if(d.vas)tags.push('Estado vasallo');
-  else{tags.push(d.ally?'Aliado':'En paz');if(d.def&&!d.ally)tags.push('pacto def.');if(d.open&&!d.ally&&!d.def)tags.push('fronteras ab.');if(d.trade&&!d.ally)tags.push('comercio');if(d.guar)tags.push('garantizado');if(d.emb)tags.push('embargo')}
-  h+=`<div class="kv"><div><small>Estado</small><b class="${d.state==='war'||d.emb?'bad':'good'}">${tags.join(' · ')}</b></div><div><small>Poder militar</small><b>${pw}</b></div></div>
-  <p class="note" style="margin:6px 0 0">Doctrina táctica: <b>${LOAD_W[lo.w].n}</b> · <b>${LOAD_D[lo.d].n}</b> · Confianza: <b class="${trv>=10?'good':trv<=-10?'bad':''}">${trustTxt(trv)} (${trv>0?'+':''}${trv})</b>${spyL?` · <span class="good">Espías activos (${spyL} t)</span>`:''}</p>
-  ${d.vas?`<p class="note good" style="margin:4px 0 0">Te paga <b>${d.vtr??vasTrib(i)} cr/t</b> de tributo, lucha en tus guerras y comparte sensores y fronteras.${ratio(i)>.6?' <span class="bad">Se está haciendo fuerte: si te guarda rencor, se independizará.</span>':''}</p>`:''}
-  ${d.claim!=null?`<p class="note bad" style="margin:4px 0 0">Reclaman tu sistema <b>${P(d.claim).name}</b>.</p>`:''}
-  ${(d.clms||[]).length?`<p class="note good" style="margin:4px 0 0">${tr('Reclamas:')} <b data-notr>${d.clms.map(id=>P(id).name).join(', ')}</b></p>`:''}
-  ${fedOf(i)?`<p class="note fdin" style="--pc:${FEDT[fedOf(i).t].col}"><button data-dtab="fed" data-notr>${fedName(fedOf(i))}</button> ${tr(sameFed(0,i)?'· federado contigo':'· atacarle es enfrentarte a todo el bloque')}</p>`:''}
-  ${rels.length?`<p class="note" style="margin:6px 0 0">${rels.join(' · ')}</p>`:''}
-  <div class="ml" style="margin-top:10px"><span>Opinión sobre ti</span><span>${opTxt(op)} (${op>0?'+':''}${op})</span></div><div class="opbar"><i style="left:${(op+100)/2}%"></i></div>
-  ${d.mem&&d.mem.length?`<p class="note" style="margin:6px 0 0">Memoria: ${d.mem.slice(0,3).map(m=>`${m.m} <small class="${m.v>0?'good':m.v<0?'bad':''}">(${m.v>0?'+':''}${m.v})</small>`).join(' · ')}</p>`:''}
-  ${d.state==='war'?warHTML(i,wait):''}${d.truce>G.turn&&d.state==='paz'?`<p class="note">Tregua: ${d.truce-G.turn} turnos (romperla daña tu confianza global).</p>`:''}<div class="acts">`;
-  if(d.vas){
-   h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
-   h+=`<button data-a="dfree" data-id="${i}" title="Dejan de pagarte tributo y de luchar en tus guerras (+25 opinión).">Conceder la independencia</button>`;if(corpOn())h+=`<button data-a="prgo">Préstamos</button>`;
-  }else if(d.state==='paz'){
-   h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`;
-   h+=`<button data-a="dvas" data-id="${i}" class="${vasDemandOk(i)&&vasAccept(i)&&!wait?'pri':''}" ${vasDemandOk(i)&&!wait?'':'disabled'} title="Pasa a ser tu estado vasallo: te paga el ${Math.round(VAS_TRIB*100)} % de sus ingresos, lucha en tus guerras y no puede atacarte. Solo acepta si eres mucho más fuerte, y cada vasallo que ya tienes lo pone más difícil.">Exigir vasallaje <small>${vasAccept(i)?'· aceptarían':'· se negarían'} · ${vasCoh()} coh</small></button>`;
-   if(corpOn()&&!d.emb)h+=`<button data-a="prgo">Préstamos</button>`;
-   if(!d.emb)h+=d.trade?`<button data-a="dcancel" data-id="${i}">Cancelar comercio</button>`:`<button data-a="dtrade" data-id="${i}">Proponer comercio <small>${tradeOk(i)?'· aceptarían':'· rechazarían'}</small></button>`;
-   if(!d.emb&&d.op>=10){const cd=(d.trdCd||0)>G.turn,hp0=myP().some(x=>x.ore>=150);
-    h+=`<button data-a="doreb" data-id="${i}" ${!cd&&G.f[0].cr>=360?'':'disabled'} title="Compra 150 de mineral a este imperio (+4 opinión)">Comprar 150 min <small>360 cr</small></button>`;
-    h+=`<button data-a="dores" data-id="${i}" ${!cd&&hp0&&G.f[i].cr>=300?'':'disabled'} title="Vende 150 de mineral a este imperio (+4 opinión)">Vender 150 min <small>+300 cr</small></button>`}
-   if(!d.emb&&d.op>=25&&Object.keys(TECH).some(k=>TL(i,k)>TL(0,k)))h+=`<button data-a="dscib" data-id="${i}" ${canBuySci(i)?'':'disabled'} title="Compra +160 de investigación aprovechando su ventaja tecnológica">Intercambio científico <small>260 cr · 20 coh</small></button>`;
-   if(!d.ally&&!d.def&&!d.emb)h+=`<button data-a="dopen" data-id="${i}" title="Permite cruzar sus sistemas en rutas estelares sin alianza.">${d.open?'Cerrar fronteras':'Fronteras abiertas <small>'+(openOk(i)?'· aceptarían':'· op. ≥ 18')+'</small>'}</button>`;
-   if(!d.ally&&!d.emb)h+=`<button data-a="ddef" data-id="${i}" title="Os defendéis mutuamente si un tercero ataca y compartís fronteras.">${d.def?'Romper pacto def.':'Pacto defensivo <small>'+(defOk(i)?'· disponible':'· op. ≥ 32')+'</small>'}</button>`;
-   if(!d.ally&&!d.emb&&(d.guar||rt<1.15))h+=`<button data-a="dguar" data-id="${i}" title="Proteges a un imperio más débil (+12 opinión).">${d.guar?'Retirar garantía':'Garantizar indep.'}</button>`;
-   if(!d.ally&&!d.emb)h+=`<button data-a="dally" data-id="${i}" class="${allyOk(i)?'pri':''}" ${allyOk(i)?'':'disabled'} title="Requiere opinión ≥ 60. Comparte sensores, fronteras, +15 cr/t y defensa mutua.">Alianza militar <small>${allyOk(i)?'· disponible':'· op. ≥ 60'}</small></button>`;
-   else if(d.ally){const foes=rivals().filter(j=>j!==i&&G.f[j].alive&&G.dip[j].state==='war'&&getAid(i,j)&&getAid(i,j).state!=='war');
-    for(const fj of foes)h+=`<button data-a="dcall" data-id="${i}" data-k="${fj}" class="pri" ${(G.f[0].coh||0)>=30?'':'disabled'}>Llamar vs ${RC(fj).n} <small>30 coh</small></button>`}
-   if(!sameFed(0,i)){h+=claimBtn(i);
-   h+=`<button data-a="demb" data-id="${i}" class="${d.emb?'':'danger'}" title="Corta acuerdos y resta 15 cr/t a su economía (+8 opinión con sus enemigos en guerra).">${d.emb?'Levantar embargo':'Imponer embargo'}</button>`;
-   h+=`<button data-a="dtrib" data-id="${i}" ${wait?'disabled':''}>Exigir tributo <small>${tribOk(i)?'· pagarían':'· se negarían'}</small></button>`;
-   h+=`<button data-a="dwar" data-id="${i}" class="${confirmWar===i?'danger':''}">${confirmWar===i?'Cancelar':'Declarar la guerra'}</button>`;if(confirmWar===i)h+=cbHTML(i)}
-  }else{
-   h+=claimBtn(i);
-   h+=`<button data-a="dgift" data-id="${i}" ${G.f[0].cr>=100?'':'disabled'}>Regalar 100 cr</button>`}
-  h+=`</div>${wait?'<p class="note">Esperan unos turnos antes de volver a negociar.</p>':''}
-  <div class="spybox"><h4>Espionaje${spyCd?` · espera ${spyCd} t`:''}</h4><div class="acts">${Object.entries(SPY_OPS).map(([sk,so])=>`<button data-a="spy" data-id="${i}" data-k="${sk}" ${canSpy(i,sk)?'':'disabled'} title="${so.d}">${so.n} <small>${so.cr} cr · ${so.coh} coh</small></button>`).join('')}</div></div></div>`}
+ h+=audHTML()+'<div class="cmd2">';
  const pbase=G.ships.find(s=>s.type==='pbase');
  if(midOn())h+=`<div class="tech warb" style="border-color:${midC().col}"><div class="th"><b style="color:${midC().col}">${G.mid.k==='cau'?G.mid.n:MIDC.maq.n}</b><span>${Math.round(G.mid.v)} %</span></div><p class="note" style="margin:4px 0 8px">${midC().d}</p><div class="acts"><button data-a="sitgo" data-k="log">Ver en el Diario</button></div></div>`;
  if(pbase&&pbase.at!=null&&!midIs('cau')){const bp=P(pbase.at),tr=G.pirates&&G.pirates.truce>G.turn?G.pirates.truce-G.turn:0;

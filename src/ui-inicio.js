@@ -124,11 +124,11 @@ const HELP=[
  ['cr','Economía','Los impuestos, las fábricas y el comercio dan créditos; las minas, mineral y cristal. Las naves que superan tu capacidad naval cuestan mantenimiento cada turno. Si no puedes pagarlo, la flota se deteriora.'],
  ['mkt','Compañías','Empresas independientes abren filiales en los sistemas de todos. Compra sus acciones en Mercado para cobrar dividendos. Con 51 de las 100 mandas en ella, y puedes cortar el suministro a un rival.'],
  ['mkt','Préstamos','Los rivales también se mueven por dinero. En Mercado › Préstamos prestas y pides. Si alguien no te paga, te quedas con sus acciones o sus minas. También puedes nacionalizar una filial, pero otras se marcharán.'],
- ['sci','Ciencia','Las tres ramas investigan a la vez. Al terminar una tecnología eliges la siguiente entre varias cartas. Algunas son peligrosas y restan estabilidad.'],
+ ['sci','Ciencia','Las tres ramas investigan a la vez. Elige en el árbol cualquier tecnología abierta o marca una lejana como meta. Algunas son peligrosas: avisan de su riesgo antes de empezar.'],
  ['doc','Gobierno','La cohesión sirve para adoptar doctrinas, activar edictos y elegir una senda de ascensión. Tu identidad política decide qué te piden las facciones, y cada especie de tus mundos tiene sus propios derechos.'],
  ['star','Megaproyectos','Junta créditos, mineral y materia oscura. Se levantan en cuatro fases, y entre una y otra decides quién ayuda, para qué servirán y cómo se inauguran. Hay tres obras únicas en la galaxia: puedes asociarte con un rival, sabotearle o quitarle el planeta con la obra dentro.'],
  ['turn','Situaciones','Lo que puede salir mal tiene una barra en el Diario: una rebelión, la falta de dinero o una gran amenaza. Allí ves cuánto avanza cada turno, por qué, y qué puedes hacer para frenarla.'],
- ['flag','Diplomacia','Cuando encuentras a otro imperio, primero hay que entenderse. Después puedes comerciar, aliarte, fundar una federación, exigir vasallaje, reclamar planetas o votar leyes en el Consejo Galáctico.'],
+ ['flag','Diplomacia','Cuando encuentras a otro imperio, primero hay que entenderse. Después puedes comerciar, aliarte, fundar una federación, exigir vasallaje, reclamar planetas o votar leyes en el Consejo Galáctico. Cada líder recuerda lo que le haces: se le ve en la cara y cambia lo que opina de ti.'],
  ['ship','Guerra','Para conquistar un mundo poblado, destruye sus defensas, echa a sus naves y desembarca transportes de tropas. Puedes dirigir tú el combate en la superficie o dejarlo en automático. La postura de cada flota decide si ataca, defiende, se retira o asedia.'],
  ['flt','Flotas','Crea tus modelos en el Diseñador y agrupa las naves en el gestor de flotas, que repone las bajas. Cada arma es buena contra una defensa y mala contra otra. Las batallas se pueden ver en 3D.'],
  ['warn','Amenazas','Hay piratas y leviatanes desde el principio. A media partida despierta una amenaza distinta en cada galaxia, y más tarde puede llegar la Crisis Galáctica. No tienes por qué vencerlas en solitario.'],
@@ -388,12 +388,12 @@ function showEvent(){const box=$('#evc');let e=G.events[0];
  const wasOpen=evActive;evActive=true;evFold=false;$('#evdock').hidden=true;
  if(!e.k){$('#evart').innerHTML=ANOMART;$('#evt').textContent=e.t;$('#evd').textContent=e.d;$('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="old">Continuar</button>`;$('#evo .res').textContent=e.r;syncEvBar(e.t,e.p!=null?P(e.p):null,false);box.hidden=false;return}
  const E=EV[e.k],c=evCtx(e),eak=(typeof SUC!=='undefined'&&SUC[e.k]?.img)||EVART[e.k],title=typeof E.t==='function'?E.t(c):E.t;
- $('#evart').innerHTML=E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:E.corp?coArt():E.prec?preArt():E.mid?sitArt(E.mid):E.meg?megEvArt(c):eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
+ $('#evart').innerHTML=E.art==='dip'&&e.o>0?leadEv(e):E.art==='dip'?`<div class="evdip" style="--c:${col(e.o)}">${portrait(G.f[e.o].race,92)}<div class="evdn"><b>${RC(e.o).emp}</b><small>${RC(e.o).lead} · ${PERS[RC(e.o).pers].n}</small></div></div>`:E.corp?coArt():E.prec?preArt():E.mid?sitArt(E.mid):E.meg?megEvArt(c):eak&&hasArt(eak)?`<div class="evban"><img src="${ART[eak]}" alt=""></div>`:c.p?`<div class="evp">${planetSvg(c.p,104)}</div>`:ANOMART;
  $('#evt').textContent=title;$('#evd').textContent=typeof E.d==='function'?E.d(c):E.d;
  syncEvBar(title,c.p,E.art==='dip');
  $('#evo').innerHTML=E.o.map((o,i)=>{const ok=!o.ok||o.ok(c),l=typeof o.l==='function'?o.l(c):o.l,h=typeof o.h==='function'?o.h(c):o.h;return `<button class="opt" data-ev="${i}" ${ok?'':'disabled'}><b>${l}</b>${h?`<small>${h}</small>`:''}</button>`}).join('');
  if(!wasOpen)playSfx('alert');
- box.hidden=false;$('#evo button:not(:disabled)')?.focus()}
+ box.hidden=false;leadSync();$('#evo button:not(:disabled)')?.focus()}
 $('#evmin').onclick=()=>{playSfx('click');setEvFold(true)};
 $('#evgo').onclick=focusEvPlanet;
 $('#evdk-go').onclick=focusEvPlanet;
@@ -402,7 +402,7 @@ $('#evdt').onclick=()=>{playSfx('click');setEvFold(false)};
 $('#evo').addEventListener('click',ev=>{const b=ev.target.closest('[data-ev]');if(!b||b.disabled)return;const v=b.dataset.ev;
  if(v==='old'){G.events.shift();save();showEvent();render();return}
  if(v==='next'){showEvent();render();return}
- const e=G.events[0];if(!e)return;const c=evCtx(e),res=EV[e.k].o[+v].f(c);G.events.shift();G.stats.ev++;checkMissions();pruneSel();save();
+ const e=G.events[0];if(!e)return;const c=evCtx(e),was=e.o>0?leadSnap(e.o):null,res=EV[e.k].o[+v].f(c);if(was)leadEvEnd(e.o,was);G.events.shift();G.stats.ev++;checkMissions();pruneSel();save();
  $('#evo').innerHTML=`<p class="res"></p><button class="pri" data-ev="next">Continuar</button>`;$('#evo .res').textContent=res;$('#evo button').focus();render()});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.ov').hidden=true});
 $('#batc').addEventListener('click',e=>{const v=e.target.closest('[data-bat3d]');if(v){open3D(+v.dataset.bat3d);return}const c=e.target.closest('[data-close]');if(c){$('#batc').hidden=true;return}

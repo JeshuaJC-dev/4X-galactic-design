@@ -8,18 +8,18 @@ Hay **12 especies** jugables. 🟢 = bono, 🔴 = defecto. Cada raza tiene su pr
 
 | Especie | Imperio | Clima ideal | Nivel | Rasgos |
 |---|---|---|---|---|
-| [[Humanos]] | Unión Terrana | 50° ± 47° | Fácil | Adaptables · Nómadas |
+| [[Humanos]] | Unión Terrana | 50° ± 42° | Fácil | Adaptables · Nómadas |
 | [[Kessari]] | Hegemonía Kessari | 78° ± 54° | — | Sanguinarios · Manos hábiles · Desdeñan el saber · Poco fértiles |
 | [[Vey]] | Colmena Vey | 25° ± 48° | — | Prolíficos · Tripulaciones austeras · Derrochadores · Frágiles |
 | [[Solanos]] | Gremio Solano | 62° ± 41° | — | Mercaderes natos · Mineros natos · Reacios a luchar · Confiados |
 | [[Lumini]] | Concordia Lumini | 18° ± 64° | — | Eruditos · Manos hábiles · Constructores de murallas · Frágiles |
 | [[Tharn]] | Clanes Tharn | 86° ± 38° | — | Nómadas · Mineros natos · Tripulaciones austeras · Confiados · Revoltosos |
 | [[Jesuitas]] | Orden Jesuita | 45° ± 57° | — | Eruditos · Pueblo unido · Longevos · Gregarios · Frágiles |
-| [[Ondari]] | Confluencia Ondari | 48° ± 16° | — | Gregarios · Delicados · Reacios a luchar |
+| [[Ondari]] | Confluencia Ondari | 48° ± 15° | — | Gregarios · Delicados · Reacios a luchar |
 | [[Grakk]] | Dominio Grakk | 95° ± 52° | — | Mineros natos · Piel de coraza · Gregarios · Desdeñan el saber |
 | [[Syllar]] | Red Syllar | 35° ± 55° | — | Vigías · Eruditos · Manos hábiles · Pueblo unido · Reacios a luchar |
 | [[Varuun]] | Armada Varuun | 70° ± 35° | — | Ingenieros navales · Nómadas · Derrochadores · Confiados · Poco fértiles |
-| [[Myrr]] | Micelio Myrr | 58° ± 42° | — | Constructores de murallas · Pueblo unido · Lentos · Vida breve |
+| [[Myrr]] | Micelio Myrr | 58° ± 46° | — | Constructores de murallas · Pueblo unido · Gregarios · Lentos · Vida breve |
 
 ## Galería
 

@@ -13,7 +13,7 @@ function specFor(name) {
   if (name.startsWith('planeta-') || name === 'luna') return { w: 256, h: 256, q: 0.85 };
   if (name.startsWith('nave-') && name.endsWith('-arte')) return { w: 512, h: 342, q: 0.84 };
   if (name.startsWith('nave-')) return { w: 128, h: 128, q: 0.88 };
-  if (name.startsWith('especie-') || name.startsWith('lider-')) return { w: 256, h: 256, q: 0.84 };
+  if (name.startsWith('especie-') || name.startsWith('lider-')) return { w: 512, h: 512, q: 0.82 };
   if (name.startsWith('evento-')) return { w: 768, h: 432, q: 0.82 };
   if (name.startsWith('edificio-')) return { w: 192, h: 192, q: 0.85 };
   if (name.startsWith('ciencia-')) return { w: 480, h: 270, q: 0.84 };
@@ -21,7 +21,7 @@ function specFor(name) {
 }
 
 (async () => {
-  const pngs = fs.readdirSync(ASSETS).filter(f => f.endsWith('.png')).sort();
+  const pngs = fs.readdirSync(ASSETS).filter(f => f.endsWith('.png') && (!process.argv[2] || f.startsWith(process.argv[2]))).sort(); // un argumento limita a los que empiezan así
   if (!pngs.length) { console.log('No hay PNG en assets/'); return; }
   const browser = await chromium.launch({ channel: process.env.CANAL || 'msedge' });
   const page = await browser.newPage();
