@@ -15,7 +15,7 @@ def ligero(s,P,u0,u1,v0,v1,h0,h1,m,*a,**k):   # sin biseles ni base: para lo lej
     s.face([P(u0,v0,h1),P(u1,v0,h1),P(u1,v1,h1),P(u0,v1,h1)],m);s.face([P(u0,v0,h0),P(u1,v0,h0),P(u1,v0,h1),P(u0,v0,h1)],m);s.face([P(u0,v1,h1),P(u1,v1,h1),P(u1,v1,h0),P(u0,v1,h0)],m);s.face([P(u0,v1,h0),P(u0,v0,h0),P(u0,v0,h1),P(u0,v1,h1)],m);s.face([P(u1,v0,h0),P(u1,v1,h0),P(u1,v1,h1),P(u1,v0,h1)],m)
 Mesh.block=ligero
 Mesh.tube=lambda s,a,b,r,m,n=10,r2=None,cap=True:_t(s,a,b,r,m,min(n,3 if r<.012 else 4) if LOD else n,r2,cap and not LOD)
-Mesh.lathe=lambda s,prof,m,n=32,M=None,mats=None:_l(s,prof if not LOD or len(prof)>4 else [prof[0],prof[2]],m,8 if LOD else n,M,mats)
+Mesh.lathe=lambda s,prof,m,n=32,M=None,mats=None:_l(s,prof if not LOD or len(prof)>4 else [prof[0],prof[2]],m,(16 if prof[0][0]>.3 else 7) if LOD else n,M,mats)
 Mesh.block=auto(Mesh.block);Mesh.quad=auto(Mesh.quad)
 mat('casco',(.30,.32,.34),.4,.6);mat('luz',(.02,.02,.02),.1,.3,(1,.8,.5))
 ao_dist=lambda n:.42
@@ -43,6 +43,19 @@ def tapa(m,r,h,d,mn,lo,hi,gap=.008,p=.86):
             q=r.uniform(.03,.05);m.block(F,a+q,b-q,c+q,e-q,z-.01,z+r.uniform(.015,.06),'casco',.008)
 def tubo(m,p,r,n=8):
     for a,b in zip(p,p[1:]):m.tube(a,b,r,'casco',n,cap=True)
+def pl(m,P,u0,u1,v0,v1,h0,h1):   # caja sin biseles ni base, para lo pequeño y repetido
+    m.quad(P,u0,u1,v0,v1,h1,'casco')
+    for q,d in(([(u0,v0,h0),(u1,v0,h0),(u1,v0,h1),(u0,v0,h1)],(0,-1,0)),([(u0,v1,h0),(u1,v1,h0),(u1,v1,h1),(u0,v1,h1)],(0,1,0)),([(u0,v0,h0),(u0,v1,h0),(u0,v1,h1),(u0,v0,h1)],(-1,0,0)),([(u1,v0,h0),(u1,v1,h0),(u1,v1,h1),(u1,v0,h1)],(1,0,0))):cara(m,q,d)
+def cara(m,q,d):   # polígono orientado hacia d
+    q=[V(p) for p in q];n=(q[1]-q[0]).cross(q[2]-q[0]);m.face(q if n.dot(V(d))>0 else q[::-1],'casco')
+def arco(m,x0,x1,y0,y1,h0,h1,b=.03,n=8):   # hueco profundo acabado en medio punto, abierto en una placa a la altura h1
+    if LOD:n=4
+    a0,a1=x0+b,x1-b;R=(a1-a0)/2;cx=(a0+a1)/2;ys=y1-b-R;A=[(a0,y0)]+[(cx-R*math.cos(math.pi*i/n),ys+R*math.sin(math.pi*i/n)) for i in range(n+1)]+[(a1,y0)]
+    cara(m,[(x0,y0,h1),(a0,y0,h1),(a0,ys,h1),(x0,ys,h1)],(0,0,1));cara(m,[(a1,y0,h1),(x1,y0,h1),(x1,ys,h1),(a1,ys,h1)],(0,0,1))
+    for (xa,ya),(xb,yb) in zip(A[1:-2],A[2:-1]):cara(m,[(xa,ya,h1),(xb,yb,h1),(xb,y1,h1),(xa,y1,h1)],(0,0,1))
+    cara(m,[(x0,ys,h1),(a0,ys,h1),(a0,y1,h1),(x0,y1,h1)],(0,0,1));cara(m,[(a1,ys,h1),(x1,ys,h1),(x1,y1,h1),(a1,y1,h1)],(0,0,1))
+    for (xa,ya),(xb,yb) in zip(A[:-1],A[1:]):cara(m,[(xa,ya,h0),(xb,yb,h0),(xb,yb,h1),(xa,ya,h1)],(cx-(xa+xb)/2,min(ys,(y0+ys)/2)-(ya+yb)/2 if ya>=ys-1e-6 and yb>=ys-1e-6 else 0,0))
+    m.quad(F,a0,a1,y0,ys+R,h0,'casco')
 N=0
 def fin(m,nm):m.build();print('pieza',nm)
 R=lambda s:random.Random(s)
@@ -64,11 +77,15 @@ for j in range(7):
     x=-.42+j*.14;q=r.uniform(.022,.052);z=.60+r.uniform(0,.16);y0,y1=r.uniform(-.48,-.2),r.uniform(.1,.48);tubo(m,[(x,y0,.45),(x,y0,z),(x,y1,z),(x,y1,.45)],q);
     for k in range(4):y=y0+(y1-y0)*(k+.5)/4;m.block(F,x-q*1.35,x+q*1.35,y-.018,y+.018,.45,z+q*1.3,'casco',.006)
 fin(m,'conductos')
-# depósitos
-r=R(22);m=Mesh(PRE+'6');base(m,r,.42);tapa(m,r,.42,3,.22,.01,.06)
-for x,y,q,z in((-.24,-.22,.20,.92),(.24,-.24,.17,.76),(.22,.22,.22,.84),(-.24,.26,.15,.98)):
-    M=Matrix.Translation(V((x,y,0)));m.lathe([(q,.40),(q,z-.08),(q*.82,z-.02),(q*.5,z),(0,z)],'casco',18,M)
-    for k in range(4):zz=.48+k*(z-.56)/4;m.lathe([(q,zz),(q+.018,zz+.006),(q+.018,zz+.026),(q,zz+.032)],'casco',18,M)
+# batería de depósitos esbeltos, con pasarela y colectores
+r=R(22);m=Mesh(PRE+'6');base(m,r,.34);tapa(m,r,.34,4,.16,.01,.06)
+for i in range(4):
+    for j in range(3):
+        if r.random()<.12:continue
+        x,y=-.36+i*.24,-.31+j*.31;q=r.uniform(.070,.098);z=r.uniform(.66,.98);M=Matrix.Translation(V((x,y,0)));m.lathe([(q*1.12,.32),(q*1.12,.37),(q,.385),(q,z-.05),(q*.72,z-.012),(0,z)] if not LOD else [(q,.32),(q*.95,z),(0,z)],'casco',12,M)
+        if not LOD:
+            for k in range(2):zz=.46+k*(z-.54)*.6;m.lathe([(q,zz),(q+.012,zz+.004),(q+.012,zz+.018),(q,zz+.022)],'casco',12,M)
+for j in range(2):y=-.155+j*.31;pl(m,F,-.47,.47,y-.022,y+.022,.60,.622);m.tube((-.48,y,.50),(.48,y,.50),.020,'casco',6);m.tube((-.48,y+.045,.44),(.48,y+.045,.44),.012,'casco',5)
 fin(m,'depósitos')
 # torre escalonada con aletas
 r=R(23);m=Mesh(PRE+'7');base(m,r,.18);b=.44;z=.18
@@ -97,6 +114,62 @@ for i in range(n+1):
                 if i<n and r.random()<.4:m.tube((x,y,z),(x+.94/n,y,min(top,z+.25)),q*.5,'casco',4,cap=False)
                 if i<n and j<n and r.random()<.30:m.block(F,x+.01,x+.30,y+.01,y+.30,z-.01,z+.02,'casco',.004)
 fin(m,'celosía')
+# galerías: siete plantas con columnas, forjados y torres de escaleras; dan la medida del resto
+r=R(27);m=Mesh(PRE+'10');base(m,r,.40);n=7;H=.94/n;tx=r.choice((-.30,.24))
+for f in range(n):
+    y=-.47+f*H;d=.70+r.choice((0,0,.06,.14,-.08));x=-.47;pl(m,F,-.48,.48,y,y+.020,.38,d+.03)
+    c=0
+    while x<.45:
+        w=r.choice((.085,.105,.13));e=min(x+w,.47)
+        if not(tx-.07<x+w/2<tx+.07):
+            if r.random()<.42 and (not LOD or f%2):pl(m,F,x+.012,e-.006,y+.018,y+H*r.choice((.55,1,1)),.38,d-r.uniform(.03,.16))
+            if not LOD or w>.1:pl(m,F,x-.016,x+.016,y+.018,y+H+.002,.38,d-.012)
+        x+=w
+    if r.random()<.5:a=r.uniform(-.42,.2);pl(m,F,a,a+r.uniform(.12,.24),y+.0,y+H*.42,.6,d+r.uniform(.07,.12))
+m.block(F,tx-.065,tx+.065,-.49,.49,.38,.93,'casco',.012)
+for f in range(0 if LOD else n*2):y=-.47+f*H/2;pl(m,F,tx-.045,tx+.045,y+.01,y+.036,.92,.945)
+fin(m,'galerías')
+# contrafuertes escalonados con nichos
+r=R(28);m=Mesh(PRE+'11');base(m,r,.40);n=5
+for i in range(n):
+    x=-.44+.88*i/(n-1)
+    for y0,y1,h,w in((-.49,-.10,.96,.042),(-.12,.20,.82,.036),(.18,.49,.68,.030)):
+        m.block(F,x-w,x+w,y0,y1,.38,h,'casco',.012);pl(m,F,x-w*.4,x+w*.4,y0+.03,y1-.05,h-.01,h+.022)
+    if i<n-1:
+        for k in range(0,6,2 if LOD else 1):
+            y=-.46+k*.16;pl(m,F,x+.04,x+.18,y,y+.024,.38,.60-.02*k)
+            if r.random()<.55:pl(m,F,x+.055,x+.165,y+.04,y+.13,.38,.44+r.uniform(0,.10))
+pl(m,F,-.49,.49,.455,.49,.38,.74);pl(m,F,-.49,.49,-.49,-.455,.38,.99);fin(m,'contrafuertes')
+# arcada: tres naves profundas con conductos al fondo
+r=R(29);m=Mesh(PRE+'12');base(m,r,.20);n=3
+for i in range(n):
+    x0=-.48+.96*i/n;x1=x0+.96/n;arco(m,x0,x1,-.48,.30,.22,.78,.045)
+    for k in range(3):m.tube((x0+.09+k*.07,-.47,.30),(x0+.09+k*.07,.20,.30),.018,'casco',6,cap=False)
+    pl(m,F,x0+.05,x1-.05,-.26,-.235,.22,.70);pl(m,F,x0+.05,x1-.05,-.02,.005,.22,.62)
+pl(m,F,-.48,.48,.298,.48,.18,.86)
+for q,d in(([(-.48,-.48,.18),(-.48,.30,.18),(-.48,.30,.78),(-.48,-.48,.78)],(-1,0,0)),([(.48,-.48,.18),(.48,.30,.18),(.48,.30,.78),(.48,-.48,.78)],(1,0,0))):cara(m,q,d)
+for i in range(0 if LOD else 12):x=-.45+i*.0818;pl(m,F,x-.02,x+.02,.32,.46,.85,.90)
+for i in range(4):x=-.48+.96*i/3;x=max(-.455,min(.455,x));m.block(F,x-.030,x+.030,-.485,.33,.6,.90,'casco',.01)
+fin(m,'arcada')
+# compuerta redonda con iris y pernos
+r=R(31);m=Mesh(PRE+'13');base(m,r,.44);tapa(m,r,.44,4,.16,.01,.05,p=.8)
+m.lathe([(.465,.42),(.465,.60),(.44,.64),(.385,.64),(.36,.60),(.36,.52),(.0,.50)] if not LOD else [(.465,.42),(.455,.63),(.36,.62),(.34,.52),(0,.50)],'casco',28)
+for i in range(8):
+    a=i*math.pi/4;c,k=math.cos(a),math.sin(a);P=lambda u,v,h,c=c,k=k:V((c*u-k*v,k*u+c*v,h));m.block(P,.06,.355,-.052,.052,.50,.575+.012*(i%2),'casco',.012);pl(m,P,.37,.45,-.03,.03,.62,.70)
+for i in range(24):
+    if LOD:break
+    a=(i+.5)*math.pi/12;c,k=math.cos(a),math.sin(a);P=lambda u,v,h,c=c,k=k:V((c*u-k*v,k*u+c*v,h));pl(m,P,.40,.425,-.012,.012,.63,.665)
+m.lathe([(.10,.50),(.10,.62),(.07,.66),(0,.66)],'casco',14);fin(m,'compuerta')
+# peine: filo dentado de los anillos; se recorta contra la luz del fondo
+r=R(32);m=Mesh(PRE+'14');m.block(F,-.5,.5,-.5,.5,-.3,.34,'casco',.02)
+for i in range(5):x=-.4+i*.2;m.block(F,x-.055,x+.055,-.44,.44,.32,.98 if i%2 else .74,'casco',.02);pl(m,F,x-.03,x+.03,-.3,.3,.9 if i%2 else .7,1.02 if i%2 else .78)
+fin(m,'peine')
+# garra: mordaza que sujeta las esquinas de los anillos (ocupa el largo Y)
+r=R(33);m=Mesh(PRE+'15');m.block(F,-.40,.40,-.50,.50,-.5,.42,'casco',.03);m.block(F,-.28,.28,-.46,.30,.40,.66,'casco',.03);m.block(F,-.50,.50,-.20,.06,-.2,.56,'casco',.03)
+for q in(-.36,.36):
+    m.tube((q,-.42,.52),(q,.10,.52),.07,'casco',10);m.tube((q,.08,.52),(q,.40,.44),.045,'casco',10);m.block(F,q-.10,q+.10,.34,.50,.2,.62,'casco',.02)
+for k in range(4):y=-.40+k*.16;pl(m,F,-.22,.22,y,y+.07,.65,.74)
+m.block(F,-.14,.14,.18,.5,.40,.92,'casco',.03);m.block(F,-.09,.09,.36,.5,.9,1.0,'casco',.02);fin(m,'garra')
 # losa lisa enmarcada para los símbolos
 r=R(26);m=Mesh('losa' if not LOD else 'losal');m.block(F,-.5,.5,-.5,.5,-.6,.42,'casco',.012);m.block(F,-.47,.47,-.47,.47,.41,.46,'casco',.02)
 for a,b,c,d in((-.5,.5,.44,.5),(-.5,.5,-.5,-.44),(-.5,-.44,-.43,.43),(.44,.5,-.43,.43)):m.block(F,a+.004,b-.004,c+.004,d-.004,.40,.56,'casco',.014)
