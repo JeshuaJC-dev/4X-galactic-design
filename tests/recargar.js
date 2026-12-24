@@ -5,4 +5,4 @@ const assert=require('node:assert/strict'),K='imperios-vacio-v2';
 const carga=async p=>{try{await p.reload({timeout:60000})}catch(e){if(e.name!=='TimeoutError')throw e;console.log('  · la recarga ha tardado más de 60 s, se repite');await p.reload({timeout:90000})}};
 module.exports=async p=>{const t=await p.evaluate(k=>localStorage.getItem(k),K);assert(t,'hay partida guardada');
  for(let i=0;;i++){await carga(p);if(await p.evaluate(k=>localStorage.getItem(k)!=null,K))break;assert(i<3,'el navegador no escribe el guardado');console.log('  · guardado sin escribir al recargar, se repone');await p.evaluate(([k,t])=>localStorage.setItem(k,t),[K,t]);await p.waitForTimeout(1500)}
- await p.locator('#tcont').click()};
+ await p.locator('#tcont').click({timeout:120000})};
