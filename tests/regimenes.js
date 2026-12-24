@@ -1,7 +1,13 @@
 // Regímenes: elecciones, Dictadura (opresión, disturbios, rebelión), Supremacía (sometidos) y golpe de Estado.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const run=new Function('document','localStorage',src('logic')+'\n'+src('meta')+`
+const assert = require('node:assert/strict');
+const run = new Function(
+  'document',
+  'localStorage',
+  src('logic') +
+    '\n' +
+    src('meta') +
+    `
 save=()=>{};log=()=>{};moment=()=>{};
 return function(assert){
  newGame(0,{seed:'REGIMENES',rivals:3});
@@ -51,5 +57,6 @@ return function(assert){
  for(let t=0;t<120;t++){G.turn++;stepGovernment();for(const x of G.f)if(x.alive&&x.id)governmentAI(x.id)}
  for(const x of G.f)assert(validIdentity(x.gov,x.gov.civics.length),'identidad de '+x.id);
  console.log('OK regímenes: elecciones, dictadura, disturbios, rebelión, golpe, junta y supremacía');
-};`)({querySelector:()=>null},{getItem:()=>null,setItem(){}});
+};`,
+)({ querySelector: () => null }, { getItem: () => null, setItem() {} });
 run(assert);

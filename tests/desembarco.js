@@ -1,8 +1,13 @@
 // Reglas del desembarco jugable: mapa, órdenes, daños, objetivos, dificultad y unión con la partida, y sus traducciones. Sin navegador.
 const { src } = require('./comun');
 const assert = require('node:assert/strict');
-const ls = lang => ({ getItem: k => k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null, setItem() {} });
-new Function('document', 'localStorage', 'assert', ['i18n.js', 'logic', 'meta', 'sucesos.js', 'companias.js', 'desembarco.js'].map(src).join('\n') + `
+const ls = lang => ({ getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {} });
+new Function(
+  'document',
+  'localStorage',
+  'assert',
+  ['i18n.js', 'logic', 'meta', 'sucesos.js', 'companias.js', 'desembarco.js'].map(src).join('\n') +
+    `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}save=()=>{};showEnd=()=>{};
 const near=(a,b)=>assert(Math.abs(a-b)<1e-6*Math.max(1,Math.abs(b)),a+' ≠ '+b),mk=(s,str,gar,n=4,w=4)=>dNew({seed:s,type:'x',str,gar,n,w});
 // mapas: siempre jugables, repetibles y con los dos bandos completos
@@ -46,8 +51,37 @@ const leg=(p,t)=>{const s=addShip(0,t,p);s.at=p.id;s.name=t==='tit'?'Flota de Ti
 {const p=prep(5),s=leg(p,'tit');assert(landTroops(p,0));assert(p.gb.leg.length===1);JSON.parse(JSON.stringify(G));for(let i=0;i<30&&p.gb;i++)stepGround();assert.equal(p.owner,0);assert(G.ships.some(x=>x.id===s.id),'en el combate automático también vuelve')}
 // el rival más fuerte se queda con las que nadie reclutó, una vez cada una
 {const p=prep(0),m=Math.random;G.opt.legend='on';G.turn=120;p.gar=null;G.legT=null;G.ships=G.ships.filter(s=>!LEGT[s.type]);for(const q of G.planets)if(q.owner>0)q.pop=60;Math.random=()=>0;legStep();legStep();legStep();Math.random=m;const l=G.planets.filter(p=>p.leg);assert(l.length>=1&&l.length<=2);assert(l.every(p=>p.owner>0));const q=l[0],a=garMax(q),k=q.leg;q.leg=null;assert(Math.abs(a-garMax(q)*1.4)<2);q.leg=k;conquerPlanet(q,0);assert.equal(q.leg,null)}
-console.log('Reglas del desembarco correctas (gana el '+[w5,w8,w12].map(x=>Math.round(x*100)+' %').join(', ')+' con el 50, 80 y 120 % de la fuerza y sin flota en órbita).')`)({ querySelector: () => null, getElementById: () => null }, ls('es'), assert);
+console.log('Reglas del desembarco correctas (gana el '+[w5,w8,w12].map(x=>Math.round(x*100)+' %').join(', ')+' con el 50, 80 y 120 % de la fuerza y sin flota en órbita).')`,
+)({ querySelector: () => null, getElementById: () => null }, ls('es'), assert);
 // traducciones: todos los textos de la pantalla y de las reglas
-const txt = [...new Set([...(src('ui-desembarco.js') + src('desembarco.js')).matchAll(/'((?:[A-ZÁÉÍÓÚ{]|ya ha|alc)[^'\\`<>=;]{3,})'/g)].map(m => m[1]).filter(x => / |^[A-Z][a-zíóú]+$/.test(x) && !/^(Escape|Enter|BUTTON)/.test(x)))];
-for (const l of ['en', 'pt', 'fr', 'de']) { const f = new Function('document', 'localStorage', src('i18n.js') + '\nreturn tr')({ querySelector: () => null }, ls(l)), same = { pt: ['Viltrumitas', 'alcance {0}', 'Turno {0}', 'Cancelar', 'Planeta conquistado', 'Blindados', 'Cobertura', 'Zona segura', 'Terminar turno'] }; assert.deepEqual(txt.filter(x => f(x.replace(/\{(\d)\}/g, (_, i) => 7 + +i)) === x.replace(/\{(\d)\}/g, (_, i) => 7 + +i) && !(same[l] || []).includes(x)), [], 'sin traducir en ' + l); }
+const txt = [
+  ...new Set(
+    [...(src('ui-desembarco.js') + src('desembarco.js')).matchAll(/'((?:[A-ZÁÉÍÓÚ{]|ya ha|alc)[^'\\`<>=;]{3,})'/g)]
+      .map(m => m[1])
+      .filter(x => / |^[A-Z][a-zíóú]+$/.test(x) && !/^(Escape|Enter|BUTTON)/.test(x)),
+  ),
+];
+for (const l of ['en', 'pt', 'fr', 'de']) {
+  const f = new Function('document', 'localStorage', src('i18n.js') + '\nreturn tr')({ querySelector: () => null }, ls(l)),
+    same = {
+      pt: [
+        'Viltrumitas',
+        'alcance {0}',
+        'Turno {0}',
+        'Cancelar',
+        'Planeta conquistado',
+        'Blindados',
+        'Cobertura',
+        'Zona segura',
+        'Terminar turno',
+      ],
+    };
+  assert.deepEqual(
+    txt.filter(
+      x => f(x.replace(/\{(\d)\}/g, (_, i) => 7 + +i)) === x.replace(/\{(\d)\}/g, (_, i) => 7 + +i) && !(same[l] || []).includes(x),
+    ),
+    [],
+    'sin traducir en ' + l,
+  );
+}
 console.log(txt.length + ' textos traducidos.');

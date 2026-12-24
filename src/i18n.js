@@ -1,10 +1,16 @@
 /* ---------- idiomas: el juego está escrito en español; este módulo traduce la interfaz al vuelo ---------- */
 // Cada línea de TRT: español|inglés|portugués|francés|alemán. {0}, {1}… son huecos para números o nombres.
 // Los textos se traducen al aparecer en pantalla (MutationObserver) y en el mapa (label). Lo que no esté aquí sigue en español.
-const LANGS={es:'Español',en:'English',pt:'Português',fr:'Français',de:'Deutsch'};
-const LANG=(()=>{try{const o=JSON.parse(localStorage.getItem('imperios-vacio-opciones'))||{};if(o.lang&&LANGS[o.lang])return o.lang}catch(e){}
- const n=(navigator.language||'es').slice(0,2).toLowerCase();return LANGS[n]?n:'es'})();
-const TRT=`Ver pilares con otros requisitos|View pillars with other requirements|Ver pilares com outros requisitos|Voir les piliers avec d’autres prérequis|Säulen mit anderen Voraussetzungen anzeigen
+const LANGS = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', de: 'Deutsch' };
+const LANG = (() => {
+  try {
+    const o = JSON.parse(localStorage.getItem('imperios-vacio-opciones')) || {};
+    if (o.lang && LANGS[o.lang]) return o.lang;
+  } catch (e) {}
+  const n = (navigator.language || 'es').slice(0, 2).toLowerCase();
+  return LANGS[n] ? n : 'es';
+})();
+const TRT = `Ver pilares con otros requisitos|View pillars with other requirements|Ver pilares com outros requisitos|Voir les piliers avec d’autres prérequis|Säulen mit anderen Voraussetzungen anzeigen
 ataque de naves|ship attack|ataque das naves|attaque des vaisseaux|Schiffsangriff
 ciencia de todas las ramas|science in every branch|ciência de todos os ramos|science de toutes les branches|Wissenschaft aller Zweige
 ingresos de fábricas|factory income|rendimentos das fábricas|revenus des usines|Fabrikeinnahmen
@@ -4994,37 +5000,166 @@ nave de guerra|warship|nave de guerra|vaisseau de guerre|Kriegsschiff
 transporte de tropas|troop transport|transporte de tropas|transport de troupes|Truppentransporter
 nave civil|civilian ship|nave civil|vaisseau civil|Zivilschiff`;
 // frases tan cortas que sus huecos solo pueden ser números («3 de 6»): con texto estropearían otras
-const NUMK=/^(\{0\} (de \{1\}|planetas|cohesión)|quedan \{0\})$/;
-const TRD={},TRP={};
-for(const l of Object.keys(LANGS))if(l!=='es'){TRD[l]=new Map();TRP[l]=[]}
-TRT.split('\n').forEach(line=>{const c=line.split('|');if(c.length<5)return;['en','pt','fr','de'].forEach((l,i)=>{const es=c[0],t=c[i+1];
- if(es.includes('{0}')){const rx=new RegExp('^'+es.replace(/[.*+?^$()[\]\\]/g,'\\$&').replace(/\{(\d)\}/g,NUMK.test(es)?'([+−-]?\\d[\\d.,k]*)':'(.+?)')+'$');TRP[l].push([rx,t,es.replace(/\{\d\}/g,'').length])}else TRD[l].set(es,t)})});
+const NUMK = /^(\{0\} (de \{1\}|planetas|cohesión)|quedan \{0\})$/;
+const TRD = {},
+  TRP = {};
+for (const l of Object.keys(LANGS))
+  if (l !== 'es') {
+    TRD[l] = new Map();
+    TRP[l] = [];
+  }
+TRT.split('\n').forEach(line => {
+  const c = line.split('|');
+  if (c.length < 5) return;
+  ['en', 'pt', 'fr', 'de'].forEach((l, i) => {
+    const es = c[0],
+      t = c[i + 1];
+    if (es.includes('{0}')) {
+      const rx = new RegExp(
+        '^' + es.replace(/[.*+?^$()[\]\\]/g, '\\$&').replace(/\{(\d)\}/g, NUMK.test(es) ? '([+−-]?\\d[\\d.,k]*)' : '(.+?)') + '$',
+      );
+      TRP[l].push([rx, t, es.replace(/\{\d\}/g, '').length]);
+    } else TRD[l].set(es, t);
+  });
+});
 // las frases con más texto fijo van primero: «{0}: {1}» no debe adelantarse a una más concreta
-for(const l in TRP)TRP[l].sort((a,b)=>b[2]-a[2]);
+for (const l in TRP) TRP[l].sort((a, b) => b[2] - a[2]);
 // traduce un texto completo; sin traducción, lo devuelve tal cual
-const TRC=new Map();
-function tr(s){if(LANG==='es'||s==null)return s;s=String(s);const c=TRC.get(s);if(c!==undefined)return c;const r=trRaw(s);if(TRC.size>4000)TRC.clear();TRC.set(s,r);return r}
+const TRC = new Map();
+function tr(s) {
+  if (LANG === 'es' || s == null) return s;
+  s = String(s);
+  const c = TRC.get(s);
+  if (c !== undefined) return c;
+  const r = trRaw(s);
+  if (TRC.size > 4000) TRC.clear();
+  TRC.set(s, r);
+  return r;
+}
 // hueco de una frase: el texto tal cual, con otra mayúscula inicial («bosques de cristal»), una lista o una cantidad («+90 cr, +2 cristal»). \u0001 marca un artículo
-function trHole(v,d){let t=d.get(v),z;if(t==null&&v&&(z=v.match(/^(.+[^.])\.$/)||v.match(/^(.+)( \d+)$/))){const u=trHole(z[1],d);if(u!==z[1])t=u+(z[2]||'.')}
- if(t==null&&v){const c=v[0].toUpperCase()+v.slice(1),g=c!==v?d.get(c):null;if(g!=null)t=LANG==='de'?g:g[0].toLowerCase()+g.slice(1);
-  else if(/ · |, /.test(v)){const q=v.includes(' · ')?' · ':', ',l=v.split(q);t=l.map(x=>trHole(x,d)).join(q)}else{const m=v.match(/^([+−]?[\d.,]+k?(?: %)?) (.+)$/),u=m&&d.get(m[2]);t=u!=null?(LANG==='en'?m[1].replace(' %','%'):m[1])+' '+u:/[a-záéíóúñ]/.test(v)?trRaw(v):v}}
- t=t??v;return /^(el|la|los|las) /.test(v)&&/^(le|la|les|o|a|os|as) /.test(t)?'\u0001'+t:t}
+function trHole(v, d) {
+  let t = d.get(v),
+    z;
+  if (t == null && v && (z = v.match(/^(.+[^.])\.$/) || v.match(/^(.+)( \d+)$/))) {
+    const u = trHole(z[1], d);
+    if (u !== z[1]) t = u + (z[2] || '.');
+  }
+  if (t == null && v) {
+    const c = v[0].toUpperCase() + v.slice(1),
+      g = c !== v ? d.get(c) : null;
+    if (g != null) t = LANG === 'de' ? g : g[0].toLowerCase() + g.slice(1);
+    else if (/ · |, /.test(v)) {
+      const q = v.includes(' · ') ? ' · ' : ', ',
+        l = v.split(q);
+      t = l.map(x => trHole(x, d)).join(q);
+    } else {
+      const m = v.match(/^([+−]?[\d.,]+k?(?: %)?) (.+)$/),
+        u = m && d.get(m[2]);
+      t = u != null ? (LANG === 'en' ? m[1].replace(' %', '%') : m[1]) + ' ' + u : /[a-záéíóúñ]/.test(v) ? trRaw(v) : v;
+    }
+  }
+  t = t ?? v;
+  return /^(el|la|los|las) /.test(v) && /^(le|la|les|o|a|os|as) /.test(t) ? '\u0001' + t : t;
+}
 // contracciones que pide cada idioma cuando el hueco empieza por artículo: «de le» → «du», «a o» → «ao»
-const TRJ={fr:{'de le':'du','de les':'des','à le':'au','à les':'aux'},pt:{'de o':'do','de a':'da','de os':'dos','de as':'das','em o':'no','em a':'na','em os':'nos','em as':'nas','a o':'ao','a a':'à','a os':'aos','a as':'às','por o':'pelo','por a':'pela','por os':'pelos','por as':'pelas'}};
-function trJoin(t){if(!t.includes('\u0001'))return t;const j=TRJ[LANG];if(j)t=t.replace(/(^|[ (])(de|à|em|a|por) \u0001(\S+)(?= )/g,(q,s,a,b)=>s+(j[a+' '+b]||a+' '+b));return t.replaceAll('\u0001','')}
-function trRaw(s){const k=s.trim();if(!k||k.length>500)return s;const px=k.match(/^[·✦?→▸] /),qx=k.match(/ ·$/);if(px||qx){const c=px?k.slice(2):k.slice(0,-2),r=trRaw(c);if(r!==c)return s.replace(c,()=>r);if(px)return s}const d=TRD[LANG];let t=d.get(k);
- if(t==null&&k.includes(' · ')){const ps=k.split(' · '),qs=ps.map(x=>x?trRaw(x):x);if(qs.some((q,i)=>q!==ps[i]))t=qs.join(' · ')}
- if(t==null){for(const [rx,tt] of TRP[LANG]){const m=k.match(rx);if(m){t=trJoin(tt.replace(/\{(\d)\}/g,(_,i)=>trHole(m[+i+1],d)));break}}}
- if(t==null){const m=k.match(/^(.+)( \d+)$/),u=m&&d.get(m[1]);if(u!=null)t=u+m[2]} // «Transporte de tropas 45»
- if(t==null)return s;return s.replace(k,()=>t)}
+const TRJ = {
+  fr: { 'de le': 'du', 'de les': 'des', 'à le': 'au', 'à les': 'aux' },
+  pt: {
+    'de o': 'do',
+    'de a': 'da',
+    'de os': 'dos',
+    'de as': 'das',
+    'em o': 'no',
+    'em a': 'na',
+    'em os': 'nos',
+    'em as': 'nas',
+    'a o': 'ao',
+    'a a': 'à',
+    'a os': 'aos',
+    'a as': 'às',
+    'por o': 'pelo',
+    'por a': 'pela',
+    'por os': 'pelos',
+    'por as': 'pelas',
+  },
+};
+function trJoin(t) {
+  if (!t.includes('\u0001')) return t;
+  const j = TRJ[LANG];
+  if (j) t = t.replace(/(^|[ (])(de|à|em|a|por) \u0001(\S+)(?= )/g, (q, s, a, b) => s + (j[a + ' ' + b] || a + ' ' + b));
+  return t.replaceAll('\u0001', '');
+}
+function trRaw(s) {
+  const k = s.trim();
+  if (!k || k.length > 500) return s;
+  const px = k.match(/^[·✦?→▸] /),
+    qx = k.match(/ ·$/);
+  if (px || qx) {
+    const c = px ? k.slice(2) : k.slice(0, -2),
+      r = trRaw(c);
+    if (r !== c) return s.replace(c, () => r);
+    if (px) return s;
+  }
+  const d = TRD[LANG];
+  let t = d.get(k);
+  if (t == null && k.includes(' · ')) {
+    const ps = k.split(' · '),
+      qs = ps.map(x => (x ? trRaw(x) : x));
+    if (qs.some((q, i) => q !== ps[i])) t = qs.join(' · ');
+  }
+  if (t == null) {
+    for (const [rx, tt] of TRP[LANG]) {
+      const m = k.match(rx);
+      if (m) {
+        t = trJoin(tt.replace(/\{(\d)\}/g, (_, i) => trHole(m[+i + 1], d)));
+        break;
+      }
+    }
+  }
+  if (t == null) {
+    const m = k.match(/^(.+)( \d+)$/),
+      u = m && d.get(m[1]);
+    if (u != null) t = u + m[2];
+  } // «Transporte de tropas 45»
+  if (t == null) return s;
+  return s.replace(k, () => t);
+}
 // traduce los textos y atributos de un trozo del documento
-const TR_ATTR=['title','aria-label','placeholder'];
-function trTree(root){if(LANG==='es'||!root)return;
- if(root.nodeType===3){const p=root.parentNode;if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)&&!(p.closest&&p.closest('[data-notr]'))){const v=root.nodeValue,t=tr(v);if(t!==v)root.nodeValue=t}return}
- if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.nodeName)||root.hasAttribute('data-notr'))return;
- for(const a of TR_ATTR){const v=root.getAttribute(a);if(v){const t=tr(v);if(t!==v)root.setAttribute(a,t)}}
- if(root.nodeName==='INPUT'&&(root.type==='button'||root.type==='submit')&&root.value){const t=tr(root.value);if(t!==root.value)root.value=t}
- for(let c=root.firstChild;c;c=c.nextSibling)trTree(c)}
-function startI18n(){document.documentElement.lang=LANG;if(LANG==='es')return;trTree(document.body);
- new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trTree(m.target);else if(m.type==='attributes')trTree(m.target);else m.addedNodes.forEach(trTree)}})
-  .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TR_ATTR})}
+const TR_ATTR = ['title', 'aria-label', 'placeholder'];
+function trTree(root) {
+  if (LANG === 'es' || !root) return;
+  if (root.nodeType === 3) {
+    const p = root.parentNode;
+    if (p && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) && !(p.closest && p.closest('[data-notr]'))) {
+      const v = root.nodeValue,
+        t = tr(v);
+      if (t !== v) root.nodeValue = t;
+    }
+    return;
+  }
+  if (root.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(root.nodeName) || root.hasAttribute('data-notr')) return;
+  for (const a of TR_ATTR) {
+    const v = root.getAttribute(a);
+    if (v) {
+      const t = tr(v);
+      if (t !== v) root.setAttribute(a, t);
+    }
+  }
+  if (root.nodeName === 'INPUT' && (root.type === 'button' || root.type === 'submit') && root.value) {
+    const t = tr(root.value);
+    if (t !== root.value) root.value = t;
+  }
+  for (let c = root.firstChild; c; c = c.nextSibling) trTree(c);
+}
+function startI18n() {
+  document.documentElement.lang = LANG;
+  if (LANG === 'es') return;
+  trTree(document.body);
+  new MutationObserver(ms => {
+    for (const m of ms) {
+      if (m.type === 'characterData') trTree(m.target);
+      else if (m.type === 'attributes') trTree(m.target);
+      else m.addedNodes.forEach(trTree);
+    }
+  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: TR_ATTR });
+}

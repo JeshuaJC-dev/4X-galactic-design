@@ -1,8 +1,25 @@
 // Federaciones: fundación, ventajas, votaciones, leyes, guerra y paz en bloque, presidencia, flota común, IA y guardados antiguos.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-let sd=+process.env.SD||7;Math.random=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}; // azar repetible
-const run=new Function('document','localStorage','CRISIS_TIPS',src('logic')+'\n'+src('meta')+'\n'+src('sucesos.js')+'\n'+src('federaciones.js')+`
+const assert = require('node:assert/strict');
+let sd = +process.env.SD || 7;
+Math.random = () => {
+  sd = (sd + 0x6d2b79f5) | 0;
+  let t = Math.imul(sd ^ (sd >>> 15), 1 | sd);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}; // azar repetible
+const run = new Function(
+  'document',
+  'localStorage',
+  'CRISIS_TIPS',
+  src('logic') +
+    '\n' +
+    src('meta') +
+    '\n' +
+    src('sucesos.js') +
+    '\n' +
+    src('federaciones.js') +
+    `
 if(typeof tr==='undefined')globalThis.tr=t=>t;
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}showEnd=()=>{};
 save=()=>{};const LOGS=[];log=t=>LOGS.push(t);
@@ -63,5 +80,11 @@ return function(assert){
    for(const x of G.feds){assert(x.m.length>=2&&x.m.includes(x.lead)&&new Set(x.m).size===x.m.length);assert(Number.isFinite(x.uni)&&Number.isFinite(x.xp)&&Number.isFinite(x.bank));for(const a of x.m)for(const b of x.m)if(a!==b)assert(!hostile(a,b),'miembros en guerra');for(const o of x.m)assert.equal(G.feds.filter(y=>y.m.includes(o)).length,1);lv=Math.max(lv,x.lv);big=Math.max(big,x.m.length)}
    if(G.feds.some(x=>G.f.some(q=>q.alive&&!x.m.includes(q.id)&&x.m.every(o=>hostile(o,q.id)))))wars++}made+=G.fedN||0;if(process.env.VER)console.log(LOGS.filter(x=>/«/.test(x)).splice(-14).join(' | '));LOGS.length=0;const ops=[];for(let i=1;i<6;i++)for(let j=i+1;j<6;j++)if(G.f[i].alive&&G.f[j].alive)ops.push(Math.round(getAid(i,j).op)+getAid(i,j).state[0]);if(process.env.VER)console.log(s,G.turn,G.fedN||0,ops.join(' '))}
  console.log('IA: federaciones',made,'en 6 partidas · nivel máximo',lv,'· miembros máx.',big,'· turnos con guerra de bloque',wars);assert(made>0);
-}`)({getElementById:()=>null,querySelector:()=>null,addEventListener(){}},{getItem:()=>null,setItem(){},removeItem(){}},{});
-run(assert);console.log('OK federaciones: fundar, ventajas, votar, leyes, guerra y paz en bloque, presidencia, flota común e IA');
+}`,
+)(
+  { getElementById: () => null, querySelector: () => null, addEventListener() {} },
+  { getItem: () => null, setItem() {}, removeItem() {} },
+  {},
+);
+run(assert);
+console.log('OK federaciones: fundar, ventajas, votar, leyes, guerra y paz en bloque, presidencia, flota común e IA');

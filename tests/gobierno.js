@@ -1,7 +1,13 @@
 // Reglas políticas, migración, facciones, líderes y sucursales.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const run=new Function('document','localStorage',src('logic')+'\n'+src('meta')+`
+const assert = require('node:assert/strict');
+const run = new Function(
+  'document',
+  'localStorage',
+  src('logic') +
+    '\n' +
+    src('meta') +
+    `
 save=()=>{};log=()=>{};moment=()=>{};
 return function(assert){
  newGame(0,{seed:'GOBIERNO',rivals:5});
@@ -31,5 +37,6 @@ return function(assert){
  f.gov=defaultIdentity(2);assert.equal(factionReport(0).length,0);assert(validIdentity(f.gov));
  f.cr=0;stepGovernment();assert(f.cr>=0);
  console.log('OK gobierno: identidades, 16 cívicos, migración, líderes, facciones y sucursales');
-};`)({querySelector:()=>null},{getItem:()=>null,setItem(){}});
+};`,
+)({ querySelector: () => null }, { getItem: () => null, setItem() {} });
 run(assert);

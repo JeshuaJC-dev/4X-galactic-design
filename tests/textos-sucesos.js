@@ -1,10 +1,36 @@
-// Sucesos de meta.js y federaciones.js: recorre todas las opciones con buena y mala suerte y comprueba que no falta ninguna traducción.
+// Sucesos de meta/ y federaciones.js: recorre todas las opciones con buena y mala suerte y comprueba que no falta ninguna traducción.
 // Uso: node tests/textos-sucesos.js   (LISTA=1 enseña los textos en español sin traducir al inglés)
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
+const assert = require('node:assert/strict');
 // los logros están en la interfaz: se leen sus textos fijos
-const ach=[...src('ui-inicio.js').matchAll(/\{(?:k:'\w+',)?n:'([^']+)',d:'([^']+)'(?:,c:|,o:|\},)/g)].flatMap(m=>[m[1],m[2]]);assert(ach.length>=52);
-const load=lang=>new Function('document','localStorage','LG','LISTA','ACHT','assert',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
+const ach = [...src('ventanas').matchAll(/\{\s*(?:k:\s*'\w+',\s*)?n:\s*'([^']+)',\s*d:\s*'([^']+)'(?:,\s*c:|,\s*o:|,?\s*\},)/g)].flatMap(
+  m => [m[1], m[2]],
+);
+assert(ach.length >= 52);
+const load = lang =>
+  new Function(
+    'document',
+    'localStorage',
+    'LG',
+    'LISTA',
+    'ACHT',
+    'assert',
+    [
+      'i18n.js',
+      'logic',
+      'meta',
+      'sucesos.js',
+      'federaciones.js',
+      'flotas.js',
+      'precursores.js',
+      'situaciones.js',
+      'companias.js',
+      'deudas.js',
+      'megaproyectos.js',
+    ]
+      .map(src)
+      .join('\n') +
+      `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Map(),RND=Math.random;let K_='';save=()=>{};log=()=>{};showEnd=()=>{};
 const add=x=>{assert(typeof x==='string'&&!/[{}]|undefined|NaN/.test(x),K_+': '+x);if(x)TX_.set(x,K_)},val=(x,c)=>typeof x==='function'?x(c):x;moment=m=>add(m);
@@ -32,5 +58,17 @@ const L=LISTA?'en':LG,part=x=>x.split(' · ').filter(t=>{t=t.trim();return !TRD[
 if(L!=='es'){const bad=[...TX_].filter(([x])=>!TRD[L].has(x)&&!TRP[L].some(([rx])=>rx.test(x))&&(x.length>300||part(x).length));
  if(LISTA)console.log(TX_.size,bad.length+'\\n'+bad.map(([x,k])=>k+'\\t'+x).join('\\n'));else assert.deepEqual(bad,[],L+': faltan '+bad.length)
  if(!LISTA)for(const [x,k] of [...TX_,...FED_.map(x=>[x,'federación'])]){const t=tr(x);assert(!/[{}]/.test(t),t);if(L!=="pt")assert(!/ñ|¿|¡|(?<!\\p{L})(del|los|las|una|con|para|tus|ciencia|planeta|imperio|mercader|agresivo|científico|expansionista|diplomático)(?!\\p{L})/u.test(t.replace(/«[^»]*»/g,'')),L+' '+k+': '+t)}}
-return TX_.size`)({documentElement:{}},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){},removeItem(){}},lang,!!process.env.LISTA,ach,assert);
-if(process.env.LISTA)load('es');else{const n=['es','en','pt','fr','de'].map(load);console.log('OK textos de sucesos y logros:',n[0],'textos en 5 idiomas')}
+return TX_.size`,
+  )(
+    { documentElement: {} },
+    { getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {}, removeItem() {} },
+    lang,
+    !!process.env.LISTA,
+    ach,
+    assert,
+  );
+if (process.env.LISTA) load('es');
+else {
+  const n = ['es', 'en', 'pt', 'fr', 'de'].map(load);
+  console.log('OK textos de sucesos y logros:', n[0], 'textos en 5 idiomas');
+}

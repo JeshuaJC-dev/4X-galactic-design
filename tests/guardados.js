@@ -7,24 +7,31 @@ const path = require('path');
     const page = await context.newPage();
     await page.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
     await page.goto('file:///' + path.resolve(__dirname, '..', 'index.html').replace(/\\/g, '/'));
-    await page.click('#tnew'); await page.click('#bfound');
+    await page.click('#tnew');
+    await page.click('#bfound');
     const result = await page.evaluate(() => {
       const key = 'imperios-vacio-v2';
       const original = localStorage.getItem(key);
       const valid = validSave(JSON.parse(original));
-      const rejects = !validSave({planets:[],ships:[],f:[{tech:{}}]});
+      const rejects = !validSave({ planets: [], ships: [], f: [{ tech: {} }] });
       save();
-      const backup = !!localStorage.getItem(key+'-backup');
-      localStorage.setItem(key+'-backup', original);
+      const backup = !!localStorage.getItem(key + '-backup');
+      localStorage.setItem(key + '-backup', original);
       localStorage.setItem(key, '{');
       const recovered = !!loadGame();
       const set = Storage.prototype.setItem;
-      Storage.prototype.setItem = () => { throw new Error('quota'); };
+      Storage.prototype.setItem = () => {
+        throw new Error('quota');
+      };
       let warning;
-      try { save(); warning = !!document.querySelector('#save-warning[role=alert]'); }
-      finally { Storage.prototype.setItem = set; }
+      try {
+        save();
+        warning = !!document.querySelector('#save-warning[role=alert]');
+      } finally {
+        Storage.prototype.setItem = set;
+      }
       save();
-      return {valid, rejects, backup, recovered, warning, cleared: !document.querySelector('#save-warning')};
+      return { valid, rejects, backup, recovered, warning, cleared: !document.querySelector('#save-warning') };
     });
     // Una segunda pestaña modifica el guardado tras llenar la caché en memoria.
     const other = await page.context().newPage();
@@ -50,5 +57,10 @@ const path = require('path');
     await other.close();
     console.log(result);
     if (Object.values(result).some(v => !v)) process.exitCode = 1;
-  } finally { await browser.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
+  } finally {
+    await browser.close();
+  }
+})().catch(e => {
+  console.error(e);
+  process.exitCode = 1;
+});

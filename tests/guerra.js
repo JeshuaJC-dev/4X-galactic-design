@@ -1,7 +1,13 @@
 // Guerra: motivos, reclamaciones, ocupación, desgaste, marcador, tratados de paz y guardados antiguos.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const run=new Function('document','localStorage',src('logic')+'\n'+src('meta')+`
+const assert = require('node:assert/strict');
+const run = new Function(
+  'document',
+  'localStorage',
+  src('logic') +
+    '\n' +
+    src('meta') +
+    `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}showEnd=()=>{};
 save=()=>{};const LOGS=[];log=t=>LOGS.push(t);moment=()=>{};
 return function(assert){
@@ -52,6 +58,8 @@ return function(assert){
   G=JSON.parse(sv);G.events=[];Object.assign(e,{});G.f[1].hit={o:2,t:G.turn};getAid(1,2).state='war';for(let i=0;i<40;i++)addShip(2,'cru',capitalOf(2));G.dip[1].vas=true;stepRend();assert(G.f[1].alive);G.dip[1].vas=false;const n2=own(2).length,n1=own(1).length;stepRend();assert(!G.f[1].alive);assert.equal(own(2).length,n2+n1)}
  // partidas largas sin errores
  for(const s of ['A','B']){newGame(0,{seed:s,rivals:4});for(let i=0;i<120&&!G.over;i++){endTurn();G.events=[]}for(const x of G.f)assert(!(x.wx<0||x.wx>100)&&!Number.isNaN(x.wx||0))}
-}`);
-const doc={documentElement:{},getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[]};
-run(doc,{getItem:()=>null,setItem(){},removeItem(){}})(assert);console.log('OK guerra: motivos, reclamaciones, ocupación, desgaste, tratados y guardados');
+}`,
+);
+const doc = { documentElement: {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] };
+run(doc, { getItem: () => null, setItem() {}, removeItem() {} })(assert);
+console.log('OK guerra: motivos, reclamaciones, ocupación, desgaste, tratados y guardados');

@@ -1,8 +1,19 @@
 // Gestor de flotas: composición, encargos a los astilleros, reunión, dividir, unir, bajas, refuerzo automático y guardados.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-let sd=+process.env.SD||7;Math.random=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}; // azar repetible
-const run=new Function('document','localStorage','CRISIS_TIPS',['logic','meta','sucesos.js','federaciones.js','flotas.js'].map(src).join('\n')+`
+const assert = require('node:assert/strict');
+let sd = +process.env.SD || 7;
+Math.random = () => {
+  sd = (sd + 0x6d2b79f5) | 0;
+  let t = Math.imul(sd ^ (sd >>> 15), 1 | sd);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}; // azar repetible
+const run = new Function(
+  'document',
+  'localStorage',
+  'CRISIS_TIPS',
+  ['logic', 'meta', 'sucesos.js', 'federaciones.js', 'flotas.js'].map(src).join('\n') +
+    `
 if(typeof tr==='undefined')globalThis.tr=t=>t;
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}showEnd=()=>{};
 save=()=>{};const LOGS=[];log=t=>LOGS.push(t);
@@ -53,5 +64,7 @@ return function(assert){
  for(let i=0;i<60&&G.f[0].alive&&!G.over;i++){f.cr+=300;G.events=[];if(i%9===4){const p=G.planets.filter(p=>p.sys!==h.sys&&canReach(fltCore(z)[0]||addShip(0,'fra',h),p.id))[i%7];if(p&&fltCore(z).length)for(const s of fltCore(z)){s.dest=s.goal=p.id}}endTurn();
   for(const x of G.flts)for(const k in x.want){const tot=(fltCount(fltShips(x))[k]||0)+(fltQueued(x)[k]||0);assert(tot<=x.want[k],'no encarga de más');mx=Math.max(mx,tot)}for(const s of G.ships)if(s.fl!=null)assert(s.owner===0&&fltOf(s.fl))}
  assert(mx>=5);
-}`)({},{getItem:()=>null,setItem(){}},[]);
-run(assert);console.log('Reglas de flotas correctas.');
+}`,
+)({}, { getItem: () => null, setItem() {} }, []);
+run(assert);
+console.log('Reglas de flotas correctas.');

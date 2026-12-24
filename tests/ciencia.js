@@ -1,7 +1,13 @@
 // Árbol de ciencia: caminos, cruces que se excluyen, metas, desbloqueos, accidentes, migración de partidas antiguas y progresión de jugador e IA.
 const { src } = require('./comun');
 const assert = require('node:assert/strict');
-const run = new Function('document', 'localStorage', src('logic') + '\n' + src('meta') + `
+const run = new Function(
+  'document',
+  'localStorage',
+  src('logic') +
+    '\n' +
+    src('meta') +
+    `
 save=()=>{};log=()=>{};moment=()=>{};
 return function(assert){
  const K=Object.keys(TECH),nuevo=()=>{newGame(0,{seed:'CIENCIA',size:'m',rivals:5});return G.f[0]},rico=f=>{for(const k of K)f.science.bank[k]=1e6};
@@ -51,5 +57,6 @@ return function(assert){
  // subir niveles por sucesos hasta el tope no decide cruces
  f=nuevo();for(const k of K)while(TL(0,k)<MAXL)grantScienceLevel(0,k);assert(!f.science.done.some(id=>SCI_CARDS[id].x));assert(K.every(k=>scienceOpen(0,k).length));
  console.log('OK ciencia: 75 tecnologías, 6 cruces, '+n+' desbloqueos, metas, accidentes, migración y progresión completa');
-};`)({querySelector:()=>null},{getItem:()=>null,setItem(){}});
+};`,
+)({ querySelector: () => null }, { getItem: () => null, setItem() {} });
 run(assert);

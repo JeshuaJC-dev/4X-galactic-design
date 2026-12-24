@@ -1,7 +1,30 @@
 // Megaproyectos por fases: decisiones, usos, carrera por las obras únicas, sabotaje, socios, conquista, partidas antiguas y traducciones (FALTAN=1 las lista).
 const { src } = require('./comun');
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const load=lang=>new Function('document','localStorage','LG','FALTAN',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
+const assert = require('node:assert/strict'),
+  fs = require('node:fs'),
+  path = require('node:path');
+const load = lang =>
+  new Function(
+    'document',
+    'localStorage',
+    'LG',
+    'FALTAN',
+    [
+      'i18n.js',
+      'logic',
+      'meta',
+      'sucesos.js',
+      'federaciones.js',
+      'flotas.js',
+      'precursores.js',
+      'situaciones.js',
+      'companias.js',
+      'deudas.js',
+      'megaproyectos.js',
+    ]
+      .map(src)
+      .join('\n') +
+      `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Set(),RND=Math.random;let rec=true;save=()=>{};showEnd=()=>{};
 return function(assert){
@@ -49,7 +72,16 @@ return function(assert){
  if(LG==='es'){let n=0,u=0;for(let g=0;g<3;g++){start('IA'+g);for(const f of G.f)Object.assign(f,{cr:4000});quiet(()=>{for(let i=0;i<45&&!G.over;i++){endTurn();if(i%9===4)for(const p of G.planets)if(p.owner===0&&p.mega?.wait)megaDo(p,megOpts(p).find(x=>!x.why)?.k);G.events=[];if(i%15===0)G=JSON.parse(JSON.stringify(G))}});n+=G.planets.filter(p=>p.megaDone&&p.owner>0).length;u+=G.planets.filter(p=>p.megaDone&&MEGAS[p.megaDone].uni).length;for(const k of ['puente','corona','archivo'])assert(G.planets.filter(p=>p.megaDone===k).length<2)}assert(n>2,'la IA termina obras: '+n);console.log('la IA termina',n,'obras,',u,'únicas');quiet(()=>{newTutorial();megaStep();assert.deepEqual(megaSits(),[])})}
  rec=true;MEGA_PH.forEach(txt);['Construís juntos una obra enorme','Saboteasteis su gran obra','No hay un sistema adecuado','Llegan ingenieros con otras costumbres y otras herramientas. A la semana ya discuten como viejos amigos.','Los Clanes Tharn: pagan la mitad del resto y disfrutan de un tercio de la ventaja','Los Clanes Tharn descubren que fuiste tú: −25 de opinión.','No es tuyo','Falta un astillero','Este planeta ya tiene uno','Hacen falta 14 niveles de ciencia','Solo una obra única a la vez','Este sistema ya tiene un agujero de gusano','Ya tienes uno','Faltan recursos','Ya tienen socio','Sois aliados','Estáis en guerra','Está casi terminada','Construyes la misma obra','Ya no hay obras','Créditos insuficientes','Las obras de Zeta II son ahora tuyas: Corona Solar.','Obras paradas: 3 t','Lleva a Zeta','Ver Zeta II','Sabotear las obras','600 créditos · un tercio de la ventaja','150 créditos · 60 % de pararlas 5 turnos · 35 % de que te descubran','Empezar los cimientos'].forEach(txt);[...src_ui].forEach(txt);
  if(LG!=='es'){const vals=new Set(TRD[LG].values()),ok=x=>{x=x.trim();return !x||/^[+−\\d%  t.,]+$/.test(x)||TRD[LG].has(x)||vals.has(x)||TRP[LG].some(([rx])=>!/^\\^\\(\\.\\+\\?\\)(: | · )\\(\\.\\+\\?\\)\\$$/.test(rx.source)&&rx.test(x))},sp=x=>x.split(' · ').every(z=>ok(z)||z.split(': ').every(ok)),bad=[...new Set([...TX_].flatMap(t=>t.split(' · ')))].filter(t=>!sp(t));if(FALTAN){if(LG==='en')console.log(bad.join('\\n'))}else assert.deepEqual(bad,[],LG+' '+bad.length)}
- return TX_.size}`.replace('[...src_ui]',JSON.stringify(ui)))({documentElement:{},getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[]},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){},removeItem(){}},lang,process.env.FALTAN);
+ return TX_.size}`.replace('[...src_ui]', JSON.stringify(ui)),
+  )(
+    { documentElement: {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] },
+    { getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {}, removeItem() {} },
+    lang,
+    process.env.FALTAN,
+  );
 // textos fijos de la interfaz
-const f=path.join(__dirname,'..','src','ui-megaproyectos.js'),ui=fs.existsSync(f)?[...fs.readFileSync(f,'utf8').matchAll(/tr\('([^'\\`]{3,})'\)/g)].map(m=>m[1]):[];
-let n;for(const l of process.env.FALTAN?['es','en']:['es','en','pt','fr','de'])n=load(l)(assert);console.log('OK megaproyectos: fases, usos, carrera, sabotaje, socios, conquista, partidas antiguas y',n,'textos en 5 idiomas');
+const f = path.join(__dirname, '..', 'src', 'ui-megaproyectos.js'),
+  ui = fs.existsSync(f) ? [...fs.readFileSync(f, 'utf8').matchAll(/tr\('([^'\\`]{3,})'\)/g)].map(m => m[1]) : [];
+let n;
+for (const l of process.env.FALTAN ? ['es', 'en'] : ['es', 'en', 'pt', 'fr', 'de']) n = load(l)(assert);
+console.log('OK megaproyectos: fases, usos, carrera, sabotaje, socios, conquista, partidas antiguas y', n, 'textos en 5 idiomas');

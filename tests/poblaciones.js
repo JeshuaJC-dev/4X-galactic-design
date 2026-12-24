@@ -1,7 +1,13 @@
 // Poblaciones mixtas: conquista, rasgos y clima por especie, embarque, colonias, terraformación, reparto y guardados.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const run=new Function('document','localStorage',src('logic')+'\n'+src('meta')+`
+const assert = require('node:assert/strict');
+const run = new Function(
+  'document',
+  'localStorage',
+  src('logic') +
+    '\n' +
+    src('meta') +
+    `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 save=()=>{};const LOGS=[];log=t=>LOGS.push(t);moment=()=>{};
 return function(assert){
@@ -65,5 +71,7 @@ return function(assert){
  for(const p of G.planets){delete p.mix;delete p.emb}for(const s of G.ships)delete s.cargo.mix;
  for(let t=0;t<30;t++)endTurn();
  for(const p of G.planets){assert(Number.isFinite(p.pop)&&p.pop>=0);if(p.mix){near(sum(p.mix),1,1e-6);assert(Object.values(p.mix).every(v=>v>0))}}
-};`)({querySelector:()=>null},{getItem:()=>null,setItem(){}});
-run(assert);console.log('OK poblaciones: conquista, clima, rasgos, embarque, colonias y guardados');
+};`,
+)({ querySelector: () => null }, { getItem: () => null, setItem() {} });
+run(assert);
+console.log('OK poblaciones: conquista, clima, rasgos, embarque, colonias y guardados');

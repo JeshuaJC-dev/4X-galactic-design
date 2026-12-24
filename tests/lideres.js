@@ -1,7 +1,28 @@
 // Líderes: ánimo, memoria que se borra con el tiempo, peso en la opinión, frases y traducciones.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js','lideres.js'].map(src).join('\n')+`
+const assert = require('node:assert/strict');
+const load = lang =>
+  new Function(
+    'document',
+    'localStorage',
+    'LG',
+    [
+      'i18n.js',
+      'logic',
+      'meta',
+      'sucesos.js',
+      'federaciones.js',
+      'flotas.js',
+      'precursores.js',
+      'situaciones.js',
+      'companias.js',
+      'deudas.js',
+      'megaproyectos.js',
+      'lideres.js',
+    ]
+      .map(src)
+      .join('\n') +
+      `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}save=()=>{};showEnd=()=>{};
 return function(assert){const near=(a,b,m)=>assert(Math.abs(a-b)<.02,m+': '+a+' ≠ '+b),RND=Math.random;
  const start=()=>{newGame(0,{seed:'LIDER',rivals:3,size:'m',crisis:'off'});G.events=[];G.turn=30;for(const i of [1,2,3]){delete G.dip[i].ct;Object.assign(G.dip[i],{met:true,state:'paz',op:0,trust:0,mem:[],since:0})}return G.dip[1]};
@@ -32,6 +53,11 @@ return function(assert){const near=(a,b,m)=>assert(Math.abs(a-b)<.02,m+': '+a+' 
  d.op=45;for(let i=0;i<3;i++){assert.equal(leadSay(1).k,'feliz','no reprocha si está contento');G.turn++}
  if(LG!=='es'){const V=[...LVOZ.flatMap(v=>Object.values(v)),...Object.values(MOODS),...Object.values(DEED).map(x=>x.n)],miss=V.filter(t=>!TRD[LG].has(t)&&!TRP[LG].some(([rx])=>rx.test(t)));assert.deepEqual(miss,[],LG)}
  // guardados antiguos y una partida corta sin errores
- d=start();delete d.rem;initMeta();assert.equal(grudge(1),0);leadSay(1)}`)({documentElement:{},getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[]},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){},removeItem(){}},lang);
-for(const l of ['es','en','pt','fr','de'])load(l)(assert);
+ d=start();delete d.rem;initMeta();assert.equal(grudge(1),0);leadSay(1)}`,
+  )(
+    { documentElement: {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] },
+    { getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {}, removeItem() {} },
+    lang,
+  );
+for (const l of ['es', 'en', 'pt', 'fr', 'de']) load(l)(assert);
 console.log('OK líderes: ánimo, memoria, opinión, 192 frases y traducciones');

@@ -1,7 +1,27 @@
 // Compañías: fundación, bolsa, expansión, bloqueos, control, embargos, herencia, quiebra, partidas antiguas, IA y traducciones.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
+const assert = require('node:assert/strict');
+const load = lang =>
+  new Function(
+    'document',
+    'localStorage',
+    'LG',
+    [
+      'i18n.js',
+      'logic',
+      'meta',
+      'sucesos.js',
+      'federaciones.js',
+      'flotas.js',
+      'precursores.js',
+      'situaciones.js',
+      'companias.js',
+      'deudas.js',
+      'megaproyectos.js',
+    ]
+      .map(src)
+      .join('\n') +
+      `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Set();let rec=false;save=()=>{};showEnd=()=>{};
 return function(assert){
@@ -57,9 +77,18 @@ return function(assert){
  // partidas enteras: nada se rompe y siguen vivas
  for(const [r,o] of [[0,{seed:'P1',rivals:3,size:'m'}],[6,{seed:'P2',rivals:5,size:'l'}],[9,{seed:'P3',rivals:2,size:'s',lanes:'libre'}]]){newGame(r,o);G.f[0].bot=true;let ctl=0,mx=0;while(!G.over&&G.turn<150){ai(0);G.events=[];endTurn();for(const c of corpAll()){ok(c);if(corpCtl(c)!=null)ctl++;mx=Math.max(mx,c.s.length)}for(const f of G.f)assert(Number.isFinite(f.cr)&&f.cr>=0&&(f.cry||0)>=0&&(f.gas||0)>=0)}
   assert(corpAll().length>=3);assert(mx>=3,'crecen');assert(G.over||ctl>0,'alguien controla alguna');console.log('  ✓ partida '+o.seed+' (turno '+G.turn+')')}
- return [...TX_]}`)({querySelector:()=>null},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){}});
-const T=load('es')(assert);
+ return [...TX_]}`,
+  )({ querySelector: () => null }, { getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {} });
+const T = load('es')(assert);
 // todo lo que ve el jugador está en los otros cuatro idiomas
-const tr=lang=>new Function('document','localStorage',src('i18n.js')+'\nreturn tr')({querySelector:()=>null},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){}});
-for(const l of ['en','pt','fr','de']){const f=tr(l),bad=T.filter(x=>f(x)===x&&/ /.test(x)&&!/^Espera \d+ t$/.test(x));assert.deepEqual(bad,[],'sin traducir en '+l)}
+const tr = lang =>
+  new Function('document', 'localStorage', src('i18n.js') + '\nreturn tr')(
+    { querySelector: () => null },
+    { getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {} },
+  );
+for (const l of ['en', 'pt', 'fr', 'de']) {
+  const f = tr(l),
+    bad = T.filter(x => f(x) === x && / /.test(x) && !/^Espera \d+ t$/.test(x));
+  assert.deepEqual(bad, [], 'sin traducir en ' + l);
+}
 console.log(`Compañías correctas (${T.length} textos revisados).`);

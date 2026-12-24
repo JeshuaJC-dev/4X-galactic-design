@@ -1,8 +1,28 @@
 // Mundos y cadenas legendarias: todas las opciones funcionan, los nombres antiguos se convierten y no falta ninguna traducción.
 // Uso: node tests/legendarios.js   (LISTA=1 enseña los textos en español que recorre)
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
+const assert = require('node:assert/strict');
+const load = lang =>
+  new Function(
+    'document',
+    'localStorage',
+    'LG',
+    [
+      'i18n.js',
+      'logic',
+      'meta',
+      'sucesos.js',
+      'federaciones.js',
+      'flotas.js',
+      'precursores.js',
+      'situaciones.js',
+      'companias.js',
+      'deudas.js',
+      'megaproyectos.js',
+    ]
+      .map(src)
+      .join('\n') +
+      `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Set();save=()=>{};log=m=>TX_.add(m);moment=m=>TX_.add(m);showEnd=()=>{};
 return function(assert){
@@ -22,5 +42,11 @@ return function(assert){
  const bad=[...TX_].filter(x=>!TRD[LG].has(x)&&(x.length>300||part(x).length));assert.deepEqual(bad,[],LG+': faltan '+bad.length);
  // lo traducido no conserva palabras del español ni huecos vacíos
  for(const x of TX_){const t=tr(x);assert(!/[{}]/.test(t),t);if(LG!=='pt')assert(!/ñ|¿|¡|(?<!\\p{L})(del|los|las|una|con|para|tus|ciencia|planeta)(?!\\p{L})/u.test(t),LG+': '+t);assert.equal((t.match(/Zeta/g)||[]).length,(x.match(/Zeta/g)||[]).length,t)}}
-`.replace('LISTA',process.env.LISTA?'true':'false'))({documentElement:{}},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){},removeItem(){}},lang);
-for(const l of (process.env.LISTA?['es']:['es','en','pt','fr','de']))load(l)(assert);if(!process.env.LISTA)console.log('OK legendarios: opciones, nombres antiguos y traducciones');
+`.replace('LISTA', process.env.LISTA ? 'true' : 'false'),
+  )(
+    { documentElement: {} },
+    { getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {}, removeItem() {} },
+    lang,
+  );
+for (const l of process.env.LISTA ? ['es'] : ['es', 'en', 'pt', 'fr', 'de']) load(l)(assert);
+if (!process.env.LISTA) console.log('OK legendarios: opciones, nombres antiguos y traducciones');

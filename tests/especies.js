@@ -1,7 +1,13 @@
 // Mecánicas únicas de las especies (RACES[i].u): cada una se prueba cambiando la especie del imperio 0.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const run=new Function('document','localStorage',src('logic')+'\n'+src('meta')+`
+const assert = require('node:assert/strict');
+const run = new Function(
+  'document',
+  'localStorage',
+  src('logic') +
+    '\n' +
+    src('meta') +
+    `
 save=()=>{};log=()=>{};moment=()=>{};
 return function(assert){
  newGame(0,{seed:'ESPECIES',rivals:3});
@@ -49,6 +55,7 @@ return function(assert){
  // imperio propio: usa la mecánica elegida
  G.custom={...RACES[0],u:'flota'};assert.equal(RU(0),'flota');G.custom={...RACES[0],u:null};assert.equal(RU(0),null);G.custom=null;
  for(const k in UNIQ)assert(UNIQ[k].c>=1&&UNIQ[k].c<=2);
- return 'ok'}`);
-const r=run({},{getItem:()=>null,setItem:()=>{},removeItem:()=>{}})(assert);
+ return 'ok'}`,
+);
+const r = run({}, { getItem: () => null, setItem: () => {}, removeItem: () => {} })(assert);
 console.log('OK especies: las 12 mecánicas únicas');

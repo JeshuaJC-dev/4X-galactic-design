@@ -1,0 +1,8 @@
+{
+  "printWidth": 140,
+  "singleQuote": true,
+  "arrowParens": "avoid",
+  "objectWrap": "collapse",
+  "embeddedLanguageFormatting": "off",
+  "endOfLine": "auto"
+}

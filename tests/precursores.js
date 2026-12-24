@@ -1,7 +1,27 @@
 // Precursores: las cuatro historias de principio a fin, los tres finales, el arma, el socio, partidas antiguas y traducciones.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
+const assert = require('node:assert/strict');
+const load = lang =>
+  new Function(
+    'document',
+    'localStorage',
+    'LG',
+    [
+      'i18n.js',
+      'logic',
+      'meta',
+      'sucesos.js',
+      'federaciones.js',
+      'flotas.js',
+      'precursores.js',
+      'situaciones.js',
+      'companias.js',
+      'deudas.js',
+      'megaproyectos.js',
+    ]
+      .map(src)
+      .join('\n') +
+      `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=[];save=()=>{};log=m=>TX_.push(m);moment=m=>TX_.push(m);showEnd=()=>{};
 return function(assert){
@@ -38,5 +58,11 @@ return function(assert){
   const w=[];for(let i=0;i<12;i++)w.push(play('W'+i,null,0).when);const m=j=>w.reduce((a,x)=>a+x[j],0)/w.length;assert(m(3)>35&&m(3)<75,'ritmo '+m(3));console.log('pistas en los turnos',[0,1,2,3].map(j=>m(j).toFixed(0)).join(', '),'como pronto (con la nave ya en el sitio)')}
  else{const mine=TX_.filter(t=>/precurs|ruina|símbol|expedici/i.test(t)||Object.values(PREC).some(C=>[C.n,C.s,C.arm.n,C.arm.d].includes(t))||Object.values(RELICS).some(r=>r.b&&(r.n===t||r.d===t))),bad=mine.concat(EVT.filter(t=>!t.startsWith(tr('Reliquia')+':')));
   const vals=new Set(TRD[LG].values()),ok=x=>{x=x.trim();return !x||TRD[LG].has(x)||vals.has(x)||TRP[LG].some(([rx])=>rx.test(x))};assert.deepEqual([...new Set(bad)].filter(t=>!t.split(' · ').every(ok)),[],LG)}
-}`)({documentElement:{},getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[]},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){},removeItem(){}},lang);
-for(const l of ['es','en','pt','fr','de'])load(l)(assert);console.log('OK precursores: historias, finales, arma, socio, expedición y traducciones');
+}`,
+  )(
+    { documentElement: {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] },
+    { getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {}, removeItem() {} },
+    lang,
+  );
+for (const l of ['es', 'en', 'pt', 'fr', 'de']) load(l)(assert);
+console.log('OK precursores: historias, finales, arma, socio, expedición y traducciones');

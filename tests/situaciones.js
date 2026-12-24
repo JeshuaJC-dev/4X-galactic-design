@@ -1,7 +1,27 @@
 // Situaciones con barra y crisis de media partida: las dos amenazas, todas las salidas, rebelión, impago, primer contacto, partidas antiguas y traducciones.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const load=lang=>new Function('document','localStorage','LG',['i18n.js','logic','meta','sucesos.js','federaciones.js','flotas.js','precursores.js','situaciones.js','companias.js','deudas.js','megaproyectos.js'].map(src).join('\n')+`
+const assert = require('node:assert/strict');
+const load = lang =>
+  new Function(
+    'document',
+    'localStorage',
+    'LG',
+    [
+      'i18n.js',
+      'logic',
+      'meta',
+      'sucesos.js',
+      'federaciones.js',
+      'flotas.js',
+      'precursores.js',
+      'situaciones.js',
+      'companias.js',
+      'deudas.js',
+      'megaproyectos.js',
+    ]
+      .map(src)
+      .join('\n') +
+      `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 const TX_=new Set(),RND=Math.random;let rec=true;save=()=>{};showEnd=()=>{};
 return function(assert){
@@ -73,5 +93,12 @@ return function(assert){
  if(LG==='es')for(const k of ['cau','maq'])for(let g=0;g<2;g++){rec=false;start('T'+k+g,k);for(let i=0;i<30&&!G.over;i++){endTurn();G.events=[];if(i%10===0){G=JSON.parse(JSON.stringify(G));situations()}}}
  rec=true;['Pedir un frente común','Hacer concesiones','Bajar impuestos al 5 %','Mejora la estabilidad','Enviar tropas a la calle','−45 · −6 % de población','Pedir un préstamo','devuelves 35 × 14 t','Ya debes 35 × 3 t','Vender en el mercado','Mineral y cristal','Revisar las flotas','Mantenimiento: 20 por turno','Enviar lingüistas','40 créditos · +25','Saludar abiertamente','Observar en silencio','Más rápido','Más lento · 15 t de espionaje','Negociar la paz','Capitanes sobornados','Mecanismo descifrado','Sistemas tomados: 3 de 5','Corsarios en activo: 4','Tregua contigo: 3 t','Apunta a','Frente común','estable','por turno','llega a 100 en 4 t','se resuelve en 4 t','más máquinas en 3 t','Gran Reloj','120 créditos · 12 t','200 de mineral · 12 t','El gran saqueo','El mecanismo está completo','Señales desconocidas','Malestar en Zeta',RELICS.hora.n,RELICS.hora.d].forEach(txt);for(const n of CAUN)txt(n);for(const t of ['cau','rel','rel_n'])txt(T[t].n);
  if(LG!=='es'){const vals=new Set(TRD[LG].values()),ok=x=>{x=x.trim();return !x||/^[+−\\d%  t.,]+$/.test(x)||TRD[LG].has(x)||vals.has(x)||TRP[LG].some(([rx])=>rx.test(x))},bad=[...TX_].filter(t=>!ok(t)&&!t.split(' · ').every(ok));assert.deepEqual(bad,[],LG+' '+bad.length)}
- return TX_.size}`)({documentElement:{},getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[]},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){},removeItem(){}},lang);
-let n;for(const l of ['es','en','pt','fr','de'])n=load(l)(assert);console.log('OK situaciones: caudillo, Relojeros, rebelión, impago, primer contacto y',n,'textos en 5 idiomas');
+ return TX_.size}`,
+  )(
+    { documentElement: {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] },
+    { getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {}, removeItem() {} },
+    lang,
+  );
+let n;
+for (const l of ['es', 'en', 'pt', 'fr', 'de']) n = load(l)(assert);
+console.log('OK situaciones: caudillo, Relojeros, rebelión, impago, primer contacto y', n, 'textos en 5 idiomas');

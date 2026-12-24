@@ -1,7 +1,19 @@
 // Sucesos con condiciones: datos correctos, todas las opciones, consecuencias, frecuencia y traducciones.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-const load=lang=>new Function('document','localStorage','LG',src('i18n.js')+'\n'+src('logic')+'\n'+src('meta')+'\n'+src('sucesos.js')+`
+const assert = require('node:assert/strict');
+const load = lang =>
+  new Function(
+    'document',
+    'localStorage',
+    'LG',
+    src('i18n.js') +
+      '\n' +
+      src('logic') +
+      '\n' +
+      src('meta') +
+      '\n' +
+      src('sucesos.js') +
+      `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 save=()=>{};log=()=>{};moment=()=>{};showEnd=()=>{};
 return function(assert){
@@ -35,5 +47,11 @@ return function(assert){
  // frecuencia: ni avalancha ni silencio, y sin repetir enseguida
  {let n=0;const seen={},last={};for(let g=0;g<6;g++){const {f}=setup(g,'F'+g);G.evh={};for(let i=0;i<200;i++){G.turn++;stepSucesos();pickSuceso(G.planets.filter(p=>p.owner===0));for(const e of G.events){n++;seen[e.k]=1;const u=g+e.k;if(SUC[e.k]?.q){assert(!(G.turn-last[u]<SUC_CD),e.k+' repetido');last[u]=G.turn}}G.events=[]}}
   const per=1200/n;assert(per>7&&per<16,'un suceso cada '+per.toFixed(1)+' turnos');assert(Object.keys(seen).length>=18,Object.keys(seen).join())}
-}`)({documentElement:{},getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[]},{getItem:k=>k==='imperios-vacio-opciones'?JSON.stringify({lang}):null,setItem(){},removeItem(){}},lang);
-for(const l of ['es','en','pt','fr','de'])load(l)(assert);console.log('OK sucesos: datos, opciones, condiciones, consecuencias, frecuencia y traducciones');
+}`,
+  )(
+    { documentElement: {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] },
+    { getItem: k => (k === 'imperios-vacio-opciones' ? JSON.stringify({ lang }) : null), setItem() {}, removeItem() {} },
+    lang,
+  );
+for (const l of ['es', 'en', 'pt', 'fr', 'de']) load(l)(assert);
+console.log('OK sucesos: datos, opciones, condiciones, consecuencias, frecuencia y traducciones');

@@ -1,7 +1,12 @@
 // Mundos especiales: requisitos, costes, fases, transformación, cancelación, consumo, IA y guardados.
 const { src } = require('./comun');
-const assert=require('node:assert/strict');
-new Function('assert',src('logic')+'\n'+src('meta')+`
+const assert = require('node:assert/strict');
+new Function(
+  'assert',
+  src('logic') +
+    '\n' +
+    src('meta') +
+    `
 function closeCtx(){}function pruneSel(){}function render(){}function toasts(){}function showEvent(){}
 save=()=>{};log=()=>{};moment=()=>{};showEnd=()=>{};
 const setup=(seed='M1',rivals=3)=>{newGame(0,{seed,rivals});const f=G.f[0],p=capitalOf(0);Object.assign(f,{cr:9000,cry:500,gas:500,mo:100});f.tech={fis:0,ing:0,bio:0};p.ore=5000;return{f,p}};
@@ -27,4 +32,5 @@ const step=n=>{for(let i=0;i<n;i++)stepWorlds()};
 // la IA los construye en partidas largas y todo sigue siendo válido
 {let n={ciudad:0,vergel:0,habitat:0};for(let g=0;g<3;g++){newGame(g*3,{seed:'IA'+g,rivals:5});G.opt.limit=999;for(let i=0;i<220;i++){ai(0);endTurn();G.over=null;G.events=[]}for(const p of G.planets){assert(Number.isFinite(p.pop)&&p.pop>=0&&Number.isFinite(p.ore));if(p.wc)n[p.wc]++}for(const f of G.f)for(const k of ['cr','cry','gas'])assert(Number.isFinite(f[k]),k)}
  console.log('mundos de la IA',JSON.stringify(n));assert(n.ciudad+n.vergel+n.habitat>=3)}
-console.log('OK mundos: requisitos, fases, ciudad, vergel, hábitat, ruinas, IA y guardados')`)(assert);
+console.log('OK mundos: requisitos, fases, ciudad, vergel, hábitat, ruinas, IA y guardados')`,
+)(assert);
